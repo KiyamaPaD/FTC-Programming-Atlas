@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { runInNewContext } from 'node:vm'
+import { matchesReaderEntry } from '../js/atlas-resume.js'
 
 const source = readFileSync(new URL('../js/atlas-script.js', import.meta.url), 'utf8')
 function sliceFunctions(first, after) {
@@ -33,7 +34,7 @@ function navigationFixture(role = 'team_leader') {
     renderMapNavigationState() {},
     departmentTabs: { querySelector: () => null },
     requestAnimationFrame() {},
-    fitView() {}
+    restoreOrFitMap() {}
   }
   runInNewContext([
     sliceFunctions('readableTeamDepartmentIds', 'teamAtlasRoleCanEdit'),
@@ -124,9 +125,9 @@ test('Team connections only include nodes in readable departments of the active 
 })
 
 test('reader history keeps connection metadata on back but clears it on a new lesson', () => {
-  const window = { history: { state: { atlasRoute: 'node', nodeId: 2, connectionFrom: 1, connectionScrollTop: 135 } } }
+  const window = { history: { state: { atlasRoute: 'node', nodeId: 2, connectionFrom: 1, connectionScrollTop: 135, readerScrollTop: 270 } } }
   const context = {
-    window, rememberRecentNode() {}, updateDocumentSeo() {},
+    window, currentUser: null, activeDepartmentId: 4, matchesReaderEntry, rememberRecentNode() {}, updateDocumentSeo() {},
     nodeRoutePath: node => '/node/' + node.id,
     pushRouteState: (_, state) => { window.history.state = state },
     replaceRouteState: (_, state) => { window.history.state = state }
@@ -135,7 +136,10 @@ test('reader history keeps connection metadata on back but clears it on a new le
   context.setNodeRoute({ id: 2 }, { push: false })
   assert.equal(window.history.state.connectionFrom, 1)
   assert.equal(window.history.state.connectionScrollTop, 135)
+  assert.equal(window.history.state.readerScrollTop, 270)
+  assert.equal(window.history.state.readerDepartment, 4)
   context.setNodeRoute({ id: 3 }, { connectionFrom: 2 })
   assert.equal(window.history.state.connectionFrom, 2)
   assert.equal(window.history.state.connectionScrollTop, undefined)
+  assert.equal(window.history.state.readerScrollTop, undefined)
 })

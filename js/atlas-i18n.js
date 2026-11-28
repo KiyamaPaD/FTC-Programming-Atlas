@@ -1,5 +1,5 @@
 // FTC Programming Atlas
-// v134 · Cloud personal map
+// v135 · Workspace resume
 //
 // Source language: Romanian
 // Secondary language: English
@@ -44,6 +44,8 @@ const UI_EN = new Map(Object.entries({
   "Deschide un traseu și bifează nodurile citite. Bifa se sincronizează cu documentația și harta.": "Open a roadmap and check the nodes you have read. Read markers are shared with the document and map.",
 
   'Navigare': 'Navigation',
+  'Unelte': 'Tools',
+  'Comenzi Atlas': 'Atlas controls',
   'Comenzi mobile': 'Mobile controls',
   'Deschide navigarea': 'Open navigation',
   'Deschide Quick Panel': 'Open Quick Panel',
