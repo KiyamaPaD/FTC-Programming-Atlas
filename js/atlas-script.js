@@ -10,7 +10,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.112.3'
 
 import { createNodeReadStore } from './atlas-node-reads.js?v=122'
 
-console.log('ATLAS SCRIPT LOADED v138 · LESSON READER')
+console.log('ATLAS SCRIPT LOADED v139 · MAP OVERLAY CLEANUP')
 
 // Project configuration and application limits
 const SUPABASE_URL = 'https://sznohntrlyynbhdigdgb.supabase.co'
@@ -11212,7 +11212,6 @@ function applyView({ persist = true } = {}) {
   if (viewApplyFrame == null) {
     viewApplyFrame = requestAnimationFrame(() => {
       viewApplyFrame = null
-      document.getElementById('mapZoomValue').textContent = Math.round(view.scale * 100) + '%'
       world.style.transform = `translate3d(${view.x}px, ${view.y}px, 0) scale(${view.scale})`
     })
   }
@@ -19174,9 +19173,6 @@ redoBtn.addEventListener('click', () => {
   )
 })
 
-document.getElementById('mapZoomIn').addEventListener('click', () => setScale(view.scale * 1.2))
-document.getElementById('mapZoomOut').addEventListener('click', () => setScale(view.scale / 1.2))
-document.getElementById('mapZoomFit').addEventListener('click', fitView)
 
 zoomInBtn.addEventListener('click', () => setScale(view.scale * 1.12))
 zoomOutBtn.addEventListener('click', () => setScale(view.scale * 0.88))

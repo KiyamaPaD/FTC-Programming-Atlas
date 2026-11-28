@@ -1,5 +1,5 @@
 // FTC Programming Atlas
-// v138 · Lesson reader
+// v139 · Map overlay cleanup
 //
 // Source language: Romanian
 // Secondary language: English

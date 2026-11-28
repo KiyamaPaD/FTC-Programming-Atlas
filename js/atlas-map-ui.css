@@ -1,46 +1,6 @@
-.map-zoom-controls {
-  position: fixed;
-  z-index: 40;
-  top: 83px;
-  right: max(12px, env(safe-area-inset-right));
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  padding: 3px;
-  border: 1px solid #593668;
-  border-radius: 12px;
-  background: #15101d;
-  color: #f4e8ff;
-}
-.map-zoom-controls button {
-  min-width: 44px;
-  min-height: 44px;
-  padding: 5px;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-}
-.map-zoom-controls button:hover { background: #332340; }
-.map-zoom-controls output {
-  min-width: 4ch;
-  text-align: center;
-  font-variant-numeric: tabular-nums;
-}
-.app.public-section-open .map-zoom-controls,
-.app.shell-panel-open .map-zoom-controls { display: none; }
-.map-zoom-controls button:focus-visible,
 .node:focus-visible { outline: 3px solid #dfb3ff; outline-offset: 3px; }
 .node .node-title { color: #f6effb; line-height: 1.3; }
+
 @media (pointer: coarse), (max-width: 620px) {
-  .map-zoom-controls { top: calc(max(8px, env(safe-area-inset-top)) + 62px); }
   .node .node-title { font-size: max(16px, 1rem); }
-}
-
-#mapZoomFit { display: none; }
-
-@media (pointer: coarse) and (max-width: 920px) {
-  #mapZoomFit { display: block; }
 }
