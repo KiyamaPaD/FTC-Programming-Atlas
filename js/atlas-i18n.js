@@ -1,5 +1,5 @@
 // FTC Programming Atlas
-// v137 · Map controls
+// v138 · Lesson reader
 //
 // Source language: Romanian
 // Secondary language: English
@@ -721,7 +721,7 @@ const UI_EN = new Map(Object.entries({
     'Referenced by',
   'Related docs':
     'Related docs',
-  'Outline':
+  'Cuprins':
     'Outline',
   'Last edit':
     'Last edit',
