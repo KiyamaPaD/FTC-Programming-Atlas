@@ -10,7 +10,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.112.3'
 
 import { createNodeReadStore } from './atlas-node-reads.js?v=122'
 
-console.log('ATLAS SCRIPT LOADED v137 · MAP CONTROLS')
+console.log('ATLAS SCRIPT LOADED v138 · LESSON READER')
 
 // Project configuration and application limits
 const SUPABASE_URL = 'https://sznohntrlyynbhdigdgb.supabase.co'
@@ -17225,14 +17225,16 @@ function hydrateDetailDocumentationOutline() {
     .querySelectorAll('[data-outline-target]')
     .forEach((button) => {
       button.addEventListener('click', () => {
-        document
-          .getElementById(
-            button.dataset.outlineTarget
-          )
-          ?.scrollIntoView({
-            behavior: 'smooth',
-            block: 'start'
-          })
+        const heading = document.getElementById(button.dataset.outlineTarget)
+        if (!heading) return
+
+        card.open = false
+        heading.tabIndex = -1
+        heading.focus({ preventScroll: true })
+        heading.scrollIntoView({
+          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+          block: 'start'
+        })
       })
     })
 }
@@ -17919,6 +17921,10 @@ function renderDetailPanel() {
 
     <div class="detail-content">
       <div class="detail-main-column">
+        <details class="document-disclosure lesson-outline" id="detailOutlineCard" hidden>
+          <summary><span>Cuprins</span></summary>
+          <nav class="detail-outline-list" id="detailOutlineList" aria-label="Cuprins"></nav>
+        </details>
         <div class="info-card detail-document-card">
           ${
             !node.contentLoaded
@@ -17958,11 +17964,6 @@ function renderDetailPanel() {
                   ? `<div class="fact-box"><strong>Last edit</strong><span>${escapeHtmlText(formatPublicDate(node.updatedAt))}</span></div>`
                   : ''
               }
-
-              <div class="fact-box detail-outline-card" id="detailOutlineCard" hidden>
-                <strong>Outline</strong>
-                <div class="detail-outline-list" id="detailOutlineList"></div>
-              </div>
 
               <div class="relation-card">
                 <div class="detail-relations-head">

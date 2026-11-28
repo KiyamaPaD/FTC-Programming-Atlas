@@ -38,3 +38,9 @@
   .map-zoom-controls { top: calc(max(8px, env(safe-area-inset-top)) + 62px); }
   .node .node-title { font-size: max(16px, 1rem); }
 }
+
+#mapZoomFit { display: none; }
+
+@media (pointer: coarse) and (max-width: 920px) {
+  #mapZoomFit { display: block; }
+}

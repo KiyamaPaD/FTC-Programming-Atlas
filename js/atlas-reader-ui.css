@@ -1,0 +1,51 @@
+.lesson-outline[hidden] { display: none; }
+
+.lesson-outline .detail-outline-list {
+  padding: 4px 10px 10px;
+}
+
+.lesson-outline .detail-outline-link {
+  min-height: 44px;
+  padding-block: 8px;
+  color: #dcd0e5;
+  font-size: .88rem;
+}
+
+.lesson-outline .detail-outline-link:focus-visible {
+  outline: 2px solid #dfb3ff;
+  outline-offset: -2px;
+}
+
+.detail-document-card .doc-text.rich {
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+}
+
+.detail-document-card .doc-text.rich :is(h2, h3, h4) {
+  scroll-margin-block-start: 16px;
+}
+
+.detail-document-card .document-table-scroll table { min-width: 0; }
+
+.detail-document-card .document-table-scroll :is(th, td) {
+  min-width: 7rem;
+  vertical-align: top;
+}
+
+.detail-document-card .atlas-formula-block .katex-display {
+  width: max-content;
+  min-width: 100%;
+}
+
+@media (max-width: 620px) {
+  .detail-document-card .doc-text.rich { font-size: 1rem; }
+
+  .detail-main-column pre {
+    font-size: .875rem;
+    line-height: 1.55;
+  }
+
+  .detail-document-card .atlas-formula-block .atlas-formula-copy {
+    min-height: 44px;
+  }
+}
