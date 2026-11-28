@@ -93,3 +93,49 @@ test('a direct node route selects its department before rendering, without chang
   assert.equal(nav.localStorage.getItem('department:team-1'), undefined)
   assert.equal(nav.localStorage.getItem('department:global'), 'universal')
 })
+
+test('lists all direct neighbors once and keeps related lessons separate', () => {
+  const current = { id: 1, links: [{ targetId: 2, label: 'continue' }, { targetId: 99, label: 'missing' }], departmentIds: [1] }
+  const next = { id: 2, title: 'Next lesson', links: [{ targetId: 1, label: 'review' }], departmentIds: [1] }
+  const incoming = Array.from({ length: 7 }, (_, index) => ({
+    id: index + 3, title: `Incoming ${index}`, links: [{ targetId: 1 }], departmentIds: [1]
+  }))
+  const similar = { id: 10, title: 'Similar lesson', departmentIds: [1] }
+  const context = { nodeDepartmentIds: node => node.departmentIds }
+  runInNewContext(sliceFunctions('documentConnections', 'renderDocumentConnections'), context)
+  const { direct, related } = context.documentConnections(current, [current, next, ...incoming, similar])
+  assert.equal(direct.map(({ target }) => target.id).join(), '2,3,4,5,6,7,8,9')
+  assert.equal([...direct[0].outgoing].join(), 'continue')
+  assert.equal([...direct[0].incoming].join(), 'review')
+  assert.equal(related.map(({ target }) => target.id).join(), '10')
+})
+
+test('Team connections only include nodes in readable departments of the active team', () => {
+  const node = (id, teamId, ...departmentIds) => ({ id, teamId, departmentIds })
+  const context = {
+    activeTeamId: 1,
+    readableTeamDepartmentIds: () => [2, 6],
+    privateDepartmentIds: new Set([6]),
+    teamNodes: [node(1, 1, 2), node(2, 1, 4), node(3, 1, 2, 6), node(4, 2, 2)],
+    nodeDepartmentIds: node => node.departmentIds
+  }
+  runInNewContext(sliceFunctions('readableTeamAtlasNodes', 'finderContext'), context)
+  assert.equal(context.readableTeamAtlasNodes().map(({ id }) => id).join(), '1')
+})
+
+test('reader history keeps connection metadata on back but clears it on a new lesson', () => {
+  const window = { history: { state: { atlasRoute: 'node', nodeId: 2, connectionFrom: 1, connectionScrollTop: 135 } } }
+  const context = {
+    window, rememberRecentNode() {}, updateDocumentSeo() {},
+    nodeRoutePath: node => '/node/' + node.id,
+    pushRouteState: (_, state) => { window.history.state = state },
+    replaceRouteState: (_, state) => { window.history.state = state }
+  }
+  runInNewContext(sliceFunctions('setNodeRoute', 'setHomeRoute'), context)
+  context.setNodeRoute({ id: 2 }, { push: false })
+  assert.equal(window.history.state.connectionFrom, 1)
+  assert.equal(window.history.state.connectionScrollTop, 135)
+  context.setNodeRoute({ id: 3 }, { connectionFrom: 2 })
+  assert.equal(window.history.state.connectionFrom, 2)
+  assert.equal(window.history.state.connectionScrollTop, undefined)
+})
