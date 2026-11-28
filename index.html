@@ -35,7 +35,7 @@
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preconnect" href="https://sznohntrlyynbhdigdgb.supabase.co" crossorigin />
   <link rel="preconnect" href="https://esm.sh" crossorigin />
-  <link rel="modulepreload" href="/js/atlas-script.js?v=128" />
+  <link rel="modulepreload" href="/js/atlas-script.js?v=129" />
   <style>
     :root {
       --bg: #000000;
@@ -3904,6 +3904,12 @@
   }
 
 
+  .atlas-topbar-find {
+    flex: 0 0 auto;
+    min-width: 36px;
+    min-height: 36px;
+  }
+
   .documentation-finder-modal {
     width: min(900px, 100%);
     max-height: min(840px, calc(100vh - 42px));
@@ -3924,6 +3930,10 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) 190px;
     gap: 10px;
+  }
+
+  .documentation-finder-controls:has(select[hidden]) {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .documentation-finder-input {
@@ -9176,6 +9186,9 @@
       >InfotronX #19119</a>
 
 
+      <button class="btn atlas-topbar-find" id="topbarFinderBtn" type="button"
+        title="Quick Find (Ctrl/Cmd + K)" aria-label="Quick Find" aria-haspopup="dialog">⌕</button>
+
       <div class="mobile-topbar-actions" aria-label="Comenzi mobile">
         <button
           class="mobile-shell-btn"
@@ -9511,7 +9524,7 @@
             </div>
           </div>
 
-          <input id="searchInput" class="search-input quick-search" placeholder="Caută în Atlas..." />
+          <input id="searchInput" class="search-input quick-search" placeholder="Filtrează nodurile de pe hartă…" aria-label="Filtrează nodurile de pe hartă" />
 
           <details class="ui-collapse tool-collapse" data-ui-section="library" open>
             <summary>
@@ -10418,11 +10431,10 @@
   </div>
 
   <div class="modal-backdrop" id="documentationFinderBackdrop">
-    <div class="modal documentation-finder-modal compact-modal">
+    <div class="modal documentation-finder-modal compact-modal" role="dialog" aria-modal="true" aria-labelledby="documentationFinderTitle">
       <div class="modal-head">
         <div>
-          <h3>Quick Find</h3>
-          <p>Caută instant în documentația echipei active.</p>
+          <h3 id="documentationFinderTitle">Quick Find</h3>
         </div>
         <button class="icon-btn" id="closeDocumentationFinderBtn" type="button" aria-label="Close">✕</button>
       </div>
@@ -10432,16 +10444,20 @@
           <input
             class="documentation-finder-input"
             id="documentationFinderInput"
-            placeholder="Ex: PedroPathing tuning, PID, AprilTag..."
+            type="search"
+            aria-label="Quick Find"
+            placeholder="PID, motor fără encoder, AprilTag…"
+            maxlength="120"
             autocomplete="off"
           />
 
-          <select class="filter-select" id="documentationFinderScope" hidden>
-            <option value="team" selected>Team Atlas</option>
+          <select class="filter-select" id="documentationFinderScope" aria-label="Atlas" hidden>
+            <option value="public" selected>Global Atlas</option>
+            <option value="team">Team Atlas</option>
           </select>
         </div>
 
-        <div class="count-strip" id="documentationFinderSummary">
+        <div class="count-strip" id="documentationFinderSummary" role="status">
           Scrie ceva pentru a căuta.
         </div>
 
@@ -10857,6 +10873,6 @@
     </div>
   </div>
 
-  <script type="module" src="/js/atlas-script.js?v=128"></script>
+  <script type="module" src="/js/atlas-script.js?v=129"></script>
 </body>
 </html>

@@ -1,3 +1,4 @@
+import { atlasSearchGroups, matchesAtlasTerms, rankAtlasResults } from './atlas-search.js?v=129'
 import { hydrateAtlasMath, isAtlasMathSnippet } from './atlas-math.js?v=127'
 import { installMathPanel } from './atlas-math-panel.js?v=127'
 import { loadGlobalIndex, loadGlobalDetail } from './atlas-global.js?v=123'
@@ -5,7 +6,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.112.3'
 
 import { createNodeReadStore } from './atlas-node-reads.js?v=122'
 
-console.log('ATLAS SCRIPT LOADED v128 · HOMEPAGE SEO')
+console.log('ATLAS SCRIPT LOADED v129 · QUICK FIND')
 
 // Project configuration and application limits
 const SUPABASE_URL = 'https://sznohntrlyynbhdigdgb.supabase.co'
@@ -718,8 +719,10 @@ let bookmarkRows = []
 let bookmarkKeys = new Set()
 let finderResultsCache = []
 let finderSearchTimer = null
+let finderSearchController = null
 let finderSearchSequence = 0
 let finderLastQuery = ''
+let finderPartial = false
 let finderSearching = false
 let finderSelectedIndex = 0
 
@@ -7932,24 +7935,7 @@ function nodeTagNames(node) {
 function matchesSearch(node) {
   if (!searchQuery.trim()) return true
 
-  const q = searchQuery.trim().toLowerCase()
-  const haystack = [
-    node.title,
-    nodeCategoryName(node),
-    nodeDifficultyName(node),
-    ...nodeDepartmentNames(node),
-    ...nodeTagNames(node),
-    ...(node.references || []).flatMap((reference) => [
-      reference.title || '',
-      reference.url || '',
-      reference.sourceType || '',
-      reference.note || ''
-    ])
-  ]
-    .join(' ')
-    .toLowerCase()
-
-  return haystack.includes(q)
+  return matchesAtlasTerms(finderMetadataText(node), atlasSearchGroups(searchQuery), {prefix: true})
 }
 
 function matchesTaxonomyFilters(node) {
@@ -9256,349 +9242,119 @@ function finderMetadataText(node) {
     .trim()
 }
 
-function finderCandidateNodes() {
-  if (!currentUser || activeTeamId == null) return []
-
-  const teamName = currentTeamRecord()?.name || 'Team Atlas'
-
-  return teamNodes
-    .filter(
-      (node) =>
-        !nodeDepartmentIds(node).some((id) =>
-          privateDepartmentIds.has(Number(id))
-        )
-    )
-    .map((node) => ({
-      node,
-      scope: 'team',
-      teamName
-    }))
+function finderText(ro, en) {
+  return document.documentElement.lang === 'en' ? en : ro
 }
 
-function normalizeFinderQuery(query) {
-  return String(query || '')
-    .trim()
-    .replace(/[%_,()]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .slice(0, 120)
+function finderContext() {
+  const team = documentationFinderScope.value === 'team' && Boolean(currentUser && currentTeamRecord())
+  const readable = new Set(team ? readableTeamDepartmentIds().map(Number) : [])
+  const candidates = team ? teamNodes.filter(node => {
+    const ids = nodeDepartmentIds(node)
+    return ids.some(id => readable.has(Number(id))) &&
+      !ids.some(id => privateDepartmentIds.has(Number(id)))
+  }) : publicNodes
+  const scope = team ? 'team' : 'public'
+  const teamId = team ? Number(activeTeamId) : null
+  const teamName = team ? currentTeamRecord()?.name : null
+  return {
+    scope, teamId,
+    key: JSON.stringify([scope, teamId, team ? currentUser.id : null, [...readable], candidates.length]),
+    candidates: candidates.map(node => ({node, scope, teamName}))
+  }
 }
 
-function finderIlikePattern(query) {
-  const normalized = normalizeFinderQuery(query)
-  return normalized ? `%${normalized}%` : ''
+function finderSearchMetadata({node, scope}) {
+  if (scope === 'team') return finderMetadataText(node)
+  const category = publicCategories.find(row => Number(row.id) === Number(node.categoryId))
+  const difficulty = publicDifficulties.find(row => Number(row.id) === Number(node.difficultyId))
+  return [node.title, category?.name, difficulty?.name, ...nodeDepartmentNames(node)].filter(Boolean).join(' · ')
 }
 
-function finderSourcePriority(source) {
-  const weights = {
-    title: 120,
-    metadata: 72,
-    documentation: 58,
-    code: 50,
-    media: 34,
-    file: 34
+async function searchAtlasDocumentation(context, query, groups, signal) {
+  if (!context.candidates.length) return {results: [], partial: false}
+  let hits = []
+  let partial = false
+  try {
+    const { data, error } = await supabase.rpc('atlas_quick_find', {
+      p_project: PROJECT_ID,
+      p_team: context.teamId,
+      p_groups: groups,
+      p_nodes: context.candidates.map(candidate => candidate.node.id)
+    }).abortSignal(signal)
+    if (error) throw error
+    hits = data || []
+  } catch (error) {
+    if (!signal.aborted) console.warn('Quick Find content search unavailable:', error)
+    partial = true
   }
-
-  return weights[source] || 20
+  const results = rankAtlasResults(context.candidates, hits, query, groups, finderSearchMetadata)
+  for (const result of results) result.preview ||= finderSearchMetadata(result)
+  return {results, partial}
 }
 
-function finderResultPreview(source, row = null) {
-  if (source === 'documentation') {
-    return 'Match găsit în documentația completă a nodului.'
-  }
-
-  if (source === 'code') {
-    const title = row?.title || row?.language || 'snippet'
-    return `Code snippet · ${title}`
-  }
-
-  if (source === 'media') {
-    const title = row?.title || row?.caption || 'media'
-    return `Media · ${title}`
-  }
-
-  if (source === 'file') {
-    const title =
-      row?.title ||
-      row?.original_name ||
-      row?.relative_path ||
-      'fișier'
-    return `Fișier · ${title}`
-  }
-
-  return ''
-}
-
-async function searchTeamDocumentationServer(query) {
-  const perfStartedAt = atlasPerfNow()
-  if (!currentUser || activeTeamId == null) return []
-
-  const normalized = normalizeFinderQuery(query)
-  const pattern = finderIlikePattern(normalized)
-
-  if (!pattern) return []
-
-  const teamId = Number(activeTeamId)
-  const localById = new Map(
-    finderCandidateNodes().map((candidate) => [
-      Number(candidate.node.id),
-      candidate
-    ])
-  )
-
-  const hitMap = new Map()
-
-  function addHit(nodeId, source, row = null) {
-    const numericNodeId = Number(nodeId)
-    const candidate = localById.get(numericNodeId)
-    if (!candidate) return
-
-    const existing = hitMap.get(numericNodeId) || {
-      ...candidate,
-      score: 0,
-      sources: new Set(),
-      preview: ''
-    }
-
-    existing.sources.add(source)
-    existing.score += finderSourcePriority(source)
-
-    const preview = finderResultPreview(source, row)
-    if (preview && !existing.preview) {
-      existing.preview = preview
-    }
-
-    hitMap.set(numericNodeId, existing)
-  }
-
-  // Local metadata is instant and costs no network request.
-  const lower = normalized.toLowerCase()
-
-  for (const candidate of localById.values()) {
-    const metadata = finderMetadataText(candidate.node).toLowerCase()
-
-    if (metadata.includes(lower)) {
-      const title = String(candidate.node.title || '').toLowerCase()
-      addHit(
-        candidate.node.id,
-        title.includes(lower) ? 'title' : 'metadata'
-      )
-    }
-  }
-
-  const requests = [
-    supabase
-      .from('atlas_team_nodes')
-      .select('id, title')
-      .eq('project_id', PROJECT_ID)
-      .eq('team_id', teamId)
-      .or(`title.ilike.${pattern},content.ilike.${pattern}`)
-      .limit(80),
-
-    supabase
-      .from('atlas_team_node_code_snippets')
-      .select('node_id, title, description, language')
-      .eq('project_id', PROJECT_ID)
-      .eq('team_id', teamId)
-      .or(
-        `title.ilike.${pattern},description.ilike.${pattern},code.ilike.${pattern}`
-      )
-      .limit(80),
-
-    supabase
-      .from('atlas_team_node_media')
-      .select('node_id, title, caption, media_type')
-      .eq('project_id', PROJECT_ID)
-      .eq('team_id', teamId)
-      .or(`title.ilike.${pattern},caption.ilike.${pattern}`)
-      .limit(80),
-
-    supabase
-      .from('atlas_team_node_files')
-      .select('node_id, title, description, original_name, relative_path, mime_type')
-      .eq('project_id', PROJECT_ID)
-      .eq('team_id', teamId)
-      .or(
-        `title.ilike.${pattern},description.ilike.${pattern},original_name.ilike.${pattern},relative_path.ilike.${pattern},mime_type.ilike.${pattern}`
-      )
-      .limit(80)
-  ]
-
-  const [nodesResult, codeResult, mediaResult, filesResult] =
-    await Promise.all(requests)
-
-  const optionalResults = [
-    ['nodes', nodesResult],
-    ['code', codeResult],
-    ['media', mediaResult],
-    ['files', filesResult]
-  ]
-
-  optionalResults.forEach(([label, result]) => {
-    if (!result?.error) return
-    console.warn(`Quick Find ${label} search unavailable:`, result.error)
-    result.data = []
-  })
-
-  for (const row of nodesResult.data || []) {
-    const node = localById.get(Number(row.id))?.node
-    const titleMatches = String(row.title || '')
-      .toLowerCase()
-      .includes(lower)
-
-    addHit(row.id, titleMatches ? 'title' : 'documentation', row)
-
-    if (node?.contentLoaded) {
-      const loadedText = nodeContentPlainText(node).toLowerCase()
-      if (loadedText.includes(lower)) {
-        const hit = hitMap.get(Number(row.id))
-        if (hit && !hit.preview) {
-          hit.preview = 'Match în documentația încărcată.'
-        }
-      }
-    }
-  }
-
-  for (const row of codeResult.data || []) {
-    addHit(row.node_id, 'code', row)
-  }
-
-  for (const row of mediaResult.data || []) {
-    addHit(row.node_id, 'media', row)
-  }
-
-  for (const row of filesResult.data || []) {
-    addHit(row.node_id, 'file', row)
-  }
-
-  const results = [...hitMap.values()]
-    .map((candidate) => {
-      const title = String(candidate.node.title || '').toLowerCase()
-
-      if (title === lower) candidate.score += 220
-      else if (title.startsWith(lower)) candidate.score += 140
-      else if (title.includes(lower)) candidate.score += 90
-
-      candidate.preview =
-        candidate.preview ||
-        finderMetadataText(candidate.node).slice(0, 240) ||
-        'Document FTC Atlas.'
-
-      return candidate
-    })
-    .sort((a, b) => {
-      if (b.score !== a.score) return b.score - a.score
-
-      return String(a.node.title).localeCompare(
-        String(b.node.title),
-        'ro',
-        { sensitivity: 'base' }
-      )
-    })
-    .slice(0, 40)
-
-  atlasPerfRecord('quick-find.server', perfStartedAt, {
-    teamId,
-    queryLength: normalized.length,
-    results: results.length
-  })
-  return results
-}
-
-function scheduleDocumentationFinderSearch(query) {
-  if (finderSearchTimer != null) {
-    clearTimeout(finderSearchTimer)
-  }
-
-  const normalized = normalizeFinderQuery(query)
+function scheduleDocumentationFinderSearch(context, query, groups, key) {
+  if (finderSearchTimer != null) clearTimeout(finderSearchTimer)
+  finderSearchController?.abort()
+  const controller = new AbortController()
+  finderSearchController = controller
   const sequence = ++finderSearchSequence
 
   finderSearching = true
-  documentationFinderSummary.textContent = 'Caut în Team Atlas...'
-  documentationFinderResults.innerHTML = `
-    <div class="documentation-finder-empty">
-      Search server-side în documentație, cod, media și fișiere...
-    </div>
-  `
-
+  documentationFinderSummary.textContent = finderText('Se caută…', 'Searching…')
+  documentationFinderResults.replaceChildren()
   finderSearchTimer = window.setTimeout(async () => {
     finderSearchTimer = null
-
-    try {
-      const results = await searchTeamDocumentationServer(normalized)
-
-      if (
-        sequence !== finderSearchSequence ||
-        normalized !== finderLastQuery
-      ) {
-        return
-      }
-
-      finderResultsCache = results
-      finderSelectedIndex = 0
-      finderSearching = false
+    const {results, partial} = await searchAtlasDocumentation(context, query, groups, controller.signal)
+    if (sequence !== finderSearchSequence || key !== finderLastQuery) return
+    if (context.key !== finderContext().key) {
       renderDocumentationFinder()
-    } catch (error) {
-      if (sequence !== finderSearchSequence) return
-
-      finderResultsCache = []
-      finderSearching = false
-      console.error('Quick Find server search failed:', error)
-      documentationFinderSummary.textContent = 'Search indisponibil temporar.'
-      documentationFinderResults.innerHTML = `
-        <div class="documentation-finder-empty">
-          Quick Find nu a putut interoga Supabase. Încearcă din nou.
-        </div>
-      `
+      return
     }
-  }, 220)
-}
 
-function finderExcerpt(candidate) {
-  const preview = String(candidate?.preview || '').trim()
-  if (preview) return preview
-
-  const metadata = finderMetadataText(candidate?.node)
-  return metadata || 'Document FTC Atlas.'
+    finderResultsCache = results
+    finderPartial = partial
+    finderSelectedIndex = 0
+    finderSearching = false
+    renderDocumentationFinder()
+  }, 180)
 }
 
 function renderDocumentationFinder() {
   if (!isDocumentationFinderOpen()) return
 
-  const query = documentationFinderInput.value.trim()
-  const normalized = normalizeFinderQuery(query)
+  const query = documentationFinderInput.value.trim().slice(0, 120)
+  const groups = atlasSearchGroups(query)
+  const context = finderContext()
 
-  if (!normalized) {
+  if (!groups.length) {
     if (finderSearchTimer != null) {
       clearTimeout(finderSearchTimer)
       finderSearchTimer = null
     }
 
+    finderSearchController?.abort()
     finderSearchSequence += 1
     finderLastQuery = ''
     finderSearching = false
     finderResultsCache = []
     finderSelectedIndex = 0
-
-    documentationFinderSummary.textContent =
-      'Scrie ceva pentru a căuta server-side în Team Atlas.'
-
-    documentationFinderResults.innerHTML = `
-      <div class="documentation-finder-empty">
-        Quick Find caută fără să descarce toate documentele pe device:
-        titluri, documentație, code snippets, media și fișiere.
-      </div>
-    `
+    documentationFinderSummary.textContent = finderText(
+      'Încearcă PID, motor fără encoder sau AprilTag.',
+      'Try PID, motor without encoder, or AprilTag.'
+    )
+    documentationFinderResults.replaceChildren()
     return
   }
 
-  if (normalized !== finderLastQuery) {
-    finderLastQuery = normalized
+  const key = JSON.stringify([context.key, query])
+  if (key !== finderLastQuery) {
+    finderLastQuery = key
     finderResultsCache = []
     finderSelectedIndex = 0
-    scheduleDocumentationFinderSearch(normalized)
+    scheduleDocumentationFinderSearch(context, query, groups, key)
     return
   }
-
   if (finderSearching) return
 
   if (finderSelectedIndex >= finderResultsCache.length) {
@@ -9608,15 +9364,16 @@ function renderDocumentationFinder() {
     )
   }
 
-  documentationFinderSummary.textContent =
-    finderResultsCache.length === 1
-      ? '1 rezultat'
-      : `${finderResultsCache.length} rezultate`
+  const count = finderResultsCache.length
+  const notice = finderPartial ? finderText('Doar titluri și metadate · ', 'Titles and metadata only · ') : ''
+  documentationFinderSummary.textContent = notice + (count >= 40
+    ? finderText('Primele 40 de rezultate', 'Top 40 results')
+    : count + ' ' + (count === 1 ? finderText('rezultat', 'result') : finderText('rezultate', 'results')))
 
   if (finderResultsCache.length === 0) {
     documentationFinderResults.innerHTML = `
       <div class="documentation-finder-empty">
-        N-am găsit nimic pentru „${escapeHtmlText(query)}”.
+        ${escapeHtmlText(finderText('Niciun rezultat pentru', 'No results for'))} „${escapeHtmlText(query)}”. ${escapeHtmlText(finderText('Încearcă mai puțini termeni.', 'Try fewer terms.'))}
       </div>
     `
     return
@@ -9625,15 +9382,20 @@ function renderDocumentationFinder() {
   documentationFinderResults.innerHTML = finderResultsCache
     .map((candidate, index) => {
       const node = candidate.node
-      const scopeLabel = candidate.teamName || 'Team Atlas'
-      const sourceLabel = [...candidate.sources]
-        .map((source) => {
-          if (source === 'documentation') return 'doc'
-          if (source === 'metadata') return 'metadata'
-          if (source === 'title') return 'title'
-          return source
-        })
-        .join(' · ')
+      const scopeLabel = candidate.teamName || 'Global Atlas'
+      const labels = {
+        title: finderText('Titlu', 'Title'),
+        metadata: finderText('Metadate', 'Metadata'),
+        documentation: finderText('Lecție', 'Lesson'),
+        code: finderText('Cod', 'Code'),
+        media: 'Media',
+        file: finderText('Fișier', 'File')
+      }
+      const sourceLabel = candidate.sources.map(source => labels[source]).join(' · ')
+      const category = candidate.scope === 'team' ? nodeCategoryName(node)
+        : publicCategories.find(row => Number(row.id) === Number(node.categoryId))?.name
+      const difficulty = candidate.scope === 'team' ? nodeDifficultyName(node)
+        : publicDifficulties.find(row => Number(row.id) === Number(node.difficultyId))?.name
 
       return `
         <button
@@ -9654,9 +9416,9 @@ function renderDocumentationFinder() {
           </div>
 
           <div class="documentation-finder-result-meta">
-            <span>${escapeHtmlText(nodeCategoryName(node))}</span>
+            <span>${escapeHtmlText(category || '—')}</span>
             <span>·</span>
-            <span>${escapeHtmlText(nodeDifficultyName(node))}</span>
+            <span>${escapeHtmlText(difficulty || '—')}</span>
             ${
               nodeDepartmentNames(node).length
                 ? `<span>·</span><span>${escapeHtmlText(
@@ -9672,7 +9434,7 @@ function renderDocumentationFinder() {
           </div>
 
           <div class="documentation-finder-result-excerpt">
-            ${escapeHtmlText(finderExcerpt(candidate))}
+            ${escapeHtmlText(candidate.preview)}
           </div>
         </button>
       `
@@ -9695,6 +9457,11 @@ function isDocumentationFinderOpen() {
 function openDocumentationFinder() {
   if (isAnyModalOpen() && !isDocumentationFinderOpen()) return
 
+  const canSearchTeam = Boolean(currentUser && currentTeamRecord())
+  documentationFinderScope.querySelector('[value="team"]').hidden = !canSearchTeam
+  documentationFinderScope.hidden = !canSearchTeam
+  documentationFinderScope.value = canSearchTeam && isTeamAtlasMode() ? 'team' : 'public'
+
   documentationFinderBackdrop.classList.add('open')
   finderSelectedIndex = 0
 
@@ -9714,6 +9481,7 @@ function closeDocumentationFinder() {
     finderSearchTimer = null
   }
 
+  finderSearchController?.abort()
   finderSearchSequence += 1
   finderSearching = false
   finderLastQuery = ''
@@ -9985,8 +9753,21 @@ async function openDocumentationReference(reference) {
 async function openFinderResult(index = finderSelectedIndex) {
   const result = finderResultsCache[Number(index)]
   if (!result) return
-
+  const context = finderContext()
+  if (result.scope !== context.scope || !context.candidates.some(candidate => candidate.node === result.node)) {
+    renderDocumentationFinder()
+    return
+  }
+  if (hasUnsavedLayoutChanges()) {
+    alert('Salvează sau anulează modificările de layout înainte să deschizi alt nod.')
+    return
+  }
   closeDocumentationFinder()
+
+  if (result.scope === 'public') {
+    await openNodeFromPublicContent(result.node.id)
+    return
+  }
 
   await openDocumentationReference({
     nodeScope: result.scope,
@@ -11328,6 +11109,7 @@ async function fetchAllData() {
   normalizeDepartmentState()
   saveShellSnapshot()
   renderAll()
+  renderDocumentationFinder()
   await refreshHistoryButtons()
 
   console.log('fetchAllData END · team-first shell', {
@@ -19394,6 +19176,7 @@ clearDocumentationReviewBtn?.addEventListener(
 )
 
 quickFinderBtn?.addEventListener('click', openDocumentationFinder)
+document.getElementById('topbarFinderBtn')?.addEventListener('click', openDocumentationFinder)
 savedDocsBtn?.addEventListener('click', openDocumentationLibrary)
 
 closeDocumentationFinderBtn?.addEventListener(
