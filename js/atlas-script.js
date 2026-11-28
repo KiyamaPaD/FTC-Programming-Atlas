@@ -1,6 +1,6 @@
 import { cameraStorageKey, captureAtlasCamera, restoreAtlasCamera, matchesReaderEntry, readerScrollPosition } from './atlas-resume.js?v=135'
 import { createPersonalLayoutStore, createPersonalLayoutSync, personalLayoutKey, PERSONAL_LAYOUT_LIMIT } from './atlas-personal-layout.js?v=134'
-import { createAtlasCodeLibrary } from './atlas-code-library.js?v=132'
+import { createAtlasCodeLibrary } from './atlas-code-library.js?v=140'
 import { createLessonHighlighter } from './atlas-search-highlight.js?v=130'
 import { atlasSearchGroups, matchesAtlasTerms, rankAtlasResults } from './atlas-search.js?v=130'
 import { hydrateAtlasMath, isAtlasMathSnippet } from './atlas-math.js?v=127'
@@ -10,7 +10,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.112.3'
 
 import { createNodeReadStore } from './atlas-node-reads.js?v=122'
 
-console.log('ATLAS SCRIPT LOADED v139 · MAP OVERLAY CLEANUP')
+console.log('ATLAS SCRIPT LOADED v140 · SEARCH AND CODE LIBRARY')
 
 // Project configuration and application limits
 const SUPABASE_URL = 'https://sznohntrlyynbhdigdgb.supabase.co'
@@ -726,6 +726,7 @@ let roadmapProgressMutationKeys = new Set()
 
 let bookmarkRows = []
 let bookmarkKeys = new Set()
+const finderDepartment = document.getElementById('documentationFinderDepartment')
 let finderResultsCache = []
 let finderSearchTimer = null
 let finderSearchController = null
@@ -9415,13 +9416,28 @@ function openCodeLibraryLesson(example, context, close) {
 function finderContext() {
   const team = documentationFinderScope.value === 'team' && Boolean(currentUser && currentTeamRecord())
   const readable = team ? [...new Set(readableTeamDepartmentIds())] : []
-  const candidates = team ? readableTeamAtlasNodes(readable) : publicNodes
+  const available = team ? readableTeamAtlasNodes(readable) : publicNodes
+  const departments = [...new Set(available.flatMap(nodeDepartmentNames))]
+    .sort((a, b) => a.localeCompare(b, finderText('ro', 'en')))
+  const department = departments.includes(finderDepartment.value) ? finderDepartment.value : ''
+  const options = ['', ...departments]
+  if (options.length !== finderDepartment.options.length ||
+      options.some((value, index) => value !== finderDepartment.options[index].value)) {
+    finderDepartment.replaceChildren(
+      new Option(finderText('Toate departamentele', 'All departments'), ''),
+      ...departments.map(name => new Option(name, name))
+    )
+    finderDepartment.value = department
+  }
+  const candidates = department
+    ? available.filter(node => nodeDepartmentNames(node).includes(department))
+    : available
   const scope = team ? 'team' : 'public'
   const teamId = team ? Number(activeTeamId) : null
   const teamName = team ? currentTeamRecord()?.name : null
   return {
     scope, teamId,
-    key: JSON.stringify([scope, teamId, team ? currentUser.id : null, [...readable], candidates.length]),
+    key: JSON.stringify([scope, teamId, team ? currentUser.id : null, [...readable], department, candidates.length]),
     candidates: candidates.map(node => ({node, scope, teamName}))
   }
 }
@@ -9623,6 +9639,7 @@ function openDocumentationFinder() {
   documentationFinderScope.querySelector('[value="team"]').hidden = !canSearchTeam
   documentationFinderScope.hidden = !canSearchTeam
   documentationFinderScope.value = canSearchTeam && isTeamAtlasMode() ? 'team' : 'public'
+  finderDepartment.value = ''
 
   documentationFinderBackdrop.classList.add('open')
   finderSelectedIndex = 0
@@ -19732,9 +19749,12 @@ documentationFinderInput?.addEventListener('input', () => {
 })
 
 documentationFinderScope?.addEventListener('change', () => {
+  finderDepartment.value = ''
   finderSelectedIndex = 0
   renderDocumentationFinder()
 })
+
+finderDepartment.addEventListener('change', renderDocumentationFinder)
 
 documentationFinderInput?.addEventListener('keydown', (event) => {
   if (event.key === 'ArrowDown') {
