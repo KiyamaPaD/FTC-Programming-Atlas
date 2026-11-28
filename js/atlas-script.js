@@ -1,3 +1,4 @@
+import { createPersonalLayoutStore, personalLayoutKey, PERSONAL_LAYOUT_LIMIT } from './atlas-personal-layout.js?v=133'
 import { createAtlasCodeLibrary } from './atlas-code-library.js?v=132'
 import { createLessonHighlighter } from './atlas-search-highlight.js?v=130'
 import { atlasSearchGroups, matchesAtlasTerms, rankAtlasResults } from './atlas-search.js?v=130'
@@ -8,7 +9,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.112.3'
 
 import { createNodeReadStore } from './atlas-node-reads.js?v=122'
 
-console.log('ATLAS SCRIPT LOADED v132 · CODE LIBRARY')
+console.log('ATLAS SCRIPT LOADED v133 · PERSONAL MAP')
 
 // Project configuration and application limits
 const SUPABASE_URL = 'https://sznohntrlyynbhdigdgb.supabase.co'
@@ -742,6 +743,10 @@ let revisionHistoryBusy = false
 let sourceCompareNodeId = null
 let sourceCompareBusy = false
 
+const personalLayout = createPersonalLayoutStore(localStorage)
+let arrangingPersonalLayout = false
+let personalLayoutDrag = null
+
 let layoutEditMode = false
 let layoutSaveBusy = false
 let layoutNodeDrafts = new Map()
@@ -922,6 +927,15 @@ const codeManagerBtn = document.getElementById('codeManagerBtn')
 
 const resetViewBtn = document.getElementById('resetViewBtn')
 const fitSelectionBtn = document.getElementById('fitSelectionBtn')
+const personalLayoutControls = document.getElementById('personalLayoutControls')
+const personalLayoutViewBtn = document.getElementById('personalLayoutViewBtn')
+const personalLayoutOfficialBtn = document.getElementById('personalLayoutOfficialBtn')
+const personalLayoutArrangeBtn = document.getElementById('personalLayoutArrangeBtn')
+const personalLayoutResetBtn = document.getElementById('personalLayoutResetBtn')
+const personalLayoutBar = document.getElementById('personalLayoutBar')
+const personalLayoutStatus = document.getElementById('personalLayoutStatus')
+const personalLayoutDoneBtn = document.getElementById('personalLayoutDoneBtn')
+
 const nodeCount = document.getElementById('nodeCount')
 const selectedStrip = document.getElementById('selectedStrip')
 const modeStrip = document.getElementById('modeStrip')
@@ -8028,14 +8042,15 @@ function getRenderableNodes() {
     if (Number(node.id) === Number(selectedId)) return true
 
     const { width, height } = nodeSize(node)
-    const right = node.x + width
-    const bottom = node.y + height
+    const { x, y } = mapNodePosition(node)
+    const right = x + width
+    const bottom = y + height
 
     return !(
       right < viewport.left ||
-      node.x > viewport.right ||
+      x > viewport.right ||
       bottom < viewport.top ||
-      node.y > viewport.bottom
+      y > viewport.bottom
     )
   })
 }
@@ -10814,6 +10829,179 @@ async function loadAtlasWithUi() {
   }
 }
 
+function syncPersonalLayout() {
+  let key = null
+  if (!editorMode && activePublicSection === 'global') {
+    key = personalLayoutKey(PROJECT_ID, currentUser?.id, null)
+  } else if (!editorMode && activePublicSection === 'team' && currentUser && currentTeamRecord()) {
+    key = personalLayoutKey(PROJECT_ID, currentUser.id, activeTeamId)
+  }
+
+  const changed = personalLayout.select(key)
+  if (changed || !personalLayout.enabled) {
+    arrangingPersonalLayout = false
+    cancelPersonalLayoutDrag()
+  }
+  if (changed && personalLayout.enabled) expandWorldForPersonalLayout()
+
+  personalLayoutControls.hidden = key == null
+  personalLayoutViewBtn.setAttribute('aria-pressed', String(personalLayout.enabled))
+  personalLayoutOfficialBtn.setAttribute('aria-pressed', String(!personalLayout.enabled))
+  personalLayoutArrangeBtn.disabled = arrangingPersonalLayout
+  personalLayoutResetBtn.hidden = !personalLayout.hasPositions
+  personalLayoutBar.hidden = !arrangingPersonalLayout
+}
+
+function expandWorldForPersonalLayout() {
+  for (const position of personalLayout.positions()) {
+    ensureWorldCapacity(position.x, position.y, NODE_MAX_WIDTH, NODE_MAX_HEIGHT)
+  }
+}
+
+function mapNodePosition(node) {
+  if (!personalLayout.enabled || editorMode) return node
+  if (personalLayoutDrag?.nodeId === Number(node.id) && personalLayoutDrag.preview) {
+    return personalLayoutDrag.preview
+  }
+  return personalLayout.position(node.id) || node
+}
+
+function canPlacePersonalNode(node, position) {
+  const rect = nodeRect(node, position.x, position.y)
+  return !getDepartmentNodes().some((other) => {
+    if (Number(other.id) === Number(node.id)) return false
+    const otherPosition = mapNodePosition(other)
+    return rectsOverlap(rect, nodeRect(other, otherPosition.x, otherPosition.y))
+  })
+}
+
+function personalPosition(x, y) {
+  return {
+    x: Math.round(clamp(x, 20, PERSONAL_LAYOUT_LIMIT)),
+    y: Math.round(clamp(y, 20, PERSONAL_LAYOUT_LIMIT))
+  }
+}
+
+function setPersonalLayoutStatus(ro, en) {
+  personalLayoutStatus.textContent = finderText(ro, en)
+}
+
+function reportPersonalLayoutStorageError() {
+  alert(finderText('Browserul nu a putut salva aranjamentul.', 'Your browser could not save the layout.'))
+}
+
+function finishPersonalLayout() {
+  arrangingPersonalLayout = false
+  cancelPersonalLayoutDrag()
+  renderGraphInteractionState({ detail: false, counts: false })
+  mobileQuickBtn?.focus({ preventScroll: true })
+}
+
+function cancelPersonalLayoutDrag() {
+  if (!personalLayoutDrag) return
+  const { pointerId, controller, frame } = personalLayoutDrag
+  personalLayoutDrag = null
+  controller.abort()
+  if (frame != null) cancelAnimationFrame(frame)
+  if (mapSurface.hasPointerCapture(pointerId)) mapSurface.releasePointerCapture(pointerId)
+}
+
+function movePersonalNode(node, position, keyboard = false) {
+  const previous = mapNodePosition(node)
+  if (previous.x === position.x && previous.y === position.y) return
+  if (!canPlacePersonalNode(node, position)) {
+    setPersonalLayoutStatus('Alege un loc liber.', 'Choose a free spot.')
+    return
+  }
+  if (!personalLayout.setPosition(node.id, position, node)) {
+    setPersonalLayoutStatus('Browserul nu a putut salva poziția.', 'Your browser could not save the position.')
+    return
+  }
+  const { width, height } = nodeSize(node)
+  ensureWorldCapacity(position.x, position.y, width, height)
+  setPersonalLayoutStatus('Poziție salvată în acest browser.', 'Position saved in this browser.')
+  selectedId = node.id
+  clearEdgeSelection()
+  if (keyboard) {
+    renderGraphInteractionState({ detail: false, counts: false })
+    nodeLayer.querySelector(`[data-node-id="${Number(node.id)}"]`)?.focus({ preventScroll: true })
+  }
+}
+
+function drawPersonalLayoutDrag(drag, node) {
+  const nodeElement = nodeLayer.querySelector(`[data-node-id="${drag.nodeId}"]`)
+  if (nodeElement) {
+    nodeElement.style.left = `${drag.preview.x}px`
+    nodeElement.style.top = `${drag.preview.y}px`
+    nodeElement.classList.add('personal-layout-dragging')
+    nodeElement.classList.toggle('invalid-drop', !canPlacePersonalNode(node, drag.preview))
+  }
+  for (const edge of linkLayer.querySelectorAll(`[data-edge-source="${drag.nodeId}"], [data-edge-target="${drag.nodeId}"]`)) {
+    const source = findNode(edge.dataset.edgeSource)
+    const target = findNode(edge.dataset.edgeTarget)
+    const link = source?.links.find((item) => Number(item.targetId) === Number(target?.id))
+    if (!link || !target) continue
+    const geometry = getEdgeGeometry(source, target, link)
+    edge.querySelectorAll('.edge-base, .edge-flow, .edge-glow, .edge-hit').forEach((path) => {
+      path.setAttribute('d', geometry.pathD)
+    })
+    edge.querySelectorAll('.edge-label, .edge-label-hit').forEach((label) => {
+      label.setAttribute('transform', `translate(${geometry.labelX}, ${geometry.labelY})`)
+    })
+  }
+}
+
+function startPersonalLayoutDrag(event, node) {
+  if (!event.isPrimary || personalLayoutDrag || panState) return
+  event.preventDefault()
+
+  const controller = new AbortController()
+  const drag = {
+    nodeId: Number(node.id), pointerId: event.pointerId, controller,
+    preview: null, frame: null
+  }
+  const start = mapNodePosition(node)
+  const startClientX = event.clientX
+  const startClientY = event.clientY
+  const scale = view.scale
+  personalLayoutDrag = drag
+
+  try { mapSurface.setPointerCapture(drag.pointerId) } catch {}
+
+  function finish(moveEvent) {
+    if (moveEvent.pointerId !== drag.pointerId || personalLayoutDrag !== drag) return
+    const moved = drag.preview !== null
+    cancelPersonalLayoutDrag()
+    if (moveEvent.type === 'pointerup' && arrangingPersonalLayout && getVisibleNodes().includes(node)) {
+      if (moved) {
+        const x = start.x + (moveEvent.clientX - startClientX) / scale
+        const y = start.y + (moveEvent.clientY - startClientY) / scale
+        movePersonalNode(node, personalPosition(x, y))
+      } else {
+        selectedId = node.id
+        clearEdgeSelection()
+      }
+    }
+    renderGraphInteractionState({ detail: false, counts: false })
+  }
+
+  window.addEventListener('pointermove', (moveEvent) => {
+    if (moveEvent.pointerId !== drag.pointerId) return
+    const dx = moveEvent.clientX - startClientX
+    const dy = moveEvent.clientY - startClientY
+    if (!drag.preview && Math.hypot(dx, dy) < DRAG_THRESHOLD) return
+    drag.preview = personalPosition(start.x + dx / scale, start.y + dy / scale)
+    if (drag.frame != null) return
+    drag.frame = requestAnimationFrame(() => {
+      drag.frame = null
+      drawPersonalLayoutDrag(drag, node)
+    })
+  }, { signal: controller.signal })
+  window.addEventListener('pointerup', finish, { signal: controller.signal })
+  window.addEventListener('pointercancel', finish, { signal: controller.signal })
+  mapSurface.addEventListener('lostpointercapture', finish, { signal: controller.signal })
+}
+
 // Map viewport and node collision geometry
 function clamp(value, min, max) {
   return Math.min(Math.max(value, min), max)
@@ -10872,6 +11060,7 @@ function applyView() {
 }
 
 function setScale(nextScale, clientX = window.innerWidth / 2, clientY = window.innerHeight / 2) {
+  if (personalLayoutDrag) return
   const prevScale = view.scale
   const newScale = clamp(nextScale, 0.45, 1.8)
   const worldX = (clientX - view.x) / prevScale
@@ -10885,8 +11074,9 @@ function setScale(nextScale, clientX = window.innerWidth / 2, clientY = window.i
 function centerOnNode(node) {
   if (!node) return
   const { width, height } = nodeSize(node)
-  const targetX = node.x + width / 2
-  const targetY = node.y + height / 2
+  const position = mapNodePosition(node)
+  const targetX = position.x + width / 2
+  const targetY = position.y + height / 2
   view.x = window.innerWidth / 2 - targetX * view.scale
   view.y = window.innerHeight / 2 - targetY * view.scale
   applyView()
@@ -10903,10 +11093,11 @@ function fitView() {
 
   visibleNodes.forEach((node) => {
     const { width, height } = nodeSize(node)
-    minX = Math.min(minX, node.x)
-    minY = Math.min(minY, node.y)
-    maxX = Math.max(maxX, node.x + width)
-    maxY = Math.max(maxY, node.y + height)
+    const { x, y } = mapNodePosition(node)
+    minX = Math.min(minX, x)
+    minY = Math.min(minY, y)
+    maxX = Math.max(maxX, x + width)
+    maxY = Math.max(maxY, y + height)
   })
 
   const pad = isTouchLayout() ? 90 : 120
@@ -10931,20 +11122,22 @@ function fitCurrentSelection() {
     const targetSize = nodeSize(target)
     const geometry = getEdgeGeometry(info.source, target, info.link)
     const routePoints = geometry.routePoints || []
+    const sourcePosition = mapNodePosition(info.source)
+    const targetPosition = mapNodePosition(target)
 
     const xValues = [
-      info.source.x,
-      info.source.x + sourceSize.width,
-      target.x,
-      target.x + targetSize.width,
+      sourcePosition.x,
+      sourcePosition.x + sourceSize.width,
+      targetPosition.x,
+      targetPosition.x + targetSize.width,
       ...routePoints.map((point) => point.x)
     ]
 
     const yValues = [
-      info.source.y,
-      info.source.y + sourceSize.height,
-      target.y,
-      target.y + targetSize.height,
+      sourcePosition.y,
+      sourcePosition.y + sourceSize.height,
+      targetPosition.y,
+      targetPosition.y + targetSize.height,
       ...routePoints.map((point) => point.y)
     ]
 
@@ -13026,13 +13219,13 @@ function handleEdgePick(sourceId, targetId) {
   }
 }
 
-function automaticEdgeControl(source, target) {
+function automaticEdgeControl(source, target, sourcePosition = source, targetPosition = target) {
   const sourceSize = nodeSize(source)
   const targetSize = nodeSize(target)
-  const ax = source.x + sourceSize.width / 2
-  const ay = source.y + sourceSize.height / 2
-  const bx = target.x + targetSize.width / 2
-  const by = target.y + targetSize.height / 2
+  const ax = sourcePosition.x + sourceSize.width / 2
+  const ay = sourcePosition.y + sourceSize.height / 2
+  const bx = targetPosition.x + targetSize.width / 2
+  const by = targetPosition.y + targetSize.height / 2
   const dx = bx - ax
   const dy = by - ay
   const dist = Math.max(Math.hypot(dx, dy), 1)
@@ -13123,8 +13316,11 @@ function pointAlongRoute(points, fraction = 0.5) {
 }
 
 function getEdgeGeometry(source, target, link) {
-  const automatic = automaticEdgeControl(source, target)
-  const controlPoints = normalizeEdgeControlPoints(link?.controlPoints)
+  const sourcePosition = mapNodePosition(source)
+  const targetPosition = mapNodePosition(target)
+  const automatic = automaticEdgeControl(source, target, sourcePosition, targetPosition)
+  const moved = sourcePosition !== source || targetPosition !== target
+  const controlPoints = moved ? [] : normalizeEdgeControlPoints(link?.controlPoints)
 
   if (controlPoints.length === 0) {
     const labelX = 0.25 * automatic.ax + 0.5 * automatic.cx + 0.25 * automatic.bx
@@ -13641,6 +13837,7 @@ function renderNodes() {
       'node',
       node.id === selectedId ? 'active' : '',
       isTeamNodeRead(node) ? 'is-read' : '',
+      arrangingPersonalLayout ? 'personal-layout-movable' : '',
       layoutEditMode && canEditNode(node)
         ? 'layout-editable'
         : '',
@@ -13652,8 +13849,9 @@ function renderNodes() {
     ]
       .filter(Boolean)
       .join(' ')
-    el.style.left = `${node.x}px`
-    el.style.top = `${node.y}px`
+    const position = mapNodePosition(node)
+    el.style.left = `${position.x}px`
+    el.style.top = `${position.y}px`
     el.style.width = `${nodeWidthValue}px`
     el.style.height = `${nodeHeightValue}px`
     el.style.minHeight = `${nodeHeightValue}px`
@@ -13848,6 +14046,10 @@ function renderNodes() {
       if (modified && event.pointerType !== 'touch') return
 
       event.stopPropagation()
+      if (arrangingPersonalLayout) {
+        startPersonalLayoutDrag(event, node)
+        return
+      }
 
       pointerId = event.pointerId
       startClientX = event.clientX
@@ -13873,6 +14075,19 @@ function renderNodes() {
       document.addEventListener('pointerup', onUp)
       document.addEventListener('pointercancel', onUp)
     })
+
+    if (arrangingPersonalLayout) {
+      el.addEventListener('keydown', (event) => {
+        if (event.altKey || event.ctrlKey || event.metaKey || personalLayoutDrag) return
+        const directions = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }
+        const direction = directions[event.key]
+        if (!Array.isArray(direction)) return
+        event.preventDefault()
+        const { x, y } = mapNodePosition(node)
+        const step = event.shiftKey ? 36 : 12
+        movePersonalNode(node, personalPosition(x + direction[0] * step, y + direction[1] * step), true)
+      })
+    }
 
     el.querySelectorAll('[data-node-resize]').forEach((handle) => {
       handle.addEventListener('pointerdown', (event) => {
@@ -17787,6 +18002,7 @@ function renderGraphInteractionState({
 } = {}) {
   const perfStartedAt = atlasPerfNow()
   if (normalize) normalizeSelectionAfterFilters()
+  syncPersonalLayout()
   if (counts) updateGraphCountUi()
 
   renderSelectedStrip()
@@ -17824,6 +18040,7 @@ function renderAll() {
   syncActiveNodeCollection()
   normalizeDepartmentState()
   normalizeSelectionAfterFilters()
+  syncPersonalLayout()
   renderTaxonomyControls()
   renderDepartmentNavigation()
   renderPublicShell()
@@ -18563,7 +18780,7 @@ function beginPinchGesture() {
 }
 
 mapSurface.addEventListener('pointerdown', (event) => {
-  if (shouldIgnoreSurfaceGesture(event)) return
+  if (personalLayoutDrag || shouldIgnoreSurfaceGesture(event)) return
 
   if (event.pointerType === 'touch') {
     activeTouchPoints.set(event.pointerId, {
@@ -18789,6 +19006,49 @@ resetViewBtn.addEventListener('click', () => {
   applyView()
   fitView()
 })
+function selectPersonalLayoutView(enabled) {
+  if (personalLayout.enabled === enabled) return
+  if (!personalLayout.setEnabled(enabled)) return reportPersonalLayoutStorageError()
+  if (enabled) expandWorldForPersonalLayout()
+  renderGraphInteractionState()
+  fitView()
+}
+
+personalLayoutViewBtn.addEventListener('click', () => selectPersonalLayoutView(true))
+personalLayoutOfficialBtn.addEventListener('click', () => selectPersonalLayoutView(false))
+
+personalLayoutArrangeBtn.addEventListener('click', () => {
+  if (personalLayout.key == null) return
+  if (!personalLayout.enabled && !personalLayout.setEnabled(true)) return reportPersonalLayoutStorageError()
+  expandWorldForPersonalLayout()
+  closeMobileChrome()
+  arrangingPersonalLayout = true
+  setPersonalLayoutStatus('Trage nodurile sau folosește săgețile.', 'Drag nodes or use the arrow keys.')
+  renderGraphInteractionState({ detail: false, counts: false })
+  personalLayoutDoneBtn.focus({ preventScroll: true })
+})
+
+personalLayoutDoneBtn.addEventListener('click', finishPersonalLayout)
+
+personalLayoutResetBtn.addEventListener('click', () => {
+  if (!window.confirm(finderText(
+    'Resetezi pozițiile personale din acest Atlas?',
+    'Reset your personal node positions in this Atlas?'
+  ))) return
+  if (!personalLayout.reset()) return reportPersonalLayoutStorageError()
+  cancelPersonalLayoutDrag()
+  renderGraphInteractionState()
+  fitView()
+})
+
+window.addEventListener('storage', (event) => {
+  if (personalLayout.key == null || (event.key != null && event.key !== personalLayout.key)) return
+  cancelPersonalLayoutDrag()
+  personalLayout.reload()
+  if (personalLayout.enabled) expandWorldForPersonalLayout()
+  renderGraphInteractionState({ detail: false, counts: false })
+})
+
 tutorialBtn.addEventListener('click', openTutorial)
 
 async function toggleEditorModeFromShell({ openEditorNavigation = false } = {}) {
@@ -20270,6 +20530,11 @@ window.addEventListener('keydown', (event) => {
   }
 
   if (event.key === 'Escape') {
+    if (arrangingPersonalLayout && !isAnyModalOpen() && !detailOpen) {
+      event.preventDefault()
+      finishPersonalLayout()
+      return
+    }
     if (codeLibrary.isOpen()) {
       event.preventDefault()
       codeLibrary.close()
