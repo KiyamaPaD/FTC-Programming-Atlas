@@ -1,5 +1,5 @@
 // FTC Programming Atlas
-// v135 · Workspace resume
+// v136 · Global reader resume
 //
 // Source language: Romanian
 // Secondary language: English
@@ -2466,10 +2466,10 @@ function hasMathTranslation(element, translation) {
   return element.hasAttribute('data-atlas-math-content') && renderedMathTranslations.get(element) === translation
 }
 
-function refreshTranslatedMath(element, translation) {
+function refreshTranslatedMath(element, translation, scrollTop) {
   if (!element.hasAttribute('data-atlas-math-content')) return
   renderedMathTranslations.set(element, translation)
-  document.dispatchEvent(new CustomEvent('atlas:math-refresh', { detail: element }))
+  document.dispatchEvent(new CustomEvent('atlas:math-refresh', { detail: { surface: element, scrollTop } }))
 }
 
 function applyNodeTranslations() {
@@ -2555,6 +2555,8 @@ function applyNodeTranslations() {
   )
 
   if (documentation && detailContentTranslation?.value && !hasMathTranslation(documentation, detailContentTranslation)) {
+    const reader = documentation.closest('.detail-content')
+    const scrollTop = reader?.scrollTop
     if (detailContentTranslation.content_format === 'html') {
       const safeHtml = sanitizeTranslatedHtml(
         detailContentTranslation.value
@@ -2574,7 +2576,7 @@ function applyNodeTranslations() {
         documentation.classList.remove('rich')
       }
     }
-    refreshTranslatedMath(documentation, detailContentTranslation)
+    refreshTranslatedMath(documentation, detailContentTranslation, scrollTop)
   }
 }
 

@@ -308,7 +308,7 @@ async function main() {
   assert(
     appScript.includes("publicSection: 'ftc_atlas_primary_section_v2'") &&
       appScript.includes("activePublicSection = PUBLIC_SECTIONS.has(savedSection)") &&
-      appScript.includes("? savedSection\n      : 'team'"),
+      appScript.includes("? savedSection\n        : 'team'"),
     'v102 primary-section persistence / Explore default is missing'
   )
   assert(
