@@ -1,3 +1,4 @@
+import { cameraStorageKey, captureAtlasCamera, restoreAtlasCamera, matchesReaderEntry, readerScrollPosition } from './atlas-resume.js?v=135'
 import { createPersonalLayoutStore, createPersonalLayoutSync, personalLayoutKey, PERSONAL_LAYOUT_LIMIT } from './atlas-personal-layout.js?v=134'
 import { createAtlasCodeLibrary } from './atlas-code-library.js?v=132'
 import { createLessonHighlighter } from './atlas-search-highlight.js?v=130'
@@ -9,7 +10,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.112.3'
 
 import { createNodeReadStore } from './atlas-node-reads.js?v=122'
 
-console.log('ATLAS SCRIPT LOADED v134 · CLOUD PERSONAL MAP')
+console.log('ATLAS SCRIPT LOADED v135 · WORKSPACE RESUME')
 
 // Project configuration and application limits
 const SUPABASE_URL = 'https://sznohntrlyynbhdigdgb.supabase.co'
@@ -40,7 +41,6 @@ const ALLOWED_MEDIA_MIME_TYPES = new Set([
 ])
 
 const CACHE_KEYS = {
-  view: 'ftc_atlas_view_v1',
   panel: 'ftc_atlas_panel_v1',
   editorMode: 'ftc_atlas_editor_mode_v1',
   codeDrafts: 'ftc_atlas_code_drafts_v1',
@@ -591,61 +591,66 @@ function hydrateCachedTeamSnapshot() {
   return true
 }
 
-// Persisted map view state
-function loadView() {
-  const saved = localStorage.getItem(CACHE_KEYS.view)
-
-  if (!saved) {
-    return { ...DEFAULT_VIEW }
-  }
-
-  try {
-    const parsed = JSON.parse(saved)
-
-    const x = Number(parsed.x)
-    const y = Number(parsed.y)
-    const scale = Number(parsed.scale)
-
-    return {
-      x: Number.isFinite(x) ? x : DEFAULT_VIEW.x,
-      y: Number.isFinite(y) ? y : DEFAULT_VIEW.y,
-      scale: Number.isFinite(scale) ? Math.min(Math.max(scale, 0.45), 1.8) : DEFAULT_VIEW.scale
-    }
-  } catch (error) {
-    console.warn('Saved atlas view is invalid:', error)
-    return { ...DEFAULT_VIEW }
-  }
-}
-
+// Save the world point at the center, so the camera can resume on a different screen size.
 let viewSaveTimer = null
 let viewApplyFrame = null
+let pendingCamera = null
+let rememberCamera = false
+let cameraViewport = { width: window.innerWidth, height: window.innerHeight }
+let readerSaveTimer = null
+let pendingReaderScroll = null
 
-function saveViewNow() {
-  try {
-    localStorage.setItem(CACHE_KEYS.view, JSON.stringify(view))
-  } catch (error) {
-    console.warn('[Atlas view] position could not be saved:', error)
-  }
+function currentCameraKey() {
+  const team = activePublicSection === 'team' && currentUser && currentTeamRecord()
+  if (!team && activePublicSection !== 'global') return null
+  return cameraStorageKey(PROJECT_ID, currentUser?.id, team ? activeTeamId : null, activeDepartmentId)
 }
 
 function saveView() {
-  if (viewSaveTimer != null) {
-    clearTimeout(viewSaveTimer)
-  }
+  if (!rememberCamera || detailOpen) return
+  const key = currentCameraKey()
+  if (!key) return
 
-  viewSaveTimer = window.setTimeout(() => {
-    viewSaveTimer = null
-    saveViewNow()
-  }, 180)
+  pendingCamera = {
+    key,
+    camera: captureAtlasCamera(view, window.innerWidth, window.innerHeight)
+  }
+  clearTimeout(viewSaveTimer)
+  viewSaveTimer = window.setTimeout(flushViewSave, 180)
 }
 
 function flushViewSave() {
-  if (viewSaveTimer != null) {
-    clearTimeout(viewSaveTimer)
-    viewSaveTimer = null
-  }
+  clearTimeout(viewSaveTimer)
+  viewSaveTimer = null
+  if (!pendingCamera) return
 
-  saveViewNow()
+  const { key, camera } = pendingCamera
+  pendingCamera = null
+  for (const storage of [() => sessionStorage, () => localStorage]) {
+    try { storage().setItem(key, JSON.stringify(camera)) } catch {}
+  }
+}
+
+function restoreMapCamera() {
+  const key = currentCameraKey()
+  if (!key) return false
+
+  flushViewSave()
+  for (const storage of [() => sessionStorage, () => localStorage]) {
+    try {
+      const camera = JSON.parse(storage().getItem(key))
+      const restored = restoreAtlasCamera(camera, window.innerWidth, window.innerHeight)
+      if (!restored) continue
+      view = restored
+      applyView({ persist: false })
+      return true
+    } catch {}
+  }
+  return false
+}
+
+function restoreOrFitMap() {
+  if (['team', 'global'].includes(activePublicSection) && nodes.length && !restoreMapCamera()) fitView()
 }
 
 // Runtime application state
@@ -774,7 +779,7 @@ let tagFilterIds = new Set()
 let relationMode = { active: false, sourceId: null }
 let modalMode = 'node'
 let relationDraft = { sourceId: null, targetId: null, label: '' }
-let view = loadView()
+let view = { ...DEFAULT_VIEW }
 let currentUser = null
 let canEdit = false
 let adminRolePreview = null
@@ -1257,6 +1262,8 @@ function syncMobileChrome() {
   const anyOpen = navigationOpen || quickPanelOpen || profileOpen || editorOpen || teamOpen
 
   atlasNavigation.classList.toggle('mobile-open', navigationOpen)
+  atlasNavigation.inert = !navigationOpen
+  toolPanel.inert = !quickPanelOpen
   mobileNavBtn?.setAttribute('aria-expanded', navigationOpen ? 'true' : 'false')
   mobileQuickBtn?.setAttribute('aria-expanded', quickPanelOpen ? 'true' : 'false')
   mobileAccountBtn?.setAttribute('aria-expanded', profileOpen ? 'true' : 'false')
@@ -1845,11 +1852,13 @@ function setNodeRoute(node, { push = true, connectionFrom = null } = {}) {
     : { atlasRoute: 'node', nodeId: Number(node.id) }
 
   const currentState = window.history.state
-  if (!push && currentState?.atlasRoute === state.atlasRoute &&
-      currentState.nodeId === state.nodeId && currentState.teamId === state.teamId) {
+  state.readerDepartment = activeDepartmentId
+  if (node.isTeamNode) state.readerOwner = currentUser?.id
+  if (!push && matchesReaderEntry(currentState, node, currentUser?.id)) {
     Object.assign(state, {
       connectionFrom: currentState.connectionFrom,
-      connectionScrollTop: currentState.connectionScrollTop
+      connectionScrollTop: currentState.connectionScrollTop,
+      readerScrollTop: currentState.readerScrollTop
     })
   }
   if (connectionFrom != null) state.connectionFrom = connectionFrom
@@ -1865,7 +1874,60 @@ function setNodeRoute(node, { push = true, connectionFrom = null } = {}) {
   }
 }
 
+function currentReaderState(node) {
+  const path = window.location.pathname + window.location.hash
+  const state = window.history.state
+  return node && path === nodeRoutePath(node) && matchesReaderEntry(state, node, currentUser?.id) ? state : null
+}
+
+function saveReaderScroll() {
+  clearTimeout(readerSaveTimer)
+  readerSaveTimer = null
+  if (!detailOpen || pendingReaderScroll) return
+
+  const node = selectedNode()
+  const state = currentReaderState(node)
+  const content = detailPanel.querySelector('.detail-content')
+  if (!state || !content || !node.contentLoaded || detailPanel.dataset.lessonPath !== nodeRoutePath(node)) return
+  const scrollTop = Math.max(0, content.scrollTop)
+  if (state.readerScrollTop === scrollTop) return
+
+  try { window.history.replaceState({ ...state, readerScrollTop: scrollTop }, '') } catch {}
+}
+
+function restoreReaderDepartment(node) {
+  const state = window.history.state
+  const savedId = state?.readerDepartment
+  if (matchesReaderEntry(state, node, currentUser?.id) && nodeDepartmentIds(node).includes(savedId) &&
+      currentViewDepartments().some((department) => Number(department.id) === savedId)) {
+    activeDepartmentScope = currentDepartmentScope()
+    activeDepartmentId = savedId
+    return
+  }
+  activateDepartmentForNode(node, { persist: false })
+}
+
+function queueReaderScroll(node) {
+  const target = readerScrollPosition(currentReaderState(node))
+  pendingReaderScroll = target > 0 ? { path: nodeRoutePath(node), target } : null
+}
+
+function resumeReaderScroll(node, content, previousScrollTop) {
+  if (!pendingReaderScroll || pendingReaderScroll.path !== nodeRoutePath(node)) {
+    if (previousScrollTop) content.scrollTop = previousScrollTop
+    return
+  }
+  if (!node.contentLoaded) return
+
+  const resume = pendingReaderScroll
+  content.scrollTop = resume.target
+  if (Math.abs(content.scrollTop - resume.target) < 2 || node.attachmentsLoaded) {
+    pendingReaderScroll = null
+  }
+}
+
 function setHomeRoute({ push = true } = {}) {
+  pendingReaderScroll = null
   lessonFindMatch = null
   const state = { atlasRoute: 'home' }
 
@@ -1885,6 +1947,8 @@ function clearFiltersForDeepLink() {
 }
 
 async function applyRouteFromLocation({ canonicalize = true } = {}) {
+  clearTimeout(readerSaveTimer)
+  pendingReaderScroll = null
   lessonFindMatch = null
   restorePendingTeamRouteIfNeeded()
 
@@ -1928,19 +1992,20 @@ async function applyRouteFromLocation({ canonicalize = true } = {}) {
     await loadActiveTeamAtlasNodes({ forceReset: true })
     syncActiveNodeCollection()
 
-    const node = teamNodes.find(
+    const node = readableTeamAtlasNodes().find(
       (candidate) => Number(candidate.id) === Number(teamRoute.nodeId)
     )
 
     if (!node) {
       localStorage.removeItem(CACHE_KEYS.pendingTeamRoute)
       detailOpen = false
+      setHomeRoute({ push: false })
       renderAll()
       alert('Nodul Team Atlas din acest link nu mai este disponibil.')
       return null
     }
 
-    activateDepartmentForNode(node, { persist: false })
+    restoreReaderDepartment(node)
     clearFiltersForDeepLink()
     selectedId = node.id
     clearEdgeSelection()
@@ -1950,7 +2015,7 @@ async function applyRouteFromLocation({ canonicalize = true } = {}) {
     if (canonicalize) {
       setNodeRoute(node, { push: false })
     }
-
+    queueReaderScroll(node)
     return node
   }
 
@@ -1966,11 +2031,12 @@ async function applyRouteFromLocation({ canonicalize = true } = {}) {
   syncActiveNodeCollection({ forceReset: true })
   const node = findNode(nodeId)
   if (!node) { detailOpen = false; setHomeRoute({ push: false }); return null }
-  activateDepartmentForNode(node, { persist: false })
+  restoreReaderDepartment(node)
   clearFiltersForDeepLink()
   selectedId = node.id
   detailOpen = true
   if (canonicalize) setNodeRoute(node, { push: false })
+  queueReaderScroll(node)
   queueTeamNodeDetailHydration(node)
   return node
 }
@@ -1979,6 +2045,8 @@ function openNodeDetail(nodeId, { pushHistory = true, findQuery = '' } = {}) {
   const node = findNode(nodeId)
   if (!node) return false
 
+  saveReaderScroll()
+  pendingReaderScroll = null
   closeMobileChrome()
   lessonFindMatch = findQuery ? { path: nodeRoutePath(node), query: findQuery } : null
   selectedId = node.id
@@ -1993,9 +2061,11 @@ function openNodeDetail(nodeId, { pushHistory = true, findQuery = '' } = {}) {
 }
 
 function closeNodeDetail({ pushHistory = true } = {}) {
+  saveReaderScroll()
   detailOpen = false
   setHomeRoute({ push: pushHistory })
   renderGraphInteractionState()
+  saveView()
 }
 
 function getEdgeInfo(sourceId, targetId) {
@@ -7658,7 +7728,7 @@ function selectPublicSection(section) {
   if (routeNodeIdFromLocation() != null || teamNodeRouteFromLocation()) setHomeRoute({ push: true })
   renderAll()
 
-  if (section === 'team' || section === 'global') requestAnimationFrame(fitView)
+  if (sectionChanged && (section === 'team' || section === 'global')) requestAnimationFrame(restoreOrFitMap)
 }
 
 function renderPublicShell() {
@@ -7895,7 +7965,7 @@ function selectDepartment(id) {
   departmentTabs.querySelector(`[data-department-id="${activeDepartmentId}"]`)?.focus({ preventScroll: true })
 
   if (['team', 'global'].includes(activePublicSection)) {
-    requestAnimationFrame(fitView)
+    requestAnimationFrame(restoreOrFitMap)
   }
 }
 
@@ -10802,6 +10872,7 @@ async function loadAtlasWithUi() {
       await fetchAllData()
       await loadRoadmapProgress()
 
+      const resumedLesson = ['node', 'team-node'].includes(window.history.state?.atlasRoute)
       const routedNode = await applyRouteFromLocation({ canonicalize: true })
       renderAll()
 
@@ -10812,8 +10883,12 @@ async function loadAtlasWithUi() {
       }
 
       requestAnimationFrame(() => {
-        if (routedNode) centerOnNode(routedNode)
-        else if (['team', 'global'].includes(activePublicSection) && nodes.length) fitView()
+        rememberCamera = true
+        if (routedNode) {
+          if (!resumedLesson || !restoreMapCamera()) centerOnNode(routedNode)
+        } else {
+          restoreOrFitMap()
+        }
       })
 
       atlasPerfRecord('boot.atlas-ready', perfStartedAt, {
@@ -11114,7 +11189,7 @@ function ensureWorldCapacityForNodes(items = nodes) {
 
 syncWorldDimensions()
 
-function applyView() {
+function applyView({ persist = true } = {}) {
   if (viewApplyFrame == null) {
     viewApplyFrame = requestAnimationFrame(() => {
       viewApplyFrame = null
@@ -11122,7 +11197,7 @@ function applyView() {
     })
   }
 
-  saveView()
+  if (persist) saveView()
   scheduleViewportGraphRender()
 }
 
@@ -17062,11 +17137,8 @@ function openConnectedDocumentationNode(nodeId) {
     return
   }
 
-  const currentState = window.history.state
-  replaceRouteState(nodeRoutePath(current), {
-    ...currentState,
-    connectionScrollTop: detailPanel.querySelector('.detail-content')?.scrollTop || 0
-  })
+  saveReaderScroll()
+  pendingReaderScroll = null
 
   activateDepartmentForNode(node)
   clearFiltersForDeepLink()
@@ -17891,11 +17963,30 @@ function renderDetailPanel() {
   `
 
   detailPanel.classList.add('open')
-  if (contentScrollTop) detailPanel.querySelector('.detail-content').scrollTop = contentScrollTop
+  const content = detailPanel.querySelector('.detail-content')
+  const mathReady = hydrateAtlasMath(detailPanel, copyTextToClipboard)
+  if (pendingReaderScroll?.path === lessonPath) {
+    void mathReady.then(() => {
+      if (content.isConnected && pendingReaderScroll?.path === lessonPath) {
+        resumeReaderScroll(node, content, contentScrollTop)
+      }
+    })
+    for (const action of ['wheel', 'touchmove', 'keydown']) {
+      content.addEventListener(action, () => {
+        if (pendingReaderScroll?.path === lessonPath) pendingReaderScroll = null
+      }, { passive: true, once: true })
+    }
+  } else {
+    resumeReaderScroll(node, content, contentScrollTop)
+  }
+  content.addEventListener('scroll', () => {
+    if (!content.isConnected || pendingReaderScroll) return
+    clearTimeout(readerSaveTimer)
+    readerSaveTimer = window.setTimeout(saveReaderScroll, 180)
+  }, { passive: true })
   if (restoreConnectionsFocus) {
     detailPanel.querySelector('#lessonConnections > summary')?.focus({ preventScroll: true })
   }
-  void hydrateAtlasMath(detailPanel, copyTextToClipboard)
   highlightLesson(lessonFindMatch?.query || '')
   emptyPanel.style.display = 'none'
 
@@ -18021,6 +18112,7 @@ function renderDetailPanel() {
       alert('Salvează sau anulează modificările de layout înainte să deschizi alt nod.')
       return
     }
+    saveReaderScroll()
     window.history.back()
   })
 
@@ -20317,6 +20409,7 @@ clearFiltersBtn.addEventListener('click', () => {
 collapseBtn.addEventListener('click', (event) => {
   event.stopPropagation()
   togglePanel()
+  mobileQuickBtn?.focus({ preventScroll: true })
 })
 
 function togglePanel(force, { persist = true } = {}) {
@@ -20349,15 +20442,22 @@ function togglePanel(force, { persist = true } = {}) {
 
 navigationRailCollapseBtn?.addEventListener('click', () => {
   setMobileNavigationOpen(false)
+  mobileNavBtn?.focus({ preventScroll: true })
 })
 
-mobileNavBtn?.addEventListener('click', () => {
+mobileNavBtn?.addEventListener('click', (event) => {
   setMobileNavigationOpen(!mobileNavigationOpen)
+  if (mobileNavigationOpen && event.detail === 0) {
+    requestAnimationFrame(() => navigationRailCollapseBtn?.focus({ preventScroll: true }))
+  }
 })
 
-mobileQuickBtn?.addEventListener('click', () => {
+mobileQuickBtn?.addEventListener('click', (event) => {
   const shouldOpen = toolPanel.classList.contains('collapsed')
-  togglePanel(shouldOpen ? false : true, { persist: false })
+  togglePanel(!shouldOpen, { persist: false })
+  if (shouldOpen && event.detail === 0) {
+    requestAnimationFrame(() => collapseBtn?.focus({ preventScroll: true }))
+  }
 })
 
 mobileTeamBtn?.addEventListener('click', (event) => {
@@ -20510,7 +20610,14 @@ async function refreshHistoryButtons() {
 window.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && !isAnyModalOpen() && hasOpenShellPanel()) {
     event.preventDefault()
+    const launcher = mobileNavigationOpen ? mobileNavBtn
+      : !toolPanel.classList.contains('collapsed') ? mobileQuickBtn
+      : isProfileDrawerOpen() ? mobileAccountBtn
+      : isEditorDrawerOpen() ? mobileEditorBtn : mobileTeamBtn
+    const fromNavigation = launcher === mobileAccountBtn || launcher === mobileEditorBtn || launcher === mobileTeamBtn
     closeMobileChrome()
+    const focusTarget = fromNavigation ? mobileNavBtn : launcher
+    focusTarget?.focus({ preventScroll: true })
     return
   }
 
@@ -20683,22 +20790,28 @@ window.addEventListener('popstate', async () => {
 
   const routedNode = await applyRouteFromLocation({ canonicalize: true })
   renderAll()
-
   if (routedNode) {
-    const routeState = window.history.state
-    if (Number.isFinite(routeState?.connectionScrollTop)) {
-      const content = detailPanel.querySelector('.detail-content')
-      if (content) content.scrollTop = routeState.connectionScrollTop
-    }
-    if (routeState?.connectionFrom != null || Number.isFinite(routeState?.connectionScrollTop)) {
+    if (window.history.state?.connectionFrom != null || pendingReaderScroll) {
       detailPanel.querySelector('.detail-title')?.focus({ preventScroll: true })
     }
     requestAnimationFrame(() => centerOnNode(routedNode))
+  } else {
+    requestAnimationFrame(restoreOrFitMap)
   }
 })
 
-window.addEventListener('beforeunload', (event) => {
+function flushAtlasResumeState() {
   flushViewSave()
+  saveReaderScroll()
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') flushAtlasResumeState()
+})
+window.addEventListener('pagehide', flushAtlasResumeState)
+
+window.addEventListener('beforeunload', (event) => {
+  flushAtlasResumeState()
 
   if (!hasUnsavedLayoutChanges()) return
   event.preventDefault()
@@ -20728,6 +20841,9 @@ window.addEventListener('resize', () => {
     syncMobileChrome()
   }
 
+  const camera = captureAtlasCamera(view, cameraViewport.width, cameraViewport.height)
+  cameraViewport = { width: window.innerWidth, height: window.innerHeight }
+  view = restoreAtlasCamera(camera, cameraViewport.width, cameraViewport.height) || view
   scheduleViewportGraphRender({ force: true })
   applyView()
 })

@@ -35,7 +35,7 @@
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preconnect" href="https://sznohntrlyynbhdigdgb.supabase.co" crossorigin />
   <link rel="preconnect" href="https://esm.sh" crossorigin />
-  <link rel="modulepreload" href="/js/atlas-script.js?v=134" />
+  <link rel="modulepreload" href="/js/atlas-script.js?v=135" />
   <style>
     :root {
       --bg: #000000;
@@ -9250,6 +9250,7 @@
   <link rel="stylesheet" href="/js/atlas-personal-layout.css?v=134" />
   <link rel="stylesheet" href="/js/atlas-code-library.css?v=132" />
   <link rel="stylesheet" href="/js/atlas-math.css?v=127" />
+  <link rel="stylesheet" href="/js/atlas-shell-ui.css?v=135" />
 </head>
 <body>
   <div class="noise"></div>
@@ -9262,7 +9263,10 @@
         alt=""
         aria-hidden="true"
       />
-      <strong>FTC Programming Atlas</strong>
+      <strong class="atlas-brand">
+        <span class="atlas-brand-full">FTC Programming Atlas</span>
+        <span class="atlas-brand-short">Atlas</span>
+      </strong>
       <a
         class="topbar-team-link"
         href="https://itx.infoel.ro"
@@ -9277,7 +9281,7 @@
       <button class="btn atlas-topbar-find atlas-topbar-code" id="topbarCodeLibraryBtn" type="button"
         title="Bibliotecă de cod" aria-label="Bibliotecă de cod" aria-haspopup="dialog"><span aria-hidden="true">&lt;/&gt;</span> Cod</button>
 
-      <div class="mobile-topbar-actions" aria-label="Comenzi mobile">
+      <div class="mobile-topbar-actions" aria-label="Comenzi Atlas">
         <button
           class="mobile-shell-btn"
           id="mobileNavBtn"
@@ -9285,7 +9289,7 @@
           aria-label="Deschide navigarea"
           aria-expanded="false"
           aria-controls="atlasNavigation"
-        >☰</button>
+        ><span class="atlas-shell-icon" aria-hidden="true">☰</span><span class="atlas-shell-label">Navigare</span></button>
         <button
           class="mobile-shell-btn mobile-quick-btn"
           id="mobileQuickBtn"
@@ -9293,7 +9297,7 @@
           aria-label="Deschide Quick Panel"
           aria-expanded="false"
           aria-controls="toolPanel"
-        >⚡</button>
+        ><span class="atlas-shell-icon" aria-hidden="true">⚡</span><span class="atlas-shell-label atlas-shell-label-wide">Quick Panel</span><span class="atlas-shell-label-short">Unelte</span></button>
 
       </div>
     </div>
@@ -11006,6 +11010,6 @@
     </div>
   </div>
 
-  <script type="module" src="/js/atlas-script.js?v=134"></script>
+  <script type="module" src="/js/atlas-script.js?v=135"></script>
 </body>
 </html>
