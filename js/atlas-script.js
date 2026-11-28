@@ -1,4 +1,5 @@
-import { atlasSearchGroups, matchesAtlasTerms, rankAtlasResults } from './atlas-search.js?v=129'
+import { createLessonHighlighter } from './atlas-search-highlight.js?v=130'
+import { atlasSearchGroups, matchesAtlasTerms, rankAtlasResults } from './atlas-search.js?v=130'
 import { hydrateAtlasMath, isAtlasMathSnippet } from './atlas-math.js?v=127'
 import { installMathPanel } from './atlas-math-panel.js?v=127'
 import { loadGlobalIndex, loadGlobalDetail } from './atlas-global.js?v=123'
@@ -6,7 +7,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.112.3'
 
 import { createNodeReadStore } from './atlas-node-reads.js?v=122'
 
-console.log('ATLAS SCRIPT LOADED v129 · QUICK FIND')
+console.log('ATLAS SCRIPT LOADED v130 · QUICK FIND HIGHLIGHTS')
 
 // Project configuration and application limits
 const SUPABASE_URL = 'https://sznohntrlyynbhdigdgb.supabase.co'
@@ -725,6 +726,7 @@ let finderLastQuery = ''
 let finderPartial = false
 let finderSearching = false
 let finderSelectedIndex = 0
+let lessonFindMatch = null
 
 let documentationMetaTarget = null
 let documentationReferenceEditingId = null
@@ -847,6 +849,7 @@ const world = document.getElementById('world')
 const nodeLayer = document.getElementById('nodeLayer')
 const linkLayer = document.getElementById('linkLayer')
 const detailPanel = document.getElementById('detailPanel')
+const highlightLesson = createLessonHighlighter(detailPanel)
 const emptyPanel = document.getElementById('emptyPanel')
 const searchInput = document.getElementById('searchInput')
 const departmentTabs = document.getElementById('departmentTabs')
@@ -1822,6 +1825,7 @@ function setNodeRoute(node, { push = true } = {}) {
 }
 
 function setHomeRoute({ push = true } = {}) {
+  lessonFindMatch = null
   const state = { atlasRoute: 'home' }
 
   if (push) pushRouteState(HOME_PATH, state)
@@ -1840,6 +1844,7 @@ function clearFiltersForDeepLink() {
 }
 
 async function applyRouteFromLocation({ canonicalize = true } = {}) {
+  lessonFindMatch = null
   restorePendingTeamRouteIfNeeded()
 
   const teamRoute = teamNodeRouteFromLocation()
@@ -1929,11 +1934,12 @@ async function applyRouteFromLocation({ canonicalize = true } = {}) {
   return node
 }
 
-function openNodeDetail(nodeId, { pushHistory = true } = {}) {
+function openNodeDetail(nodeId, { pushHistory = true, findQuery = '' } = {}) {
   const node = findNode(nodeId)
   if (!node) return false
 
   closeMobileChrome()
+  lessonFindMatch = findQuery ? { path: nodeRoutePath(node), query: findQuery } : null
   selectedId = node.id
   clearEdgeSelection()
   detailOpen = true
@@ -2450,13 +2456,13 @@ function renderResourceCards() {
   `
 }
 
-async function openNodeFromPublicContent(nodeId) {
+async function openNodeFromPublicContent(nodeId, { findQuery = '' } = {}) {
   selectPublicSection('global')
   const node = findNode(nodeId)
   if (!node) return
   activateDepartmentForNode(node, { persist: false })
   clearFiltersForDeepLink()
-  openNodeDetail(node.id)
+  openNodeDetail(node.id, { findQuery })
   renderAll()
   requestAnimationFrame(() => centerOnNode(node))
 }
@@ -9659,7 +9665,7 @@ async function removeBookmarkRow(row) {
   renderDetailPanel()
 }
 
-async function openDocumentationReference(reference) {
+async function openDocumentationReference(reference, { findQuery = '' } = {}) {
   if (!reference || reference.nodeScope !== 'team') return false
 
   if (!currentUser) {
@@ -9719,6 +9725,7 @@ async function openDocumentationReference(reference) {
     activateDepartmentForNode(refreshedNode, { persist: true })
     clearFiltersForDeepLink()
 
+    lessonFindMatch = findQuery ? { path: nodeRoutePath(refreshedNode), query: findQuery } : null
     selectedId = refreshedNode.id
     clearEdgeSelection()
     detailOpen = true
@@ -9734,6 +9741,7 @@ async function openDocumentationReference(reference) {
   activateDepartmentForNode(node, { persist: true })
   clearFiltersForDeepLink()
 
+  lessonFindMatch = findQuery ? { path: nodeRoutePath(node), query: findQuery } : null
   selectedId = node.id
   clearEdgeSelection()
   detailOpen = true
@@ -9762,10 +9770,11 @@ async function openFinderResult(index = finderSelectedIndex) {
     alert('Salvează sau anulează modificările de layout înainte să deschizi alt nod.')
     return
   }
+  const findQuery = documentationFinderInput.value.trim().slice(0, 120)
   closeDocumentationFinder()
 
   if (result.scope === 'public') {
-    await openNodeFromPublicContent(result.node.id)
+    await openNodeFromPublicContent(result.node.id, { findQuery })
     return
   }
 
@@ -9776,7 +9785,7 @@ async function openFinderResult(index = finderSelectedIndex) {
         ? Number(result.node.teamId)
         : null,
     nodeId: Number(result.node.id)
-  })
+  }, { findQuery })
 }
 
 function codeLanguageOptions(selectedLanguage) {
@@ -17411,9 +17420,13 @@ function renderGlobalReadFooter(node) {
 
 function renderDetailPanel() {
   const node = selectedNode()
+  if (!node || !detailOpen || (lessonFindMatch && lessonFindMatch.path !== nodeRoutePath(node))) {
+    lessonFindMatch = null
+  }
 
   if (!node || !detailOpen || !matchesTaxonomyFilters(node) || !matchesSearch(node)) {
     detailPanel.classList.remove('open')
+    highlightLesson('')
     emptyPanel.style.display = 'none'
     editBtn.disabled = !node || !canEditNode(node) || !editorMode
     deleteBtn.disabled = !node || !canEditNode(node) || !editorMode
@@ -17559,6 +17572,7 @@ function renderDetailPanel() {
 
   detailPanel.classList.add('open')
   void hydrateAtlasMath(detailPanel, copyTextToClipboard)
+  highlightLesson(lessonFindMatch?.query || '')
   emptyPanel.style.display = 'none'
 
   editBtn.disabled = !nodeEditorActions
