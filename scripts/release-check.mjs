@@ -238,11 +238,11 @@ async function main() {
   )
   assert(
     appScript.includes("hasPlatformAdminPrivileges() && editorMode && activePublicSection === 'announcements'") &&
-      appScript.includes('function canEditCurrentSection()') &&
-      appScript.includes("if (activePublicSection === 'announcements') return hasPlatformAdminPrivileges()") &&
+      appScript.includes('function canToggleEditorMode()') &&
+      appScript.includes('if (nextValue && !canToggleEditorMode())') &&
       appScript.includes("editorPrimaryActions.hidden = !teamEditorActive") &&
       appScript.includes("editorContextEmpty.textContent = globalAnnouncementsEditorActive"),
-    'Global announcements editor permission repair is missing'
+    'Editor Mode eligibility and announcement controls are out of sync'
   )
   assert(
     index.includes('id="editorPrimaryActions" data-ui-section="editor-actions"') &&

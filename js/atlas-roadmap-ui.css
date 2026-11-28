@@ -1,0 +1,30 @@
+.roadmap-summary-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.roadmap-card[open] .roadmap-expand-mark { transform: rotate(180deg); }
+.roadmap-card h2 { overflow-wrap: anywhere; }
+.roadmap-progress-copy, .roadmap-step-index { color: #c6bacd; }
+.roadmap-step-note { color: #cfc2d6; font-size: .84rem; overflow-wrap: anywhere; }
+.roadmap-step-node { font-size: .92rem; }
+.roadmap-step-check { width: 44px; height: 44px; }
+
+.roadmap-card :is(summary, button):focus-visible {
+  outline: 2px solid #d49aff;
+  outline-offset: 2px;
+}
+.roadmap-disclosure > summary:focus-visible { outline-offset: -3px; }
+
+@media (max-width: 520px) {
+  .roadmap-card-collapsible > summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .roadmap-summary-status { justify-content: space-between; }
+  .roadmap-step { gap: 6px; }
+  .roadmap-step .node-read-control.compact { min-width: 44px; padding-inline: 3px; }
+}
