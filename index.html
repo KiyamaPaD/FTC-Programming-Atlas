@@ -35,7 +35,7 @@
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preconnect" href="https://sznohntrlyynbhdigdgb.supabase.co" crossorigin />
   <link rel="preconnect" href="https://esm.sh" crossorigin />
-  <link rel="modulepreload" href="/js/atlas-script.js?v=131" />
+  <link rel="modulepreload" href="/js/atlas-script.js?v=132" />
   <style>
     :root {
       --bg: #000000;
@@ -9247,6 +9247,7 @@
   }
 </style>
   <link rel="stylesheet" href="/js/vendor/katex-0.19.1/katex.min.css" />
+  <link rel="stylesheet" href="/js/atlas-code-library.css?v=132" />
   <link rel="stylesheet" href="/js/atlas-math.css?v=127" />
 </head>
 <body>
@@ -9271,6 +9272,9 @@
 
       <button class="btn atlas-topbar-find" id="topbarFinderBtn" type="button"
         title="Quick Find (Ctrl/Cmd + K)" aria-label="Quick Find" aria-haspopup="dialog">⌕</button>
+
+      <button class="btn atlas-topbar-find atlas-topbar-code" id="topbarCodeLibraryBtn" type="button"
+        title="Bibliotecă de cod" aria-label="Bibliotecă de cod" aria-haspopup="dialog"><span aria-hidden="true">&lt;/&gt;</span> Cod</button>
 
       <div class="mobile-topbar-actions" aria-label="Comenzi mobile">
         <button
@@ -9618,6 +9622,7 @@
               <div class="btn-row">
                 <button class="btn" id="quickFinderBtn" type="button">⌕ Quick Find</button>
                 <button class="btn" id="savedDocsBtn" type="button">☆ Saved</button>
+                <button class="btn" id="quickCodeLibraryBtn" type="button" aria-haspopup="dialog">Bibliotecă de cod</button>
               </div>
             </div>
           </details>
@@ -10553,6 +10558,30 @@
     </div>
   </div>
 
+  <dialog class="modal atlas-code-library-dialog" id="atlasCodeLibrary" aria-labelledby="codeLibraryTitle">
+    <div class="modal-head">
+      <h3 id="codeLibraryTitle">Bibliotecă de cod</h3>
+      <button class="icon-btn" type="button" aria-label="Închide" data-close-code-library>✕</button>
+    </div>
+    <div class="code-library-body">
+      <div class="code-library-controls">
+        <input type="search" id="codeLibrarySearch" class="documentation-finder-input"
+          aria-label="Caută exemple de cod" placeholder="Caută PIDF, setPower, PedroPathing…" maxlength="120" autocomplete="off" />
+        <select id="codeLibraryLanguage" class="filter-select" aria-label="Limbaj"></select>
+        <select id="codeLibraryScope" class="filter-select" aria-label="Atlas" hidden>
+          <option value="public">Global Atlas</option>
+          <option value="team">Team Atlas</option>
+        </select>
+      </div>
+      <div class="count-strip" id="codeLibraryStatus" role="status" tabindex="-1"></div>
+      <div class="code-library-results" id="codeLibraryResults"></div>
+      <div class="code-library-pagination" id="codeLibraryPagination" hidden>
+        <button class="btn" type="button" data-page-step="-1">Înapoi</button>
+        <button class="btn" type="button" data-page-step="1">Înainte</button>
+      </div>
+    </div>
+  </dialog>
+
   <div class="modal-backdrop" id="documentationLibraryBackdrop">
     <div class="modal documentation-library-modal compact-modal">
       <div class="modal-head">
@@ -10956,6 +10985,6 @@
     </div>
   </div>
 
-  <script type="module" src="/js/atlas-script.js?v=131"></script>
+  <script type="module" src="/js/atlas-script.js?v=132"></script>
 </body>
 </html>

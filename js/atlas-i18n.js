@@ -1,5 +1,5 @@
 // FTC Programming Atlas
-// v131 · Lesson connections
+// v132 · Code Library
 //
 // Source language: Romanian
 // Secondary language: English
@@ -87,6 +87,11 @@ const UI_EN = new Map(Object.entries({
   'Detalii': 'Details',
   'Surse și referințe': 'Sources & references',
   'Conexiuni': 'Connections',
+  'Bibliotecă de cod': 'Code Library',
+  'Caută exemple de cod': 'Search code examples',
+  'Caută PIDF, setPower, PedroPathing…': 'Search PIDF, setPower, PedroPathing…',
+  'Toate limbajele': 'All languages',
+  'Limbaj': 'Language',
   'Mai mult': 'More',
   'Notă': 'Note',
   'Curăță format': 'Clear formatting',
