@@ -210,15 +210,15 @@ async function main() {
       appScript.includes('navTeamSpace.hidden = !currentTeam'),
     'legacy/broken Global tab layout is still present'
   )
-  const navStart = index.indexOf('id="atlasNavigation"')
-  const navEnd = index.indexOf('</nav>', navStart)
+  const editorDrawerBody = index.indexOf('id="editorDrawerBody"')
+  const editorDrawerEnd = index.indexOf('</aside>', editorDrawerBody)
   const editorTrigger = index.indexOf('id="editorModeBtn"')
   assert(
-    navStart >= 0 && navEnd > navStart && editorTrigger > navStart && editorTrigger < navEnd &&
+    editorDrawerBody >= 0 && editorTrigger > editorDrawerBody && editorTrigger < editorDrawerEnd &&
       index.includes('navigation-editor-zone') &&
       index.includes('id="editorModeState"') &&
       index.includes('.editor-mode-trigger {\n    position: static;'),
-    'Editor Mode is not embedded in the navigation workspace'
+    'Editor Mode is not visible at the top of the editor drawer'
   )
   assert(
     !index.includes('id="teamAtlasTaxonomyBtn"') &&

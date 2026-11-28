@@ -10,6 +10,7 @@ export function createAtlasCodeLibrary({
   const scope = dialog.querySelector('#codeLibraryScope')
   const teamOption = scope.querySelector('[value="team"]')
   const language = dialog.querySelector('#codeLibraryLanguage')
+  const reset = dialog.querySelector('#codeLibraryReset')
   const status = dialog.querySelector('#codeLibraryStatus')
   const results = dialog.querySelector('#codeLibraryResults')
   const pagination = dialog.querySelector('#codeLibraryPagination')
@@ -106,6 +107,7 @@ export function createAtlasCodeLibrary({
     clearList()
     const context = readContext()
     requestedContext = context.key
+    reset.hidden = !search.value && !language.value && scope.value === defaultScope()
     status.textContent = text('Se încarcă exemplele…', 'Loading examples…')
     const request = new AbortController()
     listRequest = request
@@ -134,9 +136,13 @@ export function createAtlasCodeLibrary({
     searchCatalog()
   }
 
+  function defaultScope() {
+    return preferTeam() && teamContext() ? 'team' : 'public'
+  }
+
   function open() {
     if (dialog.open || !canOpen()) return
-    scope.value = preferTeam() && teamContext() ? 'team' : 'public'
+    scope.value = defaultScope()
     const options = languages().map(([key, label]) =>
       new Option(key === 'text' ? text('Text simplu', 'Plain text') : label, key))
     language.replaceChildren(new Option(text('Toate limbajele', 'All languages'), ''), ...options)
@@ -220,6 +226,15 @@ export function createAtlasCodeLibrary({
         copyStatus.textContent = text('Selectează codul pentru a-l copia.', 'Select the code to copy it.')
       }
     }
+  })
+
+  reset.addEventListener('click', () => {
+    search.value = ''
+    language.value = ''
+    scope.value = defaultScope()
+    offset = 0
+    status.focus({ preventScroll: true })
+    searchCatalog()
   })
 
   search.addEventListener('input', () => {

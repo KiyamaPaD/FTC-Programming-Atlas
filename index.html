@@ -35,7 +35,7 @@
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preconnect" href="https://sznohntrlyynbhdigdgb.supabase.co" crossorigin />
   <link rel="preconnect" href="https://esm.sh" crossorigin />
-  <link rel="modulepreload" href="/js/atlas-script.js?v=139" />
+  <link rel="modulepreload" href="/js/atlas-script.js?v=140" />
   <style>
     :root {
       --bg: #000000;
@@ -9248,11 +9248,12 @@
 </style>
   <link rel="stylesheet" href="/js/vendor/katex-0.19.1/katex.min.css" />
   <link rel="stylesheet" href="/js/atlas-personal-layout.css?v=134" />
-  <link rel="stylesheet" href="/js/atlas-code-library.css?v=132" />
+  <link rel="stylesheet" href="/js/atlas-code-library.css?v=140" />
   <link rel="stylesheet" href="/js/atlas-math.css?v=127" />
   <link rel="stylesheet" href="/js/atlas-shell-ui.css?v=135" />
-  <link rel="stylesheet" href="/js/atlas-map-ui.css?v=139" />
-  <link rel="stylesheet" href="/js/atlas-reader-ui.css?v=139" />
+  <link rel="stylesheet" href="/js/atlas-map-ui.css?v=140" />
+  <link rel="stylesheet" href="/js/atlas-reader-ui.css?v=140" />
+  <link rel="stylesheet" href="/js/atlas-search-ui.css?v=140" />
 </head>
 <body>
   <div class="noise"></div>
@@ -9331,7 +9332,18 @@
         </div>
         <button class="shell-drawer-close" id="closeEditorDrawerBtn" type="button" aria-label="Închide editorul">✕</button>
       </div>
-      <div class="shell-drawer-body" id="editorDrawerBody"></div>
+      <div class="shell-drawer-body" id="editorDrawerBody">
+          <button
+            class="editor-mode-trigger topbar-editor-btn"
+            id="editorModeBtn"
+            type="button"
+            hidden
+            aria-controls="editorDock"
+          >
+            <span>Editor Mode</span>
+            <span class="editor-mode-state" id="editorModeState" aria-hidden="true">Off</span>
+          </button>
+      </div>
     </aside>
 
     <aside class="shell-drawer team-drawer" id="teamDrawer" aria-label="Echipa mea">
@@ -9421,18 +9433,8 @@
       <details class="ui-collapse nav-collapse navigation-editor-zone" data-ui-section="editor-zone" hidden open>
         <summary>
           <span>Editor</span>
-          <strong class="ui-collapse-meta" id="editorModeState">Off</strong>
         </summary>
         <div class="ui-collapse-body navigation-editor-body">
-          <button
-            class="editor-mode-trigger topbar-editor-btn"
-            id="editorModeBtn"
-            type="button"
-            hidden
-            aria-controls="editorDock"
-          >
-            <span>Editor Mode</span>
-          </button>
           <aside class="editor-dock" id="editorDock">
           <div class="role-preview-banner" id="rolePreviewBanner" hidden>
             <span id="rolePreviewBannerText">Preview rol</span>
@@ -10566,10 +10568,17 @@
             autocomplete="off"
           />
 
+          <div class="atlas-search-filters">
+            <label><span>Atlas</span>
           <select class="filter-select" id="documentationFinderScope" aria-label="Atlas" hidden>
             <option value="public" selected>Global Atlas</option>
             <option value="team">Team Atlas</option>
           </select>
+            </label>
+            <label><span>Departament</span>
+              <select class="filter-select" id="documentationFinderDepartment"></select>
+            </label>
+          </div>
         </div>
 
         <div class="count-strip" id="documentationFinderSummary" role="status">
@@ -10594,11 +10603,18 @@
       <div class="code-library-controls">
         <input type="search" id="codeLibrarySearch" class="documentation-finder-input"
           aria-label="Caută exemple de cod" placeholder="Caută PIDF, setPower, PedroPathing…" maxlength="120" autocomplete="off" />
-        <select id="codeLibraryLanguage" class="filter-select" aria-label="Limbaj"></select>
-        <select id="codeLibraryScope" class="filter-select" aria-label="Atlas" hidden>
-          <option value="public">Global Atlas</option>
-          <option value="team">Team Atlas</option>
-        </select>
+        <div class="atlas-search-filters">
+          <label><span>Limbaj</span>
+            <select id="codeLibraryLanguage" class="filter-select"></select>
+          </label>
+          <label><span>Atlas</span>
+            <select id="codeLibraryScope" class="filter-select" hidden>
+              <option value="public">Global Atlas</option>
+              <option value="team">Team Atlas</option>
+            </select>
+          </label>
+          <button class="btn" type="button" id="codeLibraryReset" hidden>Resetează filtrele</button>
+        </div>
       </div>
       <div class="count-strip" id="codeLibraryStatus" role="status" tabindex="-1"></div>
       <div class="code-library-results" id="codeLibraryResults"></div>
@@ -11012,6 +11028,6 @@
     </div>
   </div>
 
-  <script type="module" src="/js/atlas-script.js?v=139"></script>
+  <script type="module" src="/js/atlas-script.js?v=140"></script>
 </body>
 </html>

@@ -1,0 +1,60 @@
+#editorDrawerBody > .editor-mode-trigger:not([hidden]) {
+  display: flex;
+  min-height: 44px;
+}
+
+.documentation-finder-controls,
+.documentation-finder-controls:has(select[hidden]),
+.code-library-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.atlas-search-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px;
+}
+
+.atlas-search-filters label {
+  display: grid;
+  flex: 0 1 220px;
+  gap: 4px;
+  min-width: 0;
+  color: #cbbcd5;
+  font-size: .78rem;
+}
+
+.atlas-search-filters label:has(select[hidden]),
+.atlas-search-filters button[hidden] { display: none; }
+
+.atlas-search-filters :is(select, button) { min-height: 44px; }
+.atlas-search-filters label select { width: 100%; }
+
+.documentation-finder-results {
+  min-height: 0;
+  align-content: start;
+  overscroll-behavior: contain;
+}
+
+.documentation-finder-result-head { flex-wrap: wrap; gap: 6px; }
+.documentation-finder-result-title { overflow-wrap: anywhere; font-size: .94rem; }
+.documentation-finder-result-meta { color: #bfb0c8; font-size: .77rem; }
+.documentation-finder-result-excerpt { color: #ded3e5; font-size: .83rem; overflow-wrap: anywhere; }
+.documentation-finder-result:focus-visible { outline: 2px solid #d49aff; outline-offset: -2px; }
+
+.code-library-example > summary { grid-template-columns: minmax(0, 1fr) auto auto; }
+.code-library-pagination .btn { min-height: 44px; }
+.atlas-code-library-dialog input { width: 100%; }
+
+@media (max-width: 600px) {
+  .documentation-finder-modal {
+    max-height: calc(var(--atlas-viewport-height, 100dvh) - 20px);
+  }
+  .documentation-finder-body { padding: 10px; gap: 8px; }
+  .documentation-finder-input { font-size: 16px; }
+  .documentation-finder-hint { display: none; }
+  .atlas-search-filters label { flex: 1 1 120px; }
+}
