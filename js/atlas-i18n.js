@@ -1,5 +1,5 @@
 // FTC Programming Atlas
-// v132 · Code Library
+// v133 · Personal map
 //
 // Source language: Romanian
 // Secondary language: English
@@ -88,6 +88,13 @@ const UI_EN = new Map(Object.entries({
   'Surse și referințe': 'Sources & references',
   'Conexiuni': 'Connections',
   'Bibliotecă de cod': 'Code Library',
+  'Harta mea': 'My map',
+  'Harta oficială': 'Official map',
+  'Aranjează nodurile': 'Arrange nodes',
+  'Aranjare hartă': 'Arranging your map',
+  'Gata': 'Done',
+  'Resetează aranjamentul': 'Reset layout',
+  'Pozițiile personale se salvează în acest browser.': 'Personal positions are saved in this browser.',
   'Caută exemple de cod': 'Search code examples',
   'Caută PIDF, setPower, PedroPathing…': 'Search PIDF, setPower, PedroPathing…',
   'Toate limbajele': 'All languages',

@@ -35,7 +35,7 @@
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preconnect" href="https://sznohntrlyynbhdigdgb.supabase.co" crossorigin />
   <link rel="preconnect" href="https://esm.sh" crossorigin />
-  <link rel="modulepreload" href="/js/atlas-script.js?v=132" />
+  <link rel="modulepreload" href="/js/atlas-script.js?v=133" />
   <style>
     :root {
       --bg: #000000;
@@ -9247,6 +9247,7 @@
   }
 </style>
   <link rel="stylesheet" href="/js/vendor/katex-0.19.1/katex.min.css" />
+  <link rel="stylesheet" href="/js/atlas-personal-layout.css?v=133" />
   <link rel="stylesheet" href="/js/atlas-code-library.css?v=132" />
   <link rel="stylesheet" href="/js/atlas-math.css?v=127" />
 </head>
@@ -9545,6 +9546,14 @@
       </details>
     </nav>
 
+    <div class="personal-layout-bar" id="personalLayoutBar" hidden>
+      <div>
+        <strong>Aranjare hartă</strong>
+        <span id="personalLayoutStatus" role="status"></span>
+      </div>
+      <button class="btn primary" id="personalLayoutDoneBtn" type="button">Gata</button>
+    </div>
+
     <main class="map-surface" id="mapSurface">
       <div class="world" id="world">
         <div class="world-grid"></div>
@@ -9671,6 +9680,16 @@
               <div class="btn-row">
                 <button class="btn" id="resetViewBtn">Reset</button>
                 <button class="btn" id="fitSelectionBtn">Selecție</button>
+              </div>
+
+              <div class="compact-grid" id="personalLayoutControls" hidden>
+                <div class="btn-row">
+                  <button class="btn" id="personalLayoutOfficialBtn" type="button" aria-pressed="true">Harta oficială</button>
+                  <button class="btn" id="personalLayoutViewBtn" type="button" aria-pressed="false">Harta mea</button>
+                </div>
+                <button class="btn" id="personalLayoutArrangeBtn" type="button">Aranjează nodurile</button>
+                <button class="btn" id="personalLayoutResetBtn" type="button" hidden>Resetează aranjamentul</button>
+                <p class="personal-layout-note">Pozițiile personale se salvează în acest browser.</p>
               </div>
 
             </div>
@@ -10985,6 +11004,6 @@
     </div>
   </div>
 
-  <script type="module" src="/js/atlas-script.js?v=132"></script>
+  <script type="module" src="/js/atlas-script.js?v=133"></script>
 </body>
 </html>

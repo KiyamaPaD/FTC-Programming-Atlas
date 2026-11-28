@@ -1,0 +1,73 @@
+#personalLayoutControls[hidden],
+#personalLayoutControls button[hidden],
+#personalLayoutBar[hidden] {
+  display: none;
+}
+
+#personalLayoutControls .btn[aria-pressed="true"] {
+  border-color: #a564cb;
+  color: #efdcfa;
+}
+
+#personalLayoutControls .personal-layout-note {
+  margin: 0;
+  color: #b8a9c2;
+  font-size: .75rem;
+  line-height: 1.45;
+}
+
+.personal-layout-bar {
+  position: fixed;
+  z-index: 57;
+  top: calc(max(8px, env(safe-area-inset-top)) + 61px);
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: max-content;
+  max-width: calc(100% - 20px);
+  padding: 7px 8px 7px 11px;
+  transform: translateX(-50%);
+  border: 1px solid #8e58ad;
+  border-radius: 12px;
+  background: #191023;
+  color: #efe5f3;
+  box-shadow: 0 8px 24px #0008;
+}
+
+.personal-layout-bar > div {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.personal-layout-bar strong {
+  font-size: .82rem;
+}
+
+.personal-layout-bar [role="status"] {
+  color: #d5bdde;
+  font-size: .72rem;
+  line-height: 1.25;
+}
+
+.personal-layout-bar .btn {
+  min-height: 40px;
+  margin-left: auto;
+}
+
+.node.personal-layout-movable {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.node.personal-layout-dragging {
+  z-index: 4;
+  cursor: grabbing;
+}
+
+.node.personal-layout-dragging.invalid-drop {
+  outline: 2px solid #ff8eac;
+}
