@@ -143,3 +143,26 @@ test('reader history keeps connection metadata on back but clears it on a new le
   assert.equal(window.history.state.connectionScrollTop, undefined)
   assert.equal(window.history.state.readerScrollTop, undefined)
 })
+
+test('a Global deep link survives the session resolving before the public index loads', async () => {
+  const node = { id: 41, title: 'Global lesson' }
+  let homeReplacements = 0
+  const context = {
+    clearTimeout() {}, readerSaveTimer: null, pendingReaderScroll: null, lessonFindMatch: null,
+    restorePendingTeamRouteIfNeeded() {}, teamNodeRouteFromLocation: () => null,
+    routeNodeIdFromLocation: () => 41, publicIndexReady: false, activePublicSection: 'team',
+    syncActiveNodeCollection() {}, findNode: () => context.publicIndexReady ? node : null,
+    setHomeRoute: () => { homeReplacements++ }, restoreReaderDepartment() {}, clearFiltersForDeepLink() {},
+    selectedId: null, detailOpen: false, setNodeRoute() {}, queueReaderScroll() {}, queueTeamNodeDetailHydration() {}
+  }
+  const start = source.indexOf('async function applyRouteFromLocation(')
+  const end = source.indexOf('function openNodeDetail(', start)
+  runInNewContext(source.slice(start, end), context)
+  assert.equal(await context.applyRouteFromLocation(), null)
+  assert.equal(homeReplacements, 0)
+  context.publicIndexReady = true
+  assert.equal(await context.applyRouteFromLocation(), node)
+  assert.equal(context.activePublicSection, 'global')
+  assert.equal(context.detailOpen, true)
+  assert.equal(context.selectedId, 41)
+})

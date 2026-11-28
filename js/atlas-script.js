@@ -10,7 +10,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.112.3'
 
 import { createNodeReadStore } from './atlas-node-reads.js?v=122'
 
-console.log('ATLAS SCRIPT LOADED v135 · WORKSPACE RESUME')
+console.log('ATLAS SCRIPT LOADED v136 · GLOBAL READER RESUME')
 
 // Project configuration and application limits
 const SUPABASE_URL = 'https://sznohntrlyynbhdigdgb.supabase.co'
@@ -656,6 +656,7 @@ function restoreOrFitMap() {
 // Runtime application state
 let nodes = []
 let publicNodes = []
+let publicIndexReady = false
 let teamNodes = []
 let activeNodeScope = 'public'
 let selectedId = nodes[0]?.id ?? null
@@ -2026,6 +2027,9 @@ async function applyRouteFromLocation({ canonicalize = true } = {}) {
     updateDocumentSeo(null)
     return null
   }
+
+  // Authentication can finish before the public index. Leave the deep link intact for bootstrap.
+  if (!publicIndexReady) return null
 
   activePublicSection = 'global'
   syncActiveNodeCollection({ forceReset: true })
@@ -5387,9 +5391,13 @@ async function loadTeamContext({ rerender = false } = {}) {
 
   if (activeTeamId != null) {
     const savedSection = localStorage.getItem(CACHE_KEYS.publicSection)
-    activePublicSection = PUBLIC_SECTIONS.has(savedSection)
-      ? savedSection
-      : 'team'
+    if (routeNodeIdFromLocation() != null) {
+      activePublicSection = 'global'
+    } else {
+      activePublicSection = PUBLIC_SECTIONS.has(savedSection)
+        ? savedSection
+        : 'team'
+    }
 
     await loadActiveTeamAtlasNodes()
   } else {
@@ -9977,10 +9985,21 @@ async function copyTeamNodeLink(node, button = null) {
 }
 
 document.addEventListener('atlas:math-refresh', (event) => {
-  const surface = event.detail
-  if (surface instanceof Element && surface.matches('[data-atlas-math-content]')) {
-    void hydrateAtlasMath(surface, copyTextToClipboard)
-  }
+  const surface = event.detail?.surface ?? event.detail
+  if (!(surface instanceof Element) || !surface.matches('[data-atlas-math-content]')) return
+
+  const content = surface.closest('.detail-content')
+  const scrollTop = event.detail?.scrollTop
+  const mathReady = hydrateAtlasMath(surface, copyTextToClipboard)
+  if (!content || !Number.isFinite(scrollTop) || scrollTop <= 0 || pendingReaderScroll) return
+
+  content.scrollTop = scrollTop
+  const initialTop = content.scrollTop
+  void mathReady.then(() => {
+    if (content.isConnected && content.scrollTop === initialTop && !pendingReaderScroll) {
+      content.scrollTop = scrollTop
+    }
+  })
 })
 
 async function copyTextToClipboard(text) {
@@ -11497,6 +11516,7 @@ async function fetchAllData() {
 
   const globalIndex = await loadGlobalIndex(supabase, PROJECT_ID)
   publicNodes = globalIndex.nodes
+  publicIndexReady = true
   publicCategories = globalIndex.categories
   publicDifficulties = globalIndex.difficulties
   publicTaxonomyTags = []
@@ -20863,6 +20883,9 @@ if (window.visualViewport) {
 
 // Session synchronization
 supabase.auth.onAuthStateChange((event, session) => {
+  // Bootstrap already reads the initial session and opens the current route.
+  if (event === 'INITIAL_SESSION') return
+
   const previousUserId = currentUser?.id || null
 
   const nextUser = session?.user || null
@@ -20945,9 +20968,10 @@ supabase.auth.onAuthStateChange((event, session) => {
         editorMode = true
       }
 
-      const routedNode = await applyRouteFromLocation({
-        canonicalize: true
-      })
+      const publicReaderOpen = routeNodeIdFromLocation() != null && detailOpen && !selectedNode()?.isTeamNode
+      const routedNode = !isAtlasLoading && !publicReaderOpen
+        ? await applyRouteFromLocation({ canonicalize: true })
+        : null
 
       updateAuthUI()
       renderAll()
@@ -21031,10 +21055,4 @@ showAtlasLoading()
 await refreshSession()
 await loadAtlasWithUi()
 restoreCodeManagerWindow()
-
-const { data: bootSession } = await supabase.auth.getSession()
-console.log('BOOT SESSION =', bootSession?.session)
-
-const { data: bootUser, error: bootUserError } = await supabase.auth.getUser()
-console.log('BOOT USER =', bootUser?.user, 'ERR =', bootUserError)
 
