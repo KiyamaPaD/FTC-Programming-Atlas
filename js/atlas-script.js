@@ -10,7 +10,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.112.3'
 
 import { createNodeReadStore } from './atlas-node-reads.js?v=122'
 
-console.log('ATLAS SCRIPT LOADED v142 · NAVIGATION AND QUICK PANEL')
+console.log('ATLAS SCRIPT LOADED v143 · MAP AND KEYBOARD POLISH')
 
 // Project configuration and application limits
 const SUPABASE_URL = 'https://sznohntrlyynbhdigdgb.supabase.co'
@@ -728,6 +728,7 @@ let bookmarkRows = []
 let bookmarkKeys = new Set()
 const finderDepartment = document.getElementById('documentationFinderDepartment')
 let finderResultsCache = []
+let finderReturnFocus = null
 let finderSearchTimer = null
 let finderSearchController = null
 let finderSearchSequence = 0
@@ -9220,8 +9221,8 @@ function rebuildBookmarkKeySet() {
   if (savedDocsBtn) {
     savedDocsBtn.textContent =
       bookmarkRows.length > 0
-        ? `★ Saved · ${bookmarkRows.length}`
-        : '☆ Saved'
+        ? `${finderText('Salvate și recente', 'Saved & Recent')} · ${bookmarkRows.length}`
+        : finderText('Salvate și recente', 'Saved & Recent')
   }
 }
 
@@ -9635,8 +9636,9 @@ function isDocumentationFinderOpen() {
 }
 
 function openDocumentationFinder() {
-  if (isAnyModalOpen() && !isDocumentationFinderOpen()) return
+  if (isAnyModalOpen()) return
 
+  finderReturnFocus = document.activeElement
   const canSearchTeam = Boolean(currentUser && currentTeamRecord())
   documentationFinderScope.querySelector('[value="team"]').hidden = !canSearchTeam
   documentationFinderScope.hidden = !canSearchTeam
@@ -9649,12 +9651,13 @@ function openDocumentationFinder() {
   renderDocumentationFinder()
 
   requestAnimationFrame(() => {
+    if (!isDocumentationFinderOpen()) return
     documentationFinderInput.focus()
     documentationFinderInput.select()
   })
 }
 
-function closeDocumentationFinder() {
+function closeDocumentationFinder({ restoreFocus = true } = {}) {
   documentationFinderBackdrop?.classList.remove('open')
 
   if (finderSearchTimer != null) {
@@ -9668,6 +9671,8 @@ function closeDocumentationFinder() {
   finderLastQuery = ''
   finderResultsCache = []
   finderSelectedIndex = 0
+  if (restoreFocus) finderReturnFocus?.focus({ preventScroll: true })
+  finderReturnFocus = null
 }
 
 function isDocumentationLibraryOpen() {
@@ -9946,7 +9951,7 @@ async function openFinderResult(index = finderSelectedIndex) {
     return
   }
   const findQuery = documentationFinderInput.value.trim().slice(0, 120)
-  closeDocumentationFinder()
+  closeDocumentationFinder({ restoreFocus: false })
 
   if (result.scope === 'public') {
     await openNodeFromPublicContent(result.node.id, { findQuery })
@@ -19743,6 +19748,19 @@ documentationFinderBackdrop?.addEventListener('click', (event) => {
   if (event.target === documentationFinderBackdrop) {
     closeDocumentationFinder()
   }
+})
+
+documentationFinderBackdrop?.addEventListener('keydown', (event) => {
+  if (event.key !== 'Tab') return
+
+  const focusable = [...documentationFinderBackdrop.querySelectorAll('button, input, select')]
+    .filter((element) => !element.disabled && element.getClientRects().length)
+  const boundary = event.shiftKey ? focusable[0] : focusable.at(-1)
+  if (document.activeElement !== boundary) return
+
+  event.preventDefault()
+  const next = event.shiftKey ? focusable.at(-1) : focusable[0]
+  next?.focus()
 })
 
 documentationFinderInput?.addEventListener('input', () => {

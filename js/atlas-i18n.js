@@ -1,5 +1,5 @@
 // FTC Programming Atlas
-// v142 · Navigation and Quick Panel
+// v143 · Map and keyboard polish
 //
 // Source language: Romanian
 // Secondary language: English
@@ -585,6 +585,8 @@ const UI_EN = new Map(Object.entries({
     'The source public node is no longer available.',
   'Quick Find':
     'Quick Find',
+  'Salvate și recente':
+    'Saved & Recent',
   'Saved & Recent':
     'Saved & Recent',
   'Clear recent':
