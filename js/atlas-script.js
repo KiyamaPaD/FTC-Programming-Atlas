@@ -1,4 +1,4 @@
-import { createPersonalLayoutStore, personalLayoutKey, PERSONAL_LAYOUT_LIMIT } from './atlas-personal-layout.js?v=133'
+import { createPersonalLayoutStore, createPersonalLayoutSync, personalLayoutKey, PERSONAL_LAYOUT_LIMIT } from './atlas-personal-layout.js?v=134'
 import { createAtlasCodeLibrary } from './atlas-code-library.js?v=132'
 import { createLessonHighlighter } from './atlas-search-highlight.js?v=130'
 import { atlasSearchGroups, matchesAtlasTerms, rankAtlasResults } from './atlas-search.js?v=130'
@@ -9,7 +9,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.112.3'
 
 import { createNodeReadStore } from './atlas-node-reads.js?v=122'
 
-console.log('ATLAS SCRIPT LOADED v133 · PERSONAL MAP')
+console.log('ATLAS SCRIPT LOADED v134 · CLOUD PERSONAL MAP')
 
 // Project configuration and application limits
 const SUPABASE_URL = 'https://sznohntrlyynbhdigdgb.supabase.co'
@@ -744,6 +744,11 @@ let sourceCompareNodeId = null
 let sourceCompareBusy = false
 
 const personalLayout = createPersonalLayoutStore(localStorage)
+const personalLayoutSync = createPersonalLayoutSync(
+  personalLayout,
+  requestPersonalLayout,
+  onPersonalLayoutSync
+)
 let arrangingPersonalLayout = false
 let personalLayoutDrag = null
 
@@ -935,6 +940,10 @@ const personalLayoutResetBtn = document.getElementById('personalLayoutResetBtn')
 const personalLayoutBar = document.getElementById('personalLayoutBar')
 const personalLayoutStatus = document.getElementById('personalLayoutStatus')
 const personalLayoutDoneBtn = document.getElementById('personalLayoutDoneBtn')
+const personalLayoutNote = document.getElementById('personalLayoutNote')
+const personalLayoutRetryBtn = document.getElementById('personalLayoutRetryBtn')
+const personalLayoutRetryInlineBtn = document.getElementById('personalLayoutRetryInlineBtn')
+
 
 const nodeCount = document.getElementById('nodeCount')
 const selectedStrip = document.getElementById('selectedStrip')
@@ -10829,27 +10838,80 @@ async function loadAtlasWithUi() {
   }
 }
 
+async function requestPersonalLayout(workspace, action, payload = null) {
+  const { data, error } = await supabase.rpc('atlas_personal_layout', {
+    p_owner: workspace.owner,
+    p_project: PROJECT_ID,
+    p_team: workspace.teamId,
+    p_action: action,
+    p_payload: payload
+  })
+  if (error) throw error
+  return data
+}
+
 function syncPersonalLayout() {
-  let key = null
+  const owner = currentUser?.id || null
+  let workspace = null
   if (!editorMode && activePublicSection === 'global') {
-    key = personalLayoutKey(PROJECT_ID, currentUser?.id, null)
-  } else if (!editorMode && activePublicSection === 'team' && currentUser && currentTeamRecord()) {
-    key = personalLayoutKey(PROJECT_ID, currentUser.id, activeTeamId)
+    workspace = { key: personalLayoutKey(PROJECT_ID, owner, null), owner, teamId: null }
+  } else if (!editorMode && activePublicSection === 'team' && owner && currentTeamRecord()) {
+    workspace = { key: personalLayoutKey(PROJECT_ID, owner, activeTeamId), owner, teamId: activeTeamId }
   }
 
-  const changed = personalLayout.select(key)
-  if (changed || !personalLayout.enabled) {
+  const changed = personalLayoutSync.select(workspace)
+  if (changed || (!personalLayout.enabled && personalLayoutSync.phase !== 'saving' &&
+                  personalLayoutSync.phase !== 'save-error')) {
     arrangingPersonalLayout = false
     cancelPersonalLayoutDrag()
   }
   if (changed && personalLayout.enabled) expandWorldForPersonalLayout()
 
-  personalLayoutControls.hidden = key == null
+  const writable = personalLayoutSync.writable
+  const failed = personalLayoutSync.phase.endsWith('-error')
+  personalLayoutControls.hidden = !workspace
   personalLayoutViewBtn.setAttribute('aria-pressed', String(personalLayout.enabled))
   personalLayoutOfficialBtn.setAttribute('aria-pressed', String(!personalLayout.enabled))
-  personalLayoutArrangeBtn.disabled = arrangingPersonalLayout
+  personalLayoutViewBtn.disabled = !writable
+  personalLayoutOfficialBtn.disabled = !writable
+  personalLayoutArrangeBtn.disabled = !writable || arrangingPersonalLayout
+  personalLayoutResetBtn.disabled = !writable
   personalLayoutResetBtn.hidden = !personalLayout.hasPositions
   personalLayoutBar.hidden = !arrangingPersonalLayout
+  personalLayoutRetryBtn.hidden = !failed
+  personalLayoutRetryInlineBtn.hidden = !failed
+  renderPersonalLayoutSyncStatus()
+}
+
+function renderPersonalLayoutSyncStatus() {
+  const messages = {
+    local: ['Pozițiile personale se salvează în acest browser.', 'Personal positions are saved in this browser.'],
+    loading: ['Se încarcă harta din cont…', 'Loading your map from your account…'],
+    ready: ['Harta se sincronizează prin cont.', 'Your map syncs across devices.'],
+    saving: ['Se salvează în cont…', 'Saving to your account…'],
+    'load-error': ['Harta din cont nu s-a încărcat.', 'Could not load your account map.'],
+    'save-error': ['Modificarea nu s-a salvat în cont.', 'Your change could not be saved to your account.']
+  }
+  const phase = personalLayoutSync.phase
+  const message = finderText(...messages[phase])
+  if (personalLayoutNote.textContent !== message) personalLayoutNote.textContent = message
+  if (arrangingPersonalLayout && phase !== 'local' && phase !== 'ready') {
+    setPersonalLayoutStatus(...messages[phase])
+  }
+}
+
+function onPersonalLayoutSync() {
+  cancelPersonalLayoutDrag()
+  if (personalLayout.enabled) expandWorldForPersonalLayout()
+  if (arrangingPersonalLayout && personalLayoutSync.phase === 'ready') {
+    setPersonalLayoutStatus('Harta este sincronizată.', 'Your map is synced.')
+  }
+  renderGraphInteractionState({ detail: false, counts: false })
+}
+
+function changePersonalLayoutEnabled(enabled) {
+  if (personalLayoutSync.isCloud) return personalLayoutSync.save('enabled', { enabled })
+  return personalLayout.setEnabled(enabled)
 }
 
 function expandWorldForPersonalLayout() {
@@ -10908,18 +10970,23 @@ function cancelPersonalLayoutDrag() {
 
 function movePersonalNode(node, position, keyboard = false) {
   const previous = mapNodePosition(node)
-  if (previous.x === position.x && previous.y === position.y) return
+  if (!personalLayoutSync.writable || (previous.x === position.x && previous.y === position.y)) return
   if (!canPlacePersonalNode(node, position)) {
     setPersonalLayoutStatus('Alege un loc liber.', 'Choose a free spot.')
     return
   }
-  if (!personalLayout.setPosition(node.id, position, node)) {
-    setPersonalLayoutStatus('Browserul nu a putut salva poziția.', 'Your browser could not save the position.')
-    return
+  if (personalLayoutSync.isCloud) {
+    const action = position.x === node.x && position.y === node.y ? 'remove' : 'move'
+    if (!personalLayoutSync.save(action, { nodeId: node.id, position })) return
+  } else {
+    if (!personalLayout.setPosition(node.id, position, node)) {
+      setPersonalLayoutStatus('Browserul nu a putut salva poziția.', 'Your browser could not save the position.')
+      return
+    }
+    setPersonalLayoutStatus('Poziție salvată în acest browser.', 'Position saved in this browser.')
   }
   const { width, height } = nodeSize(node)
   ensureWorldCapacity(position.x, position.y, width, height)
-  setPersonalLayoutStatus('Poziție salvată în acest browser.', 'Position saved in this browser.')
   selectedId = node.id
   clearEdgeSelection()
   if (keyboard) {
@@ -10952,7 +11019,7 @@ function drawPersonalLayoutDrag(drag, node) {
 }
 
 function startPersonalLayoutDrag(event, node) {
-  if (!event.isPrimary || personalLayoutDrag || panState) return
+  if (!personalLayoutSync.writable || !event.isPrimary || personalLayoutDrag || panState) return
   event.preventDefault()
 
   const controller = new AbortController()
@@ -19008,7 +19075,7 @@ resetViewBtn.addEventListener('click', () => {
 })
 function selectPersonalLayoutView(enabled) {
   if (personalLayout.enabled === enabled) return
-  if (!personalLayout.setEnabled(enabled)) return reportPersonalLayoutStorageError()
+  if (!changePersonalLayoutEnabled(enabled)) return reportPersonalLayoutStorageError()
   if (enabled) expandWorldForPersonalLayout()
   renderGraphInteractionState()
   fitView()
@@ -19019,7 +19086,7 @@ personalLayoutOfficialBtn.addEventListener('click', () => selectPersonalLayoutVi
 
 personalLayoutArrangeBtn.addEventListener('click', () => {
   if (personalLayout.key == null) return
-  if (!personalLayout.enabled && !personalLayout.setEnabled(true)) return reportPersonalLayoutStorageError()
+  if (!personalLayout.enabled && !changePersonalLayoutEnabled(true)) return reportPersonalLayoutStorageError()
   expandWorldForPersonalLayout()
   closeMobileChrome()
   arrangingPersonalLayout = true
@@ -19035,18 +19102,35 @@ personalLayoutResetBtn.addEventListener('click', () => {
     'Resetezi pozițiile personale din acest Atlas?',
     'Reset your personal node positions in this Atlas?'
   ))) return
-  if (!personalLayout.reset()) return reportPersonalLayoutStorageError()
+  const reset = personalLayoutSync.isCloud ? personalLayoutSync.save('reset') : personalLayout.reset()
+  if (!reset) return reportPersonalLayoutStorageError()
   cancelPersonalLayoutDrag()
   renderGraphInteractionState()
   fitView()
 })
 
 window.addEventListener('storage', (event) => {
-  if (personalLayout.key == null || (event.key != null && event.key !== personalLayout.key)) return
+  if (personalLayoutSync.isCloud || personalLayout.key == null ||
+      (event.key != null && event.key !== personalLayout.key)) return
   cancelPersonalLayoutDrag()
   personalLayout.reload()
   if (personalLayout.enabled) expandWorldForPersonalLayout()
   renderGraphInteractionState({ detail: false, counts: false })
+})
+
+function retryPersonalLayoutSync() {
+  void personalLayoutSync.retry()
+  renderGraphInteractionState({ detail: false, counts: false })
+}
+
+personalLayoutRetryBtn.addEventListener('click', retryPersonalLayoutSync)
+personalLayoutRetryInlineBtn.addEventListener('click', retryPersonalLayoutSync)
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && !arrangingPersonalLayout && personalLayoutSync.isCloud) {
+    const refresh = personalLayoutSync.refresh()
+    if (refresh) syncPersonalLayout()
+  }
 })
 
 tutorialBtn.addEventListener('click', openTutorial)

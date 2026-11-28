@@ -1,6 +1,7 @@
 #personalLayoutControls[hidden],
 #personalLayoutControls button[hidden],
-#personalLayoutBar[hidden] {
+#personalLayoutBar[hidden],
+#personalLayoutBar button[hidden] {
   display: none;
 }
 
