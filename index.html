@@ -35,7 +35,7 @@
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preconnect" href="https://sznohntrlyynbhdigdgb.supabase.co" crossorigin />
   <link rel="preconnect" href="https://esm.sh" crossorigin />
-  <link rel="modulepreload" href="/js/atlas-script.js?v=130" />
+  <link rel="modulepreload" href="/js/atlas-script.js?v=131" />
   <style>
     :root {
       --bg: #000000;
@@ -3848,51 +3848,129 @@
     font-size: 0.72rem;
   }
 
+  .lesson-connection-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    gap: 6px 10px;
+    margin-top: 8px;
+  }
+
+  .lesson-connection-nav details {
+    min-width: 0;
+  }
+
+  .lesson-connection-nav details[open] {
+    flex-basis: 100%;
+  }
+
+  .lesson-connection-nav summary,
+  .lesson-connection-back {
+    min-height: 40px;
+    padding: 7px 10px;
+    border: 1px solid rgba(177, 76, 255, 0.25);
+    border-radius: 8px;
+    background: rgba(177, 76, 255, 0.07);
+    color: #e6c4fa;
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 680;
+    cursor: pointer;
+  }
+
+  .lesson-connection-nav summary {
+    display: list-item;
+    width: fit-content;
+    max-width: 100%;
+    line-height: 24px;
+  }
+
+  .lesson-connection-nav summary .document-disclosure-count {
+    margin-inline-start: 5px;
+  }
+
+  .lesson-connection-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    max-width: 100%;
+    text-align: left;
+  }
+
+  .lesson-connection-back span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
   .document-connections-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-    margin-top: 10px;
+    gap: 10px;
+    max-height: min(36vh, 350px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    margin-top: 8px;
+    padding: 3px;
   }
 
   .document-connection-group {
     min-width: 0;
-    padding: 11px;
-    border: 1px solid rgba(255, 255, 255, 0.045);
-    border-radius: 11px;
-    background: rgba(255, 255, 255, 0.01);
+    padding: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 10px;
+    background: #101014;
+  }
+
+  .document-connection-group:only-child {
+    grid-column: 1 / -1;
   }
 
   .document-connection-group > strong {
     display: block;
-    margin-bottom: 8px;
-    color: #918b96;
-    font-size: 0.63rem;
-    text-transform: uppercase;
-    letter-spacing: 0.07em;
+    margin-bottom: 7px;
+    color: #c6baca;
+    font-size: 0.75rem;
   }
 
   .document-connection-list {
     display: grid;
     gap: 5px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
   .document-connection-btn {
-    width: 100%;
-    padding: 7px 8px;
-    border: 1px solid rgba(255, 255, 255, 0.04);
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.012);
-    color: #aaa4ae;
-    font: inherit;
-    font-size: 0.65rem;
-    text-align: left;
-    cursor: pointer;
+    display: grid;
+    align-content: center;
+    gap: 2px;
+    min-height: 44px;
+    padding: 7px 9px;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.025);
+    color: #eee6f2;
+    font-size: 0.82rem;
+    text-decoration: none;
+    overflow-wrap: anywhere;
   }
 
+  .document-connection-btn small {
+    color: #b9a7c2;
+    font-size: 0.72rem;
+  }
+
+  .lesson-connection-nav summary:hover,
+  .lesson-connection-back:hover,
   .document-connection-btn:hover {
-    border-color: rgba(177, 76, 255, 0.18);
-    color: #e8d9f0;
+    border-color: #a462c8;
+    color: #fff;
+  }
+
+  .lesson-connection-nav :is(a, button, summary):focus-visible {
+    outline: 2px solid #d49aff;
+    outline-offset: 1px;
   }
 
   .documentation-meta-inline-actions {
@@ -10878,6 +10956,6 @@
     </div>
   </div>
 
-  <script type="module" src="/js/atlas-script.js?v=130"></script>
+  <script type="module" src="/js/atlas-script.js?v=131"></script>
 </body>
 </html>

@@ -7,7 +7,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.112.3'
 
 import { createNodeReadStore } from './atlas-node-reads.js?v=122'
 
-console.log('ATLAS SCRIPT LOADED v130 · QUICK FIND HIGHLIGHTS')
+console.log('ATLAS SCRIPT LOADED v131 · LESSON CONNECTIONS')
 
 // Project configuration and application limits
 const SUPABASE_URL = 'https://sznohntrlyynbhdigdgb.supabase.co'
@@ -1794,34 +1794,35 @@ function pushRouteState(path, state) {
   window.history.pushState(state, '', path)
 }
 
-function setNodeRoute(node, { push = true } = {}) {
+function setNodeRoute(node, { push = true, connectionFrom = null } = {}) {
   if (!node) return
 
   rememberRecentNode(node)
 
   const path = nodeRoutePath(node)
+  const state = node.isTeamNode
+    ? { atlasRoute: 'team-node', teamId: Number(node.teamId), nodeId: Number(node.id) }
+    : { atlasRoute: 'node', nodeId: Number(node.id) }
 
-  if (node.isTeamNode) {
-    const state = {
-      atlasRoute: 'team-node',
-      teamId: Number(node.teamId),
-      nodeId: Number(node.id)
-    }
-
-    if (push) pushRouteState(path, state)
-    else replaceRouteState(path, state)
-
-    const team = currentTeamRecord()
-    document.title = `${node.title} | ${team?.name || 'Team Atlas'} | FTC Programming Atlas`
-    return
+  const currentState = window.history.state
+  if (!push && currentState?.atlasRoute === state.atlasRoute &&
+      currentState.nodeId === state.nodeId && currentState.teamId === state.teamId) {
+    Object.assign(state, {
+      connectionFrom: currentState.connectionFrom,
+      connectionScrollTop: currentState.connectionScrollTop
+    })
   }
-
-  const state = { atlasRoute: 'node', nodeId: Number(node.id) }
+  if (connectionFrom != null) state.connectionFrom = connectionFrom
 
   if (push) pushRouteState(path, state)
   else replaceRouteState(path, state)
 
-  updateDocumentSeo(node)
+  if (node.isTeamNode) {
+    const team = currentTeamRecord()
+    document.title = `${node.title} | ${team?.name || 'Team Atlas'} | FTC Programming Atlas`
+  } else {
+    updateDocumentSeo(node)
+  }
 }
 
 function setHomeRoute({ push = true } = {}) {
@@ -9252,14 +9253,20 @@ function finderText(ro, en) {
   return document.documentElement.lang === 'en' ? en : ro
 }
 
+function readableTeamAtlasNodes(departmentIds = readableTeamDepartmentIds()) {
+  const readable = new Set(departmentIds.map(Number))
+  return teamNodes.filter((node) => {
+    if (Number(node.teamId) !== Number(activeTeamId)) return false
+    const ids = nodeDepartmentIds(node)
+    return ids.some(id => readable.has(id)) &&
+      !ids.some(id => privateDepartmentIds.has(id))
+  })
+}
+
 function finderContext() {
   const team = documentationFinderScope.value === 'team' && Boolean(currentUser && currentTeamRecord())
-  const readable = new Set(team ? readableTeamDepartmentIds().map(Number) : [])
-  const candidates = team ? teamNodes.filter(node => {
-    const ids = nodeDepartmentIds(node)
-    return ids.some(id => readable.has(Number(id))) &&
-      !ids.some(id => privateDepartmentIds.has(Number(id)))
-  }) : publicNodes
+  const readable = team ? [...new Set(readableTeamDepartmentIds())] : []
+  const candidates = team ? readableTeamAtlasNodes(readable) : publicNodes
   const scope = team ? 'team' : 'public'
   const teamId = team ? Number(activeTeamId) : null
   const teamName = team ? currentTeamRecord()?.name : null
@@ -16618,153 +16625,126 @@ function renderDocumentReferences(node) {
   `
 }
 
-function inboundDocumentRelations(node) {
-  if (!node) return []
-
-  return nodes
-    .flatMap((source) =>
-      (source.links || [])
-        .filter(
-          (link) =>
-            Number(link.targetId) === Number(node.id)
-        )
-        .map((link) => ({
-          source,
-          label: link.label || 'relation'
-        }))
-    )
-    .filter(
-      (item) =>
-        Number(item.source.id) !== Number(node.id)
-    )
+function lessonConnectionNodes(node) {
+  return node.isTeamNode ? readableTeamAtlasNodes() : publicNodes
 }
 
-function relatedDocumentationNodes(node, limit = 6) {
-  if (!node) return []
+function documentConnections(node, candidates) {
+  const currentId = Number(node.id)
+  const accessible = new Map(candidates
+    .filter((candidate) => Number(candidate.id) !== currentId)
+    .map((candidate) => [Number(candidate.id), candidate]))
+  const direct = new Map()
 
-  const inboundIds = new Set(
-    inboundDocumentRelations(node).map((item) =>
-      Number(item.source.id)
-    )
-  )
+  function addConnection(id, direction, label) {
+    const target = accessible.get(id)
+    if (!target) return
+    if (!direct.has(id)) direct.set(id, { target, incoming: new Set(), outgoing: new Set() })
+    direct.get(id)[direction].add(String(label || '').trim())
+  }
 
-  const outgoingIds = new Set(
-    (node.links || []).map((link) =>
-      Number(link.targetId)
-    )
-  )
+  for (const link of node.links || []) {
+    addConnection(Number(link.targetId), 'outgoing', link.label)
+  }
+  for (const [id, candidate] of accessible) {
+    for (const link of candidate.links || []) {
+      if (Number(link.targetId) === currentId) addConnection(id, 'incoming', link.label)
+    }
+  }
 
-  const nodeTags = new Set(
-    (node.tagIds || []).map(Number)
-  )
+  const departmentIds = new Set(nodeDepartmentIds(node))
+  const tags = new Set(node.tagIds || [])
+  const related = []
 
-  const nodeDepartments = new Set(
-    nodeDepartmentIds(node).map(Number)
-  )
+  for (const [id, candidate] of accessible) {
+    if (direct.has(id)) continue
+    let score = node.categoryId != null && Number(candidate.categoryId) === Number(node.categoryId) ? 8 : 0
+    score += (candidate.tagIds || []).filter((tag) => tags.has(tag)).length * 4
+    if (nodeDepartmentIds(candidate).some((id) => departmentIds.has(id))) score += 2
+    if (score > 0) related.push({ target: candidate, score })
+  }
 
-  return nodes
-    .filter(
-      (candidate) =>
-        Number(candidate.id) !== Number(node.id)
-    )
-    .map((candidate) => {
-      let score = 0
-
-      if (
-        outgoingIds.has(Number(candidate.id)) ||
-        inboundIds.has(Number(candidate.id))
-      ) {
-        score += 24
-      }
-
-      if (
-        node.categoryId != null &&
-        Number(candidate.categoryId) ===
-          Number(node.categoryId)
-      ) {
-        score += 8
-      }
-
-      for (const tagId of candidate.tagIds || []) {
-        if (nodeTags.has(Number(tagId))) score += 4
-      }
-
-      if (
-        nodeDepartmentIds(candidate).some(
-          (departmentId) =>
-            nodeDepartments.has(Number(departmentId))
-        )
-      ) {
-        score += 2
-      }
-
-      return { node: candidate, score }
-    })
-    .filter((item) => item.score > 0)
-    .sort((a, b) => {
-      if (b.score !== a.score) {
-        return b.score - a.score
-      }
-
-      return String(a.node.title).localeCompare(
-        String(b.node.title),
-        'ro',
-        { sensitivity: 'base' }
-      )
-    })
-    .slice(0, limit)
-    .map((item) => item.node)
+  return {
+    direct: [...direct.values()],
+    related: related.sort((a, b) => b.score - a.score ||
+      a.target.title.localeCompare(b.target.title, 'ro', { sensitivity: 'base' })).slice(0, 6)
+  }
 }
 
-function renderDocumentConnections(node) {
-  const inbound = inboundDocumentRelations(node).slice(0, 6)
-  const related = relatedDocumentationNodes(node, 6)
-  const count = inbound.length + related.length
+function renderDocumentConnections(node, { connectionsOpen = false } = {}) {
+  const candidates = lessonConnectionNodes(node)
+  const { direct, related } = documentConnections(node, candidates)
+  const state = window.history.state
+  const sameRoute = window.location.pathname + window.location.hash === nodeRoutePath(node)
+  const previous = sameRoute && state?.connectionFrom != null
+    ? candidates.find((candidate) => Number(candidate.id) === state.connectionFrom)
+    : null
 
-  if (count === 0) return ''
+  if (!direct.length && !related.length && !previous) return ''
 
-  return `
-    <details class="document-disclosure" data-document-section="connections">
+  function renderLink({ target, incoming, outgoing }) {
+    const labels = incoming ? [...new Set([...outgoing, ...incoming])].filter(Boolean) : []
+    const direction = !incoming ? '' : outgoing.size && incoming.size
+      ? finderText('Ambele sensuri', 'Both directions') : outgoing.size
+        ? finderText('Legătură din lecția curentă', 'Link from this lesson')
+        : finderText('Legătură spre lecția curentă', 'Link to this lesson')
+    return `<li>
+      <a class="document-connection-btn" href="${escapeHtml(nodeRoutePath(target))}" data-open-connected-node="${Number(target.id)}">
+        <span>${escapeHtmlText(target.title)}</span>
+        ${direction ? `<small>${escapeHtmlText([direction, ...labels].join(' · '))}</small>` : ''}
+      </a>
+    </li>`
+  }
+
+  function renderGroup(label, entries) {
+    return entries.length
+      ? `<div class="document-connection-group"><strong>${label}</strong>
+          <ul class="document-connection-list">${entries.map(renderLink).join('')}</ul>
+        </div>`
+      : ''
+  }
+
+  return `<nav class="lesson-connection-nav" aria-label="${finderText('Navigare între lecții', 'Lesson navigation')}">
+    ${previous ? `<button class="lesson-connection-back" type="button" id="lessonConnectionBack">
+      <span aria-hidden="true">←</span><span>${finderText('Înapoi la', 'Back to')} ${escapeHtmlText(previous.title)}</span>
+    </button>` : ''}
+    ${direct.length || related.length ? `<details id="lessonConnections" ${connectionsOpen ? 'open' : ''}>
       <summary>
-        <span>Conexiuni</span>
-        <span class="document-disclosure-count">${count}</span>
+        <span>${finderText('Lecții conectate', 'Connected lessons')}</span>
+        ${direct.length ? `<span class="document-disclosure-count">${direct.length}</span>` : ''}
       </summary>
-      <div class="document-disclosure-body">
-        <div class="document-connections-grid">
-          ${
-            inbound.length
-              ? `<div class="document-connection-group"><strong>Referenced by</strong><div class="document-connection-list">${inbound
-                  .map(({ source, label }) => `<button class="document-connection-btn" type="button" data-open-connected-node="${Number(source.id)}">${escapeHtmlText(source.title)} · ${escapeHtmlText(label)}</button>`)
-                  .join('')}</div></div>`
-              : ''
-          }
-          ${
-            related.length
-              ? `<div class="document-connection-group"><strong>Related docs</strong><div class="document-connection-list">${related
-                  .map((relatedNode) => `<button class="document-connection-btn" type="button" data-open-connected-node="${Number(relatedNode.id)}">${escapeHtmlText(relatedNode.title)}</button>`)
-                  .join('')}</div></div>`
-              : ''
-          }
-        </div>
+      <div class="document-connections-grid">
+        ${renderGroup(finderText('Legături directe', 'Direct connections'), direct)}
+        ${renderGroup(finderText('Lecții similare', 'Related lessons'), related)}
       </div>
-    </details>
-  `
+    </details>` : ''}
+  </nav>`
 }
 
 function openConnectedDocumentationNode(nodeId) {
-  const node = findNode(nodeId)
-  if (!node) return
+  const current = selectedNode()
+  const node = current && lessonConnectionNodes(current).find((candidate) => Number(candidate.id) === nodeId)
+  if (!node || node === current) return
 
-  activateDepartmentForNode(node, { persist: true })
+  if (hasUnsavedLayoutChanges()) {
+    alert('Salvează sau anulează modificările de layout înainte să deschizi alt nod.')
+    return
+  }
+
+  const currentState = window.history.state
+  replaceRouteState(nodeRoutePath(current), {
+    ...currentState,
+    connectionScrollTop: detailPanel.querySelector('.detail-content')?.scrollTop || 0
+  })
+
+  activateDepartmentForNode(node)
   clearFiltersForDeepLink()
-
   selectedId = node.id
   clearEdgeSelection()
   detailOpen = true
-
+  setNodeRoute(node, { connectionFrom: Number(current.id) })
   renderMapNavigationState()
-  setNodeRoute(node, { push: true })
-
+  detailPanel.querySelector('.detail-title')?.focus({ preventScroll: true })
   requestAnimationFrame(() => centerOnNode(node))
 }
 
@@ -17426,6 +17406,7 @@ function renderDetailPanel() {
 
   if (!node || !detailOpen || !matchesTaxonomyFilters(node) || !matchesSearch(node)) {
     detailPanel.classList.remove('open')
+    delete detailPanel.dataset.lessonPath
     highlightLesson('')
     emptyPanel.style.display = 'none'
     editBtn.disabled = !node || !canEditNode(node) || !editorMode
@@ -17467,6 +17448,14 @@ function renderDetailPanel() {
       .join('') ||
     '<div class="relation-item"><div><strong>Nicio relație.</strong></div></div>'
 
+  const lessonPath = nodeRoutePath(node)
+  const sameLesson = detailPanel.dataset.lessonPath === lessonPath
+  const previousConnections = detailPanel.querySelector('#lessonConnections')
+  const connectionsOpen = sameLesson && previousConnections?.open
+  const restoreConnectionsFocus = sameLesson && previousConnections?.contains(document.activeElement)
+  const contentScrollTop = sameLesson ? detailPanel.querySelector('.detail-content')?.scrollTop : 0
+  detailPanel.dataset.lessonPath = lessonPath
+
   detailPanel.innerHTML = `
     <div class="detail-top">
       <div class="detail-meta">
@@ -17475,7 +17464,7 @@ function renderDetailPanel() {
             <span class="pill category-pill">${escapeHtml(categoryName)}</span>
             <span class="pill difficulty-pill">${escapeHtml(difficultyName)}</span>
           </div>
-          <h2 class="detail-title">${escapeHtml(node.title)}</h2>
+          <h2 class="detail-title" tabindex="-1">${escapeHtml(node.title)}</h2>
         </div>
 
         <div class="detail-toolbar">
@@ -17500,6 +17489,7 @@ function renderDetailPanel() {
           <button class="icon-btn" id="detailCloseBtn" aria-label="Close">✕</button>
         </div>
       </div>
+      ${renderDocumentConnections(node, { connectionsOpen })}
     </div>
 
     <div class="detail-content">
@@ -17560,7 +17550,6 @@ function renderDetailPanel() {
           </div>
         </details>
 
-        ${renderDocumentConnections(node)}
         ${node.isTeamNode ? `<footer class="node-read-footer ${isTeamNodeRead(node) ? 'is-read' : ''}">
           ${renderNodeReadCheckbox(node.id, node.title)}
           <p>Bifa este personală și apare în toate roadmap-urile acestui nod.</p>
@@ -17571,6 +17560,10 @@ function renderDetailPanel() {
   `
 
   detailPanel.classList.add('open')
+  if (contentScrollTop) detailPanel.querySelector('.detail-content').scrollTop = contentScrollTop
+  if (restoreConnectionsFocus) {
+    detailPanel.querySelector('#lessonConnections > summary')?.focus({ preventScroll: true })
+  }
   void hydrateAtlasMath(detailPanel, copyTextToClipboard)
   highlightLesson(lessonFindMatch?.query || '')
   emptyPanel.style.display = 'none'
@@ -17685,12 +17678,20 @@ function renderDetailPanel() {
   detailPanel
     .querySelectorAll('[data-open-connected-node]')
     .forEach((button) => {
-      button.addEventListener('click', () => {
-        openConnectedDocumentationNode(
-          Number(button.dataset.openConnectedNode)
-        )
+      button.addEventListener('click', (event) => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+        event.preventDefault()
+        openConnectedDocumentationNode(Number(button.dataset.openConnectedNode))
       })
     })
+
+  detailPanel.querySelector('#lessonConnectionBack')?.addEventListener('click', () => {
+    if (hasUnsavedLayoutChanges()) {
+      alert('Salvează sau anulează modificările de layout înainte să deschizi alt nod.')
+      return
+    }
+    window.history.back()
+  })
 
   hydrateDetailDocumentationOutline()
 
@@ -20279,6 +20280,14 @@ window.addEventListener('popstate', async () => {
   renderAll()
 
   if (routedNode) {
+    const routeState = window.history.state
+    if (Number.isFinite(routeState?.connectionScrollTop)) {
+      const content = detailPanel.querySelector('.detail-content')
+      if (content) content.scrollTop = routeState.connectionScrollTop
+    }
+    if (routeState?.connectionFrom != null || Number.isFinite(routeState?.connectionScrollTop)) {
+      detailPanel.querySelector('.detail-title')?.focus({ preventScroll: true })
+    }
     requestAnimationFrame(() => centerOnNode(routedNode))
   }
 })
