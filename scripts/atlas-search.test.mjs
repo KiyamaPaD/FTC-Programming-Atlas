@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { atlasSearchGroups, matchesAtlasTerms, normalizeAtlasSearch, rankAtlasResults } from '../js/atlas-search.js'
+import { atlasHighlightRanges, atlasSearchGroups, matchesAtlasTerms, normalizeAtlasSearch, rankAtlasResults } from '../js/atlas-search.js'
 
 test('matches Romanian with and without diacritics and preserves meaningful negation', () => {
   assert.equal(normalizeAtlasSearch('LOCALIZĂRI ȘI MOTOARE'), 'localizari si motoare')
@@ -35,4 +35,22 @@ test('finds partially typed titles while rejecting words with unrelated prefixes
   const node = {id: 31, title: 'Conducere mecanum'}
   assert.deepEqual(rankAtlasResults([{node}], [], 'meca', atlasSearchGroups('meca'), () => [])[0].sources, ['title'])
   assert.ok(!matchesAtlasTerms('Mecanum', atlasSearchGroups('anum'), {prefix: true}))
+})
+
+test('highlights complete phrases in original text, preserving accents and punctuation', () => {
+  const texts = ['Motor fără encoder, apoi MOTOR FĂRĂ ENCODER.', 'Motorul are encoder.']
+  const ranges = atlasHighlightRanges(texts, 'motor fara encoder')
+  assert.deepEqual(ranges.map((block, index) => block.map(([start, end]) => texts[index].slice(start, end))), [
+    ['Motor fără encoder', 'MOTOR FĂRĂ ENCODER'],
+    []
+  ])
+  assert.deepEqual(atlasHighlightRanges(['ra\u0306spuns'], 'raspuns'), [[[0, 8]]])
+})
+
+test('highlights search aliases and Java identifiers without matching unrelated words', () => {
+  const texts = ['stupid PIDF', 'motor.setPower(0.15)', 'RUN_WITHOUT_ENCODER']
+  assert.deepEqual(atlasHighlightRanges(texts, 'PID'), [[[7, 11]], [], []])
+  assert.deepEqual(atlasHighlightRanges(texts, 'setPower'), [[], [[6, 14]], []])
+  assert.deepEqual(atlasHighlightRanges(texts, 'fara encoder'), [[], [], [[0, 19]]])
+  assert.deepEqual(atlasHighlightRanges(['Conducere mecanum'], 'meca'), [[[10, 17]]])
 })

@@ -29,9 +29,13 @@ const aliases = {
   apriltag: ['april tag']
 }
 
+const camelCaseBoundary = /([a-zăâîșțşţ])([A-ZĂÂÎȘȚŞŢ])/g
+const lowercaseBeforeCapital = /[a-zăâîșțşţ]$/
+const uppercaseAfterLowercase = /^[A-ZĂÂÎȘȚŞŢ]/
+
 export function normalizeAtlasSearch(value) {
   return String(value ?? '')
-    .replace(/([a-zăâîșțşţ])([A-ZĂÂÎȘȚŞŢ])/g, '$1 $2')
+    .replace(camelCaseBoundary, '$1 $2')
     .normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
     .replace(/[^a-z0-9]+/g, ' ').trim()
 }
@@ -82,4 +86,59 @@ export function rankAtlasResults(candidates, serverHits, query, groups, metadata
       sources: sourceOrder.filter(source => sources.has(source)), preview: server?.preview || ''}]
   }).sort((a, b) => b.score - a.score || a.node.title.localeCompare(b.node.title, 'ro') || a.node.id - b.node.id)
     .slice(0, 40)
+}
+
+function searchTextOffsets(text) {
+  const units = []
+  let normalized = ''
+  let previous = ''
+
+  for (const { 0: raw, index } of text.matchAll(/.\p{M}*/gsu)) {
+    const letter = raw.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+    const separator = lowercaseBeforeCapital.test(previous) && uppercaseAfterLowercase.test(raw)
+    previous = raw
+
+    if (separator && normalized && !normalized.endsWith(' ')) {
+      normalized += ' '
+      units.push(null)
+    }
+
+    for (const char of letter) {
+      if (/[a-z0-9]/.test(char)) {
+        normalized += char
+        units.push({ start: index, end: index + raw.length })
+      } else if (normalized && !normalized.endsWith(' ')) {
+        normalized += ' '
+        units.push(null)
+      }
+    }
+  }
+
+  return { normalized: normalized.trimEnd(), units }
+}
+
+function findHighlightMatches({ normalized, units }, pattern) {
+  return Array.from(normalized.matchAll(pattern), (match) => {
+    const start = match.index + match[1].length
+    return [units[start].start, units[start + match[2].length - 1].end]
+  })
+}
+
+export function atlasHighlightRanges(texts, query) {
+  const phrase = normalizeAtlasSearch(query)
+  const groups = atlasSearchGroups(query)
+  if (!phrase || !groups.length) return texts.map(() => [])
+
+  const blocks = texts.map(searchTextOffsets)
+  const exact = new RegExp('(^| )(' + phrase + ')(?= |$)', 'g')
+  const exactRanges = blocks.map((block) => findHighlightMatches(block, exact))
+  if (exactRanges.some((ranges) => ranges.length)) return exactRanges
+
+  const terms = [...new Set(groups.flat())].sort((a, b) => b.length - a.length)
+  const prefix = groups.at(-1)[0]
+  const alternatives = prefix.length >= 3
+    ? terms.join('|') + '|' + prefix + '[a-z0-9]*'
+    : terms.join('|')
+  const pattern = new RegExp('(^| )(' + alternatives + ')(?= |$)', 'g')
+  return blocks.map((block) => findHighlightMatches(block, pattern))
 }
