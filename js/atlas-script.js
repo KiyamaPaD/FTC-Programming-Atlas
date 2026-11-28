@@ -10,7 +10,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.112.3'
 
 import { createNodeReadStore } from './atlas-node-reads.js?v=122'
 
-console.log('ATLAS SCRIPT LOADED v136 · GLOBAL READER RESUME')
+console.log('ATLAS SCRIPT LOADED v137 · MAP CONTROLS')
 
 // Project configuration and application limits
 const SUPABASE_URL = 'https://sznohntrlyynbhdigdgb.supabase.co'
@@ -11212,6 +11212,7 @@ function applyView({ persist = true } = {}) {
   if (viewApplyFrame == null) {
     viewApplyFrame = requestAnimationFrame(() => {
       viewApplyFrame = null
+      document.getElementById('mapZoomValue').textContent = Math.round(view.scale * 100) + '%'
       world.style.transform = `translate3d(${view.x}px, ${view.y}px, 0) scale(${view.scale})`
     })
   }
@@ -14207,6 +14208,7 @@ function renderNodes() {
       const modified = event.ctrlKey || event.metaKey || event.shiftKey || event.altKey
       if (modified && event.pointerType !== 'touch') return
 
+      if (event.pointerType === 'touch' && !arrangingPersonalLayout && !(editorMode && layoutEditMode)) return
       event.stopPropagation()
       if (arrangingPersonalLayout) {
         startPersonalLayoutDrag(event, node)
@@ -18929,9 +18931,11 @@ function handleRelationNodeClick(targetId) {
 }
 
 // Mouse, touch, pan and pinch navigation
+let mapTap = null
+
 function shouldIgnoreSurfaceGesture(event) {
   return !!(
-    event.target.closest('.node') ||
+    (event.pointerType !== 'touch' && event.target.closest('.node')) ||
     event.target.closest('.edge-hit') ||
     event.target.closest('.edge-label-hit') ||
     event.target.closest('.floating-tools') ||
@@ -18954,6 +18958,7 @@ function beginPinchGesture() {
     worldY: (center.y - view.y) / view.scale
   }
 
+  mapTap = null
   panState = null
   mapSurface.classList.add('panning')
 }
@@ -18972,6 +18977,8 @@ mapSurface.addEventListener('pointerdown', (event) => {
     } catch {}
 
     if (activeTouchPoints.size === 1) {
+      const nodeId = event.target.closest('.node')?.dataset.nodeId
+      mapTap = nodeId ? { pointerId: event.pointerId, nodeId: Number(nodeId) } : null
       panState = {
         pointerId: event.pointerId,
         startX: event.clientX,
@@ -18987,6 +18994,7 @@ mapSurface.addEventListener('pointerdown', (event) => {
     return
   }
 
+  if (event.button !== 0) return
   panState = {
     pointerId: event.pointerId,
     startX: event.clientX,
@@ -19024,6 +19032,8 @@ window.addEventListener('pointermove', (event) => {
     }
 
     if (panState && panState.pointerId === event.pointerId) {
+      if (mapTap && Math.hypot(event.clientX - panState.startX, event.clientY - panState.startY) < DRAG_THRESHOLD) return
+      mapTap = null
       view.x = panState.x + (event.clientX - panState.startX)
       view.y = panState.y + (event.clientY - panState.startY)
       applyView()
@@ -19041,7 +19051,9 @@ window.addEventListener('pointermove', (event) => {
 
 function finishSurfacePointer(event) {
   if (event.pointerType === 'touch') {
-    activeTouchPoints.delete(event.pointerId)
+    if (!activeTouchPoints.delete(event.pointerId)) return
+    const tap = mapTap?.pointerId === event.pointerId ? mapTap : null
+    if (tap) mapTap = null
 
     try {
       mapSurface.releasePointerCapture(event.pointerId)
@@ -19068,6 +19080,7 @@ function finishSurfacePointer(event) {
 
     if (activeTouchPoints.size === 0) {
       mapSurface.classList.remove('panning')
+      if (tap && event.type === 'pointerup') handleNodeTap(tap.nodeId)
     }
 
     return
@@ -19159,6 +19172,10 @@ redoBtn.addEventListener('click', () => {
     alert(error.message || 'Eroare la redo.')
   )
 })
+
+document.getElementById('mapZoomIn').addEventListener('click', () => setScale(view.scale * 1.2))
+document.getElementById('mapZoomOut').addEventListener('click', () => setScale(view.scale / 1.2))
+document.getElementById('mapZoomFit').addEventListener('click', fitView)
 
 zoomInBtn.addEventListener('click', () => setScale(view.scale * 1.12))
 zoomOutBtn.addEventListener('click', () => setScale(view.scale * 0.88))
