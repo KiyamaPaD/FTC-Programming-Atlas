@@ -10,7 +10,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.112.3'
 
 import { createNodeReadStore } from './atlas-node-reads.js?v=122'
 
-console.log('ATLAS SCRIPT LOADED v140 · SEARCH AND CODE LIBRARY')
+console.log('ATLAS SCRIPT LOADED v141 · EDITOR AND ROADMAPS')
 
 // Project configuration and application limits
 const SUPABASE_URL = 'https://sznohntrlyynbhdigdgb.supabase.co'
@@ -2762,7 +2762,7 @@ function setPublicContentMutationBusy(nextValue) {
 }
 
 async function openPublicContentManager() {
-  if (!canEdit || !editorMode) return
+  if (!hasPlatformAdminPrivileges() || !editorMode) return
 
   publicContentManagerKind = 'announcements'
   publicContentManagerBackdrop.classList.add('open')
@@ -3258,9 +3258,10 @@ function renderRoadmapCards() {
                   }
                 </div>
 
-                <span class="roadmap-progress-copy">
-                  ${stats.completed} / ${stats.total} finalizate
-                </span>
+                <div class="roadmap-summary-status">
+                  <span class="roadmap-progress-copy">${stats.completed} / ${stats.total} finalizate</span>
+                  <span class="roadmap-expand-mark" aria-hidden="true">⌄</span>
+                </div>
               </summary>
 
               <div class="roadmap-progress-track" aria-hidden="true">
@@ -4089,10 +4090,9 @@ function canEditCurrentAtlas() {
   return isTeamAtlasMode() ? canEditTeamAtlas() : false
 }
 
-function canEditCurrentSection() {
-  if (isTeamAtlasMode()) return canEditTeamAtlas()
-  if (activePublicSection === 'announcements') return hasPlatformAdminPrivileges()
-  return false
+function canToggleEditorMode() {
+  return canUseEditorModeAnywhere() &&
+    (!isAdminRolePreviewActive() || teamAtlasRoleCanEdit(adminRolePreview.role))
 }
 
 function canManageTeamTaxonomy() {
@@ -12892,7 +12892,7 @@ function updateAuthUI() {
   }
 
   const currentAtlasEditable = canEditCurrentAtlas()
-  const editorAvailable = canUseEditorModeAnywhere()
+  const editorAvailable = canToggleEditorMode()
   const globalAnnouncementsEditorActive = Boolean(
     hasPlatformAdminPrivileges() && editorMode && activePublicSection === 'announcements'
   )
@@ -12948,14 +12948,13 @@ function updateAuthUI() {
   const hasNodes = nodes.length > 0
 
   const previewActive = isAdminRolePreviewActive()
-  const previewCanEdit = !previewActive || teamAtlasRoleCanEdit(adminRolePreview.role)
-  editorModeBtn.hidden = !editorAvailable || !previewCanEdit
+  editorModeBtn.hidden = !editorAvailable
   if (navigationEditorZone) navigationEditorZone.hidden = !editorAvailable && !previewActive
-  editorModeBtn.classList.toggle('active', editorMode && editorAvailable && previewCanEdit)
-  editorModeBtn.setAttribute('aria-pressed', editorMode && editorAvailable && previewCanEdit ? 'true' : 'false')
+  editorModeBtn.classList.toggle('active', editorMode && editorAvailable)
+  editorModeBtn.setAttribute('aria-pressed', editorMode && editorAvailable ? 'true' : 'false')
 
   if (mobileEditorBtn) {
-    const topbarEditorAvailable = editorAvailable && previewCanEdit
+    const topbarEditorAvailable = editorAvailable
     mobileEditorBtn.hidden = !topbarEditorAvailable
     mobileEditorBtn.disabled = isAtlasLoading || !topbarEditorAvailable
 
@@ -13184,12 +13183,8 @@ function updateAuthUI() {
 }
 
 function setEditorMode(nextValue) {
-  if (nextValue && !canEditCurrentSection()) {
-    alert(
-      isTeamAtlasMode()
-        ? 'Rolul tău nu permite editarea documentației acestei echipe.'
-        : 'Doar Platform Admin poate edita Announcements.'
-    )
+  if (nextValue && !canToggleEditorMode()) {
+    alert('Contul sau rolul curent nu permite activarea Editor Mode.')
     return
   }
 
@@ -13199,7 +13194,9 @@ function setEditorMode(nextValue) {
   }
 
   if (editorMode) {
+    openUICollapseSection('editor-zone')
     openUICollapseSection('editor')
+    openUICollapseSection('editor-manage')
   }
 
   if (!editorMode) {

@@ -1,4 +1,4 @@
-export const ATLAS_RELEASE = 140
+export const ATLAS_RELEASE = 141
 export const LEGACY_I18N_RELEASE = 56
 
 export const atlasVersionedPath = (path, release = ATLAS_RELEASE) =>
