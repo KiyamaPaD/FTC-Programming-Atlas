@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { runInNewContext } from 'node:vm'
-import { createPersonalLayoutStore, personalLayoutKey } from '../js/atlas-personal-layout.js'
+import { createPersonalLayoutStore, createPersonalLayoutSync, personalLayoutKey } from '../js/atlas-personal-layout.js'
 
 const global = personalLayoutKey('ftc-main', null, null)
 const team = personalLayoutKey('ftc-main', 'alice', 1)
@@ -95,4 +95,79 @@ test('a moved endpoint gets a local route while official and unaffected edges ke
   assert.equal(relocated.by, 155)
   personal = false
   assert.equal(context.getEdgeGeometry(a, b, link).pathD, official.pathD)
+})
+
+const settle = () => new Promise(resolve => setImmediate(resolve))
+const alice = { owner: 'alice', teamId: 1, key: team }
+
+test('imports an account browser layout on first sync and uses an existing cloud layout on another device', async () => {
+  const storage = fakeStorage()
+  const positions = { 17: { x: 250, y: 160 } }
+  storage.setItem(team, JSON.stringify({ enabled: true, positions }))
+  const store = createPersonalLayoutStore(storage)
+  const calls = []
+  let saved = null
+  const request = async (workspace, action, payload) => {
+    calls.push([workspace.owner, action])
+    if (action === 'initialize') saved = payload
+    return saved
+  }
+  const first = createPersonalLayoutSync(store, request, () => {})
+  first.select(alice)
+  await settle()
+  assert.deepEqual(calls, [['alice', 'load'], ['alice', 'initialize']])
+  assert.equal(first.phase, 'ready')
+  assert.deepEqual(store.position(17), positions[17])
+  assert.equal(JSON.parse(storage.getItem(team)).positions[17].x, 250)
+
+  const secondDevice = createPersonalLayoutStore(fakeStorage())
+  const second = createPersonalLayoutSync(secondDevice, request, () => {})
+  second.select(alice)
+  await settle()
+  assert.deepEqual(calls.at(-1), ['alice', 'load'])
+  assert.deepEqual(secondDevice.position(17), positions[17])
+})
+
+test('a failed cloud write rolls back, retries, and reads the updated server layout', async () => {
+  const store = createPersonalLayoutStore(fakeStorage())
+  let fail = true
+  const current = { enabled: true, positions: { 17: { x: 20, y: 20 } } }
+  const newPosition = { x: 600, y: 600 }
+  const sync = createPersonalLayoutSync(store, async (_, action) => {
+    if (action === 'load') return current
+    if (fail) throw Error('temporary network error')
+    return { enabled: true, positions: { 17: newPosition, 19: { x: 34, y: 47 } } }
+  }, () => {})
+  sync.select(alice)
+  await settle()
+  assert.equal(sync.save('move', { nodeId: 17, position: newPosition }), true)
+  assert.deepEqual(store.position(17), newPosition)
+  await settle()
+  assert.equal(sync.phase, 'save-error')
+  assert.deepEqual(store.position(17), current.positions[17])
+  fail = false
+  await sync.retry()
+  assert.equal(sync.phase, 'ready')
+  assert.deepEqual(store.position(17), newPosition)
+  assert.deepEqual(store.position(19), { x: 34, y: 47 })
+})
+
+test('an account switch discards earlier cloud responses and guests never send layout requests', async () => {
+  const storage = fakeStorage()
+  const store = createPersonalLayoutStore(storage)
+  let resolveCloudLoad
+  const calls = []
+  const sync = createPersonalLayoutSync(store, (workspace, action) => {
+    calls.push([workspace.owner, action])
+    return new Promise(resolve => { resolveCloudLoad = resolve })
+  }, () => {})
+  sync.select(alice)
+  sync.select({ owner: null, teamId: null, key: global })
+  store.setEnabled(true)
+  store.setPosition(17, { x: 200, y: 210 }, { x: 20, y: 20 })
+  resolveCloudLoad({ enabled: true, positions: { 17: { x: 900, y: 900 } } })
+  await settle()
+  assert.deepEqual(calls, [['alice', 'load']])
+  assert.equal(sync.phase, 'local')
+  assert.deepEqual(store.position(17), { x: 200, y: 210 })
 })
