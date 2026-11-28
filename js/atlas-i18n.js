@@ -1,5 +1,5 @@
 // FTC Programming Atlas
-// v141 · Editor and roadmaps
+// v142 · Navigation and Quick Panel
 //
 // Source language: Romanian
 // Secondary language: English

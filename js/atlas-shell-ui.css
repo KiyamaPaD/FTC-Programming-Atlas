@@ -93,3 +93,47 @@
     bottom: max(8px, env(safe-area-inset-bottom)) !important;
   }
 }
+
+.quick-library-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.quick-library-actions #quickFinderBtn { grid-column: 1 / -1; }
+.quick-library-actions .btn,
+.quick-map-filter-status .btn { min-height: 44px; }
+
+.quick-map-search {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.quick-map-filter-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  align-items: center;
+  justify-content: space-between;
+  color: #d0c4d8;
+  font-size: .8rem;
+}
+
+.quick-map-filter-status:has(.btn[hidden]) { display: none; }
+.quick-map-filter-status .btn[hidden],
+#quickTaxonomyCount[hidden] { display: none; }
+
+#atlasNavigation :is(.atlas-primary-tab, .department-tab),
+#toolPanel .tool-collapse > summary { min-height: 44px; }
+
+#atlasNavigation :is(button, summary):focus-visible,
+#toolPanel :is(button, summary, input, select):focus-visible {
+  outline: 2px solid #d49aff;
+  outline-offset: 2px;
+}
+
+@media (pointer: coarse) {
+  .quick-map-search input { font-size: 16px; }
+  #toolPanel .taxonomy-chip { min-height: 44px; }
+}

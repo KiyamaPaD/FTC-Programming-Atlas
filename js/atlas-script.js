@@ -10,7 +10,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.112.3'
 
 import { createNodeReadStore } from './atlas-node-reads.js?v=122'
 
-console.log('ATLAS SCRIPT LOADED v141 · EDITOR AND ROADMAPS')
+console.log('ATLAS SCRIPT LOADED v142 · NAVIGATION AND QUICK PANEL')
 
 // Project configuration and application limits
 const SUPABASE_URL = 'https://sznohntrlyynbhdigdgb.supabase.co'
@@ -875,6 +875,8 @@ const categoryFilter = document.getElementById('categoryFilter')
 const difficultyFilter = document.getElementById('difficultyFilter')
 const tagFilterChips = document.getElementById('tagFilterChips')
 const clearFiltersBtn = document.getElementById('clearFiltersBtn')
+const quickMapMatchCount = document.getElementById('quickMapMatchCount')
+const quickTaxonomyCount = document.getElementById('quickTaxonomyCount')
 const createBtn = document.getElementById('createBtn')
 const editBtn = document.getElementById('editBtn')
 const deleteBtn = document.getElementById('deleteBtn')
@@ -10119,6 +10121,7 @@ function renderTaxonomyControls() {
           type="button"
           class="taxonomy-chip ${tagFilterIds.has(Number(tag.id)) ? 'active' : ''}"
           data-filter-tag-id="${Number(tag.id)}"
+          aria-pressed="${tagFilterIds.has(Number(tag.id))}"
         >
           ${escapeHtml(tag.name)}
         </button>
@@ -10135,12 +10138,11 @@ function renderTaxonomyControls() {
       else tagFilterIds.add(id)
 
       renderTaxonomyControls()
+      tagFilterChips.querySelector(`[data-filter-tag-id="${id}"]`)?.focus({ preventScroll: true })
       renderGraphInteractionState({ normalize: true })
       requestAnimationFrame(fitView)
     })
   })
-
-  clearFiltersBtn.hidden = !hasActiveFilters()
 }
 
 function populateNodeTaxonomyFields(selectedCategoryId = null, selectedDifficultyId = null) {
@@ -18179,15 +18181,18 @@ function updateGraphCountUi() {
   const visibleCount = getVisibleNodes().length
   const departmentTotal = getDepartmentNodes().length
 
+  const filtered = hasActiveFilters()
   if (nodeCount) {
-    nodeCount.textContent = hasActiveFilters()
-      ? `${visibleCount} / ${departmentTotal}`
-      : String(departmentTotal)
+    nodeCount.textContent = filtered ? `${visibleCount} / ${departmentTotal}` : String(departmentTotal)
   }
 
-  if (clearFiltersBtn) {
-    clearFiltersBtn.hidden = !hasActiveFilters()
-  }
+  const taxonomyCount = Number(categoryFilterId != null) + Number(difficultyFilterId != null) + tagFilterIds.size
+  quickTaxonomyCount.hidden = taxonomyCount === 0
+  quickTaxonomyCount.textContent = String(taxonomyCount)
+  quickMapMatchCount.textContent = filtered
+    ? `${visibleCount} / ${departmentTotal} ${finderText('noduri', 'nodes')}`
+    : ''
+  clearFiltersBtn.hidden = !filtered
 }
 
 function renderGraphInteractionState({
@@ -20447,6 +20452,7 @@ difficultyFilter.addEventListener('change', (event) => {
 })
 
 clearFiltersBtn.addEventListener('click', () => {
+  searchInput.focus({ preventScroll: true })
   searchQuery = ''
   searchInput.value = ''
   categoryFilterId = null

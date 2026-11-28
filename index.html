@@ -35,7 +35,7 @@
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preconnect" href="https://sznohntrlyynbhdigdgb.supabase.co" crossorigin />
   <link rel="preconnect" href="https://esm.sh" crossorigin />
-  <link rel="modulepreload" href="/js/atlas-script.js?v=141" />
+  <link rel="modulepreload" href="/js/atlas-script.js?v=142" />
   <style>
     :root {
       --bg: #000000;
@@ -9250,11 +9250,11 @@
   <link rel="stylesheet" href="/js/atlas-personal-layout.css?v=134" />
   <link rel="stylesheet" href="/js/atlas-code-library.css?v=140" />
   <link rel="stylesheet" href="/js/atlas-math.css?v=127" />
-  <link rel="stylesheet" href="/js/atlas-shell-ui.css?v=135" />
   <link rel="stylesheet" href="/js/atlas-map-ui.css?v=140" />
   <link rel="stylesheet" href="/js/atlas-reader-ui.css?v=140" />
   <link rel="stylesheet" href="/js/atlas-search-ui.css?v=140" />
   <link rel="stylesheet" href="/js/atlas-roadmap-ui.css?v=141" />
+  <link rel="stylesheet" href="/js/atlas-shell-ui.css?v=142" />
 </head>
 <body>
   <div class="noise"></div>
@@ -9574,7 +9574,7 @@
 
     <section class="public-hub-panel" id="publicHubPanel" aria-live="polite"></section>
 
-    <aside class="floating-tools" id="toolPanel">
+    <aside class="floating-tools" id="toolPanel" aria-label="Quick Panel">
       <div class="tools-shell">
         <div class="tools-header" id="toolsHeader">
           <div class="tools-header-left">
@@ -9630,26 +9630,25 @@
             </div>
           </div>
 
-          <input id="searchInput" class="search-input quick-search" placeholder="Filtrează nodurile de pe hartă…" aria-label="Filtrează nodurile de pe hartă" />
+          <div class="quick-library-actions" role="group" aria-label="Bibliotecă">
+            <button class="btn" id="quickFinderBtn" type="button">Quick Find</button>
+            <button class="btn" id="quickCodeLibraryBtn" type="button" aria-haspopup="dialog">Bibliotecă de cod</button>
+            <button class="btn" id="savedDocsBtn" type="button">Saved &amp; Recent</button>
+          </div>
 
-          <details class="ui-collapse tool-collapse" data-ui-section="library" open>
-            <summary>
-              <span>Bibliotecă</span>
-              <span class="ui-collapse-meta">find · saved</span>
-            </summary>
-            <div class="ui-collapse-body compact-grid">
-              <div class="btn-row">
-                <button class="btn" id="quickFinderBtn" type="button">⌕ Quick Find</button>
-                <button class="btn" id="savedDocsBtn" type="button">☆ Saved</button>
-                <button class="btn" id="quickCodeLibraryBtn" type="button" aria-haspopup="dialog">Bibliotecă de cod</button>
-              </div>
+          <div class="quick-map-search">
+            <input id="searchInput" class="search-input quick-search" type="search"
+              placeholder="Filtrează nodurile de pe hartă…" aria-label="Filtrează nodurile de pe hartă" />
+            <div class="quick-map-filter-status">
+              <span id="quickMapMatchCount" role="status"></span>
+              <button class="btn" id="clearFiltersBtn" type="button" hidden>Reset filtre</button>
             </div>
-          </details>
+          </div>
 
           <details class="ui-collapse tool-collapse" data-ui-section="filters">
             <summary>
               <span>Filtre</span>
-              <span class="ui-collapse-meta">categorie · nivel · tags</span>
+              <span class="ui-collapse-meta" id="quickTaxonomyCount" hidden></span>
             </summary>
             <div class="ui-collapse-body">
               <div class="taxonomy-filters" id="taxonomyFilters">
@@ -9670,7 +9669,6 @@
                   </div>
                 </div>
 
-                <button class="btn" id="clearFiltersBtn" type="button" hidden>Reset filtre</button>
               </div>
             </div>
           </details>
@@ -11029,6 +11027,6 @@
     </div>
   </div>
 
-  <script type="module" src="/js/atlas-script.js?v=141"></script>
+  <script type="module" src="/js/atlas-script.js?v=142"></script>
 </body>
 </html>
