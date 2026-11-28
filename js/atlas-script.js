@@ -1,3 +1,4 @@
+import { createAtlasCodeLibrary } from './atlas-code-library.js?v=132'
 import { createLessonHighlighter } from './atlas-search-highlight.js?v=130'
 import { atlasSearchGroups, matchesAtlasTerms, rankAtlasResults } from './atlas-search.js?v=130'
 import { hydrateAtlasMath, isAtlasMathSnippet } from './atlas-math.js?v=127'
@@ -7,7 +8,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.112.3'
 
 import { createNodeReadStore } from './atlas-node-reads.js?v=122'
 
-console.log('ATLAS SCRIPT LOADED v131 · LESSON CONNECTIONS')
+console.log('ATLAS SCRIPT LOADED v132 · CODE LIBRARY')
 
 // Project configuration and application limits
 const SUPABASE_URL = 'https://sznohntrlyynbhdigdgb.supabase.co'
@@ -950,6 +951,22 @@ const logoutBtn = document.getElementById('logoutBtn')
 
 const quickFinderBtn = document.getElementById('quickFinderBtn')
 const savedDocsBtn = document.getElementById('savedDocsBtn')
+const codeLibrary = createAtlasCodeLibrary({
+  dialog: document.getElementById('atlasCodeLibrary'),
+  client: supabase,
+  projectId: PROJECT_ID,
+  teamContext: codeLibraryTeamContext,
+  preferTeam: isTeamAtlasMode,
+  canOpen: () => !isAnyModalOpen(),
+  openNode: openCodeLibraryLesson,
+  copyCode: copyTextToClipboard,
+  renderCode: renderSnippetBody,
+  hydrateMath: (surface) => hydrateAtlasMath(surface, copyTextToClipboard),
+  languages: () => CODE_LANGUAGES,
+  languageLabel: codeLanguageLabel,
+  escape: escapeHtmlText,
+  text: finderText
+})
 
 const documentationFinderBackdrop = document.getElementById(
   'documentationFinderBackdrop'
@@ -9022,6 +9039,9 @@ const CODE_LANGUAGES = [
   ['json', 'JSON'],
   ['xml', 'XML'],
   ['bash', 'Bash / Terminal'],
+  ['groovy', 'Groovy'],
+  ['gradle', 'Gradle'],
+  ['markdown', 'Markdown'],
   ['text', 'Text simplu']
 ]
 
@@ -9261,6 +9281,33 @@ function readableTeamAtlasNodes(departmentIds = readableTeamDepartmentIds()) {
     return ids.some(id => readable.has(id)) &&
       !ids.some(id => privateDepartmentIds.has(id))
   })
+}
+
+function codeLibraryTeamContext() {
+  if (!currentUser || !currentTeamRecord()) return null
+  const departmentIds = readableTeamDepartmentIds().filter(id => !privateDepartmentIds.has(id))
+  const teamId = Number(activeTeamId)
+  return {
+    id: teamId,
+    departments: departmentIds,
+    key: JSON.stringify([currentUser.id, teamId, departmentIds])
+  }
+}
+
+function openCodeLibraryLesson(example, context, close) {
+  if (hasUnsavedLayoutChanges()) {
+    alert('Salvează sau anulează modificările de layout înainte să deschizi alt nod.')
+    return
+  }
+
+  close()
+  if (context.id == null) {
+    void openNodeFromPublicContent(Number(example.node_id))
+  } else {
+    void openDocumentationReference({
+      nodeScope: 'team', teamId: context.id, nodeId: Number(example.node_id)
+    })
+  }
 }
 
 function finderContext() {
@@ -10087,6 +10134,7 @@ function isAnyModalOpen() {
     teamMembersBackdrop?.classList.contains('open') ||
     teamOnboardingBackdrop?.classList.contains('open') ||
     teamImportBackdrop?.classList.contains('open') ||
+    codeLibrary.isOpen() ||
     documentationFinderBackdrop?.classList.contains('open') ||
     documentationLibraryBackdrop?.classList.contains('open') ||
     documentationMetaBackdrop?.classList.contains('open') ||
@@ -12422,6 +12470,7 @@ function renderEditorContext() {
 
 // Authentication, permissions and Editor Mode
 function updateAuthUI() {
+  codeLibrary.refresh()
   const nativeAuthRequired = Boolean(nativeAtlasApp && !currentUser)
   document.querySelector('.app')?.classList.toggle(
     'native-auth-required',
@@ -19193,6 +19242,8 @@ clearDocumentationReviewBtn?.addEventListener(
 quickFinderBtn?.addEventListener('click', openDocumentationFinder)
 document.getElementById('topbarFinderBtn')?.addEventListener('click', openDocumentationFinder)
 savedDocsBtn?.addEventListener('click', openDocumentationLibrary)
+document.getElementById('topbarCodeLibraryBtn')?.addEventListener('click', codeLibrary.open)
+document.getElementById('quickCodeLibraryBtn')?.addEventListener('click', codeLibrary.open)
 
 closeDocumentationFinderBtn?.addEventListener(
   'click',
@@ -20219,6 +20270,11 @@ window.addEventListener('keydown', (event) => {
   }
 
   if (event.key === 'Escape') {
+    if (codeLibrary.isOpen()) {
+      event.preventDefault()
+      codeLibrary.close()
+      return
+    }
     if (sourceCompareBackdrop?.classList.contains('open')) {
       closeSourceCompare()
     } else if (revisionHistoryBackdrop?.classList.contains('open')) {
