@@ -1,11 +1,20 @@
+import { createAtlasResourceLibrary } from './atlas-resource-library.js?v=144'
 import { atlasSearchGroups } from './atlas-search.js?v=130'
 
 const PAGE_SIZE = 24
 
 export function createAtlasCodeLibrary({
   dialog, client, projectId, teamContext, preferTeam, canOpen, openNode,
-  copyCode, renderCode, hydrateMath, languages, languageLabel, escape, text
+  copyCode, renderCode, hydrateMath, languages, languageLabel, escape, text,
+  listNodes, mediaUrl, signTeamMedia, normalizeUrl
 }) {
+  const codeBody = dialog.querySelector('#codeLibraryBody')
+  const tabs = [...dialog.querySelectorAll('[data-library-view]')]
+  const resources = createAtlasResourceLibrary({
+    dialog, client, projectId, teamContext, preferTeam, openNode,
+    escape, text, listNodes, mediaUrl, signTeamMedia, normalizeUrl,
+    close: () => close()
+  })
   const search = dialog.querySelector('#codeLibrarySearch')
   const scope = dialog.querySelector('#codeLibraryScope')
   const teamOption = scope.querySelector('[value="team"]')
@@ -51,6 +60,7 @@ export function createAtlasCodeLibrary({
   }
 
   function close() {
+    resources.stop()
     clearList()
     search.value = ''
     requestedContext = ''
@@ -131,7 +141,9 @@ export function createAtlasCodeLibrary({
   }
 
   function refresh() {
-    if (!dialog.open || readContext().key === requestedContext) return
+    if (!dialog.open) return
+    if (codeBody.hidden) return resources.refresh()
+    if (readContext().key === requestedContext) return
     offset = 0
     searchCatalog()
   }
@@ -140,16 +152,35 @@ export function createAtlasCodeLibrary({
     return preferTeam() && teamContext() ? 'team' : 'public'
   }
 
-  function open() {
-    if (dialog.open || !canOpen()) return
+  function selectView(view) {
+    for (const tab of tabs) tab.setAttribute('aria-pressed', String(tab.dataset.libraryView === view))
+    codeBody.hidden = view !== 'code'
+    resources.stop()
+    clearList()
+    if (view !== 'code') {
+      resources.open(view)
+      return
+    }
+
     scope.value = defaultScope()
     const options = languages().map(([key, label]) =>
       new Option(key === 'text' ? text('Text simplu', 'Plain text') : label, key))
     language.replaceChildren(new Option(text('Toate limbajele', 'All languages'), ''), ...options)
     offset = 0
+    searchCatalog()
+  }
+
+  function open() {
+    if (dialog.open || !canOpen()) return
+    selectView('code')
     dialog.showModal()
     if (window.matchMedia('(pointer: fine)').matches) search.focus()
-    searchCatalog()
+  }
+
+  for (const tab of tabs) {
+    tab.addEventListener('click', () => {
+      if (tab.getAttribute('aria-pressed') !== 'true') selectView(tab.dataset.libraryView)
+    })
   }
 
   async function showPreview(card) {
