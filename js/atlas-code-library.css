@@ -6,8 +6,8 @@
 .atlas-code-library-dialog {
   position: fixed;
   inset: 0;
-  width: min(860px, calc(100% - 32px));
-  height: min(740px, calc(var(--atlas-viewport-height, 100dvh) - 32px));
+  width: min(1080px, calc(100% - 32px));
+  height: min(900px, calc(var(--atlas-viewport-height, 100dvh) - 32px));
   max-width: none;
   max-height: none;
   margin: auto;
@@ -219,8 +219,30 @@
 .atlas-library-tabs .btn,
 .atlas-library-card-actions .btn { min-height: 44px; }
 
-.atlas-library-gallery {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+.atlas-library-tabs { flex: none; }
+
+.atlas-resource-toolbar {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px;
+}
+
+.atlas-resource-toolbar #resourceLibrarySearch { flex: 1 1 240px; min-width: 0; width: auto; }
+.atlas-resource-toolbar .atlas-search-filters:not(:has(select:not([hidden]))) { display: none; }
+
+#resourceLibraryStatus, #resourceLibraryMore { flex: none; }
+#resourceLibraryMore { align-self: flex-start; min-height: 44px; }
+
+#resourceLibraryResults {
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: max-content;
+  gap: 12px;
+}
+
+#resourceLibraryResults.atlas-library-gallery {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
 }
 
@@ -235,17 +257,22 @@
 .atlas-library-card img {
   display: block;
   width: 100%;
-  height: 170px;
+  height: auto;
+  aspect-ratio: 16 / 10;
   object-fit: contain;
   background: #0e0b13;
 }
 
-.atlas-library-card-body { display: grid; gap: 6px; padding: 10px; overflow-wrap: anywhere; }
-.atlas-library-card-body > :is(span, p) { margin: 0; color: #c9b9d4; font-size: .84rem; }
+.atlas-library-card-body { display: grid; gap: 8px; padding: 14px; overflow-wrap: anywhere; }
+.atlas-library-card-body > strong { font-size: 1rem; line-height: 1.4; }
+.atlas-library-card-body > :is(span, p) { margin: 0; color: #c9b9d4; font-size: .9rem; line-height: 1.5; }
 .atlas-library-card-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 .atlas-library-card-actions a { display: inline-flex; align-items: center; text-decoration: none; }
 
 @media (max-width: 600px) {
   .atlas-library-tabs { padding-inline: 9px; }
   #resourceLibrarySearch { font-size: 16px; }
+  #resourceLibraryResults.atlas-library-gallery { grid-template-columns: minmax(0, 1fr); }
+  .atlas-library-tabs .btn { padding-inline: 4px; }
+  .atlas-code-library-dialog .modal-head { padding-top: max(14px, env(safe-area-inset-top)); }
 }
