@@ -1,6 +1,6 @@
 import { cameraStorageKey, captureAtlasCamera, restoreAtlasCamera, matchesReaderEntry, readerScrollPosition } from './atlas-resume.js?v=135'
 import { createPersonalLayoutStore, createPersonalLayoutSync, personalLayoutKey, PERSONAL_LAYOUT_LIMIT } from './atlas-personal-layout.js?v=134'
-import { createAtlasCodeLibrary } from './atlas-code-library.js?v=140'
+import { createAtlasCodeLibrary } from './atlas-code-library.js?v=144'
 import { createLessonHighlighter } from './atlas-search-highlight.js?v=130'
 import { atlasSearchGroups, matchesAtlasTerms, rankAtlasResults } from './atlas-search.js?v=130'
 import { hydrateAtlasMath, isAtlasMathSnippet } from './atlas-math.js?v=127'
@@ -10,7 +10,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.112.3'
 
 import { createNodeReadStore } from './atlas-node-reads.js?v=122'
 
-console.log('ATLAS SCRIPT LOADED v143 · MAP AND KEYBOARD POLISH')
+console.log('ATLAS SCRIPT LOADED v144 · LIBRARIES')
 
 // Project configuration and application limits
 const SUPABASE_URL = 'https://sznohntrlyynbhdigdgb.supabase.co'
@@ -998,7 +998,11 @@ const codeLibrary = createAtlasCodeLibrary({
   languages: () => CODE_LANGUAGES,
   languageLabel: codeLanguageLabel,
   escape: escapeHtmlText,
-  text: finderText
+  text: finderText,
+  listNodes: (context) => context.id == null ? publicNodes : readableTeamAtlasNodes(context.departments),
+  normalizeUrl: normalizeHttpUrl,
+  mediaUrl: mediaPublicUrl,
+  signTeamMedia: (path) => createTeamSignedUrl(TEAM_MEDIA_BUCKET, path)
 })
 
 const documentationFinderBackdrop = document.getElementById(

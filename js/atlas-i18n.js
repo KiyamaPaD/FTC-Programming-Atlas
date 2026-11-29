@@ -1,5 +1,5 @@
 // FTC Programming Atlas
-// v143 · Map and keyboard polish
+// v144 · Libraries
 //
 // Source language: Romanian
 // Secondary language: English
@@ -587,6 +587,12 @@ const UI_EN = new Map(Object.entries({
     'Quick Find',
   'Salvate și recente':
     'Saved & Recent',
+  'Biblioteci': 'Libraries',
+  'Galerie': 'Gallery',
+  'Documentație': 'Documentation',
+  'Caută în bibliotecă': 'Search library',
+  'Caută după titlu, lecție sau sursă…': 'Search by title, lesson, or source…',
+  'Mai multe': 'Show more',
   'Saved & Recent':
     'Saved & Recent',
   'Clear recent':

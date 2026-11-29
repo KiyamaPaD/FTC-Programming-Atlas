@@ -200,3 +200,52 @@
     flex: 1 1 100px;
   }
 }
+
+.atlas-code-library-dialog [hidden] { display: none !important; }
+
+.atlas-library-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 10px 16px 0;
+}
+
+.atlas-library-tabs .btn[aria-pressed="true"] {
+  background: #32213f;
+  border-color: #af72d6;
+  color: #fff;
+}
+
+.atlas-library-tabs .btn,
+.atlas-library-card-actions .btn { min-height: 44px; }
+
+.atlas-library-gallery {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+  align-items: start;
+}
+
+.atlas-library-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #3c2c49;
+  border-radius: 10px;
+  background: #17111e;
+}
+
+.atlas-library-card img {
+  display: block;
+  width: 100%;
+  height: 170px;
+  object-fit: contain;
+  background: #0e0b13;
+}
+
+.atlas-library-card-body { display: grid; gap: 6px; padding: 10px; overflow-wrap: anywhere; }
+.atlas-library-card-body > :is(span, p) { margin: 0; color: #c9b9d4; font-size: .84rem; }
+.atlas-library-card-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.atlas-library-card-actions a { display: inline-flex; align-items: center; text-decoration: none; }
+
+@media (max-width: 600px) {
+  .atlas-library-tabs { padding-inline: 9px; }
+  #resourceLibrarySearch { font-size: 16px; }
+}

@@ -35,7 +35,7 @@
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preconnect" href="https://sznohntrlyynbhdigdgb.supabase.co" crossorigin />
   <link rel="preconnect" href="https://esm.sh" crossorigin />
-  <link rel="modulepreload" href="/js/atlas-script.js?v=143" />
+  <link rel="modulepreload" href="/js/atlas-script.js?v=144" />
   <style>
     :root {
       --bg: #000000;
@@ -9248,7 +9248,7 @@
 </style>
   <link rel="stylesheet" href="/js/vendor/katex-0.19.1/katex.min.css" />
   <link rel="stylesheet" href="/js/atlas-personal-layout.css?v=134" />
-  <link rel="stylesheet" href="/js/atlas-code-library.css?v=140" />
+  <link rel="stylesheet" href="/js/atlas-code-library.css?v=144" />
   <link rel="stylesheet" href="/js/atlas-math.css?v=127" />
   <link rel="stylesheet" href="/js/atlas-map-ui.css?v=140" />
   <link rel="stylesheet" href="/js/atlas-reader-ui.css?v=140" />
@@ -9283,7 +9283,7 @@
         title="Quick Find (Ctrl/Cmd + K)" aria-label="Quick Find" aria-haspopup="dialog">⌕</button>
 
       <button class="btn atlas-topbar-find atlas-topbar-code" id="topbarCodeLibraryBtn" type="button"
-        title="Bibliotecă de cod" aria-label="Bibliotecă de cod" aria-haspopup="dialog"><span aria-hidden="true">&lt;/&gt;</span> Cod</button>
+        title="Biblioteci" aria-label="Biblioteci" aria-haspopup="dialog">Biblioteci</button>
 
       <div class="mobile-topbar-actions" aria-label="Comenzi Atlas">
         <button
@@ -9632,7 +9632,7 @@
 
           <div class="quick-library-actions" role="group" aria-label="Bibliotecă">
             <button class="btn" id="quickFinderBtn" type="button">Quick Find</button>
-            <button class="btn" id="quickCodeLibraryBtn" type="button" aria-haspopup="dialog">Bibliotecă de cod</button>
+            <button class="btn" id="quickCodeLibraryBtn" type="button" aria-haspopup="dialog">Biblioteci</button>
             <button class="btn" id="savedDocsBtn" type="button">Saved &amp; Recent</button>
           </div>
 
@@ -10595,10 +10595,15 @@
 
   <dialog class="modal atlas-code-library-dialog" id="atlasCodeLibrary" aria-labelledby="codeLibraryTitle">
     <div class="modal-head">
-      <h3 id="codeLibraryTitle">Bibliotecă de cod</h3>
+      <h3 id="codeLibraryTitle">Biblioteci</h3>
       <button class="icon-btn" type="button" aria-label="Închide" data-close-code-library>✕</button>
     </div>
-    <div class="code-library-body">
+    <div class="atlas-library-tabs" role="group" aria-label="Biblioteci">
+      <button class="btn" type="button" data-library-view="code" aria-pressed="true">Cod</button>
+      <button class="btn" type="button" data-library-view="gallery" aria-pressed="false">Galerie</button>
+      <button class="btn" type="button" data-library-view="docs" aria-pressed="false">Documentație</button>
+    </div>
+    <div class="code-library-body" id="codeLibraryBody">
       <div class="code-library-controls">
         <input type="search" id="codeLibrarySearch" class="documentation-finder-input"
           aria-label="Caută exemple de cod" placeholder="Caută PIDF, setPower, PedroPathing…" maxlength="120" autocomplete="off" />
@@ -10621,6 +10626,21 @@
         <button class="btn" type="button" data-page-step="-1">Înapoi</button>
         <button class="btn" type="button" data-page-step="1">Înainte</button>
       </div>
+    </div>
+    <div class="code-library-body" id="resourceLibraryBody" hidden>
+      <input class="documentation-finder-input" id="resourceLibrarySearch" type="search" maxlength="120"
+        placeholder="Caută după titlu, lecție sau sursă…" aria-label="Caută în bibliotecă" autocomplete="off">
+      <div class="atlas-search-filters">
+        <label><span>Atlas</span>
+          <select class="filter-select" id="resourceLibraryScope" hidden>
+            <option value="public">Global Atlas</option>
+            <option value="team">Team Atlas</option>
+          </select>
+        </label>
+      </div>
+      <div class="count-strip" id="resourceLibraryStatus" role="status"></div>
+      <div class="code-library-results" id="resourceLibraryResults"></div>
+      <button class="btn" type="button" id="resourceLibraryMore" hidden>Mai multe</button>
     </div>
   </dialog>
 
@@ -11027,6 +11047,6 @@
     </div>
   </div>
 
-  <script type="module" src="/js/atlas-script.js?v=143"></script>
+  <script type="module" src="/js/atlas-script.js?v=144"></script>
 </body>
 </html>
