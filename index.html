@@ -9248,7 +9248,7 @@
 </style>
   <link rel="stylesheet" href="/js/vendor/katex-0.19.1/katex.min.css" />
   <link rel="stylesheet" href="/js/atlas-personal-layout.css?v=134" />
-  <link rel="stylesheet" href="/js/atlas-code-library.css?v=144" />
+  <link rel="stylesheet" href="/js/atlas-code-library.css?v=145" />
   <link rel="stylesheet" href="/js/atlas-math.css?v=127" />
   <link rel="stylesheet" href="/js/atlas-map-ui.css?v=140" />
   <link rel="stylesheet" href="/js/atlas-reader-ui.css?v=140" />
@@ -10628,15 +10628,17 @@
       </div>
     </div>
     <div class="code-library-body" id="resourceLibraryBody" hidden>
-      <input class="documentation-finder-input" id="resourceLibrarySearch" type="search" maxlength="120"
-        placeholder="Caută după titlu, lecție sau sursă…" aria-label="Caută în bibliotecă" autocomplete="off">
-      <div class="atlas-search-filters">
-        <label><span>Atlas</span>
-          <select class="filter-select" id="resourceLibraryScope" hidden>
-            <option value="public">Global Atlas</option>
-            <option value="team">Team Atlas</option>
-          </select>
-        </label>
+      <div class="atlas-resource-toolbar">
+        <input class="documentation-finder-input" id="resourceLibrarySearch" type="search" maxlength="120"
+          placeholder="Caută după titlu, lecție sau sursă…" aria-label="Caută în bibliotecă" autocomplete="off">
+        <div class="atlas-search-filters">
+          <label><span>Atlas</span>
+            <select class="filter-select" id="resourceLibraryScope" hidden>
+              <option value="public">Global Atlas</option>
+              <option value="team">Team Atlas</option>
+            </select>
+          </label>
+        </div>
       </div>
       <div class="count-strip" id="resourceLibraryStatus" role="status"></div>
       <div class="code-library-results" id="resourceLibraryResults"></div>
