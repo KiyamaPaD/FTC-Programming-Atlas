@@ -32,20 +32,11 @@
   vertical-align: top;
 }
 
-.detail-document-card .atlas-formula-block .katex-display {
-  width: max-content;
-  min-width: 100%;
-}
-
 @media (max-width: 620px) {
   .detail-document-card .doc-text.rich { font-size: 1rem; }
 
   .detail-main-column pre {
     font-size: .875rem;
     line-height: 1.55;
-  }
-
-  .detail-document-card .atlas-formula-block .atlas-formula-copy {
-    min-height: 44px;
   }
 }

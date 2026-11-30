@@ -8443,8 +8443,9 @@ function inlineEmbedLabel(node, type, id) {
 
 function renderSnippetBody(snippet) {
   const source = escapeHtmlText(snippet.code)
-  if (isAtlasMathSnippet(snippet.language, snippet.code)) {
-    return `<div class="atlas-math-snippet" data-atlas-math-content>${source}</div>`
+  if (snippet.language === 'text') {
+    const mathAttribute = isAtlasMathSnippet(snippet.language, snippet.code) ? ' data-atlas-math-content' : ''
+    return `<div class="atlas-text-snippet"${mathAttribute}>${source}</div>`
   }
   return `<div class="code-block-shell"><pre tabindex="0"><code>${source}</code></pre></div>`
 }
