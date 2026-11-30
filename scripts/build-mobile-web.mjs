@@ -17,6 +17,7 @@ const MOBILE_MARKER = `data-atlas-mobile="v${ATLAS_RELEASE}"`
 
 const rootFiles = [
   'index.html',
+  'autonomy-lab.html',
   'site.webmanifest',
   'favicon.ico',
   'favicon-48x48.png',

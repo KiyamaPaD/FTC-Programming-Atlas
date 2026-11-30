@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101014">
+  <title>Laborator de autonomii · FTC Programming Atlas</title>
+  <link rel="icon" href="/favicon-48x48.png">
+  <style>
+    :root { color-scheme: dark; --bg: #101014; --panel: #191922; --text: #f2eff8; --muted: #c1bbcf; --line: #3a3646; --curve: #c69aff; --arc: #78ead3; --construct: #eac285; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.55 system-ui, sans-serif; }
+    main { max-width: 72rem; margin: 0 auto; padding: clamp(1rem, 4vw, 2.5rem); }
+    a { color: var(--curve); text-underline-offset: .2em; }
+    h1, h2 { line-height: 1.15; margin: .65rem 0; }
+    h1 { font-size: clamp(1.8rem, 5vw, 3rem); max-width: 23ch; }
+    p { margin: .55rem 0; max-width: 70ch; }
+    .intro, .section-notes { color: var(--muted); }
+    .panel { margin-top: 2rem; padding: clamp(.8rem, 3vw, 1.5rem); background: var(--panel); border: 1px solid var(--line); border-radius: .85rem; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(12rem, 1fr); gap: 1.25rem; align-items: start; margin-top: 1rem; }
+    figure { min-width: 0; margin: 0; }
+    svg { display: block; width: 100%; height: auto; background: #12121a; border-radius: .6rem; }
+    figcaption { display: flex; flex-wrap: wrap; gap: .35rem 1rem; color: var(--muted); font-size: .88rem; margin-top: .55rem; }
+    .key::before { content: ''; display: inline-block; width: .65em; height: .65em; border-radius: 50%; margin-inline-end: .35em; vertical-align: .07em; background: var(--key); }
+    .controls { display: grid; gap: .9rem; min-width: 0; }
+    label { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: .25rem .5rem; }
+    label[hidden] { display: none; }
+    input, select, button { min-height: 44px; font: inherit; }
+    input, select { grid-column: 1 / -1; width: 100%; min-width: 0; }
+    input[type=range] { margin: 0; accent-color: var(--curve); }
+    button, select { color: inherit; background: #24212d; border: 1px solid #645479; border-radius: .45rem; padding: .35rem .65rem; }
+    button { cursor: pointer; }
+    button:hover { background: #312841; }
+    :focus-visible { outline: 2px solid var(--arc); outline-offset: 3px; }
+    output { color: var(--arc); font-variant-numeric: tabular-nums; }
+    dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .25rem .6rem; margin: 0; }
+    dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+    dt { color: var(--muted); }
+    .grid { stroke: #343141; stroke-width: 1; }
+    .axis-label { fill: var(--muted); font-size: 14px; }
+    .shape { fill: none; stroke: var(--curve); stroke-width: 3; }
+    .construction { stroke: var(--construct); stroke-width: 1.5; stroke-dasharray: 5 4; fill: none; }
+    .construction-point { fill: var(--construct); }
+    .tangent, .residual { stroke: var(--arc); stroke-width: 2; }
+    .param-marker { fill: var(--curve); }
+    .arc-marker { stroke: var(--arc); fill: none; stroke-width: 2; }
+    .point-label { fill: var(--text); font-size: 14px; paint-order: stroke; stroke: #12121a; stroke-width: 3; }
+    .measured { fill: var(--text); }
+    .lesson-links { display: flex; flex-wrap: wrap; gap: .5rem 1.15rem; margin-top: 1.35rem; }
+    @media(max-width: 700px) {
+      .layout { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+  <script type="module" src="/js/atlas-autonomy-lab.mjs"></script>
+</head>
+<body>
+<main>
+  <a href="/node/999591">Înapoi la prima autonomie</a>
+  <h1>Curbe, distanță și regresie</h1>
+  <p class="intro">Mișcă un punct pe traseu și vezi cât drum a parcurs. Apoi potrivește o dreaptă pe datele de viteză și tensiune.</p>
+  <section class="panel" aria-labelledby="curbe">
+    <h2 id="curbe">Parametrul și lungimea de arc</h2>
+    <p class="section-notes">Alege segmentul neuniform și pune cursorul la 50%. Cele două marcaje arată jumătatea parametrului și jumătatea drumului.</p>
+    <div class="layout">
+      <figure>
+        <svg id="curve-chart" viewBox="0 0 520 440" role="img" aria-label="Curba, construcția Bézier, tangenta și pozițiile după parametru și distanță"></svg>
+        <figcaption>
+          <span class="key" style="--key:var(--curve)">Progres al parametrului</span>
+          <span class="key" style="--key:var(--arc)">Progres al distanței</span>
+          <span class="key" style="--key:var(--construct)">Interpolări de Casteljau</span>
+        </figcaption>
+      </figure>
+      <div class="controls">
+        <label for="curve-type">Traseu
+          <select id="curve-type">
+            <option value="bezier">Bézier cu trei puncte</option>
+            <option value="uneven">Segment parcurs neuniform</option>
+            <option value="hermite">Hermite quintic în S</option>
+          </select>
+        </label>
+        <label for="progress">Progres comparat <output id="progress-value">50%</output>
+          <input type="range" id="progress" min="0" max="100" value="50">
+        </label>
+        <label for="control-height" id="control-label">Înălțimea punctului de control <output id="height-value">8 in</output>
+          <input type="range" id="control-height" min="-8" max="8" step="0.5" value="8">
+        </label>
+        <dl>
+          <dt>Lungime aproximativă</dt><dd id="total-arc"></dd>
+          <dt>Distanță la punctul violet</dt><dd id="local-arc"></dd>
+          <dt>Parametrul punctului verde</dt><dd id="arc-u"></dd>
+          <dt>Curbură la punctul violet</dt><dd id="curvature"></dd>
+        </dl>
+      </div>
+    </div>
+    <nav class="lesson-links" aria-label="Lecții despre curbe">
+      <a href="/node/999541">Construiește o Bézier</a>
+      <a href="/node/999542">Dedu lungimea și curbura</a>
+      <a href="/node/999544">Construiește un spline Hermite</a>
+    </nav>
+  </section>
+  <section class="panel" aria-labelledby="regresie">
+    <h2 id="regresie">Dreapta dintr-un nor de măsurări</h2>
+    <p class="section-notes">Ajustează panta și interceptul. Fiecare linie verticală arată cât diferă tensiunea măsurată de predicție. Scorul este suma pătratelor abaterilor, în V².</p>
+    <div class="layout">
+      <figure>
+        <svg id="fit-chart" viewBox="0 0 520 325" role="img" aria-label="Tensiune măsurată în funcție de viteză, cu dreapta de regresie și reziduuri"></svg>
+        <figcaption>
+          <span class="key" style="--key:var(--text)">Măsurări de exemplu</span>
+          <span class="key" style="--key:var(--curve)">Dreapta ta</span>
+          <span class="key" style="--key:var(--arc)">Reziduuri</span>
+        </figcaption>
+      </figure>
+      <div class="controls">
+        <label for="slope">Pantă kV <output id="slope-value"></output>
+          <input id="slope" type="range" min="0" max="0.08" step="0.001" value="0.040">
+        </label>
+        <label for="intercept">Intercept kS <output id="intercept-value"></output>
+          <input id="intercept" type="range" min="0" max="0.8" step="0.01" value="0.50">
+        </label>
+        <dl>
+          <dt>Suma pătratelor</dt><dd id="squared-error"></dd>
+          <dt>Predicție la 30 in/s</dt><dd id="predicted-voltage"></dd>
+        </dl>
+        <button id="best-fit" type="button">Calculează dreapta optimă</button>
+      </div>
+    </div>
+    <nav class="lesson-links" aria-label="Lecții despre regresie">
+      <a href="/node/999546">Regresia din Road Runner</a>
+      <a href="/node/999543">Regresia din Pedro AutoTune</a>
+    </nav>
+  </section>
+</main>
+</body>
+</html>
