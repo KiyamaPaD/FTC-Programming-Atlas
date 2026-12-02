@@ -173,3 +173,16 @@ test('lift observations separate hidden speed from an unobservable position offs
   const rest = run('state-observability', { speed: 0 })
   assert.deepEqual(rest.traces[0].points, rest.traces[1].points)
 })
+
+test('lift observer converges and faster poles amplify alternating measurement error', () => {
+  const clean = run('lift-observer', { noiseCm: 0 })
+  const [truth, observer, difference] = clean.traces.map(curve => curve.points)
+  assert.ok(Math.abs(observer[1][1] - 0.26) < 1e-12)
+  assert.ok(Math.abs(observer.at(-1)[1] - truth.at(-1)[1]) < 1e-6)
+  assert.ok(Math.abs(difference[0][1] - truth[1][1]) < 1e-12)
+
+  const steadyErrors = plot => plot.traces[1].points.slice(-10).map(([, speed], index) =>
+    Math.abs(speed - plot.traces[0].points.at(index - 10)[1]))
+  assert.ok(Math.min(...steadyErrors(run('lift-observer', { pole: 0.2 }))) >
+    Math.max(...steadyErrors(run('lift-observer', { pole: 0.6 }))))
+})

@@ -694,6 +694,49 @@ export const experiments = [
         }
       }
     }),
+  lab('lift-observer', 'Control modern', 'Estimează viteza liftului din poziție',
+    'Compară viteza reală, diferența de poziții și observatorul cu câștig fix.',
+    String.raw`\hat x_{k+1}=A_d\hat x_k+B_du_k+L(y_k-C\hat x_k)`,
+    [slider('pole', 'Primul pol al observatorului', 0.2, 0.85, 0.05, 0.6),
+      slider('noiseCm', 'Abaterea alternantă a poziției (cm)', 0, 3, 0.1, 1)],
+    'Pornește fără zgomot și urmărește convergența. Adaugă eroare de poziție și mută primul pol spre 0,2. Al doilea pol este mereu cu 0,1 mai mare.',
+    'Diferența citirilor transmite zgomotul direct către viteză. Un observator mai rapid poate prelua mai mult din oscilația citirilor, deși corectează mai repede eroarea de pornire.',
+    'Lift cinematic cu accelerație cunoscută și pas de 0,1 s. Encoderul idealizat adaugă o eroare alternantă, nu zgomot măsurat pe robot. Diferența de poziții include corecția pentru accelerația constantă ca să estimeze viteza de la capătul intervalului.',
+    ['Ce se schimbă la viteza estimată când muți polii spre zero?', 'De ce comparația se schimbă dacă accelerația reală diferă de comanda folosită de model?'],
+    [999557, 999696],
+    ({ pole, noiseCm }) => {
+      const dt = 0.1
+      const acceleration = 0.2
+      const secondPole = pole + 0.1
+      const positionGain = 2 - pole - secondPole
+      const velocityGain = (1 - pole) * (1 - secondPole) / dt
+      let position = 0.2
+      let velocity = 0.3
+      let estimatedPosition = 0
+      let estimatedVelocity = 0
+      let previousReading
+      const truth = []
+      const observer = []
+      const difference = []
+      for (let k = 0; k <= 50; k++) {
+        const time = k * dt
+        const reading = position + (k % 2 === 0 ? 1 : -1) * noiseCm / 100
+        const innovation = reading - estimatedPosition
+        truth.push([time, velocity])
+        observer.push([time, estimatedVelocity])
+        if (k > 0) {
+          difference.push([time, (reading - previousReading) / dt + acceleration * dt / 2])
+        }
+        previousReading = reading
+        position += velocity * dt + acceleration * dt ** 2 / 2
+        velocity += acceleration * dt
+        estimatedPosition += estimatedVelocity * dt + acceleration * dt ** 2 / 2 + positionGain * innovation
+        estimatedVelocity += acceleration * dt + velocityGain * innovation
+      }
+      return { x: 'Timp (s)', y: 'Viteză (m/s)', traces: [
+        trace('Viteza reală', truth), trace('Observator', observer), trace('Diferență de poziții', difference)
+      ], summary: 'Câștig de corecție a vitezei (s⁻¹)', value: velocityGain }
+    }),
   lab('motor-identification', 'Control modern', 'Identificarea și validarea modelului motorului',
     'Estimează constanta de timp pe o treaptă și compară modelul cu o a doua rulare sintetică.',
     String.raw`g=\frac{\Delta y_\infty}{\Delta V},\qquad \hat y(t)=y_0+g\Delta V(1-e^{-t/\widehat T})`,

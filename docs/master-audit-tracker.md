@@ -198,3 +198,12 @@ Migrare `20261202215000_atlas_master_audit_e5_state_rank.sql`. Două lecții exi
 | 999682 · Modelul motorului DC | Determinanții pentru cuplajul curent–viteză și exemplu cu feedback de stare pentru polii −3 și −5. Legătură cu lecția de Pole Placement pentru PI. |
 
 Laboratorul `state-observability` compară trei stări inițiale sub aceeași accelerație. Pozițiile A și B pleacă din același punct și se despart când vitezele sunt opuse. Vitezele A și C se suprapun, deși pozițiile rămân la 20 cm distanță. Sursa University of Michigan CTMS prezintă condițiile de rang și plasarea polilor. Au trecut **58/58 teste**, verificarea de release, build-ul web mobil, 34 de expresii prin KaTeX strict și proba SQL cu rollback. Modelul exclude limitele actuatorului, iar verificarea cu senzori pe robot rămâne deschisă.
+
+## Lot E5/02 · Observatorul liftului și legătura cu filtrul Kalman
+
+Migrare `20261202220000_atlas_master_audit_e5_lift_observer.sql`. Două lecții existente aprofundate în Global și InfotronX. Progres cumulativ **32/149 lecții modificate**, **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999557 · State-Space Control. Observator discret cu inovație din poziție. Deducerea matricei erorii și calculul câștigurilor din polii 0,6 și 0,7.
+- 999696 · Kalman matricial. Legătura dintre corecția Kalman la pasul curent și actualizarea într-o singură ecuație, cu L = A_d K_k pentru aceeași convenție temporală.
+
+Laboratorul `lift-observer` compară viteza reală din model, viteza din două citiri de poziție și observatorul. Polii și abaterea alternantă a poziției sunt reglabile. Sursa University of Illinois ECE 486 documentează structura Luenberger și dinamica erorii. Au trecut **59/59 teste**, 25 de expresii KaTeX, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Accelerația este cunoscută exact în simulare, iar datele encoderului sunt sintetice. Verificarea pe robot rămâne deschisă.
