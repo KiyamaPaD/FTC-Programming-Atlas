@@ -28,13 +28,28 @@ Migrare 20261202190000_atlas_master_audit_e1.sql. Textul este ajustat în ambele
 
 **Restul E1.** A02 cere integrare cu READY și politica mecanismului pe banc. A04 rămâne deschis pentru taxonomia tuturor nodurilor. A13 cere verificare cu SDK 12 și firmware identificat pe Hub, inclusiv revenirea din experiment cu coeficienții inițiali și algoritmul salvat. Observația despre fișierul de semnare este înregistrată separat. Tipul cheii cere confirmare de la responsabilul release-ului.
 
+## Lot E2/01 · Fundamentele matematice
+
+Migrare 20261202200000_atlas_master_audit_e2_math.sql. Patru lecții existente au primit exemple aplicate. În total, 10 din 149 de lecții au avut modificări în loturile E1–E2. Toate 149 rămân de validat integral. Lista de priorități și verificări restante este în registrul individual.
+
+| Nod | Modificare și verificare |
+| --- | --- |
+| 999592 · Matematică pentru control FTC | O iterație PID într-un tabel cu unități. Verificat numeric rezultatul 0,20 și exemplul cu țintă variabilă. |
+| 999685 · Transformări liniare | Trecerea de la deplasarea în reperul robotului la teren și înapoi. Verificat numeric (2,1) → (−1,2). |
+| 999684 · Multivariabilă | Diferențiala și estimarea coloanei Jacobianului prin diferențe finite. Verificate rezultatele (4,01; 1) și dimensiunea 2 × 3. |
+| 999687 · Ecuații diferențiale | Factor integrant pentru intrare variabilă și comparația Euler cu soluția exactă. Verificat exemplul în care un pas prea mare face simularea să crească. |
+
+Au trecut 18 formule prin KaTeX strict și patru verificări numerice. Lotul E2/01 are zero lecții sau fragmente noi. Contoarele pentru probleme, fragmente, referințe, media, relații, roadmap și pași sunt cele din E1/01. Codul cu integrarea EMA și formulele lecției de arc au fost confirmate în browserul public după E1, iar baza live a confirmat șase actualizări pereche de lecții și trei perechi de fragmente. Testele generale ale proiectului au trecut 53/53 și verificarea de release a generat bundle-ul mobil.
+
+Continuarea E2 rămâne la electricitate, motor, inductanță și modelare. Probele E1 care necesită Hub rămân marcate separat.
+
 ## Etape 0–8
 
 | Etapă | Status |
 | --- | --- |
 | E0 · Baseline și tracker | DONE |
 | E1 · Corecții urgente și contracte | IN_PROGRESS |
-| E2 · Matematică și fizică | TODO |
+| E2 · Matematică și fizică | IN_PROGRESS |
 | E3 · Control, filtre, shooter | TODO |
 | E4 · Autonomie și geometrie | TODO |
 | E5 · Estimare, vision și control avansat | TODO |
