@@ -136,3 +136,17 @@ Migrare `20261202210000_atlas_master_audit_e3_feedforward_voltage.sql`. Trei lec
 | 999526 · VoltageSensor și DcMotorEx | Arată efectul reutilizării unei probe vechi și ce câmpuri de log disting acest caz de saturație. Trimitere la conversia dintre volți și duty. |
 
 Surse consultate: documentația WPILib pentru feedforward de motor și unitățile coeficienților, Road Runner 1.0.x pentru ghidul de tuning, RobotCore 11.0.0 pentru interfața VoltageSensor. Au trecut 53/53 teste ale proiectului, 43 de expresii prin KaTeX 0.19.1 strict și proba SQL cu rollback. Clasele existente SimpleMotorFeedforward și VoltageCommand au fost rulate offline cu OpenJDK 21 pe exemplele de tensiune, limitare și intrare invalidă. Am verificat publicarea și linkurile în ambele spații și afișarea deducerii și a tabelului în browserul public. Exemplele sunt ipotetice. Caracterizarea pe hardware și validarea integrală a lecțiilor rămân deschise.
+
+## Lot E3/04 · Boost, histerezis și confirmarea recuperării
+
+Migrare `20261202211000_atlas_master_audit_e3_flywheel_recovery.sql`. Trei lecții existente aprofundate în Global și InfotronX. Progres cumulativ **26/149 lecții modificate**, **0/149 validate integral**, **2/13 probleme închise**.
+
+| Nod | Extindere verificată |
+| --- | --- |
+| 999508 · Flywheel Recovery | Două loguri ipotetice comparate la prima intrare în bandă și la confirmare. Definirea markerului și tratarea unei recuperări întrerupte de al doilea contact. |
+| 999509 · Shooter READY | Replay cu două axe, benzi de intrare și ieșire, hold comun și pierderea stării la expirarea probei. |
+| 999518 · Bang-Bang și TBH | Exemplu cu praguri 60/25 TPS și memorie, plus deducerea pragului la care P + F saturează singur. |
+
+Laboratorul `flywheel-recovery` compară P + F și P + F cu boost pe aceeași plantă, cu cinci parametri reglabili, grafice de viteză și duty și export CSV. Folosește o actualizare exactă a modelului de ordinul întâi la duty constant între eșantioane. Este conectat din lecțiile 999508 și 999518. Simulatorul existent de histerezis rămâne exemplul cu semnal de eroare prescris. Sursa WPILib a fost consultată pentru contextul controlului bang-bang.
+
+Au trecut **54/54 teste**, verificarea de release, build-ul web mobil, 8 expresii KaTeX, replay-ul Java offline pentru READY și histerezis și proba SQL cu rollback. Datele și graficele din lot folosesc modele ipotetice. Măsurătorile pe robot și revizia integrală a lecțiilor rămân deschise.

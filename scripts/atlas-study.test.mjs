@@ -92,3 +92,26 @@ test('delayed camera frames correct at capture time, preserving arrival gaps', (
   const variance = withGap.secondary.traces[0].points
   assert.ok(variance[105][1] > variance[75][1])
 })
+
+test('flywheel recovery uses the same dip, holds boost and preserves the actuator ceiling', () => {
+  const plot = run('flywheel-recovery')
+  const baseline = plot.traces[1].points
+  const boosted = plot.traces[2].points
+  const duty = plot.secondary.traces.map(trace => new Map(trace.points))
+  assert.deepEqual(baseline.filter(([t]) => t === 1), [[1, 1500], [1, 1430]])
+  assert.deepEqual(boosted.filter(([t]) => t === 1), [[1, 1500], [1, 1430]])
+  assert.equal(duty[0].get(1), 0.89)
+  assert.equal(duty[1].get(1), 1)
+  assert.ok(boosted.find(([t]) => t === 1.02)[1] > baseline.find(([t]) => t === 1.02)[1])
+
+  const release = boosted.findIndex(([t, speed]) => t > 1 && speed >= 1475)
+  assert.ok(release > 0)
+  assert.equal(duty[1].get(boosted[release - 1][0]), 1)
+  assert.ok(duty[1].get(boosted[release][0]) < 1)
+  assert.ok(duty.every(trace => [...trace.values()].every(value => value >= 0 && value <= 1)))
+
+  const belowThreshold = run('flywheel-recovery', { drop: 60 })
+  assert.deepEqual(belowThreshold.traces[1].points, belowThreshold.traces[2].points)
+  const saturated = run('flywheel-recovery', { kp: 0.004 })
+  assert.ok(saturated.secondary.traces.every(trace => new Map(trace.points).get(1) === 1))
+})

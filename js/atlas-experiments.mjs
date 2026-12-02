@@ -43,6 +43,57 @@ function noise(index) {
   return 0.6 * Math.sin(index * 2.71) + 0.4 * Math.sin(index * 1.37)
 }
 
+function flywheelRecovery({ drop, kp, on, off, tau }) {
+  const target = 1500
+  const speedAtFullPower = 2000
+  const feedforward = target / speedAtFullPower
+  const dt = 0.02
+  const decay = Math.exp(-dt / tau)
+  let baseline = target
+  let boosted = target
+  let enabled = false
+  let previousBase = feedforward
+  let previousBoost = feedforward
+  const baselineSpeed = []
+  const boostedSpeed = []
+  const baselineDuty = []
+  const boostedDuty = []
+
+  for (let k = 0; k <= 150; k++) {
+    const t = k * dt
+    if (k === 50) {
+      baselineSpeed.push([t, baseline])
+      boostedSpeed.push([t, boosted])
+      baseline -= drop
+      boosted -= drop
+    }
+
+    const error = target - boosted
+    enabled = enabled ? error > off : error > on
+    const baseDuty = Math.max(0, Math.min(1, feedforward + kp * (target - baseline)))
+    const boostDuty = enabled ? 1 : Math.max(0, Math.min(1, feedforward + kp * error))
+    baselineSpeed.push([t, baseline])
+    boostedSpeed.push([t, boosted])
+    baselineDuty.push([t, previousBase], [t, baseDuty])
+    boostedDuty.push([t, previousBoost], [t, boostDuty])
+    previousBase = baseDuty
+    previousBoost = boostDuty
+
+    // Exact first-order update while the duty is held for one sample.
+    baseline = decay * baseline + (1 - decay) * speedAtFullPower * baseDuty
+    boosted = decay * boosted + (1 - decay) * speedAtFullPower * boostDuty
+  }
+
+  return { x: 'Timp (s)', y: 'Viteză (TPS)', traces: [
+    trace('Țintă', [[0, target], [3, target]]),
+    trace('P + F', baselineSpeed),
+    trace('P + F cu boost', boostedSpeed)
+  ], secondary: { x: 'Timp (s)', y: 'Duty aplicat', traces: [
+    trace('P + F', baselineDuty),
+    trace('P + F cu boost', boostedDuty)
+  ] } }
+}
+
 export const experiments = [
   lab('pwm', 'Fizică și hardware', 'PWM și duty cycle',
     'Separă nivelul impulsului de valoarea sa medie.',
@@ -201,6 +252,15 @@ export const experiments = [
       return { x: 'Timp (s)', y: 'Eroare (TPS)', traces: [trace('Eroare', error), trace('ON', [[0, on], [6, on]]), trace('OFF', [[0, off], [6, off]])],
         secondary: { x: 'Timp (s)', y: 'Boost (0 sau 1)', traces: [trace('Un prag', direct), trace('Histerezis', remembered)] } }
     }),
+  lab('flywheel-recovery', 'Control clasic', 'Recuperare flywheel cu P + F și boost',
+    'Compară viteza și duty-ul după aceeași cădere instantanee de viteză.',
+    String.raw`\dot y=(2000u-y)/\tau,\quad e=1500-y,\quad u_b=\operatorname{clip}_{[0,1]}(0.75+K_pe)`,
+    [slider('drop', 'Cădere la t = 1 s (TPS)', 0, 400, 5, 70), slider('kp', 'Kₚ (duty/TPS)', 0, 0.008, 0.0005, 0.002),
+      slider('on', 'Prag ON (TPS)', 50, 100, 1, 60), slider('off', 'Prag OFF (TPS)', 5, 45, 1, 25), slider('tau', 'Constanta motorului (s)', 0.15, 0.8, 0.05, 0.35)],
+    'Începe cu o cădere de 70 TPS. Urmărește comanda la 1 s, apoi crește Kₚ până când și P + F ajunge la plafon. Micșorează căderea sub pragul ON și compară din nou.',
+    'Boost-ul trece la duty 1 peste pragul ON și revine la P + F la pragul OFF sau mai jos. Acolo unde P + F este deja la 1, cele două variante au aceeași comandă.',
+    'Model ipotetic de ordinul întâi. Pas de comandă 20 ms, duty constant între pași, baterie fixă și cădere aplicată instantaneu. Curbele reprezintă viteză și comandă, fără măsurători reale.',
+    ['La ce abatere ajunge P + F singur la 1 în configurația inițială?', 'În ce porțiune ajută boost-ul dacă ambele comenzi pleacă de la 1?'], [999508, 999518], flywheelRecovery),
   lab('filters', 'Filtrare și estimare', 'SMA, EMA și mediană',
     'Compară întârzierea, reacția la un impuls aberant și păstrarea unei căderi reale.',
     String.raw`\hat y_k=\hat y_{k-1}+(1-e^{-\Delta t/T})(y_k-\hat y_{k-1})`,
