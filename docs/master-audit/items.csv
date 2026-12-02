@@ -1086,11 +1086,11 @@ edges,691,999685,999686,de258b90cec52b445456039d1eb7cac00804d72b1fe8c8cfd57536a8
 edges,692,999687,999688,0f84d9885c6aaf734b28b4f18c5eded6b211639d9d876af54cb28b4f4b7fad3e,TODO,
 edges,693,999482,999689,a2e509b08b1eec721e940e34aafa45ed7ddbaf3903d0440cc2559e97d680aec9,TODO,
 roadmaps,1,2,Programming Foundations,7d1333bb9043f64f8cb621a9839961671c4a684b1382eb93d8707a6fa79c4c29,TODO,
-roadmaps,97,2,00 — Parcurs recomandat Programming,5fe1e75c89675982d278d4f8d14815921eefb155b04ce3631eaf47532b037700,TODO,
+roadmaps,97,2,00 — Parcurs recomandat Programming,5fe1e75c89675982d278d4f8d14815921eefb155b04ce3631eaf47532b037700,IN_REVIEW,E2/04: 22 pași verificați live. Acoperirea completă și rework-ul rămân la E7.
 roadmaps,98,2,Capitolul 1 — Bazele programării FTC,6cf4c3dd934d0b820b13777329c113853ac41d7578a101c0ea380d993d199a2e,TODO,
 roadmaps,99,2,"Capitolul 2 — Hardware, control system și senzori",68545e3c48a9fdea59d220416a2ee297bd9342eb0256b289470fffa0bea9c2ca,TODO,
 roadmaps,100,2,"Capitolul 3 — Tools, debugging și engineering workflow",3083b7bdeb664c63e38466234756c5e3e9be4f03e8dbb689d3d8251ca3cb7036,TODO,
-roadmaps,101,2,Capitolul 4 — Control loops și motion,c00cb4afba77760a3fed37f506b13405945b185117a5f030fb252cc9e3d4441b,TODO,
+roadmaps,101,2,Capitolul 4 — Control loops și motion,c00cb4afba77760a3fed37f506b13405945b185117a5f030fb252cc9e3d4441b,IN_REVIEW,E2/04: 16 pași verificați live. Acoperirea completă și rework-ul rămân la E7.
 roadmaps,102,2,Capitolul 5 — Localization și autonomie,2f061a4a2824cce06704e320a1773aa98e8f739471ad66c2d51f5aa1d91cab91,TODO,
 roadmaps,103,2,Capitolul 6 — Vision,13cc5d455193c94e608f58ce122dfaa8e2b2a3f0ed930dcd02a4b2ba53c13bcd,TODO,
 roadmaps,104,2,Capitolul 7 — Mechanisms și shooter,d6d3242d2a886744dd5b48b82fb8be7ce802d14471f44f521cf6f0433f9770dc,TODO,
@@ -1100,8 +1100,8 @@ roadmaps,107,2,Capitolul 10 — Build System & Modern FTC Tooling,55508891a94622
 roadmaps,108,2,Capitolul 11 — Command Architectures,12ce43a3361a98513c324e49d71d682090a37aef67983f9261a5828eb0f79d32,TODO,
 roadmaps,109,2,Capitolul 12 — Autonomous Frameworks — Pedro 3 & Road Runner 1.0.x,0f359ea461b9f5dbcbdd3010ff4638d5e2e67f2e37f5ab573450cada164c77ad,TODO,
 roadmaps,110,2,Capitolul 13 — Runtime & Concurrency,11d5b6e398af63b0e34162c5dd237a3e8026eab2d6ca83d9e1ba5f9db146c027,TODO,
-roadmaps,111,2,Capitolul 14 — State Estimation & Sensor Fusion,627c794bea4fadd3ca8b877d1b653f9dea17ba7c8ba5473c1d50ea18b7a43bd2,TODO,
-roadmaps,112,2,"Capitolul 15 — Advanced Control — State Space, LQR & MPC",104076a3c2bcc92e60f4b8f463d49b9b755786b4addd1a84c878b45e453ef3f6,TODO,
+roadmaps,111,2,Capitolul 14 — State Estimation & Sensor Fusion,627c794bea4fadd3ca8b877d1b653f9dea17ba7c8ba5473c1d50ea18b7a43bd2,IN_REVIEW,E2/04: 7 pași verificați live. Acoperirea completă și rework-ul rămân la E7.
+roadmaps,112,2,"Capitolul 15 — Advanced Control — State Space, LQR & MPC",104076a3c2bcc92e60f4b8f463d49b9b755786b4addd1a84c878b45e453ef3f6,IN_REVIEW,E2/04: 9 pași verificați live. Acoperirea completă și rework-ul rămân la E7.
 roadmaps,113,2,Capitolul 16 — SLAM & Advanced Localization,ed85f79c24766dd985b9ab712ee5ea5b96a27f2198ddd00e16f42cf31272eb89,TODO,
 roadmaps,114,2,Deep Track — Control & Localization,891aaee8afc7abf980d174186920e2da5bbaf198581d1e0e698849f3365f4917,TODO,
 roadmaps,115,2,Deep Track — Diagnostics & Vision,b4b1400a21ad665e17324d056ccab99cde9b733625c88f3f89009d3a860f5daf,TODO,
@@ -1110,26 +1110,26 @@ roadmaps,117,2,"Deep Track — SDK, Tooling & Frameworks",404e35f42cac4a256f9b56
 roadmaps,118,2,Deep Track — Robotics Software Theory,d8e5b7c457f668e99aac61a27a95644bdf330f2bd58d3b4383d9410806f29589,TODO,
 roadmaps,119,2,"Control System — operare, erori și recuperare",1ecadd22cb0bc4d1dd36dd029bf70bef7f0c5ab6df938d4e7005ef2b0e68ca45,TODO,
 roadmaps,120,2,Roadmap global · FTC Programming,b62df40578021fcfdcfc59ff69e66cd29825c9166c3210508587ec848694635b,TODO,
-roadmaps,121,2,Fundamente de control FTC — de la encoder la PIDF,f4f64ef83c9749d3a76a910772d2beda6e427f3eedf67a801b9e27c5d8e05402,TODO,
-roadmaps,124,2,Fundamente matematice — de la derivate la stabilitate,bc40883a03409906b34d71bc30fbe639a16d44817bee61ff41701f25cd90922b,TODO,
+roadmaps,121,2,Fundamente de control FTC — de la encoder la PIDF,f4f64ef83c9749d3a76a910772d2beda6e427f3eedf67a801b9e27c5d8e05402,IN_REVIEW,E2/04: 17 pași verificați live. Acoperirea completă și rework-ul rămân la E7.
+roadmaps,124,2,Fundamente matematice — de la derivate la stabilitate,bc40883a03409906b34d71bc30fbe639a16d44817bee61ff41701f25cd90922b,IN_REVIEW,E2/04: 10 pași verificați live. Acoperirea completă și rework-ul rămân la E7.
 steps,1,1,999032,62811fd26a619dae818c824a86a18871ea96e302df3f33aedff1435c1d12bc16,TODO,
 steps,2,1,999030,f77d3b885a5c66487d4e2cc203f7d93618dd3329c06cbc33dbae8d7b89381939,TODO,
-steps,1169,97,999032,3a7c0102fbf84958ca64ab17356cdb00ac1c8b3a759c53da2e02058dd121a774,TODO,
-steps,1170,97,999469,d1960f1b0b55c57de5e44fcf18fa25f96fd6e2df2d3e952146210561bc2f21dd,TODO,
-steps,1171,97,999470,a4e56cf60928510d7068e9cdbf88388288097691bc0011e5c282c42025580124,TODO,
-steps,1172,97,999471,ad3a2d29e59f2e3f7e27ae091abea9d8dbcd9d718e6600a7dc06ab655ba56fdc,TODO,
-steps,1173,97,999472,b809fc159168d4a945b33d1a14165082909eac5bc7854288ccbcd05d6b3ef5b7,TODO,
-steps,1174,97,999473,df7aaaa8742854990551741a99e086bf7907c40a5198b96f4ffdfddbf147103d,TODO,
-steps,1175,97,999475,aed52203d7177753489eb3630e0070a5271642d552b7137815f33ac08f51cd5d,TODO,
-steps,1176,97,999476,bfeb22645b9f20d446aefd7943f932067b239e72a89e7057fc1e66d2f5778355,TODO,
-steps,1177,97,999477,491a499f97b0be41d4eeb43ae1bafa2dd5e2d6c191eea26d0f7a97df17fbad06,TODO,
-steps,1178,97,999479,a7e852b752069e9ba1a91e8d7318b6154732a4ce6a3af7e042441eccfded8e0c,TODO,
-steps,1179,97,999484,dbf7c5336b893651dfe757a1d097b8d95ce00490b920aa5b97fc41b5dd607f4e,TODO,
-steps,1180,97,999482,ef598bf3c6bafc57224f7195c1598d3b54cd165ab39c6271b8226ba43523c6d5,TODO,
-steps,1181,97,999489,bcc8a9bfad0376268449ee9e365bb10f7ba941bb56cc542f006182fd52093358,TODO,
-steps,1182,97,999497,2473f42f9771f9a9a619fde5fc63b3d5231261da1dddf521a7b3466f40550446,TODO,
-steps,1183,97,999504,9ca4d15f079dbfbd796ee73aa1c70365b0ddc034feeed7335f87267ee06b8ab2,TODO,
-steps,1184,97,999506,967a7cb8f8e9fd65efed1de7115a6edfd3b6f4d7af2b954c6eaca196e4b1b2ae,TODO,
+steps,1169,97,999032,3a7c0102fbf84958ca64ab17356cdb00ac1c8b3a759c53da2e02058dd121a774,DONE,"E2/04: poziția 0, obligatoriu. Pereche InfotronX 1 verificată live."
+steps,1170,97,999469,d1960f1b0b55c57de5e44fcf18fa25f96fd6e2df2d3e952146210561bc2f21dd,DONE,"E2/04: poziția 1, obligatoriu. Pereche InfotronX 2 verificată live."
+steps,1171,97,999470,a4e56cf60928510d7068e9cdbf88388288097691bc0011e5c282c42025580124,DONE,"E2/04: poziția 2, obligatoriu. Pereche InfotronX 3 verificată live."
+steps,1172,97,999471,ad3a2d29e59f2e3f7e27ae091abea9d8dbcd9d718e6600a7dc06ab655ba56fdc,DONE,"E2/04: poziția 3, obligatoriu. Pereche InfotronX 4 verificată live."
+steps,1173,97,999472,b809fc159168d4a945b33d1a14165082909eac5bc7854288ccbcd05d6b3ef5b7,DONE,"E2/04: poziția 4, obligatoriu. Pereche InfotronX 5 verificată live."
+steps,1174,97,999473,df7aaaa8742854990551741a99e086bf7907c40a5198b96f4ffdfddbf147103d,DONE,"E2/04: poziția 5, obligatoriu. Pereche InfotronX 6 verificată live."
+steps,1175,97,999475,aed52203d7177753489eb3630e0070a5271642d552b7137815f33ac08f51cd5d,DONE,"E2/04: poziția 7, obligatoriu. Pereche InfotronX 7 verificată live."
+steps,1176,97,999476,bfeb22645b9f20d446aefd7943f932067b239e72a89e7057fc1e66d2f5778355,DONE,"E2/04: poziția 8, obligatoriu. Pereche InfotronX 8 verificată live."
+steps,1177,97,999477,491a499f97b0be41d4eeb43ae1bafa2dd5e2d6c191eea26d0f7a97df17fbad06,DONE,"E2/04: poziția 10, obligatoriu. Pereche InfotronX 9 verificată live."
+steps,1178,97,999479,a7e852b752069e9ba1a91e8d7318b6154732a4ce6a3af7e042441eccfded8e0c,DONE,"E2/04: poziția 12, obligatoriu. Pereche InfotronX 10 verificată live."
+steps,1179,97,999484,dbf7c5336b893651dfe757a1d097b8d95ce00490b920aa5b97fc41b5dd607f4e,DONE,"E2/04: poziția 13, obligatoriu. Pereche InfotronX 11 verificată live."
+steps,1180,97,999482,ef598bf3c6bafc57224f7195c1598d3b54cd165ab39c6271b8226ba43523c6d5,DONE,"E2/04: poziția 16, obligatoriu. Pereche InfotronX 12 verificată live."
+steps,1181,97,999489,bcc8a9bfad0376268449ee9e365bb10f7ba941bb56cc542f006182fd52093358,DONE,"E2/04: poziția 17, obligatoriu. Pereche InfotronX 13 verificată live."
+steps,1182,97,999497,2473f42f9771f9a9a619fde5fc63b3d5231261da1dddf521a7b3466f40550446,DONE,"E2/04: poziția 18, obligatoriu. Pereche InfotronX 14 verificată live."
+steps,1183,97,999504,9ca4d15f079dbfbd796ee73aa1c70365b0ddc034feeed7335f87267ee06b8ab2,DONE,"E2/04: poziția 19, obligatoriu. Pereche InfotronX 15 verificată live."
+steps,1184,97,999506,967a7cb8f8e9fd65efed1de7115a6edfd3b6f4d7af2b954c6eaca196e4b1b2ae,DONE,"E2/04: poziția 20, obligatoriu. Pereche InfotronX 16 verificată live."
 steps,1185,98,999032,7b0b8ced6205651bddbaffc4e1b6c26cd087d79c8a5599a1d1257baf19e965b8,TODO,
 steps,1186,98,999469,831107cbc969c67ab504120128966aad3513ed279c28e5d809faac34d7fec6d6,TODO,
 steps,1187,98,999470,1a671e3f0e33537fc016398fa54a4aa8c65fa8ebe34e067fe5fc016db13677df,TODO,
@@ -1154,14 +1154,14 @@ steps,1205,100,999494,423d08d45d9bef9a389351561c0d233bfa308ae36604177b5d495c54bc
 steps,1206,100,999513,d8c9da5e5531f60b2af611989883be9a2aa08ffb556efb339cff791dc541624f,TODO,
 steps,1207,100,999514,a1d6ab19d0dc07e0871eaa961ca9b0985e452f2b94b38aae5fdddaeb39ce88f8,TODO,
 steps,1208,100,999515,a848d53f4e572facd1338b81ddc578d36d1bf5ae44845d7c5f3d7767300b2d47,TODO,
-steps,1209,101,999485,f370bbc34639349fba0051e55bda013bcff89c48e6f227b7cf416b489ae30306,TODO,
-steps,1210,101,999482,c0f4b27007d6035a25e2133454750290dd9c7b13636016c03879fbd1afa4c23d,TODO,
-steps,1211,101,999486,ee4048dcfbb6df69f19fcf77b7b1b4f969b59dc09816e8b09c3a23cd2270080d,TODO,
-steps,1212,101,999488,5d1db491004731404aafb8eeb3a28cb1ee08aba70a19cac887f16efee2f7ab33,TODO,
-steps,1213,101,999487,6883e58693c6eac6416e8eb889c47cede696fea69998a92eefae0943cba60059,TODO,
-steps,1214,101,999495,b1cc4c6de30416b7bbd031df10bef41fc49072c6536183a9d3ed777bee91b4db,TODO,
-steps,1215,101,999516,5b94b5d2dd9c79bd1d32eda2e708c62d1544796f28f25a078567b7b320d2ca7f,TODO,
-steps,1216,101,999519,13e10dc0a2685a2fa7bf5bbbb5db90dbad34d7ae337070e19142e8cdd7f17ae5,TODO,
+steps,1209,101,999485,f370bbc34639349fba0051e55bda013bcff89c48e6f227b7cf416b489ae30306,DONE,"E2/04: poziția 1, obligatoriu. Pereche InfotronX 41 verificată live."
+steps,1210,101,999482,c0f4b27007d6035a25e2133454750290dd9c7b13636016c03879fbd1afa4c23d,DONE,"E2/04: poziția 3, obligatoriu. Pereche InfotronX 42 verificată live."
+steps,1211,101,999486,ee4048dcfbb6df69f19fcf77b7b1b4f969b59dc09816e8b09c3a23cd2270080d,DONE,"E2/04: poziția 5, obligatoriu. Pereche InfotronX 43 verificată live."
+steps,1212,101,999488,5d1db491004731404aafb8eeb3a28cb1ee08aba70a19cac887f16efee2f7ab33,DONE,"E2/04: poziția 6, obligatoriu. Pereche InfotronX 44 verificată live."
+steps,1213,101,999487,6883e58693c6eac6416e8eb889c47cede696fea69998a92eefae0943cba60059,DONE,"E2/04: poziția 8, obligatoriu. Pereche InfotronX 45 verificată live."
+steps,1214,101,999495,b1cc4c6de30416b7bbd031df10bef41fc49072c6536183a9d3ed777bee91b4db,DONE,"E2/04: poziția 4, obligatoriu. Pereche InfotronX 46 verificată live."
+steps,1215,101,999516,5b94b5d2dd9c79bd1d32eda2e708c62d1544796f28f25a078567b7b320d2ca7f,DONE,"E2/04: poziția 13, obligatoriu. Pereche InfotronX 47 verificată live."
+steps,1216,101,999519,13e10dc0a2685a2fa7bf5bbbb5db90dbad34d7ae337070e19142e8cdd7f17ae5,DONE,"E2/04: poziția 14, obligatoriu. Pereche InfotronX 48 verificată live."
 steps,1217,102,999489,f30471be69ef661726e5ba159f1a773c6a295bfced03161005bd13e9514a8db4,TODO,
 steps,1218,102,999496,50ccf4347ff154980c7a85c1d6a86f8c30bc113141bf40f97884ab9b135efdb8,TODO,
 steps,1219,102,999497,23cc106fac6df1ff2ca9e4209579442b7808c0421a4ab920475ac9af5f031322,TODO,
@@ -1215,16 +1215,16 @@ steps,1266,110,999548,3df51a281f6e6965a2c300e997aabb1feceac3c2fd0f740dbc2dfb63c0
 steps,1267,110,999549,c3417ea25e7fe8b35a206a720cfba78673d862989e3c4b460e4d74f4957a3879,TODO,
 steps,1268,110,999550,f6923410a3b206f8738b22be34741555c4d087403f65d8f46696c7c60297caa9,TODO,
 steps,1269,110,999551,0a92da58e2fe21ff0d040b697abed8d587aecc3f45f7f9c3eabccbb7dc679602,TODO,
-steps,1270,111,999552,b333ac66f17db7323d8147ae0c25dd4f29e9c4190cef103ded40b00bb52c340a,TODO,
-steps,1271,111,999553,8dc6459fc9ef41a068b5497b0706b6630b907b667c9e887b7cd04815f977a8d9,TODO,
-steps,1272,111,999554,6b159cc410db3cd728ed015b6eb7af8a1bbec02b3507c572c69084b903884c1d,TODO,
-steps,1273,111,999555,b114a4179bddfa5ed5179bdb8cc36b6c96fdd4e666c60e5fc0db1901fa27f432,TODO,
-steps,1274,111,999556,0dd237990f085689199257a2ed1b91473166b42d1ec8e8117b28a0b2cb0087c4,TODO,
-steps,1275,112,999557,efea1947a5202e3af77513015a59d586db7465b84b6da7c17bc24800638c19df,TODO,
-steps,1276,112,999558,e251d2751f12622cef5c0e34728f80ab671f42e99961e02f2047cd62cf61b76c,TODO,
-steps,1277,112,999559,5092969bfb3a96503b3d52804e1fc028f0eee4cef50b7f8fdb5545322a2563ba,TODO,
-steps,1278,112,999560,1a6f0ee819762089ab50a63058c35df25f6917448ee1abdea836c660bfeef7b8,TODO,
-steps,1279,112,999561,a3902b745b768a3a739e32a535d30bde43bb663762418d9eaef5718b5e7b2d22,TODO,
+steps,1270,111,999552,b333ac66f17db7323d8147ae0c25dd4f29e9c4190cef103ded40b00bb52c340a,DONE,"E2/04: poziția 1, obligatoriu. Pereche InfotronX 102 verificată live."
+steps,1271,111,999553,8dc6459fc9ef41a068b5497b0706b6630b907b667c9e887b7cd04815f977a8d9,DONE,"E2/04: poziția 2, obligatoriu. Pereche InfotronX 103 verificată live."
+steps,1272,111,999554,6b159cc410db3cd728ed015b6eb7af8a1bbec02b3507c572c69084b903884c1d,DONE,"E2/04: poziția 3, obligatoriu. Pereche InfotronX 104 verificată live."
+steps,1273,111,999555,b114a4179bddfa5ed5179bdb8cc36b6c96fdd4e666c60e5fc0db1901fa27f432,DONE,"E2/04: poziția 6, obligatoriu. Pereche InfotronX 105 verificată live."
+steps,1274,111,999556,0dd237990f085689199257a2ed1b91473166b42d1ec8e8117b28a0b2cb0087c4,DONE,"E2/04: poziția 7, obligatoriu. Pereche InfotronX 106 verificată live."
+steps,1275,112,999557,efea1947a5202e3af77513015a59d586db7465b84b6da7c17bc24800638c19df,DONE,"E2/04: poziția 2, obligatoriu. Pereche InfotronX 107 verificată live."
+steps,1276,112,999558,e251d2751f12622cef5c0e34728f80ab671f42e99961e02f2047cd62cf61b76c,DONE,"E2/04: poziția 6, obligatoriu. Pereche InfotronX 108 verificată live."
+steps,1277,112,999559,5092969bfb3a96503b3d52804e1fc028f0eee4cef50b7f8fdb5545322a2563ba,DONE,"E2/04: poziția 7, obligatoriu. Pereche InfotronX 109 verificată live."
+steps,1278,112,999560,1a6f0ee819762089ab50a63058c35df25f6917448ee1abdea836c660bfeef7b8,DONE,"E2/04: poziția 5, obligatoriu. Pereche InfotronX 110 verificată live."
+steps,1279,112,999561,a3902b745b768a3a739e32a535d30bde43bb663762418d9eaef5718b5e7b2d22,DONE,"E2/04: poziția 9, obligatoriu. Pereche InfotronX 111 verificată live."
 steps,1280,113,999562,fe43cd3a88ee5b5386cd3ed7d427c1556a494dc4550f2dad0478407599c9d6da,TODO,
 steps,1281,113,999563,a8b6d2db0db320c5a63159047c8eefadbb84bdfd26b827c71f4a0af677615856,TODO,
 steps,1282,113,999564,0d2e5b6e95d75aa35a859f5663fbc0915511168a05dc1c03ff39f2cfc2fe6135,TODO,
@@ -1433,22 +1433,22 @@ steps,1484,120,999574,6841c25a331568733f577778195a7ba600291c0419d0ca80a7509e430f
 steps,1485,120,999575,687cf87b955efb159b26a3b5ed957ab8e4ff9cda89ae7339248cb6050fe2c20e,TODO,
 steps,1486,120,999576,d62446877917193401deb97bf35dbc4d06bb5d2b4e1d2ccb252ba77d57a46aab,TODO,
 steps,1487,120,999577,6b19356fdbbc8ba9a78d2725ebcb2c8d476003b50a7ddec65bae971a94894d24,TODO,
-steps,1492,97,999591,60586fe84be2160865e6be25d1a957bd8a9edb88307d99fbab14ee88a5226ce5,TODO,
+steps,1492,97,999591,60586fe84be2160865e6be25d1a957bd8a9edb88307d99fbab14ee88a5226ce5,DONE,"E2/04: poziția 21, obligatoriu. Pereche InfotronX 219 verificată live."
 steps,1493,102,999591,77ae8cf244744124d4235b48bfd2f1ef3c3c4f5917697dca5f2635abe274b2f2,TODO,
 steps,1494,109,999591,29de379b6bbf83aeb1045888844514de1f391436700d1e06007aed7b3d4ae54a,TODO,
 steps,1495,120,999591,cc701e184b54ede88ef4cf098a3217d163f0dcfcc7e84605b0a78fe526c9c60e,TODO,
-steps,1496,121,999485,5df3cce8f52c54a0839e54bff1d04b2bdd8efb4adb392fcc0f7f4bddc9d1a78c,TODO,
-steps,1497,121,999592,3fa7408005c64718daa3750aebf0c88753ee357586498733b1b67c839262db99,TODO,
-steps,1498,121,999521,50d3091c311d619a22fe4a67dc99618ea3f9d2b9d7ceb03bcd1e1bca2fe0144a,TODO,
-steps,1499,121,999482,c580cb6341d77a0885b96f9834d7279e8d53fd454e4c97d771eacdd56b8e9e10,TODO,
-steps,1500,121,999486,9aa7e4b55f49888543c4a9168f38f8449b2c987a903af31ff2ed9b1f1b2de9e8,TODO,
-steps,1501,121,999487,5b0346316728b56a065368c7a29b92bafd1d83c35919091f703cbaf9a1abec3a,TODO,
-steps,1502,121,999508,8f64a8747b6691cfebbbadd2691cb3d0fd8d3e6bb5d0b8efb34443eb540a97ce,TODO,
-steps,1504,121,999507,e83d52d4d384b183b3a25fd5df6a18ff339d507f5c48a7eae2e9f926326b07a9,TODO,
-steps,1506,121,999523,217f47e7c7cc9bd18130b497afc0a9cf07712d58c467a8f231840abbdcc494a3,TODO,
-steps,1509,121,999516,126516f06e81f22289d29a6b00ff1b6bf7289a1cb63a9f77518ba42e03d53288,TODO,
-steps,1510,121,999519,9c436b65f9edbc72a32b6e9a48fd68afd7012d2666c2e0858ffebba9241cd3b1,TODO,
-steps,1587,101,999627,5ab77d3b232809bdaf2d6e3b7317ca906aa65eb232bbee69bf27492deb5bd07e,TODO,
+steps,1496,121,999485,5df3cce8f52c54a0839e54bff1d04b2bdd8efb4adb392fcc0f7f4bddc9d1a78c,DONE,"E2/04: poziția 1, obligatoriu. Pereche InfotronX 584 verificată live."
+steps,1497,121,999592,3fa7408005c64718daa3750aebf0c88753ee357586498733b1b67c839262db99,DONE,"E2/04: poziția 2, obligatoriu. Pereche InfotronX 593 verificată live."
+steps,1498,121,999521,50d3091c311d619a22fe4a67dc99618ea3f9d2b9d7ceb03bcd1e1bca2fe0144a,DONE,"E2/04: poziția 3, obligatoriu. Pereche InfotronX 591 verificată live."
+steps,1499,121,999482,c580cb6341d77a0885b96f9834d7279e8d53fd454e4c97d771eacdd56b8e9e10,DONE,"E2/04: poziția 4, obligatoriu. Pereche InfotronX 583 verificată live."
+steps,1500,121,999486,9aa7e4b55f49888543c4a9168f38f8449b2c987a903af31ff2ed9b1f1b2de9e8,DONE,"E2/04: poziția 7, obligatoriu. Pereche InfotronX 585 verificată live."
+steps,1501,121,999487,5b0346316728b56a065368c7a29b92bafd1d83c35919091f703cbaf9a1abec3a,DONE,"E2/04: poziția 8, opțional. Pereche InfotronX 586 verificată live."
+steps,1502,121,999508,8f64a8747b6691cfebbbadd2691cb3d0fd8d3e6bb5d0b8efb34443eb540a97ce,DONE,"E2/04: poziția 12, opțional. Pereche InfotronX 588 verificată live."
+steps,1504,121,999507,e83d52d4d384b183b3a25fd5df6a18ff339d507f5c48a7eae2e9f926326b07a9,DONE,"E2/04: poziția 6, obligatoriu. Pereche InfotronX 587 verificată live."
+steps,1506,121,999523,217f47e7c7cc9bd18130b497afc0a9cf07712d58c467a8f231840abbdcc494a3,DONE,"E2/04: poziția 13, opțional. Pereche InfotronX 592 verificată live."
+steps,1509,121,999516,126516f06e81f22289d29a6b00ff1b6bf7289a1cb63a9f77518ba42e03d53288,DONE,"E2/04: poziția 14, opțional. Pereche InfotronX 589 verificată live."
+steps,1510,121,999519,9c436b65f9edbc72a32b6e9a48fd68afd7012d2666c2e0858ffebba9241cd3b1,DONE,"E2/04: poziția 15, opțional. Pereche InfotronX 590 verificată live."
+steps,1587,101,999627,5ab77d3b232809bdaf2d6e3b7317ca906aa65eb232bbee69bf27492deb5bd07e,DONE,"E2/04: poziția 16, opțional. Pereche InfotronX 670 verificată live."
 steps,1588,102,999625,702e78f43f9ff36091114079c70aae2f020f1b094da6bd7377d729965c7d9ad4,TODO,
 steps,1589,105,999627,0c06dc396299839e25766a019a882f470b8dc43a0af971d3d8845b51d8da237b,TODO,
 steps,1590,109,999625,0ab24b926bc402353854e3c65a3965b8a489f2a4f7b7004a511de7e26d0c5a46,TODO,
@@ -1485,20 +1485,20 @@ steps,1620,120,999621,c31d464bc1981e61becfd1b7f5d0f6e9afbc8a3bf3918459db5d8f8942
 steps,1621,120,999624,1b165695afaa0797d09da6db07056e26cb851c874ca145e640778b4b96bc2b7d,TODO,
 steps,1622,120,999629,045663d1019e662b10e4f6ceb64917ff759982062dd1e205fc30496c82be34ed,TODO,
 steps,1623,120,999625,3dbc8b1122c9fe6c81e2094f8f45a3f2403ce423a56640ffd4b017fc7628b522,TODO,
-steps,1624,121,999627,a4cd854b7dad676fd4fc85ead5e0b697261cd0e5a304d4271f5c8f118d6a6f4c,TODO,
+steps,1624,121,999627,a4cd854b7dad676fd4fc85ead5e0b697261cd0e5a304d4271f5c8f118d6a6f4c,DONE,"E2/04: poziția 17, opțional. Pereche InfotronX 707 verificată live."
 steps,1707,99,999681,d1e1cfab5eb8510fa632da83d0d3b43cee5af8d1e24b77f1b8629bd14c2d1cae,TODO,
 steps,1708,99,999680,c21af7f9f7bc2466e791408cc26b6b93032546faf6d3edf89a8e1350201912fa,TODO,
 steps,1709,99,999683,80fcdde90bffc406f4e0756e1c43509ceffa3c57577c5b84a0b0c364e1e2b254,TODO,
-steps,1710,101,999689,3f2b7098f44354ec1c57f9650bb91568d64bf45779664f7cf888b98e841853f6,TODO,
-steps,1711,101,999691,2229800cec536042153c53e8eb883e03fe89ad5b0df090affcedfe45261b5b3b,TODO,
-steps,1712,101,999692,0339fab0ccaa46ee39a12817cfd9a6d5664017b17b1deffc5e6e825003efa978,TODO,
-steps,1713,101,999690,38f733bc5c53258f52cbb04a35e2c6292b09ab9c3026109eba1ce02d3613ee61,TODO,
-steps,1714,101,999695,a585f0fb051c20c3902f5e0c233d10d60651a4bc840ceabab7f16a716d918bfb,TODO,
+steps,1710,101,999689,3f2b7098f44354ec1c57f9650bb91568d64bf45779664f7cf888b98e841853f6,DONE,"E2/04: poziția 7, opțional. Pereche InfotronX 793 verificată live."
+steps,1711,101,999691,2229800cec536042153c53e8eb883e03fe89ad5b0df090affcedfe45261b5b3b,DONE,"E2/04: poziția 9, opțional. Pereche InfotronX 794 verificată live."
+steps,1712,101,999692,0339fab0ccaa46ee39a12817cfd9a6d5664017b17b1deffc5e6e825003efa978,DONE,"E2/04: poziția 10, opțional. Pereche InfotronX 795 verificată live."
+steps,1713,101,999690,38f733bc5c53258f52cbb04a35e2c6292b09ab9c3026109eba1ce02d3613ee61,DONE,"E2/04: poziția 11, opțional. Pereche InfotronX 796 verificată live."
+steps,1714,101,999695,a585f0fb051c20c3902f5e0c233d10d60651a4bc840ceabab7f16a716d918bfb,DONE,"E2/04: poziția 12, opțional. Pereche InfotronX 797 verificată live."
 steps,1715,103,999693,0ff9bb8fb252665e4672b15bc6b7c1c52ec7b4707f574f235447b15d9565687f,TODO,
 steps,1716,103,999694,4181e2fb94e8b7b67b3b67d3e1d0a071dcade838d9077b6a03a295b42e66df6d,TODO,
-steps,1717,111,999696,0531cf92bef03e3ae9ed42fd6204959a2f9823608ac5d5d8bdaab29cf8bd2c17,TODO,
-steps,1718,112,999682,ea86e474a4f466d42f368c1217bd6a7536bfc39865ad80a1dc0777af25c82851,TODO,
-steps,1719,112,999688,c1a7c290687534c9dafb19dbf9c4d811c30504ae962d3ba0b5b86daa2ad73899,TODO,
+steps,1717,111,999696,0531cf92bef03e3ae9ed42fd6204959a2f9823608ac5d5d8bdaab29cf8bd2c17,DONE,"E2/04: poziția 4, obligatoriu. Pereche InfotronX 800 verificată live."
+steps,1718,112,999682,ea86e474a4f466d42f368c1217bd6a7536bfc39865ad80a1dc0777af25c82851,DONE,"E2/04: poziția 4, opțional. Pereche InfotronX 801 verificată live."
+steps,1719,112,999688,c1a7c290687534c9dafb19dbf9c4d811c30504ae962d3ba0b5b86daa2ad73899,DONE,"E2/04: poziția 8, opțional. Pereche InfotronX 802 verificată live."
 steps,1720,120,999681,5f2264cc3a6526ae2595f55ec916108733a2c8c5baa0e99f9a8301b8d5044054,TODO,
 steps,1721,120,999680,0e07ceff6ab5694de49effeccec059580b4349650e05660d8a3611a89354dd3c,TODO,
 steps,1722,120,999683,8d2f9f8ef2b83bc0671d1ed283e01de2788132f182e3f4c85bd89a82cb061621,TODO,
@@ -1517,24 +1517,24 @@ steps,1734,120,999695,243cb7373a36ab465fd9885e4aa46bce9617d9663143c8dc3d03c0cfc6
 steps,1735,120,999696,653e96a7c29e2c3cb0944415c06f176d7168cd45a2840f8b4ff6148f23968e93,TODO,
 steps,1736,120,999682,e975aeb0c02413ec0c91f47644e7e2c69420b0d777d591224b95cdbc28d0525b,TODO,
 steps,1737,120,999688,f50c8847bb385fb40ba6921241b891d6d2187d35b94387a18ef7c9adca376e88,TODO,
-steps,1738,121,999691,b0f5cec8365546c9b5b95076cf26f03fa5ceb15bce1e0fac9788b2d021c5045d,TODO,
-steps,1739,121,999692,0ed6f57eef0840cba52b833904d168bf22528264db2d6bbdd9625508ae381373,TODO,
-steps,1740,121,999690,ec230db9b181a0dc4c0be94bcd4832f07b97126a61c0b179be5193d734043b34,TODO,
-steps,1741,124,999592,98043dc7ab31cff7f02b0c5af92aae19acbc65bf4b40b03582b23b8c61d72fee,TODO,
-steps,1742,124,999685,cb4cfe0d6fbb912ae8549ada5e8dbe1ef6b079f78e17f1c6e0672fcd5f19bd0f,TODO,
-steps,1743,124,999684,7af3b9ed6bd02837c36ad9bd8e0a7416a8ed11073e7c38ae36043f91926d9b06,TODO,
-steps,1744,124,999687,fc870da48c669cc7a2fbbbca390078dc260734b3a1552f5011aaf9c2840d25d4,TODO,
-steps,1745,124,999686,89ac152e895cd666b4f4d32c1e03722811ca0221491b8f1b695f810cd76dd6c8,TODO,
-steps,1746,124,999688,471053a24cfcace435c502dfafba8a8f8c2bd56280359fc18b81c1be31b18734,TODO,
-steps,1747,124,999619,5070db6525ab1fb5c41815aee33188b054b51597fae6f3937449f228332ac807,TODO,
-steps,1748,124,999623,f9af1f820989555fb92d538a22f39295263c26636a5f0c5d2451aeb3ca70da27,TODO,
+steps,1738,121,999691,b0f5cec8365546c9b5b95076cf26f03fa5ceb15bce1e0fac9788b2d021c5045d,DONE,"E2/04: poziția 9, opțional. Pereche InfotronX 821 verificată live."
+steps,1739,121,999692,0ed6f57eef0840cba52b833904d168bf22528264db2d6bbdd9625508ae381373,DONE,"E2/04: poziția 10, opțional. Pereche InfotronX 822 verificată live."
+steps,1740,121,999690,ec230db9b181a0dc4c0be94bcd4832f07b97126a61c0b179be5193d734043b34,DONE,"E2/04: poziția 11, opțional. Pereche InfotronX 823 verificată live."
+steps,1741,124,999592,98043dc7ab31cff7f02b0c5af92aae19acbc65bf4b40b03582b23b8c61d72fee,DONE,"E2/04: poziția 1, obligatoriu. Pereche InfotronX 824 verificată live."
+steps,1742,124,999685,cb4cfe0d6fbb912ae8549ada5e8dbe1ef6b079f78e17f1c6e0672fcd5f19bd0f,DONE,"E2/04: poziția 2, obligatoriu. Pereche InfotronX 825 verificată live."
+steps,1743,124,999684,7af3b9ed6bd02837c36ad9bd8e0a7416a8ed11073e7c38ae36043f91926d9b06,DONE,"E2/04: poziția 3, obligatoriu. Pereche InfotronX 826 verificată live."
+steps,1744,124,999687,fc870da48c669cc7a2fbbbca390078dc260734b3a1552f5011aaf9c2840d25d4,DONE,"E2/04: poziția 4, obligatoriu. Pereche InfotronX 827 verificată live."
+steps,1745,124,999686,89ac152e895cd666b4f4d32c1e03722811ca0221491b8f1b695f810cd76dd6c8,DONE,"E2/04: poziția 10, opțional. Pereche InfotronX 828 verificată live."
+steps,1746,124,999688,471053a24cfcace435c502dfafba8a8f8c2bd56280359fc18b81c1be31b18734,DONE,"E2/04: poziția 5, obligatoriu. Pereche InfotronX 829 verificată live."
+steps,1747,124,999619,5070db6525ab1fb5c41815aee33188b054b51597fae6f3937449f228332ac807,DONE,"E2/04: poziția 8, obligatoriu. Pereche InfotronX 830 verificată live."
+steps,1748,124,999623,f9af1f820989555fb92d538a22f39295263c26636a5f0c5d2451aeb3ca70da27,DONE,"E2/04: poziția 9, obligatoriu. Pereche InfotronX 831 verificată live."
 issue,A01,P0,Semnul derivatei în FTCLib PIDFController (#999689),,DONE,Verificat numeric și cu Java/KaTeX după caz
 issue,A02,P0,Politici diferite de invalidare în EMA (#999522 și #999695),,IN_REVIEW,"Remediere începută, verificări suplimentare rămase"
 issue,A03,P1,Notație integrală ambiguă (#999619),,DONE,Verificat numeric și cu Java/KaTeX după caz
 issue,A04,P1,Clasificare/dificultate inconsistentă,,IN_REVIEW,"Remediere începută, verificări suplimentare rămase"
 issue,A05,P1,Sursele nu sunt integrate uniform în bibliotecă,,TODO,
 issue,A06,P1,Dubluri de cod confirmate,,TODO,
-issue,A07,P1,Roadmap: dependențe și acoperire,,TODO,
+issue,A07,P1,Roadmap: dependențe și acoperire,,IN_REVIEW,E2/04: prerechizite verificate în șase parcursuri. Acoperirea celorlalte și rework-ul rămân la E7.
 issue,A08,P1,"Harta este conexă, dar slab semantică",,TODO,
 issue,A09,P2,Material vizual insuficient în corpul lecțiilor,,TODO,
 issue,A10,P1,Curățare editorială și paritate,,TODO,
@@ -1546,3 +1546,17 @@ refs_new,1693,999552,Penn State · Sample Variance–Covariance Matrix,,DONE,202
 refs_new,1695,999619,OpenStax · Numerical Integration,,DONE,20261202202000_atlas_master_audit_e2_bridge.sql · InfotronX 1696 · https://openstax.org/books/calculus-volume-2/pages/3-6-numerical-integration
 refs_new,1697,999682,MIT OpenCourseWare · Laplace Transform and Initial Value Problems,,DONE,20261202202000_atlas_master_audit_e2_bridge.sql · InfotronX 1698 · https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-iii-fourier-series-and-laplace-transform/laplace-transform-solving-initial-value-problems/
 refs_new,1699,999687,MIT OpenCourseWare · Euler and Fourth-Order Runge–Kutta,,DONE,20261202202000_atlas_master_audit_e2_bridge.sql · InfotronX 1700 · https://ocw.mit.edu/courses/2-993j-introduction-to-numerical-analysis-for-engineering-13-002j-spring-2005/35f6d3f7c5fec6c8b26871ae86800702_lect_10.pdf
+steps_new,1763,97,999474,,DONE,"E2/04: poziția 6, opțional. Pereche InfotronX 846 verificată live."
+steps_new,1764,97,999481,,DONE,"E2/04: poziția 9, opțional. Pereche InfotronX 847 verificată live."
+steps_new,1765,97,999478,,DONE,"E2/04: poziția 11, obligatoriu. Pereche InfotronX 848 verificată live."
+steps_new,1766,97,999485,,DONE,"E2/04: poziția 14, obligatoriu. Pereche InfotronX 849 verificată live."
+steps_new,1767,97,999592,,DONE,"E2/04: poziția 15, obligatoriu. Pereche InfotronX 850 verificată live."
+steps_new,1768,101,999592,,DONE,"E2/04: poziția 2, obligatoriu. Pereche InfotronX 851 verificată live."
+steps_new,1769,101,999687,,DONE,"E2/04: poziția 15, opțional. Pereche InfotronX 852 verificată live."
+steps_new,1770,111,999684,,DONE,"E2/04: poziția 5, opțional. Pereche InfotronX 853 verificată live."
+steps_new,1771,112,999685,,DONE,"E2/04: poziția 1, opțional. Pereche InfotronX 854 verificată live."
+steps_new,1772,112,999687,,DONE,"E2/04: poziția 3, opțional. Pereche InfotronX 855 verificată live."
+steps_new,1773,121,999495,,DONE,"E2/04: poziția 5, opțional. Pereche InfotronX 856 verificată live."
+steps_new,1774,121,999687,,DONE,"E2/04: poziția 16, opțional. Pereche InfotronX 857 verificată live."
+steps_new,1775,124,999682,,DONE,"E2/04: poziția 6, opțional. Pereche InfotronX 858 verificată live."
+steps_new,1776,124,999552,,DONE,"E2/04: poziția 7, opțional. Pereche InfotronX 859 verificată live."

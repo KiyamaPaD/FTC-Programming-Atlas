@@ -84,3 +84,18 @@ Migrare `20261202202000_atlas_master_audit_e2_bridge.sql`. Patru lecții existen
 Au trecut toate cele patru exemple din `python scripts/master-audit/check_e2_bridge.py`, cele 53 de teste ale proiectului și 32 de expresii noi prin KaTeX strict. Migrarea a trecut proba SQL cu rollback. Au fost apoi verificate secțiunile și sursele în Global și InfotronX, iar toate cele patru pagini Global au fost deschise în browser și au randat formulele fără fallback. ID-urile, coordonatele, relațiile și pașii roadmap nu au fost modificați.
 
 Rămân deschise integrarea acestor prerechizite în parcursurile existente și verificările integrale pe ID. Exemplele sunt analitice și numerice. Nu includ măsurători pe Hub sau pe robot.
+
+## Lot E2/04 · Ordinea prerechizitelor în Roadmap
+
+Migrare `20261202203000_atlas_master_audit_e2_roadmap_prereqs.sql`. Șase parcursuri ajustate în Global și InfotronX. Cele 67 de perechi de pași păstrează ID-urile și lecțiile asociate. Alte 14 perechi folosesc lecții existente, cu mapare de publicare verificată. Inventarul Global de pași crește de la 416 la 430. Progresul cumulativ al auditului lecțiilor rămâne 14/149 modificate, 0/149 validate integral și 2/13 probleme închise.
+
+| Roadmap Global / InfotronX | Pași | Ordine verificată |
+| --- | ---: | --- |
+| 97 / 1 · Parcurs recomandat | 17 → 22 | IMU înainte de Mecanum, encodere și matematică înainte de PID. Servo și FSM sunt extensii opționale. |
+| 101 / 5 · Control loops și motion | 14 → 16 | Matematică înainte de PID, răspunsul la treaptă înainte de reglaje, EDO și Pole Placement opționale la final. |
+| 111 / 15 · State Estimation & Sensor Fusion | 6 → 7 | Kalman scalar, Kalman matricial obligatoriu, Jacobian opțional pentru recapitulare, apoi EKF. |
+| 112 / 16 · Advanced Control | 7 → 9 | State Space înainte de modelul motorului. Identificarea sistemului precedă LQR și MPC. |
+| 121 / 33 · Fundamente de control FTC | 15 → 17 | Răspunsul la treaptă urmează PID. EDO precedă extensia Pole Placement. |
+| 124 / 36 · Fundamente matematice | 8 → 10 | Aplicațiile de modelare și covarianță au pași opționali. Integralele de contur sunt extensia finală. |
+
+Migrarea a trecut proba SQL cu rollback și verificarea după publicare a tuturor celor 81 de perechi. Cele 53 de teste ale proiectului au trecut. Cele șase parcursuri Global au fost deschise în browser și s-a verificat afișarea noii ordini. Migrarea operează pe metadatele și pașii roadmap, în afara tabelelor de progres. A07 rămâne deschis pentru acoperirea completă și reorganizarea generală a parcursurilor în E7.
