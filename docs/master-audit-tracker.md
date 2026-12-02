@@ -50,7 +50,7 @@ Continuarea E2 rămâne la electricitate, motor, inductanță și modelare. Prob
 | E0 · Baseline și tracker | DONE |
 | E1 · Corecții urgente și contracte | IN_PROGRESS |
 | E2 · Matematică și fizică | IN_PROGRESS |
-| E3 · Control, filtre, shooter | TODO |
+| E3 · Control, filtre, shooter | IN_PROGRESS |
 | E4 · Autonomie și geometrie | TODO |
 | E5 · Estimare, vision și control avansat | TODO |
 | E6 · Restul inventarului și deduplicare | TODO |
@@ -99,3 +99,16 @@ Migrare `20261202203000_atlas_master_audit_e2_roadmap_prereqs.sql`. Șase parcur
 | 124 / 36 · Fundamente matematice | 8 → 10 | Aplicațiile de modelare și covarianță au pași opționali. Integralele de contur sunt extensia finală. |
 
 Migrarea a trecut proba SQL cu rollback și verificarea după publicare a tuturor celor 81 de perechi. Cele 53 de teste ale proiectului au trecut. Cele șase parcursuri Global au fost deschise în browser și s-a verificat afișarea noii ordini. Migrarea operează pe metadatele și pașii roadmap, în afara tabelelor de progres. A07 rămâne deschis pentru acoperirea completă și reorganizarea generală a parcursurilor în E7.
+
+## Lot E3/01 · Saturație și anti-windup în PIDF
+
+Migrare `20261202204000_atlas_master_audit_e3_anti_windup.sql`. Patru lecții existente aprofundate în Global și InfotronX. Progres cumulativ **18/149 lecții modificate**, **0/149 validate integral**, **2/13 probleme închise**. Etapa E3 este în lucru.
+
+| Nod | Extindere verificată |
+| --- | --- |
+| 999487 · PID robust | Calculează același pas în cele trei metode, apoi compară comenzile când reapare marja actuatorului. Elimină o adresare specifică echipei. |
+| 999690 · Back-calculation | Deducerea reziduului în volți pentru feedforward adunat în afara PI și plafon dinamic după conversie. |
+| 999691 · Limitarea contribuției I | Rescalarea stării la schimbarea lui Ki și exemplu cu limită nouă care impune un salt. |
+| 999692 · Integrarea condiționată | Tabel pe trei iterații pentru testarea comenzii curente și a candidatului. Inegalitățile din formula regulii de semne sunt escapate pentru HTML. |
+
+Sursa MathWorks despre tracking și feedforward a fost adăugată la PID robust (referințe 1703 / 1704) și verificată la Back-calculation, unde exista deja (1671 / 1672). Patru exemple au trecut calculele de control, iar 18 expresii noi sau corectate au trecut KaTeX 0.19.1 în mod strict. Au trecut 53/53 teste ale proiectului, proba SQL cu rollback și verificarea actualizărilor în ambele spații. Exemplele sunt ipotetice. Validarea pe robot și revizia integrală a celor patru lecții rămân deschise.
