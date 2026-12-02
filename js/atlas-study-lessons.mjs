@@ -15,6 +15,10 @@ export const lessonCatalog = {
     "title": "PID robust — saturare, anti-windup și derivative filtering",
     "team": 31
   },
+  "999489": {
+    "title": "Odometrie în FTC — dead wheels, pose și coordinate frames",
+    "team": 33
+  },
   "999490": {
     "title": "Power Diagnostics — battery sag, current și brownout",
     "team": 34
@@ -34,6 +38,10 @@ export const lessonCatalog = {
   "999502": {
     "title": "Limelight Result Validity — staleness, latency și botpose gating",
     "team": 47
+  },
+  "999503": {
+    "title": "AprilTag Geometry — camera pose, ftcPose și robotPose",
+    "team": 48
   },
   "999507": {
     "title": "Flywheel Characterization — command, velocity, voltage și current",

@@ -228,3 +228,17 @@ test('Mahalanobis ellipse maintains the threshold and flips the two decisions wh
     assert.ok(Math.abs(score + 2 * Math.log(0.05)) < 1e-10)
   }
 })
+
+test('camera pose reconstruction recovers the robot center and rotates the lever arm', () => {
+  const closePoint = (actual, expected) => {
+    actual.forEach((value, i) => assert.ok(Math.abs(value - expected[i]) < 1e-12))
+  }
+  for (const [heading, expectedCamera] of [[0, [1.2, 1.1]], [90, [0.9, 1.2]], [180, [0.8, 0.9]], [-90, [1.1, 0.8]]]) {
+    const plot = run('camera-offset', { heading })
+    closePoint(plot.traces[2].points[0], expectedCamera)
+    closePoint(plot.traces[3].points[0], [1, 1])
+    assert.ok(Math.abs(plot.value - Math.hypot(20, 10)) < 1e-12)
+  }
+  const aligned = run('camera-offset', { forward: 0, left: 0 })
+  assert.deepEqual(aligned.traces[2].points, aligned.traces[3].points)
+})

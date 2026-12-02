@@ -234,3 +234,12 @@ Migrare `20261202223000_atlas_master_audit_e5_vision_gating.sql`. Două lecții 
 - 999502 · Limelight Result Validity. Replay în patru probe, cu motive distincte de respingere pentru duplicate, cadre prea vechi și inovații mari.
 
 Laboratorul `vision-gating` afișează elipsa și decizia pentru fiecare punct. Testul verifică scorul tuturor punctelor de pe contur și inversarea deciziilor când corelația își schimbă semnul. Au trecut **62/62 teste**, verificarea KaTeX, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Laboratorul presupune o inovație XY gaussiană calibrată. Datele etichetate de pe robot rămân de colectat.
+
+## Lot E5/06 · Repere AprilTag și punctul urmărit de odometrie
+
+Migrare `20261202224000_atlas_master_audit_e5_camera_frames.sql`. Două lecții existente aprofundate în Global și InfotronX. Progres cumulativ **39/149 lecții modificate**, **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999503 · AprilTag Geometry. Reconstrucția plană a centrului robotului din poziția cunoscută a tagului, observația camerei și offsetul monturii.
+- 999489 · Odometrie. Exemplu la trei heading-uri și diagnostic pentru un decalaj care se rotește cu șasiul.
+
+Laboratorul `camera-offset` afișează tagul, lentila și centrul reconstruit. Verificarea numerică acoperă patru orientări și montura fără offset. Au trecut **63/63 teste**, randarea KaTeX, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Laboratorul folosește un model plan cu observație ideală și montură aliniată unghiular. Calibrarea monturii 3D pe robot rămâne deschisă.

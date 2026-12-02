@@ -422,6 +422,45 @@ export const experiments = [
           { ...trace('K la corecție', gains), dots: true }
         ] }] }
     }),
+  lab('camera-offset', 'Filtrare și estimare', 'Unde este centrul robotului față de cameră?',
+    'Reconstruiește centrul dintr-o observație ideală a unui tag și din poziția camerei pe șasiu.',
+    String.raw`T_{F\leftarrow R}=T_{F\leftarrow T}\,T_{C\leftarrow T}^{-1}\,T_{R\leftarrow C}^{-1}`,
+    [slider('heading', 'Heading robot (°)', -180, 180, 5, 90),
+      slider('forward', 'Offsetul camerei spre înainte (cm)', -30, 30, 1, 20),
+      slider('left', 'Offsetul camerei spre stânga (cm)', -30, 30, 1, 10)],
+    'Rotește robotul și urmărește lentila în jurul centrului. Adu apoi ambele offseturi la zero pentru a suprapune cele două puncte.',
+    'Distanța dintre cameră și centru rămâne constantă la rotație. Coordonatele decalajului se schimbă în reperul de teren.',
+    'Model geometric plan, cu montura aliniată unghiular. Observația relativă este generată ideal, fără câmp vizual, ocluzii sau zgomot. Axele sunt X înainte și Y spre stânga pe robot.',
+    ['Ce se schimbă în offsetul pe teren când heading-ul crește cu 180°?', 'De ce o poziție corectă a lentilei nu este direct poziția șasiului?'],
+    [999503, 999489, 999556],
+    ({ heading, forward, left }) => {
+      const rotate = ([x, y], radians) => {
+        const c = Math.cos(radians)
+        const s = Math.sin(radians)
+        return [c * x - s * y, s * x + c * y]
+      }
+      const theta = heading * Math.PI / 180
+      const tag = [2, 1.5]
+      const tagHeading = Math.PI
+      const mounting = [forward / 100, left / 100]
+      const [mountX, mountY] = rotate(mounting, theta)
+      const measuredTag = rotate([tag[0] - (1 + mountX), tag[1] - (1 + mountY)], -theta)
+      const measuredTagHeading = tagHeading - theta
+      const cameraHeading = tagHeading - measuredTagHeading
+      const [tagX, tagY] = rotate(measuredTag, cameraHeading)
+      const camera = [tag[0] - tagX, tag[1] - tagY]
+      const [dx, dy] = rotate(mounting, cameraHeading)
+      const robot = [camera[0] - dx, camera[1] - dy]
+      return { x: 'Teren X (m)', y: 'Teren Y (m)', equalAxes: true,
+        traces: [
+          trace('Centrul către lentilă', [robot, camera]),
+          { ...trace('Tag în teren', [tag]), dots: true },
+          { ...trace('Lentilă în teren', [camera]), dots: true },
+          { ...trace('Centru reconstruit', [robot]), dots: true }
+        ],
+        summary: 'Eroare dacă tratezi lentila drept centru (cm)', value: Math.hypot(dx, dy) * 100
+      }
+    }),
   lab('vision-gating', 'Filtrare și estimare', 'Ce poziții acceptă estimatorul?',
     'Compară două inovații la aceeași distanță de origine, cu semne diferite pe Y.',
     String.raw`d^2=\nu^\mathsf{T} S^{-1}\nu,\qquad d^2\le-2\ln(0.05)\quad\text{(XY, 95\%)}`,
