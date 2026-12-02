@@ -112,3 +112,15 @@ Migrare `20261202204000_atlas_master_audit_e3_anti_windup.sql`. Patru lecții ex
 | 999692 · Integrarea condiționată | Tabel pe trei iterații pentru testarea comenzii curente și a candidatului. Inegalitățile din formula regulii de semne sunt escapate pentru HTML. |
 
 Sursa MathWorks despre tracking și feedforward a fost adăugată la PID robust (referințe 1703 / 1704) și verificată la Back-calculation, unde exista deja (1671 / 1672). Patru exemple au trecut calculele de control, iar 18 expresii noi sau corectate au trecut KaTeX 0.19.1 în mod strict. Au trecut 53/53 teste ale proiectului, proba SQL cu rollback și verificarea actualizărilor în ambele spații. Exemplele sunt ipotetice. Validarea pe robot și revizia integrală a celor patru lecții rămân deschise.
+
+## Lot E3/02 · Derivative kick, filtrare și PID 2DOF
+
+Migrare `20261202205000_atlas_master_audit_e3_pid_derivative.sql`. Trei lecții existente aprofundate în Global și InfotronX. Progres cumulativ **20/149 lecții modificate**, **0/149 validate integral**, **2/13 probleme închise**.
+
+| Nod | Extindere verificată |
+| --- | --- |
+| 999482 · PID în FTC | Deducerea diferenței de erori, treaptă de 500 TPS în 10 ms și semnul lui D la o cădere de viteză. Trimitere la PID 2DOF. |
+| 999487 · PID robust | Tabel pentru D filtrat și măsurare filtrată înainte de PID. Calculează efectul asupra P, I și D și arată de ce duplicarea unei probe poate dubla panta estimată. Trimitere la filtrul trece-jos. |
+| 999523 · PID 2DOF | Deducerea contribuțiilor lui beta și gamma. În locul recapitulării repetitive și al fragmentului OpMode, lecția afișează un exemplu de consolă complet. Perechea de fragmente 2200 / 629 păstrează ID-urile. |
+
+Exemplul Java a rulat offline cu OpenJDK 21 alături de clasa TwoDofPid existentă. La saltul țintei rezultă D = 1,25 și 0,00 pentru gamma 1 și 0. La scăderea vitezei rezultă 0,55 în ambele cazuri. MeasurementDerivative a trecut proba numerică pe două eșantioane, respingerea unui interval zero și a unei pauze de 0,5 s și reinițializarea după pauză. Documentația MathWorks despre ponderile 2DOF a fost verificată. Au trecut 53/53 teste ale proiectului, 28 de expresii prin KaTeX strict, proba SQL cu rollback și verificarea că lecțiile, legăturile noi și codul sunt publicate în ambele spații. Browserul a afișat exemplul Java și formula pentru beta din lecția publică. Validarea pe hardware și revizia integrală rămân deschise.
