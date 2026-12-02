@@ -124,3 +124,15 @@ Migrare `20261202205000_atlas_master_audit_e3_pid_derivative.sql`. Trei lecții 
 | 999523 · PID 2DOF | Deducerea contribuțiilor lui beta și gamma. În locul recapitulării repetitive și al fragmentului OpMode, lecția afișează un exemplu de consolă complet. Perechea de fragmente 2200 / 629 păstrează ID-urile. |
 
 Exemplul Java a rulat offline cu OpenJDK 21 alături de clasa TwoDofPid existentă. La saltul țintei rezultă D = 1,25 și 0,00 pentru gamma 1 și 0. La scăderea vitezei rezultă 0,55 în ambele cazuri. MeasurementDerivative a trecut proba numerică pe două eșantioane, respingerea unui interval zero și a unei pauze de 0,5 s și reinițializarea după pauză. Documentația MathWorks despre ponderile 2DOF a fost verificată. Au trecut 53/53 teste ale proiectului, 28 de expresii prin KaTeX strict, proba SQL cu rollback și verificarea că lecțiile, legăturile noi și codul sunt publicate în ambele spații. Browserul a afișat exemplul Java și formula pentru beta din lecția publică. Validarea pe hardware și revizia integrală rămân deschise.
+
+## Lot E3/03 · Feedforward, caracterizare și compensarea tensiunii
+
+Migrare `20261202210000_atlas_master_audit_e3_feedforward_voltage.sql`. Trei lecții existente aprofundate în Global și InfotronX. Progres cumulativ **23/149 lecții modificate**, **0/149 validate integral**, **2/13 probleme închise**.
+
+| Nod | Extindere verificată |
+| --- | --- |
+| 999486 · Feedforward în FTC | Deducerea lui kS, kV și kA din ecuațiile motorului și un exemplu verificat prin ambele căi de calcul. Compară trei arhitecturi la 10, 12 și 14 V, dubla compensare și saturația. |
+| 999507 · Flywheel Characterization | Izolează kA prin două accelerații la aceeași viteză și explică de ce un set de probe cu accelerație identică nu determină separat kS și kA. Trimitere la regresia Road Runner. |
+| 999526 · VoltageSensor și DcMotorEx | Arată efectul reutilizării unei probe vechi și ce câmpuri de log disting acest caz de saturație. Trimitere la conversia dintre volți și duty. |
+
+Surse consultate: documentația WPILib pentru feedforward de motor și unitățile coeficienților, Road Runner 1.0.x pentru ghidul de tuning, RobotCore 11.0.0 pentru interfața VoltageSensor. Au trecut 53/53 teste ale proiectului, 43 de expresii prin KaTeX 0.19.1 strict și proba SQL cu rollback. Clasele existente SimpleMotorFeedforward și VoltageCommand au fost rulate offline cu OpenJDK 21 pe exemplele de tensiune, limitare și intrare invalidă. Am verificat publicarea și linkurile în ambele spații și afișarea deducerii și a tabelului în browserul public. Exemplele sunt ipotetice. Caracterizarea pe hardware și validarea integrală a lecțiilor rămân deschise.
