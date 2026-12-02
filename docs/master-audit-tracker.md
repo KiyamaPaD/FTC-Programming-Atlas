@@ -150,3 +150,16 @@ Migrare `20261202211000_atlas_master_audit_e3_flywheel_recovery.sql`. Trei lecț
 Laboratorul `flywheel-recovery` compară P + F și P + F cu boost pe aceeași plantă, cu cinci parametri reglabili, grafice de viteză și duty și export CSV. Folosește o actualizare exactă a modelului de ordinul întâi la duty constant între eșantioane. Este conectat din lecțiile 999508 și 999518. Simulatorul existent de histerezis rămâne exemplul cu semnal de eroare prescris. Sursa WPILib a fost consultată pentru contextul controlului bang-bang.
 
 Au trecut **54/54 teste**, verificarea de release, build-ul web mobil, 8 expresii KaTeX, replay-ul Java offline pentru READY și histerezis și proba SQL cu rollback. Datele și graficele din lot folosesc modele ipotetice. Măsurătorile pe robot și revizia integrală a lecțiilor rămân deschise.
+
+## Lot E3/05 · Indicatori la treaptă și Pole Placement pentru PI
+
+Migrare `20261202212000_atlas_master_audit_e3_pi_pole_placement.sql`. Două lecții existente aprofundate în Global și InfotronX. Progres cumulativ **28/149 lecții modificate**, **0/149 validate integral**, **2/13 probleme închise**.
+
+| Nod | Extindere verificată |
+| --- | --- |
+| 999495 · Step Response & Tuning Lab | Șase probe ipotetice, praguri interpolate, rise time 0,265 s, overshoot 10% și intrare în bandă confirmată după hold. |
+| 999627 · Pole Placement | Aceiași poli −2 și −4 pentru două configurații PI. Deducerea răspunsurilor prin condițiile inițiale, funcția de transfer și efectul zeroului. |
+
+Laboratorul `pi-pole-placement` are trei controale și grafice de viteză și tensiune cerută, cu câștigurile PI și depășirea estimată afișate. Lecțiile trimit una la alta și simulatorul trimite și la PID robust. Muchia existentă PID robust → Pole Placement a fost confirmată în Global și InfotronX. Paralela cu PI de viteză și efectul zeroului include sursa University of Michigan CTMS.
+
+Au trecut **55/55 teste**, verificarea de release, build-ul web mobil, 39 de expresii prin KaTeX strict, replay-ul Java offline și proba SQL cu rollback. Modelul PI este liniar, continuu și fără limitarea tensiunii. Estimarea parametrilor și comparația cu măsurători FTC rămân deschise.

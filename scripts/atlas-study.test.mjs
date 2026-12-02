@@ -115,3 +115,19 @@ test('flywheel recovery uses the same dip, holds boost and preserves the actuato
   const saturated = run('flywheel-recovery', { kp: 0.004 })
   assert.ok(saturated.secondary.traces.every(trace => new Map(trace.points).get(1) === 1))
 })
+
+test('PI pole placement separates the step numerator from the closed-loop poles', () => {
+  const plot = run('pi-pole-placement')
+  const [, pi, withFeedforward] = plot.traces
+  const tolerance = 1e-12
+  for (const [i, [t, velocity]] of pi.points.entries()) {
+    assert.ok(Math.abs(velocity - (1 - Math.exp(-4 * t))) < tolerance)
+    assert.ok(Math.abs(withFeedforward.points[i][1] - (1 + Math.exp(-2 * t) - 2 * Math.exp(-4 * t))) < tolerance)
+  }
+  assert.ok(Math.abs(plot.value - 12.5) < 0.01)
+  assert.deepEqual(plot.secondary.traces.map(curve => curve.points[0][1]), [1, 1.5])
+
+  const zeroWeight = run('pi-pole-placement', { weight: 0 })
+  assert.deepEqual(zeroWeight.traces[1].points, zeroWeight.traces[2].points)
+  assert.deepEqual(zeroWeight.secondary.traces[0].points, zeroWeight.secondary.traces[1].points)
+})

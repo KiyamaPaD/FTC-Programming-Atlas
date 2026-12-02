@@ -94,6 +94,39 @@ function flywheelRecovery({ drop, kp, on, off, tau }) {
   ] } }
 }
 
+function piPolePlacement({ slow, fast, weight }) {
+  const timeConstant = 0.5
+  const motorGain = 2
+  const kp = (timeConstant * (slow + fast) - 1) / motorGain
+  const ki = timeConstant * slow * fast / motorGain
+  const runs = [['PI', 0], ['PI cu feedforward', weight]].map(([label, feedforwardWeight]) => {
+    const initialSlope = (motorGain * kp + feedforwardWeight) / timeConstant
+    const a = (initialSlope - fast) / (fast - slow)
+    const b = -1 - a
+    const speed = t => 1 + a * Math.exp(-slow * t) + b * Math.exp(-fast * t)
+    const slope = t => -slow * a * Math.exp(-slow * t) - fast * b * Math.exp(-fast * t)
+    return {
+      label,
+      speed: series(6, 480, speed),
+      voltage: series(6, 480, t => (timeConstant * slope(t) + speed(t)) / motorGain)
+    }
+  })
+  return {
+    x: 'Timp (s)',
+    y: 'Viteză normalizată',
+    traces: [trace('Referință', [[0, 1], [6, 1]]), ...runs.map(run => trace(run.label, run.speed))],
+    summary: 'Depășirea eșantionată la PI cu feedforward (%)',
+    value: 100 * Math.max(0, ...runs[1].speed.map(([, speed]) => speed - 1)),
+    secondary: {
+      x: 'Timp (s)',
+      y: 'Tensiune cerută (V)',
+      traces: runs.map(run => trace(run.label, run.voltage)),
+      summary: 'Kₚ = ' + Number(kp.toFixed(5)) + '  |  Kᵢ',
+      value: ki
+    }
+  }
+}
+
 export const experiments = [
   lab('pwm', 'Fizică și hardware', 'PWM și duty cycle',
     'Separă nivelul impulsului de valoarea sa medie.',
@@ -551,6 +584,15 @@ export const experiments = [
         secondary: { x: 'Re(s)', y: 'Im(s)', equalAxes: true, xDomain: [Math.min(-0.2, ...poles.map(([x])=> x)), 0.2],
           traces: [{ ...trace(zeta === 1 ? 'Pol dublu' : 'Poli', poles), dots: true }] } }
     }),
+  lab('pi-pole-placement', 'Control modern', 'Aceiași poli, două răspunsuri PI',
+    'Compară viteza și tensiunea cerută pentru PI și PI cu feedforward la aceiași poli.',
+    String.raw`P(s)=T(s+a)(s+b),\quad K_P=\frac{T(a+b)-1}{g},\quad K_I=\frac{Tab}{g}`,
+    [slider('slow', 'Rata polului lent a (s⁻¹)', 1, 2.9, 0.1, 2), slider('fast', 'Rata polului rapid b (s⁻¹)', 3, 8, 0.1, 4),
+      slider('weight', 'Ponderea feedforward w', 0, 1.5, 0.05, 1)],
+    'Începe cu polii −2 și −4. Redu w la zero și urmărește cum se suprapun curbele. Schimbă apoi un pol și citește câștigurile sub graficul de tensiune.',
+    'Ponderea feedforward schimbă tensiunea inițială și ponderea modurilor, păstrând ambii poli ai modelului. Depășirea afișată este estimată din punctele graficului.',
+    'Model continuu ipotetic cu T = 0,5 s și g = 2 unități de viteză/V. Treaptă de la 0 la 1 și stări inițiale nule. Tensiunea este comanda cerută înaintea limitării. Modelul exclude saturația, zgomotul și întârzierile.',
+    ['De ce PI fără feedforward urcă monoton la polii −2 și −4?', 'Cum se schimbă tensiunea la t = 0 când crești w?'], [999495, 999627, 999487], piPolePlacement),
   lab('contour', 'Matematică', 'Integrala lui 1/z pe cerc',
     'Vezi cum orientarea conturului schimbă semnul sumei integrale.',
     String.raw`z(t)=\rho e^{i\sigma t},\qquad \int_0^T\frac{z'(t)}{z(t)}\,dt=i\sigma T`,
