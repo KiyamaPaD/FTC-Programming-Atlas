@@ -1542,3 +1542,7 @@ issue,A11,P2,Redundanță textuală și conceptuală,,TODO,
 issue,A12,P1,"Exerciții, coduri și verificare a contractelor",,TODO,
 issue,A13,P0/P1,"Riscuri tehnice de investigat, nu defecte dovedite",,IN_REVIEW,"Remediere începută, verificări suplimentare rămase"
 repository,KEY-01,release,Prezența unui fișier JKS în arbore,,BLOCKED,Clasificarea materialului necesită confirmarea responsabilului de release. Conținutul și parolele nu au fost accesate.
+refs_new,1693,999552,Penn State · Sample Variance–Covariance Matrix,,DONE,20261202202000_atlas_master_audit_e2_bridge.sql · InfotronX 1694 · https://online.stat.psu.edu/stat505/Lesson01
+refs_new,1695,999619,OpenStax · Numerical Integration,,DONE,20261202202000_atlas_master_audit_e2_bridge.sql · InfotronX 1696 · https://openstax.org/books/calculus-volume-2/pages/3-6-numerical-integration
+refs_new,1697,999682,MIT OpenCourseWare · Laplace Transform and Initial Value Problems,,DONE,20261202202000_atlas_master_audit_e2_bridge.sql · InfotronX 1698 · https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-iii-fourier-series-and-laplace-transform/laplace-transform-solving-initial-value-problems/
+refs_new,1699,999687,MIT OpenCourseWare · Euler and Fourth-Order Runge–Kutta,,DONE,20261202202000_atlas_master_audit_e2_bridge.sql · InfotronX 1700 · https://ocw.mit.edu/courses/2-993j-introduction-to-numerical-analysis-for-engineering-13-002j-spring-2005/35f6d3f7c5fec6c8b26871ae86800702_lect_10.pdf

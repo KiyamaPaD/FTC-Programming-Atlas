@@ -69,3 +69,18 @@ Migrare 20261202201000_atlas_master_audit_e2_physics.sql. Au fost dezvoltate pat
 | 999683 · Inductanță și Back EMF | Panta curentului la un front PWM și la o schimbare de sarcină |
 
 Rezultatele celor patru exemple au fost verificate numeric, iar formulele adăugate au trecut prin KaTeX strict. Schema de comutare este o idealizare didactică. Măsurarea formei de undă pe Hub rămâne deschisă. Situația domeniilor și a problemelor rămâne cea din raportul E1. Următoarele subiecte E2 sunt prerechizitele de statistică, Laplace și metodele numerice. Găurile rămase și verificările pe fiecare ID sunt în registrul individual.
+
+## Lot E2/03 · Statistică, Laplace și metode numerice
+
+Migrare `20261202202000_atlas_master_audit_e2_bridge.sql`. Patru lecții existente au primit câte un exemplu lucrat. Progres cumulativ: **14/149 de lecții modificate**, **0/149 validate integral**, **2/13 probleme închise**. Inventarul de bază rămâne 149 de lecții, iar cele patru surse publice noi sunt raportate separat de cele 405 referințe inițiale.
+
+| Nod | Modificare | Sursă publică / InfotronX |
+| --- | --- | --- |
+| 999552 · Estimarea stării | Bias și covarianță din patru perechi de erori, inclusiv efectul unui cadru duplicat | 1693 / 1694 |
+| 999619 · Lungimea de arc | Trapez și Simpson pe norma derivatei aceleiași curbe Bézier | 1695 / 1696 |
+| 999682 · Modelul motorului | Deducerea transformatei derivatei și efectul condiției inițiale | 1697 / 1698 |
+| 999687 · Ecuații diferențiale | Euler, Heun și RK4 pe un pas, cu erorile comparate cu soluția exactă | 1699 / 1700 |
+
+Au trecut toate cele patru exemple din `python scripts/master-audit/check_e2_bridge.py`, cele 53 de teste ale proiectului și 32 de expresii noi prin KaTeX strict. Migrarea a trecut proba SQL cu rollback. Au fost apoi verificate secțiunile și sursele în Global și InfotronX, iar toate cele patru pagini Global au fost deschise în browser și au randat formulele fără fallback. ID-urile, coordonatele, relațiile și pașii roadmap nu au fost modificați.
+
+Rămân deschise integrarea acestor prerechizite în parcursurile existente și verificările integrale pe ID. Exemplele sunt analitice și numerice. Nu includ măsurători pe Hub sau pe robot.
