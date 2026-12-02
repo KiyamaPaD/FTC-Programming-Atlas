@@ -669,6 +669,31 @@ export const experiments = [
         value: Math.max(...selected.poles.map(([real, imaginary]) => Math.hypot(real, imaginary)))
       } }
     }),
+  lab('state-observability', 'Control modern', 'Poziția și viteza văzute de senzori',
+    'Compară trei stări inițiale când toate primesc aceeași accelerație cunoscută.',
+    String.raw`p(t)=p_0+v_0t+\tfrac12ut^2,\qquad v(t)=v_0+ut`,
+    [slider('speed', 'Viteza inițială în A (m/s)', 0, 0.6, 0.05, 0.3),
+      slider('acceleration', 'Accelerația comună u (m/s²)', -0.5, 0.5, 0.05, 0.1)],
+    'Compară A cu B. Pleacă din aceeași poziție, dar vitezele lor inițiale sunt opuse. Compară apoi A cu C. Au aceeași viteză inițială, iar C pleacă cu 20 cm mai sus.',
+    'În graficul poziției poți deosebi A de B după prima citire, dacă vitezele inițiale sunt diferite. În graficul vitezei curbele A și C se suprapun pentru orice comandă comună.',
+    'Model cinematic ideal. Poziția se măsoară față de un zero cunoscut. Accelerația este intrarea cunoscută, iar graficele exclud limitele de cursă, frecarea și zgomotul.',
+    ['Dacă viteza inițială e zero, ce se întâmplă cu A și B?', 'De ce accelerația comună nu permite senzorului de viteză să distingă A de C?'],
+    [999557, 999682, 999627],
+    ({ speed, acceleration }) => {
+      const starts = [
+        ['A · poziție 0,20 m', 0.2, speed],
+        ['B · viteză opusă', 0.2, -speed],
+        ['C · poziție 0,40 m', 0.4, speed]
+      ]
+      return {
+        x: 'Timp (s)', y: 'Poziție (m)',
+        traces: starts.map(([label, p, v]) => trace(label, series(0.5, 50, t => p + v * t + acceleration * t ** 2 / 2))),
+        secondary: {
+          x: 'Timp (s)', y: 'Viteză (m/s)',
+          traces: starts.map(([label, , v]) => trace(label, series(0.5, 50, t => v + acceleration * t)))
+        }
+      }
+    }),
   lab('motor-identification', 'Control modern', 'Identificarea și validarea modelului motorului',
     'Estimează constanta de timp pe o treaptă și compară modelul cu o a doua rulare sintetică.',
     String.raw`g=\frac{\Delta y_\infty}{\Delta V},\qquad \hat y(t)=y_0+g\Delta V(1-e^{-t/\widehat T})`,

@@ -52,7 +52,7 @@ Continuarea E2 rămâne la electricitate, motor, inductanță și modelare. Prob
 | E2 · Matematică și fizică | IN_PROGRESS |
 | E3 · Control, filtre, shooter | IN_PROGRESS |
 | E4 · Autonomie și geometrie | TODO |
-| E5 · Estimare, vision și control avansat | TODO |
+| E5 · Estimare, vision și control avansat | IN_PROGRESS |
 | E6 · Restul inventarului și deduplicare | TODO |
 | E7 · Hartă, categorii și Roadmap | TODO |
 | E8 · Gate final | TODO |
@@ -187,3 +187,14 @@ Migrare `20261202214000_atlas_master_audit_e3_motor_identification.sql`. Două l
 | 999507 · Flywheel Characterization | Separarea platourilor de treapta dinamică și de rularea de validare. Urmărirea tensiunii aplicate și a reziduurilor din tranzient. |
 
 Laboratorul `motor-identification` folosește o treaptă de calibrare și o a doua treaptă sintetică, cu timpi reglabili și grafice de predicție și reziduuri. Calculează RMSE pe primele două secunde. Lecțiile trimit una la alta, iar laboratorul trimite și la Pole Placement. Sursa University of Michigan CTMS explică metoda pragului pentru motorul DC. Au trecut **57/57 teste**, verificarea de release, build-ul web mobil, 11 expresii KaTeX și proba SQL cu rollback. Probele din simulator sunt sintetice și folosesc platouri cunoscute exact. Calibrarea pe hardware rămâne deschisă.
+
+## Lot E5/01 · Controlabilitate, observabilitate și feedback de stare
+
+Migrare `20261202215000_atlas_master_audit_e5_state_rank.sql`. Două lecții existente aprofundate în Global și InfotronX. Progres cumulativ **31/149 lecții modificate**, **0/149 validate integral**, **2/13 probleme închise**.
+
+| Nod | Extindere verificată |
+| --- | --- |
+| 999557 · State-Space Control | Deducerea matricelor de rang pentru lift, senzor de poziție versus senzor de viteză și două comenzi care schimbă poziția și lasă viteza finală la zero. |
+| 999682 · Modelul motorului DC | Determinanții pentru cuplajul curent–viteză și exemplu cu feedback de stare pentru polii −3 și −5. Legătură cu lecția de Pole Placement pentru PI. |
+
+Laboratorul `state-observability` compară trei stări inițiale sub aceeași accelerație. Pozițiile A și B pleacă din același punct și se despart când vitezele sunt opuse. Vitezele A și C se suprapun, deși pozițiile rămân la 20 cm distanță. Sursa University of Michigan CTMS prezintă condițiile de rang și plasarea polilor. Au trecut **58/58 teste**, verificarea de release, build-ul web mobil, 34 de expresii prin KaTeX strict și proba SQL cu rollback. Modelul exclude limitele actuatorului, iar verificarea cu senzori pe robot rămâne deschisă.

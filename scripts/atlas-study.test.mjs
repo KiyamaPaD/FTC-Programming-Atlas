@@ -160,3 +160,16 @@ test('motor identification fits the calibration run and measures independent val
   const coarse = run('motor-identification', { sampleMs: 250 })
   assert.ok(coarse.value > 0.4 && coarse.value < 0.5)
 })
+
+test('lift observations separate hidden speed from an unobservable position offset', () => {
+  const plot = run('state-observability')
+  const [a, b, c] = plot.traces.map(curve => curve.points)
+  assert.equal(a[0][1], b[0][1])
+  assert.notEqual(a[1][1], b[1][1])
+  for (const [i, [, position]] of a.entries()) {
+    assert.ok(Math.abs(c[i][1] - position - 0.2) < 1e-12)
+  }
+  assert.deepEqual(plot.secondary.traces[0].points, plot.secondary.traces[2].points)
+  const rest = run('state-observability', { speed: 0 })
+  assert.deepEqual(rest.traces[0].points, rest.traces[1].points)
+})
