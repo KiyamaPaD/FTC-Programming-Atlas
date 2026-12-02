@@ -56,3 +56,16 @@ Continuarea E2 rămâne la electricitate, motor, inductanță și modelare. Prob
 | E6 · Restul inventarului și deduplicare | TODO |
 | E7 · Hartă, categorii și Roadmap | TODO |
 | E8 · Gate final | TODO |
+
+## Lot E2/02 · Fizică și modelul motorului
+
+Migrare 20261202201000_atlas_master_audit_e2_physics.sql. Au fost dezvoltate patru lecții existente. Trei dintre ele apar pentru prima dată în loturile de rework, iar modelul motorului fusese reclasificat în E1. Totalul cumulativ este de 13 lecții cu modificări din 149, toate încă în așteptarea verificării integrale.
+
+| Nod | Modificare |
+| --- | --- |
+| 999680 · Motor DC cu perii | Exemplu de cuplu la patru unghiuri, cu și fără comutație |
+| 999681 · Electricitate | Tensiune la borne, comutare idealizată și comparație de PWM la același duty |
+| 999682 · Modelul motorului | Poli continui, factori discreți exacți și instabilitatea numerică a unui pas Euler mare |
+| 999683 · Inductanță și Back EMF | Panta curentului la un front PWM și la o schimbare de sarcină |
+
+Rezultatele celor patru exemple au fost verificate numeric, iar formulele adăugate au trecut prin KaTeX strict. Schema de comutare este o idealizare didactică. Măsurarea formei de undă pe Hub rămâne deschisă. Situația domeniilor și a problemelor rămâne cea din raportul E1. Următoarele subiecte E2 sunt prerechizitele de statistică, Laplace și metodele numerice. Găurile rămase și verificările pe fiecare ID sunt în registrul individual.
