@@ -276,3 +276,10 @@
   .atlas-library-tabs .btn { padding-inline: 4px; }
   .atlas-code-library-dialog .modal-head { padding-top: max(14px, env(safe-area-inset-top)); }
 }
+
+.atlas-library-tabs a.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}

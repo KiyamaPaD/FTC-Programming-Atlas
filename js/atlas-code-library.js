@@ -172,6 +172,13 @@ export function createAtlasCodeLibrary({
 
   function open() {
     if (dialog.open || !canOpen()) return
+    for (const item of dialog.querySelectorAll('[data-study-view]')) {
+      const query = new URLSearchParams({ view: item.dataset.studyView })
+      if (preferTeam() && teamContext()?.id === 1) query.set('team', '1')
+      item.href = '/study-library.html?' + query
+      item.textContent = item.dataset.studyView === 'labs'
+        ? text('Laboratoare', 'Labs') : text('Formule', 'Formulas')
+    }
     selectView('code')
     dialog.showModal()
     if (window.matchMedia('(pointer: fine)').matches) search.focus()

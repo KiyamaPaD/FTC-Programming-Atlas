@@ -1,0 +1,528 @@
+const slider = (key, label, min, max, step, initial) => ({ key, label, min, max, step, initial })
+const trace = (label, points) => ({ label, points })
+const series = (length, count, value) =>
+  Array.from({ length: count + 1 }, (_, index) => {
+    const x = length * index / count
+    return [x, value(x)]
+  })
+const clip = (value, limit) => Math.min(limit, Math.max(-limit, value))
+
+const lab = (id, category, title, objective, model, controls, instruction, interpretation, limits, questions, nodes, simulate) =>
+  ({ id, category, title, objective, model, controls, instruction, interpretation, limits, questions, nodes, simulate })
+
+function pidResponse({ kp, ki, kd, limit, anti }, method) {
+  const dt = 0.01
+  let velocity = 0
+  let integralOutput = 0
+  const samples = []
+  for (let k = 0; k <= 800; k++) {
+    const t = k * dt
+    const target = t < 0.5 ? 0 : t < 3.5 ? 1.6 : 0.65
+    const error = target - velocity
+    const derivative = k ? -(velocity - samples[k - 1].velocity) / dt : 0
+    const raw = kp * error + integralOutput + kd * derivative
+    const output = clip(raw, limit)
+    samples.push({ t, target, velocity, output })
+    const increment = dt * ki * error
+    if (method === 'back') {
+      integralOutput += increment + dt * anti * (output - raw)
+    } else if (method === 'clamp') {
+      integralOutput = clip(integralOutput + increment, limit)
+    } else if (method === 'conditional') {
+      const pushesIntoSaturation = (raw - output) * increment > 0
+      if (!pushesIntoSaturation) integralOutput += increment
+    } else {
+      integralOutput += increment
+    }
+    velocity += dt * (output - velocity) / 0.45
+  }
+  return samples
+}
+
+function noise(index) {
+  return 0.6 * Math.sin(index * 2.71) + 0.4 * Math.sin(index * 1.37)
+}
+
+export const experiments = [
+  lab('pwm', 'Fizică și hardware', 'PWM și duty cycle',
+    'Separă nivelul impulsului de valoarea sa medie.',
+    String.raw`U(t)\in\{0,V\},\qquad \bar U=DV`,
+    [slider('duty', 'Duty cycle (%)', 5, 95, 1, 40), slider('voltage', 'Baterie (V)', 8, 15, 0.1, 12)],
+    'Ține bateria la 12 V și dublează duty cycle-ul de la 25% la 50%.',
+    'Linia mediei se dublează. Vârfurile impulsurilor rămân la tensiunea bateriei.',
+    'Impulsuri unipolare ideale. Curentul motorului depinde de inductanță, sarcină și felul în care comută puntea.',
+    ['Care este media la 10 V și 30%?', 'Ce se modifică pe grafic când schimbi numai bateria?'], [999473, 999528, 999680],
+    ({ duty, voltage }) => {
+      const fraction = duty / 100
+      const points = [[0, 0], [0, voltage]]
+      for (let t = 0; t < 3; t++) {
+        points.push([t + fraction, voltage], [t + fraction, 0], [t + 1, 0])
+        if (t < 2) points.push([t + 1, voltage])
+      }
+      return { x: 'Perioade', y: 'Tensiune (V)', traces: [trace('Impuls', points), trace('Medie', [[0, voltage * fraction], [3, voltage * fraction]])] }
+    }),
+  lab('rl', 'Fizică și hardware', 'Bobină și circuit RL',
+    'Observă cum inductanța modifică viteza de creștere a curentului.',
+    String.raw`I(t)=\tfrac VR(1-e^{-Rt/L})`,
+    [slider('r', 'Rezistență (Ω)', 0.5, 5, 0.1, 2), slider('l', 'Inductanță (H)', 0.05, 0.5, 0.01, 0.2), slider('v', 'Treaptă (V)', 2, 14, 0.1, 12)],
+    'Dublează L, păstrând R și V. Compară curentul la 0,1 s și linia de regim permanent.',
+    'L mai mare amână atingerea regimului permanent. Valoarea de regim permanent depinde de V/R.',
+    'Componente ideale, treaptă constantă și curent inițial nul. Valorile sunt ipotetice.',
+    ['De ce începe graficul la zero?', 'Cu cât se modifică limita curentului dacă dublezi R?'], [999473, 999557, 999683],
+    ({ r, l, v }) => ({ x: 'Timp (s)', y: 'Curent (A)', traces: [
+      trace('Curent', series(2, 300, t => v / r * -Math.expm1(-r * t / l))), trace('Regim permanent', [[0, v / r], [2, v / r]])] })),
+  lab('back-emf', 'Fizică și hardware', 'Back EMF și cuplu',
+    'Leagă creșterea vitezei de curentul și cuplul disponibile la tensiune fixă.',
+    String.raw`I=(V-k_e\omega)/R,\qquad \tau=k_t I`,
+    [slider('v', 'Tensiune (V)', 4, 14, 0.1, 12), slider('r', 'Rezistență (Ω)', 1, 5, 0.1, 2)],
+    'Compară viteza la curent zero și curentul la viteză zero pentru două tensiuni.',
+    'Pentru același V, cu cât Back EMF este mai mare, cu atât rămâne mai puțină tensiune pe rezistență.',
+    'Regim electric staționar, kₑ = 0,04 V·s/rad și kₜ = 0,04 N·m/A, ipotetice. Scala verticală arată curentul, care se convertește în cuplu prin kₜ. Curentul negativ presupune un circuit care acceptă acest regim.',
+    ['La ce viteză se obține I = 0 pentru V = 8 V?', 'Ce cuplu corespunde unui curent de 3 A?'], [999473, 999521, 999557, 999683],
+    ({ r, v }) => ({ x: 'Viteză (rad/s)', y: 'Curent (A)', traces: [trace('Curent', series(350, 50, speed => (v - 0.04 * speed) / r))] })),
+  lab('sag', 'Fizică și hardware', 'Voltage sag și sarcini multiple',
+    'Calculează contribuția curentului total la tensiunea disponibilă.',
+    String.raw`V=V_0-R_{\mathrm{int}}(I_1+I_2)`,
+    [slider('v', 'Tensiune în gol (V)', 10, 14, 0.1, 12.5), slider('r', 'Rezistență internă (Ω)', 0.01, 0.18, 0.01, 0.08), slider('i1', 'Prima sarcină (A)', 0, 25, 1, 10), slider('i2', 'A doua sarcină (A)', 0, 25, 1, 10)],
+    'Aplică două sarcini suprapuse. Compară platoul când funcționează una singură cu intervalul în care funcționează ambele.',
+    'Cea mai mare cădere apare în fereastra în care se adună curenții.',
+    'Model static cu sarcini de curent constante. Bateria și cablurile reale au răspuns termic și dinamic.',
+    ['Cât scade tensiunea pentru 20 A la 0,08 Ω?', 'Poate măsurarea în gol să stabilească singură rezistența internă?'], [999490, 999526],
+    ({ v, r, i1, i2 }) => ({ x: 'Timp (s)', y: 'Tensiune (V)', traces: [
+      trace('În gol', [[0, v], [4, v]]), trace('La borne', [[0, v], [1, v], [1, v-r*i1], [1.5, v-r*i1], [1.5, v-r*(i1+i2)], [2, v-r*(i1+i2)], [2, v-r*i2], [3, v-r*i2], [3, v], [4, v]])] })),
+  lab('flywheel', 'Fizică și hardware', 'Energia flywheel-ului și căderea de viteză',
+    'Izolează efectul inerției pentru o pierdere dată de energie.',
+    String.raw`\omega_f=\sqrt{\omega_i^2-2\Delta E/J}`,
+    [slider('j', 'Inerție (kg·m²)', 0.002, 0.02, 0.001, 0.005), slider('speed', 'Viteză inițială (rad/s)', 100, 200, 1, 100)],
+    'Crește inerția și urmărește viteza finală la o pierdere de 9 J.',
+    'La aceeași viteză inițială, inerția mai mare înseamnă o fracție mai mică de energie pierdută pentru același ΔE.',
+    'Model idealizat pentru un puls de sarcină. Curba se oprește la energia inițială disponibilă. Motorul și frecarea sunt excluse în timpul pulsului.',
+    ['Ce se întâmplă dacă pierderea cerută depășește energia inițială?', 'De ce crește și timpul de accelerare sub același cuplu?'], [999521, 999508],
+    ({ j, speed }) => {
+      const energy = j * speed ** 2 / 2
+      return { x: 'Energie extrasă (J)', y: 'Viteză finală (rad/s)', traces: [trace('Viteză', series(Math.min(energy, 30), 120, loss => Math.sqrt(Math.max(0, speed ** 2 - 2 * loss / j))))] }
+    }),
+  lab('adc', 'Fizică și hardware', 'ADC și cuantizare',
+    'Vezi când două tensiuni distincte intră în același interval de cuantizare.',
+    String.raw`c=\min(2^N-1,\lfloor 2^N U/V_{\mathrm{ref}}\rfloor)`,
+    [slider('bits', 'Biți (model ipotetic)', 2, 8, 1, 4), slider('v', 'Referință (V)', 2, 5, 0.1, 5)],
+    'Dublează numărul de niveluri adăugând un bit.',
+    'Treapta de tensiune se înjumătățește. Curba reprezintă codul digital care ar fi citit.',
+    'Transfer unipolar ideal. Domeniul sliderului este ales pentru vizualizare și nu indică specificația unui Hub REV.',
+    ['Câte coduri are un ADC cu 5 biți?', 'La 4 V și 4 biți, cât de lată este o treaptă?'], [999526, 999528],
+    ({ bits, v }) => {
+      const count = 2 ** bits
+      const staircase = Array.from({ length: count }, (_, code) => [[v * code / count, code], [v * (code + 1) / count, code]]).flat()
+      return { x: 'Tensiune la intrare (V)', y: 'Cod digital', traces: [trace('Cod cuantizat', staircase)] }
+    }),
+  lab('pid', 'Control clasic', 'PID și cele trei metode anti-windup',
+    'Compară aceeași plantă și aceleași câștiguri cu patru reguli de integrare.',
+    String.raw`\dot y=(u-y)/0.45,\qquad u=\operatorname{clip}(K_Pe+I_u-K_D\dot y)`,
+    [slider('kp', 'Kₚ', 0, 4, 0.05, 1.2), slider('ki', 'Kᵢ (s⁻¹)', 0, 4, 0.05, 1.8), slider('kd', 'Kᴅ (s)', 0, 0.35, 0.01, 0.08), slider('limit', 'Limită simetrică', 0.7, 1.5, 0.05, 1), slider('anti', 'Kaw (s⁻¹)', 0, 20, 0.5, 5)],
+    'Lasă ținta de 1,6 să rămână imposibilă între 0,5 și 3,5 s. Compară ieșirile după coborârea țintei la 0,65. Setează câștigurile la zero pe rând ca să izolezi termenii.',
+    'Fără anti-windup, integrala acumulată poate ține comanda la limită după coborârea țintei. Integrarea condiționată oprește numai actualizările care adâncesc saturația.',
+    'Plantă de ordinul întâi, mărimi normalizate, Euler la 10 ms și D pe ieșire. Limita integrală din acest model coincide numeric cu limita actuatorului.',
+    ['De ce nu ajunge ieșirea la 1,6?', 'Când trebuie lăsată integrala să se actualizeze chiar dacă actuatorul este saturat?'], [999482, 999487, 999495, 999627, 999691, 999692, 999690],
+    (p) => {
+      const methods = [['none', 'Fără protecție'], ['clamp', 'Limitare I'], ['conditional', 'Integrare condiționată'], ['back', 'Back-calculation']]
+      const runs = methods.map(([method, name]) => [name, pidResponse(p, method)])
+      return { x: 'Timp (s)', y: 'Ieșire normalizată', traces: [
+        trace('Țintă', [[0, 0], [0.5, 0], [0.5, 1.6], [3.5, 1.6], [3.5, 0.65], [8, 0.65]]),
+        ...runs.map(([name, data]) => trace(name, data.map(({ t, velocity }) => [t, velocity])))
+      ], secondary: { x: 'Timp (s)', y: 'Comandă executată', traces: runs.map(([name, data]) => trace(name, data.map(({ t, output }) => [t, output]))) } }
+    }),
+  lab('derivative', 'Control clasic', 'Derivative kick și filtrare separată',
+    'Compară derivarea erorii cu derivarea măsurătorii și observă efectul unui filtru pe D.',
+    String.raw`D_e=K_D\Delta e/\Delta t,\quad D_y=-K_D\Delta y/\Delta t`,
+    [slider('kd', 'Kᴅ (comandă·s/TPS)', 0, 0.006, 0.0001, 0.001), slider('amplitude', 'Zgomot (TPS)', 0, 30, 1, 10), slider('tau', 'Constanta filtrului D (s)', 0.01, 0.3, 0.01, 0.07)],
+    'Setează zgomotul la zero. Citește impulsul pentru saltul de la 1500 la 2000 TPS în 10 ms, apoi adaugă zgomot.',
+    'Derivata erorii vede saltul referinței imediat. Derivata pe măsurătoare se schimbă pe măsură ce viteza răspunde. Filtrul reduce vârfurile și întârzie reacția.',
+    'Răspunsul vitezei este un semnal modelat independent de cele trei comenzi D. Graficul izolează termenul D.',
+    ['Care este derivata erorii la salt, dacă viteza este constantă?', 'Ce pierde un filtru D foarte lent?'], [999487, 999523, 999689],
+    ({ kd, amplitude, tau }) => {
+      const dt = 0.01
+      let previousSpeed = 1500
+      let previousError = 0
+      let filtered = 0
+      const points = [[], [], []]
+      for (let k = 0; k <= 200; k++) {
+        const t = k * dt
+        const base = 1500 + 500 * -Math.expm1(-Math.max(t - 0.5, 0) / 0.3)
+        const speed = base + amplitude * noise(k)
+        const error = (t < 0.5 ? 1500 : 2000) - speed
+        const onError = kd * (error - previousError) / dt
+        const onMeasurement = -kd * (speed - previousSpeed) / dt
+        filtered += -Math.expm1(-dt / tau) * (onMeasurement - filtered)
+        for (const [i, value] of [onError, onMeasurement, filtered].entries()) points[i].push([t, value])
+        previousSpeed = speed
+        previousError = error
+      }
+      return { x: 'Timp (s)', y: 'Termen D', traces: ['Pe eroare', 'Pe măsurătoare', 'D filtrat'].map((name, i) => trace(name, points[i])) }
+    }),
+  lab('voltage-comp', 'Control clasic', 'Compensarea tensiunii',
+    'Separă duty cycle-ul cerut de tensiunea medie disponibilă.',
+    String.raw`U_{\mathrm{executat}}=V_{\mathrm{bat}}\min(1,U_{\mathrm{dorit}}/V_{\mathrm{bat}})`,
+    [slider('desired', 'Tensiune dorită (V)', 1, 15, 0.1, 9), slider('ref', 'Tensiune de calibrare (V)', 8, 15, 0.1, 12)],
+    'Urmărește ce se întâmplă la 10, 12 și 14 V. Crește tensiunea dorită peste tensiunea disponibilă.',
+    'Cu compensare, tensiunea livrată rămâne aproape de țintă cât timp există rezervă de comandă.',
+    'PWM unipolar ideal și comandă pozitivă. Sunt excluse limitele de curent și căderile din driver.',
+    ['Ce duty cycle cere o țintă de 6 V la 10 V?', 'Ce tensiune se poate obține la 100% duty dacă bateria este la 9 V?'], [999486, 999490],
+    ({ desired, ref }) => {
+      const batterySeries = value => series(7, 140, x => value(x + 8)).map(([x, y]) => [x + 8, y])
+      return { x: 'Tensiunea bateriei (V)', y: 'Tensiune medie (V)', traces: [
+        trace('Țintă', [[8, desired], [15, desired]]), trace('Cu compensare', batterySeries(v => Math.min(v, desired))),
+        trace('Duty calibrat fix', batterySeries(v => v * Math.min(1, desired / ref)))] }
+    }),
+  lab('hysteresis', 'Control clasic', 'Bang-Bang și histerezis cu memorie',
+    'Arată de ce aceeași eroare poate produce o comandă diferită când istoricul este diferit.',
+    String.raw`b_k=\begin{cases}1&e_k>e_{\mathrm{on}}\\0&e_k\le e_{\mathrm{off}}\\b_{k-1}&\text{altfel}\end{cases}`,
+    [slider('on', 'Prag ON (TPS)', 40, 85, 1, 60), slider('off', 'Prag OFF (TPS)', 10, 40, 1, 25), slider('amplitude', 'Zgomot (TPS)', 0, 30, 1, 14)],
+    'Compară un singur prag ON cu o pereche ON/OFF. Apropie pragurile și observă comutările.',
+    'Între praguri, ieșirea depinde de starea anterioară. Boost-ul rămâne pornit până când eroarea a scăzut suficient.',
+    'Semnal de eroare prescris. Comanda afișată poate arăta comutarea, fără să modifice semnalul din acest experiment.',
+    ['Ce se întâmplă la 40 TPS după un vârf de 70 TPS?', 'Ce se întâmplă la 40 TPS după ce eroarea a fost 0 TPS?'], [999509, 999518],
+    ({ on, off, amplitude }) => {
+      let enabled = false
+      let previousDirect = 0
+      let previousState = 0
+      const direct = []
+      const remembered = []
+      const error = series(6, 300, t => {
+        const value = 40 + 35 * Math.sin(2.4 * t - 1.2) + amplitude * noise(Math.round(t * 50))
+        const nextDirect = Number(value > on)
+        enabled = enabled ? value > off : value > on
+        const nextState = Number(enabled)
+        direct.push([t, previousDirect], [t, nextDirect])
+        remembered.push([t, previousState], [t, nextState])
+        previousDirect = nextDirect
+        previousState = nextState
+        return value
+      })
+      return { x: 'Timp (s)', y: 'Eroare (TPS)', traces: [trace('Eroare', error), trace('ON', [[0, on], [6, on]]), trace('OFF', [[0, off], [6, off]])],
+        secondary: { x: 'Timp (s)', y: 'Boost (0 sau 1)', traces: [trace('Un prag', direct), trace('Histerezis', remembered)] } }
+    }),
+  lab('filters', 'Filtrare și estimare', 'SMA, EMA și mediană',
+    'Compară întârzierea, reacția la un impuls aberant și păstrarea unei căderi reale.',
+    String.raw`\hat y_k=\hat y_{k-1}+(1-e^{-\Delta t/T})(y_k-\hat y_{k-1})`,
+    [slider('tau', 'T pentru EMA (s)', 0.03, 0.6, 0.01, 0.15), slider('window', 'Fereastră SMA/mediană (probe)', 3, 21, 2, 7), slider('amplitude', 'Zgomot (TPS)', 0, 60, 1, 20),
+      slider('jitter', 'Variație dt (%)', 0, 80, 5, 50)],
+    'Compară vârful fals de la proba 34 cu căderea reală care începe la 2,1 s. Schimbă frecvența efectivă prin jitter.',
+    'Mediana respinge un impuls izolat într-o fereastră majoritar curată. EMA cu α dinamic ține cont de durata efectivă a pasului.',
+    'Semnal și zgomot deterministe, filtru cauzal cu stare. Fereastra exprimată în probe are durată variabilă în timp.',
+    ['Care filtru elimină cel mai bine impulsul izolat?', 'Cum se poate pierde scăderea reală dacă mărești fereastra?'], [999522, 999551, 999508, 999695],
+    ({ tau, window, amplitude, jitter }) => {
+      let t = 0
+      let ema = 1600
+      const buffer = []
+      const points = [[], [], [], [], []]
+      for (let k = 0; k <= 160; k++) {
+        const dt = 0.035 * (1 + jitter / 100 * Math.sin(k * 1.73))
+        const actual = 1600 - (t < 2.1 ? 0 : 230 * Math.exp(-(t - 2.1) / 0.35))
+        const sample = actual + amplitude * noise(k) + (k === 34 ? 220 : 0)
+        buffer.push(sample)
+        if (buffer.length > window) buffer.shift()
+        const sma = buffer.reduce((sum, value) => sum + value, 0) / buffer.length
+        const sorted = [...buffer].sort((a, b) => a - b)
+        const median = (sorted[Math.floor((sorted.length - 1) / 2)] + sorted[Math.floor(sorted.length / 2)]) / 2
+        ema += -Math.expm1(-dt / tau) * (sample - ema)
+        for (const [i, value] of [actual, sample, sma, ema, median].entries()) points[i].push([t, value])
+        t += dt
+      }
+      return { x: 'Timp (s)', y: 'Viteză (TPS)', traces: ['Semnal real simulat', 'Măsurat simulat', 'SMA', 'EMA', 'Mediană'].map((name, i) => trace(name, points[i])) }
+    }),
+  lab('kalman', 'Filtrare și estimare', 'Kalman scalar, model și măsurători lipsă',
+    'Urmărește ce se întâmplă cu estimarea și incertitudinea atunci când senzorul tace.',
+    String.raw`\hat x^- = \hat x + Bu,\quad P^- = P+Q,\quad K=\tfrac{P^-}{P^-+R}`,
+    [slider('q', 'Q pe pas (unități²)', 0.01, 4, 0.01, 0.3), slider('r', 'R (unități²)', 0.1, 16, 0.1, 4), slider('missing', 'Gol de observație (probe)', 0, 30, 1, 15),
+      slider('model', 'Încredere în incrementul modelat (%)', 0, 100, 5, 100)],
+    'Compară 0% (random walk) cu 100% (increment prezis), pe același semnal. Mărește fereastra fără observații.',
+    'Fără observație se face doar predicția. P crește cu Q la fiecare pas. La revenirea măsurătorilor, câștigul tinde să fie mai mare.',
+    'Model scalar cu increment cunoscut aproximativ și observație directă. Forma standard presupune erori necorelate. Zgomotul vizual este determinist și fix, pentru a putea compara reglajul lui R.',
+    ['Cât crește P în cinci pași fără măsurătoare?', 'Ce se întâmplă dacă ai un model greșit și Q foarte mic?'], [999552, 999554, 999555, 999696],
+    ({ q, r, missing, model }) => {
+      let x = 0
+      let trueX = 0
+      let variance = 1
+      const actual = []
+      const samples = []
+      const estimate = []
+      const uncertainty = []
+      for (let k = 0; k <= 99; k++) {
+        const increment = k > 15 && k <= 64 ? 0.35 : 0
+        trueX += increment
+        x += increment * model / 100
+        variance += q
+        if (k < 30 || k >= 30 + missing) {
+          const measured = trueX + 3 * noise(k)
+          const gain = variance / (variance + r)
+          x += gain * (measured - x)
+          variance *= 1 - gain
+          samples.push([k, measured])
+        }
+        actual.push([k, trueX])
+        estimate.push([k, x])
+        uncertainty.push([k, variance])
+      }
+      return { x: 'Probă', y: 'Stare (unități)', traces: [trace('Stare simulată', actual), { ...trace('Observație', samples), dots: true }, trace('Estimare Kalman', estimate)],
+        secondary: { x: 'Probă', y: 'Varianță (unități²)', traces: [trace('P după actualizare', uncertainty)] } }
+    }),
+  lab('kalman-camera', 'Filtrare și estimare', 'Unghi, viteză și corecții de cameră întârziate',
+    'Compară ultimul cadru disponibil cu estimarea propagată la timpul curent și urmărește incertitudinea.',
+    String.raw`x=(\theta,\omega)^T,\qquad A=\begin{bmatrix}1&\Delta t\\0&1\end{bmatrix},\qquad C=[1\ \ 0]`,
+    [slider('delay', 'Întârziere cameră (ms)', 0, 180, 20, 80),
+      slider('variance', 'Varianță presupusă a accelerației pe pas', 10, 30000, 10, 2500),
+      slider('r', 'Varianță presupusă a camerei (°²)', 0.5, 25, 0.5, 4),
+      slider('dropout', 'Pierdere de cadre (s)', 0, 1.5, 0.1, 0.6)],
+    'Crește întârzierea păstrând traiectoria și zgomotul identice. Urmărește ce se întâmplă cu varianța în intervalul fără cadre care începe la 1,4 s.',
+    'Un cadru nou corectează starea estimată la momentul capturii. Predicția propagă corecția până la momentul curent. Viteza se corectează prin covarianța ei cu unghiul.',
+    'Simulare în grade cu o singură cameră, ritm de 10 Hz și pas de 20 ms. Întârziere constantă, fără inversări ale ordinii cadrelor. Modelul presupune viteză constantă cu accelerație aleatoare pe fiecare pas. Semnalul de referință rămâne în interiorul intervalului unghiular fără salt de înfășurare.',
+    ['De ce predicția poate cere varianță mai mare la schimbări de direcție?', 'De ce crește încrederea numai când există un cadru nou?'], [999502, 999554, 999555, 999556, 999696, 999693, 999694],
+    ({ delay, variance, r, dropout }) => {
+      const dt = 0.02
+      const frameSteps = 5
+      const delaySteps = Math.round(delay / (1000 * dt))
+      const q = variance
+      const a = dt * dt / 2
+      const q00 = q * a * a
+      const q01 = q * a * dt
+      const q11 = q * dt * dt
+      const angle = t => t < 2 ? 45 * t : 90 + 28 * Math.sin((t - 2) * 1.6)
+      const truth = []
+      const estimate = []
+      const seen = []
+      const uncertainty = []
+      let filtered = { theta: 0, omega: 0, p00: 9, p01: 0, p11: 250 }
+      let filteredAt = 0
+
+      function predict(state) {
+        const { theta, omega, p00, p01, p11 } = state
+        return { theta: theta + dt * omega, omega,
+          p00: p00 + 2 * dt * p01 + dt * dt * p11 + q00,
+          p01: p01 + dt * p11 + q01, p11: p11 + q11 }
+      }
+      function correct(state, measurement) {
+        const { theta, omega, p00, p01, p11 } = state
+        const residual = measurement - theta
+        const k0 = p00 / (p00 + r)
+        const k1 = p01 / (p00 + r)
+        return {
+          theta: theta + k0 * residual,
+          omega: omega + k1 * residual,
+          p00: (1 - k0) ** 2 * p00 + k0 ** 2 * r,
+          p01: (1 - k0) * (p01 - k1 * p00) + k0 * k1 * r,
+          p11: p11 - 2 * k1 * p01 + k1 ** 2 * (p00 + r)
+        }
+      }
+      for (let k = 0; k <= 220; k++) {
+        const t = k * dt
+        const capture = k - delaySteps
+        const capturedAt = capture * dt
+        const dropped = capturedAt >= 1.4 && capturedAt < 1.4 + dropout
+        if (capture >= 0 && capture % frameSteps === 0 && !dropped) {
+          while (filteredAt < capture) {
+            filtered = predict(filtered)
+            filteredAt++
+          }
+          const measurement = angle(capturedAt) + 2 * noise(capture / frameSteps)
+          filtered = correct(filtered, measurement)
+          seen.push([t, measurement])
+        }
+        let current = filtered
+        for (let i = filteredAt; i < k; i++) current = predict(current)
+        truth.push([t, angle(t)])
+        estimate.push([t, current.theta])
+        uncertainty.push([t, current.p00])
+      }
+      return { x: 'Timp pe ceasul simulat (s)', y: 'Unghi (°)', traces: [
+        trace('Unghi real simulat', truth), { ...trace('Cadrul afișat la recepție', seen), dots: true }, trace('Estimare la timpul curent', estimate)
+      ], secondary: { x: 'Timp pe ceasul simulat (s)', y: 'Varianță unghi (°²)', traces: [trace('Pθθ', uncertainty)] } }
+    }),
+  lab('lqr', 'Control modern', 'LQR scalar și efectul ponderilor',
+    'Leagă câștigul optim de compromisul dintre eroare și comandă.',
+    String.raw`\dot x=u,\quad u=-Kx,\quad K=\sqrt{q/r}`,
+    [slider('q', 'Ponderea q', 0.1, 10, 0.1, 4), slider('r', 'Ponderea r', 0.1, 10, 0.1, 1)],
+    'Ține r fix și mărește q, apoi multiplică ambele ponderi cu aceeași constantă.',
+    'Raportul q/r modifică viteza de convergență. Scalarea comună a costului păstrează politica optimă.',
+    'Integrator de ordinul întâi cu stare disponibilă, orizont infinit și actuator ideal nesaturat.',
+    ['Ce K obții pentru q = 9 și r = 1?', 'De ce două perechi de ponderi distincte pot da aceeași comandă?'], [999557, 999558, 999561],
+    ({ q, r }) => {
+      const gain = Math.sqrt(q / r)
+      const state = t => Math.exp(-gain * t)
+      return { x: 'Timp (s)', y: 'Stare normalizată', traces: [trace('Stare', series(5, 200, state))],
+        secondary: { x: 'Timp (s)', y: 'Comandă', traces: [trace('u', series(5, 200, t => -gain * state(t)))] } }
+    }),
+  lab('mpc', 'Control modern', 'MPC scalar cu orizont reglabil',
+    'Urmărește o optimizare cu constrângeri care se repetă după fiecare comandă.',
+    String.raw`x_{k+1}=x_k+u_k,\qquad J=\sum_{j=0}^{H-1}\big[(x_{k+j+1}-r)^2+\lambda u_{k+j}^2\big]`,
+    [slider('horizon', 'Orizont H (pași)', 1, 6, 1, 4), slider('limit', 'Pas maxim de comandă', 0.15, 0.5, 0.05, 0.3), slider('penalty', 'Pondere comandă λ', 0, 4, 0.1, 1)],
+    'Compară orizontul de un pas cu cel de șase, la aceeași limită și pondere. Uită-te la comanda executată în primii trei pași.',
+    'La fiecare pas se evaluează secvențe noi. Decizia aplicată este prima comandă a secvenței de cost minim.',
+    'Comenzi cuantizate în trei opțiuni, stare perfect cunoscută, fără solver QP și fără garanție de atingere exactă a țintei. Starea este între 0 și 1,1.',
+    ['Câte secvențe brute are H = 4?', 'De ce ar putea fi aleasă comanda zero chiar dacă eroarea nu este zero?'], [999557, 999559],
+    ({ horizon, limit, penalty }) => {
+      const actions = [0, limit, -limit]
+      const target = 1
+      let state = 0
+      const states = [[0, state]]
+      const commands = []
+      for (let k = 0; k < 15; k++) {
+        let bestCost = Infinity
+        let command = 0
+        function explore(x, depth, cost, first) {
+          if (depth === horizon) {
+            if (cost < bestCost) {
+              command = first
+              bestCost = cost
+            }
+            return
+          }
+          for (const action of actions) {
+            const next = x + action
+            if (next < -1e-10 || next > 1.1 + 1e-10) continue
+            explore(next, depth + 1, cost + (next - target) ** 2 + penalty * action ** 2, depth ? first : action)
+          }
+        }
+        explore(state, 0, 0, 0)
+        commands.push([k, command], [k + 1, command])
+        state += command
+        states.push([k + 1, state])
+      }
+      return { x: 'Pas', y: 'Stare', traces: [trace('Țintă', [[0, target], [15, target]]), trace('Stare', states)],
+        secondary: { x: 'Pas', y: 'Comandă', traces: [trace('Prima comandă aplicată la fiecare pas', commands)] } }
+    }),
+  lab('linear-transform', 'Matematică', 'Transformări liniare și determinant',
+    'Vezi cum o matrice transformă cele două laturi ale unui pătrat și îi schimbă aria.',
+    String.raw`A=\begin{bmatrix}a&b\\c&d\end{bmatrix},\qquad \det A=ad-bc`,
+    [slider('a', 'a', -2, 2, 0.1, 1.5), slider('b', 'b', -2, 2, 0.1, 0.5),
+      slider('c', 'c', -2, 2, 0.1, 0), slider('d', 'd', -2, 2, 0.1, 0.8)],
+    'Adu coloanele matricei în aceeași direcție. Apoi schimbă semnul determinantului și urmărește orientarea.',
+    'Imaginile vectorilor unitari sunt coloanele matricei. Modulul determinantului este aria paralelogramului rezultat.',
+    'Transformare 2D reală. Graficul păstrează aceeași scară pe ambele axe.',
+    ['Ce determinant are o proiecție pe axa x?', 'Ce matrici pot păstra aria și inversa orientarea?'], [999557, 999566, 999685],
+    ({ a, b, c, d }) => {
+      const square = [[0, 0], [1, 0], [1, 1], [0, 1], [0, 0]]
+      return { x: 'x', y: 'y', equalAxes: true, summary: 'Determinant', value: a * d - b * c, traces: [
+        trace('Pătrat unitate', square), trace('Imaginea pătratului', square.map(([x, y]) => [a*x+b*y, c*x+d*y])), trace('Prima coloană', [[0, 0], [a, c]])] }
+    }),
+  lab('motor-commutation', 'Fizică și hardware', 'Comutația unei spire într-un motor DC',
+    'Compară semnul cuplului pentru aceeași spiră înainte și după inversarea curentului.',
+    String.raw`\tau=NIAB\sin\theta,\qquad \tau_{\mathrm{comutat}}=N|I|AB|\sin\theta|`,
+    [slider('i', 'Curent (A)', 0, 5, 0.1, 2), slider('b', 'Câmp uniform (T)', 0.1, 1, 0.05, 0.5)],
+    'Urmărește ce ar face spira fără comutație după 180° și crește curentul.',
+    'În modelul comutat, inversarea curentului păstrează semnul cuplului. Chiar și așa, o singură spiră are puncte de cuplu nul.',
+    'O spiră, arie 0,01 m², câmp uniform și comutație ideală la 180°. Urmărim cuplul în funcție de unghi, fără a rezolva ecuația mișcării.',
+    ['La ce unghiuri se anulează cuplul?', 'Cum pot contribui mai multe spire la cuplu în zona punctului mort?'], [999473, 999521, 999680],
+    ({ i, b }) => {
+      const torque = angle => 0.01 * i * b * Math.sin(angle * Math.PI / 180)
+      return { x: 'Unghiul dintre normala spirei și câmp (°)', y: 'Cuplu (N·m)', traces: [
+        trace('Curent cu sens fix', series(360, 180, torque)),
+        trace('Curent comutat', series(360, 180, degrees => Math.abs(torque(degrees))))] }
+    }),
+  lab('bulk-timing', 'Fizică și hardware', 'Bulk Reading și bugetul unei iterații',
+    'Estimează impactul numărului de cereri hardware și al variației timpului de răspuns.',
+    String.raw`T_k=T_{\mathrm{logic}}+N_{\mathrm{cereri}}\ell_k`,
+    [slider('reads', 'Citiri eligibile pe Hub', 1, 8, 1, 4), slider('hubs', 'Hub-uri', 1, 2, 1, 2),
+      slider('request', 'Latență pe cerere (ms)', 0.5, 5, 0.1, 2.2), slider('variation', 'Variație latență (%)', 0, 60, 5, 25)],
+    'Crește numărul de encodere și compară scenariul cu cereri individuale cu un pachet eligibil per Hub și per iterație.',
+    'Cererea bulk amortizează costul comunicării. Citirile neeligibile rămân cereri separate în ambele scenarii.',
+    'Model ipotetic cu logică de 2 ms și o citire separată. Reducerea numărului de cereri depinde de API, mod de cache și SDK. Valorile afișate sunt simulări, fără cronometrare de hardware.',
+    ['Pentru două Hub-uri, câte pachete bulk noi sunt modelate într-un ciclu?', 'De ce citirea repetată din același cache nu înseamnă o măsurătoare fizică nouă?'], [999491, 999529, 999551],
+    ({ reads, hubs, request, variation }) => {
+      const duration = (index, requests) => 2 + requests * request * (1 + variation / 100 * noise(index))
+      return { x: 'Iterație', y: 'Durată simulată (ms)', traces: [
+        trace('Individuale și o citire separată', series(119, 119, k => duration(k, hubs * reads + 1))),
+        trace('Bulk și o citire separată', series(119, 119, k => duration(k, hubs + 1)))] }
+    }),
+  lab('slew', 'Control clasic', 'Rampă de țintă și limitarea comenzii',
+    'Pune în evidență unde se aplică o limită de variație și cum afectează recuperarea.',
+    String.raw`w_k=w_{k-1}+\operatorname{clip}(w^*_k-w_{k-1},-L\Delta t,L\Delta t)`,
+    [slider('rate', 'Limită de variație (unități/s)', 0.15, 3, 0.05, 0.75), slider('kp', 'Kₚ', 0.1, 3, 0.05, 1.5)],
+    'După 2,7 s apare o sarcină temporară. Compară varianta în care ții sub control schimbarea țintei cu varianta în care limitezi comanda actuatorului.',
+    'O rampă de țintă încetinește schimbările cerute de utilizator. Un limitator la ieșire influențează și cât de repede poate reacționa la sarcină.',
+    'Plantă scalară de ordinul întâi cu P + feedforward egal cu referința. Parametrii sunt normalizați. Sarcina este prescrisă.',
+    ['Când se schimbă ținta rampată în acest experiment?', 'De ce o limită pe comandă poate întârzia recuperarea după o cădere reală?'], [999516, 999519, 999508],
+    ({ rate, kp }) => {
+      const dt = 0.02
+      let ramp = 0
+      let applied = 0
+      let speedA = 0
+      let speedB = 0
+      const data = [[], [], []]
+      for (let k = 0; k <= 300; k++) {
+        const t = k * dt
+        const target = t < 0.5 ? 0 : 0.8
+        const disturbance = t >= 2.7 && t < 3.2 ? 0.8 : 0
+        ramp += clip(target - ramp, rate * dt)
+        const commandA = clip(ramp + kp * (ramp - speedA), 1)
+        const wantedB = clip(target + kp * (target - speedB), 1)
+        applied += clip(wantedB - applied, rate * dt)
+        for (const [i, value] of [target, speedA, speedB].entries()) data[i].push([t, value])
+        speedA += dt * (commandA - speedA - disturbance) / 0.45
+        speedB += dt * (applied - speedB - disturbance) / 0.45
+      }
+      return { x: 'Timp (s)', y: 'Viteză normalizată', traces: ['Țintă', 'Rampă pe referință', 'Limitator pe comandă'].map((name, i) => trace(name, data[i])) }
+    }),
+  lab('poles', 'Control modern', 'Amortizare și poli de ordinul al doilea',
+    'Urmărește cum se schimbă poziția polilor și răspunsul la treaptă când reglezi amortizarea.',
+    String.raw`\ddot y+2\zeta\omega_n\dot y+\omega_n^2y=\omega_n^2r`,
+    [slider('zeta', 'Amortizare ζ', 0, 2, 0.05, 0.45), slider('wn', 'Pulsație naturală (rad/s)', 0.5, 6, 0.1, 3)],
+    'Compară ζ = 0,45, ζ = 1 și ζ = 1,5, cu ωₙ fix. Citește și pozițiile polilor.',
+    'Polii conjugați apar pentru ζ < 1, polul real dublu la ζ = 1, iar două rădăcini reale diferite pentru ζ > 1.',
+    'Model continuu, treaptă unitară și condiții inițiale nule. Curbele folosesc soluția analitică.',
+    ['Care este regimul în care oscilația poate persista?', 'De ce un pol dublu poate introduce un factor t în răspuns?'], [999495, 999557, 999627, 999687],
+    ({ zeta, wn }) => {
+      let evaluate
+      let poles
+      if (zeta < 1) {
+        const damped = wn * Math.sqrt(1 - zeta ** 2)
+        evaluate = t => 1 - Math.exp(-zeta * wn * t) * (Math.cos(damped * t) + zeta * wn / damped * Math.sin(damped * t))
+        poles = [[-zeta * wn, damped], [-zeta * wn, -damped]]
+      } else if (zeta === 1) {
+        evaluate = t => 1 - (1 + wn * t) * Math.exp(-wn * t)
+        poles = [[-wn, 0]]
+      } else {
+        const root = Math.sqrt(zeta ** 2 - 1)
+        const first = -wn * (zeta - root)
+        const second = -wn * (zeta + root)
+        evaluate = t => 1 + (second * Math.exp(first * t) - first * Math.exp(second * t)) / (first - second)
+        poles = [[first, 0], [second, 0]]
+      }
+      return { x: 'Timp (s)', y: 'Răspuns la treaptă', traces: [trace('Referință', [[0, 1], [12, 1]]), trace('Ieșire', series(12, 480, evaluate))],
+        secondary: { x: 'Re(s)', y: 'Im(s)', equalAxes: true, xDomain: [Math.min(-0.2, ...poles.map(([x])=> x)), 0.2],
+          traces: [{ ...trace(zeta === 1 ? 'Pol dublu' : 'Poli', poles), dots: true }] } }
+    }),
+  lab('contour', 'Matematică', 'Integrala lui 1/z pe cerc',
+    'Vezi cum orientarea conturului schimbă semnul sumei integrale.',
+    String.raw`z(t)=\rho e^{i\sigma t},\qquad \int_0^T\frac{z'(t)}{z(t)}\,dt=i\sigma T`,
+    [slider('radius', 'Raza ρ', 0.5, 2, 0.1, 1), slider('signedTurns', 'Fracțiune orientată dintr-o tură', -1, 1, 0.05, 1)],
+    'Parcurge cercul în ambele direcții. Modifică apoi raza, păstrând orientarea și numărul de ture.',
+    'Factorul ρ se simplifică din raport. Argumentul acumulat schimbă semnul la inversarea orientării.',
+    'Cercul este centrat în origine, cu rază strict pozitivă. Pentru fracțiune de tură rezultatul este o integrală pe un arc deschis.',
+    ['De ce raza nu schimbă integrala?', 'Cum arată traseul și rezultatul la o jumătate de tură în sens orar?'], [999619, 999592, 999686],
+    ({ radius, signedTurns }) => {
+      const sweep = 2 * Math.PI * signedTurns
+      const point = parameter => [radius * Math.cos(parameter), radius * Math.sin(parameter)]
+      const path = series(1, 200, t => sweep * t).map(([, t]) => point(t))
+      return { x: 'Re(z)', y: 'Im(z)', equalAxes: true, summary: 'Partea imaginară a integralei', value: sweep,
+        traces: [trace('Cerc de referință', series(2 * Math.PI, 200, t => t).map(([, t]) => point(t))), trace('Arc parcurs', path),
+                 { ...trace('Capătul arcului', [path.at(-1)]), dots: true }] }
+    }),
+  lab('lyapunov', 'Control modern', 'Funcția Lyapunov pentru o dinamică scalară',
+    'Compară starea cu o mărime pozitivă care scade sau crește pe măsură ce sistemul evoluează.',
+    String.raw`\dot x=-kx,\qquad V=x^2/2,\qquad \dot V=-2kV`,
+    [slider('k', 'Rată k (s⁻¹)', -1, 3, 0.05, 0.8), slider('x0', 'Stare inițială', -2, 2, 0.05, 1.4)],
+    'Schimbă semnul lui x₀, apoi semnul lui k. Compară direcția mișcării cu sensul variației lui V.',
+    'Semnul lui x₀ se vede în stare. V este nenegativă și scade când k > 0, pentru x nenul.',
+    'Model scalar exact, fără saturație, perturbații sau zgomot.',
+    ['Ce se întâmplă cu V pentru k = 0?', 'De ce V poate scădea când x crește de la −2 către zero?'], [999557, 999558, 999688],
+    ({ k, x0 }) => {
+      const state = t => x0 * Math.exp(-k * t)
+      return { x: 'Timp (s)', y: 'Stare', traces: [trace('x', series(4, 200, state))],
+        secondary: { x: 'Timp (s)', y: 'Funcție Lyapunov', traces: [trace('V', series(4, 200, t => state(t) ** 2 / 2))] } }
+    }),
+  {
+    id: 'autonomy', category: 'Matematică', title: 'Bézier, Hermite și lungimea de arc',
+    objective: 'Mișcă punctul de control și compară parametrul geometric cu distanța acumulată. Include și ajustarea unei drepte din date.',
+    nodes: [999619, 999620, 999622, 999623, 999628, 999629], href: '/autonomy-lab.html'
+  }
+]

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Biblioteci de studiu · FTC Programming Atlas</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/js/vendor/katex-0.19.1/katex.min.css">
+  <link rel="stylesheet" href="/js/atlas-math.css?v=148">
+  <link rel="stylesheet" href="/js/atlas-study.css?v=148">
+  <script type="module" src="/js/atlas-study.mjs?v=148"></script>
+</head>
+<body>
+  <header class="study-header">
+    <a class="brand" id="atlasHome" href="/">FTC Programming Atlas</a>
+    <nav aria-label="Biblioteci de studiu">
+      <a id="formulasNav" href="?view=formulas">Formule</a>
+      <a id="labsNav" href="?view=labs">Laboratoare</a>
+    </nav>
+  </header>
+  <main>
+    <h1 id="studyTitle">Biblioteci de studiu</h1>
+    <p id="studyIntro"></p>
+    <div id="studyFilters" class="filters">
+      <label>Caută <input id="studySearch" type="search" maxlength="120"></label>
+      <label>Categorie <select id="studyCategory"></select></label>
+    </div>
+    <p id="studyStatus" class="muted" role="status"></p>
+    <div id="studyResults"></div>
+  </main>
+</body>
+</html>

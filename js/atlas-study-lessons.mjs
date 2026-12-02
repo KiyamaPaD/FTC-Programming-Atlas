@@ -1,0 +1,246 @@
+export const lessonCatalog = {
+  "999473": {
+    "title": "DC Motors în FTC",
+    "team": 17
+  },
+  "999482": {
+    "title": "PID în FTC — feedback, eroare și P/I/D",
+    "team": 26
+  },
+  "999486": {
+    "title": "Feedforward în FTC — kS, kV, kA și kG",
+    "team": 30
+  },
+  "999487": {
+    "title": "PID robust — saturare, anti-windup și derivative filtering",
+    "team": 31
+  },
+  "999490": {
+    "title": "Power Diagnostics — battery sag, current și brownout",
+    "team": 34
+  },
+  "999491": {
+    "title": "REV Lynx — Bulk Caching AUTO vs MANUAL",
+    "team": 35
+  },
+  "999494": {
+    "title": "Experimentation & Reproducibility — CSV, A/B/A și Utility OpModes",
+    "team": 38
+  },
+  "999495": {
+    "title": "Step Response & Tuning Lab — rise time, overshoot și settling",
+    "team": 40
+  },
+  "999502": {
+    "title": "Limelight Result Validity — staleness, latency și botpose gating",
+    "team": 47
+  },
+  "999507": {
+    "title": "Flywheel Characterization — command, velocity, voltage și current",
+    "team": 53
+  },
+  "999508": {
+    "title": "Flywheel Recovery — velocity drop și recovery time",
+    "team": 54
+  },
+  "999509": {
+    "title": "Shooter READY — tolerance, hysteresis și operator feedback",
+    "team": 55
+  },
+  "999516": {
+    "title": "Soft Start & Slew Rate Limiting",
+    "team": 62
+  },
+  "999518": {
+    "title": "Flywheel Alternatives — Bang-Bang & Take-Back-Half",
+    "team": 64
+  },
+  "999519": {
+    "title": "Motion Profiles — trapezoid, constraints și reference tracking",
+    "team": 65
+  },
+  "999521": {
+    "title": "Flywheel Physics — inerție, energie și forța asupra bilei",
+    "team": 67
+  },
+  "999522": {
+    "title": "EMA în FTC — filtrarea vitezei fără a ascunde căderile",
+    "team": 68
+  },
+  "999523": {
+    "title": "PID 2DOF — beta, gamma și derivative kick",
+    "team": 69
+  },
+  "999525": {
+    "title": "Shooter Calibration Lab — o bilă, două bile, patru bile",
+    "team": 71
+  },
+  "999526": {
+    "title": "FTC SDK Advanced Hardware APIs — VoltageSensor și DcMotorEx",
+    "team": 72
+  },
+  "999528": {
+    "title": "FTC SDK Raw I/O — Analog, Digital, I²C și PWM",
+    "team": 74
+  },
+  "999529": {
+    "title": "LynxModule Deep Dive — hubs, RS-485 și bulk I/O",
+    "team": 75
+  },
+  "999542": {
+    "title": "Pedro 3 Constraints — velocity, acceleration, braking și endpoints",
+    "team": 88
+  },
+  "999551": {
+    "title": "FTC Real-Time-ish Design — loop jitter, deadlines și non-blocking",
+    "team": 97
+  },
+  "999552": {
+    "title": "State Estimation — state, measurement, noise și covariance",
+    "team": 98
+  },
+  "999554": {
+    "title": "Kalman Filter 1D — prediction, correction și Kalman gain",
+    "team": 100
+  },
+  "999555": {
+    "title": "EKF pentru robot — nonlinear motion și Jacobians",
+    "team": 101
+  },
+  "999556": {
+    "title": "Vision Fusion — latency, gating și Mahalanobis distance",
+    "team": 102
+  },
+  "999557": {
+    "title": "State-Space Control — x, A, B, C, D fără magie",
+    "team": 103
+  },
+  "999558": {
+    "title": "LQR — control optim cu Q și R",
+    "team": 104
+  },
+  "999559": {
+    "title": "MPC — Model Predictive Control cu constraints",
+    "team": 105
+  },
+  "999560": {
+    "title": "System Identification — cum obții un model din date",
+    "team": 106
+  },
+  "999561": {
+    "title": "PID vs LQR vs MPC — când merită complexitatea",
+    "team": 107
+  },
+  "999566": {
+    "title": "Kinematics & Coordinate Transforms — forward, inverse, robot-centric și field-centric",
+    "team": 112
+  },
+  "999592": {
+    "title": "Matematică pentru control FTC — grafice, limită, derivată și integrală",
+    "team": 138
+  },
+  "999619": {
+    "title": "Lungimea de arc — integrala pe traseu",
+    "team": 164
+  },
+  "999620": {
+    "title": "Curba Bézier — de la LERP la De Casteljau",
+    "team": 165
+  },
+  "999622": {
+    "title": "Spline Hermite cubic — poziții și tangente",
+    "team": 167
+  },
+  "999623": {
+    "title": "Curbura și accelerația laterală",
+    "team": 168
+  },
+  "999625": {
+    "title": "Traseu, heading și traiectorie",
+    "team": 170
+  },
+  "999626": {
+    "title": "Regresie în Pedro AutoTune — răspuns și frânare",
+    "team": 171
+  },
+  "999627": {
+    "title": "Pole placement — câștigurile unui PI de viteză",
+    "team": 172
+  },
+  "999628": {
+    "title": "Hermite quintic în Road Runner",
+    "team": 173
+  },
+  "999629": {
+    "title": "Regresie liniară în Road Runner — kS și kV",
+    "team": 174
+  },
+  "999630": {
+    "title": "Tangenta unei curbe Bézier",
+    "team": 175
+  },
+  "999680": {
+    "title": "Motor DC cu perii — câmp magnetic, cuplu și comutație",
+    "team": 225
+  },
+  "999681": {
+    "title": "Electricitate pentru FTC — sarcină, tensiune și putere",
+    "team": 226
+  },
+  "999682": {
+    "title": "De la motorul DC la matrice și funcția de transfer",
+    "team": 227
+  },
+  "999683": {
+    "title": "Inductanță și Back EMF — de ce scade curentul când motorul accelerează",
+    "team": 228
+  },
+  "999685": {
+    "title": "Transformări liniare — coloane, determinant și direcții proprii",
+    "team": 230
+  },
+  "999686": {
+    "title": "Integrale de contur — cum apare 2πi pe cercul unitate",
+    "team": 231
+  },
+  "999687": {
+    "title": "Ecuații diferențiale — exponentul, amortizarea și rădăcina dublă",
+    "team": 232
+  },
+  "999688": {
+    "title": "Stabilitate Lyapunov — cum demonstrezi scăderea fără să rezolvi ecuația",
+    "team": 233
+  },
+  "999689": {
+    "title": "FTCLib PIDFController 2.1.1 — starea, perioada și schimbarea țintei",
+    "team": 234
+  },
+  "999690": {
+    "title": "Anti-windup — back-calculation din comanda executată",
+    "team": 235
+  },
+  "999691": {
+    "title": "Anti-windup — limitarea contribuției integrale",
+    "team": 236
+  },
+  "999692": {
+    "title": "Anti-windup — integrarea condiționată în ambele sensuri",
+    "team": 237
+  },
+  "999693": {
+    "title": "Limelight 3A — urmărirea unui AprilTag cu un suport panoramic",
+    "team": 238
+  },
+  "999694": {
+    "title": "Limelight și predicție — timestamp, întârziere și cadre pierdute",
+    "team": 239
+  },
+  "999695": {
+    "title": "Filtru trece-jos de ordinul întâi — EMA, timp fizic și frecvență",
+    "team": 240
+  },
+  "999696": {
+    "title": "Kalman matricial — de la un unghi la unghi și viteză",
+    "team": 241
+  }
+}

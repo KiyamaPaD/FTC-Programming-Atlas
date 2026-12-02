@@ -1,0 +1,94 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { renderToString } from '../js/vendor/katex-0.19.1/katex.mjs'
+import { formulas } from '../js/atlas-formulas.mjs'
+import { experiments } from '../js/atlas-experiments.mjs'
+import { lessonCatalog } from '../js/atlas-study-lessons.mjs'
+
+const defaults = experiment => Object.fromEntries(experiment.controls.map(control => [control.key, control.initial]))
+const byId = id => experiments.find(experiment => experiment.id === id)
+const run = (id, overrides = {}) => {
+  const experiment = byId(id)
+  return experiment.simulate({ ...defaults(experiment), ...overrides })
+}
+
+function validPlot(plot) {
+  assert.ok(plot.x && plot.y)
+  for (const { points } of plot.traces) {
+    assert.ok(points.length)
+    for (const point of points) assert.ok(point.every(Number.isFinite))
+  }
+}
+
+test('study catalog formulas render in strict KaTeX and resolve their related entries', () => {
+  assert.equal(new Set(formulas.map(({ id }) => id)).size, formulas.length)
+  assert.equal(new Set(experiments.map(({ id }) => id)).size, experiments.length)
+  for (const entry of [...formulas, ...experiments]) {
+    const tex = entry.tex || entry.model
+    if (tex) assert.doesNotThrow(() => renderToString(tex, { strict: 'error', throwOnError: true }), entry.id)
+    for (const node of entry.nodes) assert.ok(lessonCatalog[node], `${entry.id} lesson ${node}`)
+    if (entry.lab) assert.ok(byId(entry.lab), entry.id)
+  }
+})
+
+test('all interactive models produce finite points at defaults and slider extremes', () => {
+  for (const experiment of experiments.filter(entry => entry.simulate)) {
+    const options = [defaults(experiment)]
+    for (const control of experiment.controls) {
+      options.push({ ...defaults(experiment), [control.key]: control.min })
+      options.push({ ...defaults(experiment), [control.key]: control.max })
+    }
+    for (const values of options) {
+      const plot = experiment.simulate(values)
+      validPlot(plot)
+      if (plot.secondary) validPlot(plot.secondary)
+    }
+  }
+})
+
+test('PWM, RL and LQR display the values predicted by their declared models', () => {
+  const pwm = run('pwm', { duty: 25, voltage: 12 })
+  assert.equal(pwm.traces[1].points[0][1], 3)
+  assert.ok(pwm.traces[0].points.some(([, y]) => y === 12))
+  const rl = run('rl', { r: 2, l: 0.2, v: 12 })
+  assert.ok(Math.abs(rl.traces[0].points[15][1] - 6 * (1 - 1 / Math.E)) < 1e-12)
+  const lqr = run('lqr', { q: 4, r: 1 })
+  assert.equal(lqr.secondary.traces[0].points[0][1], -2)
+  assert.ok(Math.abs(lqr.traces[0].points[40][1] - Math.exp(-2)) < 1e-12)
+})
+
+test('Kalman variance grows during gaps and drops upon correction', () => {
+  const plot = run('kalman', { missing: 10, q: 0.5 })
+  const variance = plot.secondary.traces[0].points
+  assert.ok(Math.abs(variance[39][1] - variance[29][1] - 5) < 1e-10)
+  assert.ok(variance[40][1] < variance[39][1])
+  assert.equal(plot.traces[1].points.length, 90)
+})
+
+test('hysteresis keeps a previous ON state between thresholds', () => {
+  const plot = run('hysteresis', { amplitude: 0 })
+  const direct = plot.secondary.traces[0].points
+  const remembered = plot.secondary.traces[1].points
+  assert.ok(direct.some(([, value], i) => value === 0 && remembered[i][1] === 1))
+})
+
+test('MPC and PID respect their modeled constraints', () => {
+  const mpc = run('mpc', { horizon: 6, limit: 0.4 })
+  assert.ok(mpc.traces[1].points.every(([, state]) => state >= -1e-10 && state <= 1.1 + 1e-10))
+  assert.ok(mpc.secondary.traces[0].points.every(([, u]) => Math.abs(u) <= 0.4))
+  const pid = run('pid', { limit: 0.8 })
+  assert.ok(pid.secondary.traces.every(({ points }) => points.every(([, u]) => Math.abs(u) <= 0.8)))
+  assert.notDeepEqual(pid.traces[1].points, pid.traces[4].points)
+})
+
+test('delayed camera frames correct at capture time, preserving arrival gaps', () => {
+  const undelayed = run('kalman-camera', { dropout: 0, delay: 0 })
+  const delayed = run('kalman-camera', { dropout: 0, delay: 80 })
+  const without = delayed.traces[1].points
+  assert.ok(Math.abs(without[0][0] - 0.08) < 1e-12)
+  assert.equal(undelayed.traces[1].points[5][1], without[5][1])
+  const withGap = run('kalman-camera', { dropout: 1, delay: 80 })
+  assert.ok(withGap.traces[1].points.length < without.length)
+  const variance = withGap.secondary.traces[0].points
+  assert.ok(variance[105][1] > variance[75][1])
+})
