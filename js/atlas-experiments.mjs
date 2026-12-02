@@ -127,6 +127,32 @@ function piPolePlacement({ slow, fast, weight }) {
   }
 }
 
+function sampledPiRun(stepSeconds) {
+  // T = 0.5 s, g = 2, Kp = 1 and Ki = 2. Motor command is held for one step.
+  const a = Math.exp(-2 * stepSeconds)
+  const b = -2 * Math.expm1(-2 * stepSeconds)
+  const speedCoefficient = a - b
+  const integralCoefficient = 2 * b
+  const sum = speedCoefficient + 1
+  const product = speedCoefficient + stepSeconds * integralCoefficient
+  const discriminant = sum ** 2 - 4 * product
+  const offset = Math.sqrt(Math.abs(discriminant)) / 2
+  const poles = discriminant >= 0
+    ? [[sum / 2 + offset, 0], [sum / 2 - offset, 0]]
+    : [[sum / 2, offset], [sum / 2, -offset]]
+
+  let speed = -1
+  let integral = 0
+  const points = []
+  for (let k = 0; k <= Math.floor(8 / stepSeconds); k++) {
+    points.push([k * stepSeconds, speed])
+    const nextSpeed = speedCoefficient * speed + integralCoefficient * integral
+    integral -= stepSeconds * speed
+    speed = nextSpeed
+  }
+  return { points, poles }
+}
+
 export const experiments = [
   lab('pwm', 'Fizică și hardware', 'PWM și duty cycle',
     'Separă nivelul impulsului de valoarea sa medie.',
@@ -593,6 +619,32 @@ export const experiments = [
     'Ponderea feedforward schimbă tensiunea inițială și ponderea modurilor, păstrând ambii poli ai modelului. Depășirea afișată este estimată din punctele graficului.',
     'Model continuu ipotetic cu T = 0,5 s și g = 2 unități de viteză/V. Treaptă de la 0 la 1 și stări inițiale nule. Tensiunea este comanda cerută înaintea limitării. Modelul exclude saturația, zgomotul și întârzierile.',
     ['De ce PI fără feedforward urcă monoton la polii −2 și −4?', 'Cum se schimbă tensiunea la t = 0 când crești w?'], [999495, 999627, 999487], piPolePlacement),
+  lab('pi-sampled', 'Control modern', 'PI eșantionat și cercul unitate',
+    'Vezi cum perioada mută polii discretizați și modifică răspunsul la o abatere inițială.',
+    String.raw`a=e^{-h/T},\quad b=g(1-a),\quad
+      M=\begin{bmatrix}a-bK_P & bK_I\\-h & 1\end{bmatrix}`,
+    [slider('periodMs', 'Perioada eșantionării (ms)', 20, 900, 10, 800)],
+    'Compară perioada de 800 ms cu 750 ms, apoi cu 20 ms. Urmărește punctele în planul z și eșantioanele vitezei. Alege 20 ms pentru a suprapune seriile.',
+    'Un pol cu modul sub 1 își micșorează contribuția la fiecare pas. La 750 ms, cei doi poli au modul 1 în acest model. La 800 ms, oscilația crește.',
+    'Model ipotetic cu T = 0,5 s, g = 2, Kₚ = 1 și Kᵢ = 2. Viteza pleacă cu o unitate sub echilibru. Comanda folosește integrala veche și rămâne fixă între probe. Perioada este constantă. Modelul exclude saturația și latențele suplimentare.',
+    ['De ce poli continui negativi pot coexista cu poli discreți în afara cercului?', 'Cum ai testa o singură pauză lungă în mijlocul unui loop rapid?'], [999627, 999551, 999682],
+    ({ periodMs }) => {
+      const baseline = sampledPiRun(0.02)
+      const selected = sampledPiRun(periodMs / 1000)
+      const circle = series(2 * Math.PI, 120, angle => Math.sin(angle))
+        .map(([angle, imaginary]) => [Math.cos(angle), imaginary])
+      return { x: 'Timp (s)', y: 'Abaterea vitezei față de echilibru', xDomain: [0, 8], traces: [
+        trace('Perioadă 20 ms', baseline.points),
+        { ...trace('Eșantioane la perioada aleasă', selected.points), dots: true }
+      ], secondary: {
+        x: 'Re(z)',
+        y: 'Im(z)',
+        equalAxes: true,
+        traces: [trace('Cerc unitate', circle), { ...trace('Poli pentru perioada aleasă', selected.poles), dots: true }],
+        summary: 'Modul maxim al polilor',
+        value: Math.max(...selected.poles.map(([real, imaginary]) => Math.hypot(real, imaginary)))
+      } }
+    }),
   lab('contour', 'Matematică', 'Integrala lui 1/z pe cerc',
     'Vezi cum orientarea conturului schimbă semnul sumei integrale.',
     String.raw`z(t)=\rho e^{i\sigma t},\qquad \int_0^T\frac{z'(t)}{z(t)}\,dt=i\sigma T`,

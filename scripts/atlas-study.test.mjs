@@ -131,3 +131,20 @@ test('PI pole placement separates the step numerator from the closed-loop poles'
   assert.deepEqual(zeroWeight.traces[1].points, zeroWeight.traces[2].points)
   assert.deepEqual(zeroWeight.secondary.traces[0].points, zeroWeight.secondary.traces[1].points)
 })
+
+test('sampled PI uses the held motor input and crosses the unit circle at 750 ms', () => {
+  const nominal = run('pi-sampled', { periodMs: 20 })
+  assert.deepEqual(nominal.traces[0].points, nominal.traces[1].points)
+  assert.ok(Math.abs(nominal.secondary.value - 0.9591412831269512) < 1e-12)
+
+  const boundary = run('pi-sampled', { periodMs: 750 })
+  assert.ok(Math.abs(boundary.secondary.value - 1) < 1e-12)
+
+  const slow = run('pi-sampled', { periodMs: 800 })
+  const [, firstUpdate, secondUpdate] = slow.traces[1].points
+  const a = Math.exp(-1.6)
+  const b = 2 * (1 - a)
+  assert.ok(Math.abs(firstUpdate[1] - (b - a)) < 1e-12)
+  assert.ok(Math.abs(secondUpdate[1] - (-((b - a) ** 2) + b * 2 * 0.8)) < 1e-12)
+  assert.ok(Math.abs(slow.secondary.value - 1.0768568597548465) < 1e-12)
+})

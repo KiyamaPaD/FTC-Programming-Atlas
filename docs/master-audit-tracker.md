@@ -163,3 +163,16 @@ Migrare `20261202212000_atlas_master_audit_e3_pi_pole_placement.sql`. Două lec�
 Laboratorul `pi-pole-placement` are trei controale și grafice de viteză și tensiune cerută, cu câștigurile PI și depășirea estimată afișate. Lecțiile trimit una la alta și simulatorul trimite și la PID robust. Muchia existentă PID robust → Pole Placement a fost confirmată în Global și InfotronX. Paralela cu PI de viteză și efectul zeroului include sursa University of Michigan CTMS.
 
 Au trecut **55/55 teste**, verificarea de release, build-ul web mobil, 39 de expresii prin KaTeX strict, replay-ul Java offline și proba SQL cu rollback. Modelul PI este liniar, continuu și fără limitarea tensiunii. Estimarea parametrilor și comparația cu măsurători FTC rămân deschise.
+
+## Lot E3/06 · PI eșantionat, cercul unitate și jitter
+
+Migrare `20261202213000_atlas_master_audit_e3_sampled_pi.sql`. Două lecții existente aprofundate în Global și InfotronX. Progres cumulativ **29/149 lecții modificate**, **0/149 validate integral**, **2/13 probleme închise**.
+
+| Nod | Extindere verificată |
+| --- | --- |
+| 999627 · Pole Placement | Deducerea matricei discrete cu intrare menținută și integrare dreptunghiulară. Calculează polii la 20, 750 și 800 ms și deduce condiția de trecere prin cercul unitate. |
+| 999551 · Loop jitter și deadlines | Separă perioada buclei, intervalul dintre probe și vârsta datelor. Exemplu cu probe reutilizate și protocol pentru replay cu o singură pauză. |
+
+Laboratorul `pi-sampled` leagă perioada de eșantionare de punctele vitezei și poziția polilor în planul z. Are serie de referință la 20 ms, cerc unitate și valoarea modulului maxim. Sursa University of Michigan CTMS explică discretizarea cu zero-order hold. Modelul folosește perioadă constantă, câștiguri fixe și comandă nesaturată. Pauzele izolate și aplicarea pe robot rămân de verificat cu loguri reale.
+
+Au trecut **56/56 teste**, verificarea de release, build-ul web mobil, 33 de expresii prin KaTeX strict și proba SQL cu rollback.
