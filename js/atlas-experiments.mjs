@@ -153,6 +153,30 @@ function sampledPiRun(stepSeconds) {
   return { points, poles }
 }
 
+function motorIdentification({ sampleMs, validationTau }) {
+  const gain = (800 - 400) / (4 - 2)
+  const step = sampleMs / 1000
+  const response = (time, initial, delta, tau) => initial - delta * Math.expm1(-time / tau)
+  const calibration = series(12 * step, 12, time => response(time, 400, 400, 0.4))
+  const threshold = 400 - 400 * Math.expm1(-1)
+  const crossing = calibration.findIndex(([, speed]) => speed >= threshold)
+  const [beforeTime, beforeSpeed] = calibration[crossing - 1]
+  const [afterTime, afterSpeed] = calibration[crossing]
+  const fittedTau = beforeTime + (afterTime - beforeTime) * (threshold - beforeSpeed) / (afterSpeed - beforeSpeed)
+  const delta = gain * (4.5 - 3)
+  const predicted = series(2, 40, time => response(time, 600, delta, fittedTau))
+  const validation = series(2, 40, time => response(time, 600, delta, validationTau))
+  const residuals = validation.map(([time, speed], i) => [time, speed - predicted[i][1]])
+  const rmse = Math.sqrt(residuals.reduce((sum, [, error]) => sum + error ** 2, 0) / residuals.length)
+  return {
+    x: 'Timp după treaptă (s)', y: 'Viteză (TPS)',
+    traces: [trace('Predicție', predicted), { ...trace('Probe de validare sintetice', validation), dots: true }],
+    summary: 'T estimat din calibrare (s)', value: fittedTau,
+    secondary: { x: 'Timp după treaptă (s)', y: 'Reziduu (TPS)',
+      traces: [trace('Măsurat sintetic minus prezis', residuals)], summary: 'RMSE în primele 2 s (TPS)', value: rmse }
+  }
+}
+
 export const experiments = [
   lab('pwm', 'Fizică și hardware', 'PWM și duty cycle',
     'Separă nivelul impulsului de valoarea sa medie.',
@@ -645,6 +669,16 @@ export const experiments = [
         value: Math.max(...selected.poles.map(([real, imaginary]) => Math.hypot(real, imaginary)))
       } }
     }),
+  lab('motor-identification', 'Control modern', 'Identificarea și validarea modelului motorului',
+    'Estimează constanta de timp pe o treaptă și compară modelul cu o a doua rulare sintetică.',
+    String.raw`g=\frac{\Delta y_\infty}{\Delta V},\qquad \hat y(t)=y_0+g\Delta V(1-e^{-t/\widehat T})`,
+    [slider('sampleMs', 'Intervalul probelor de calibrare (ms)', 50, 250, 10, 200),
+      slider('validationTau', 'Constanta reală în rularea de validare (s)', 0.2, 1, 0.05, 0.65)],
+    'Calibrarea folosește 2 → 4 V și 400 → 800 TPS. Reglează intervalul probelor, apoi setează constanta de validare la 0,40 s. Urmărește ce se întâmplă cu reziduurile.',
+    'Validarea folosește treapta 3 → 4,5 V. Reziduurile negative din urcare arată că viteza observată este sub predicție. RMSE rezumă abaterea pe fereastra aleasă.',
+    'Două rulări sintetice, cu g = 200 TPS/V. Calibrarea folosește T = 0,40 s și pragul de 63,2% interpolat liniar. Platourile sunt considerate cunoscute exact. Modelul exclude zgomotul, întârzierile și saturația.',
+    ['Ce efect are o constantă de validare mai mare decât estimarea?', 'Când poate fereastra RMSE să ascundă o abatere din tranzient?'],
+    [999560, 999507, 999627], motorIdentification),
   lab('contour', 'Matematică', 'Integrala lui 1/z pe cerc',
     'Vezi cum orientarea conturului schimbă semnul sumei integrale.',
     String.raw`z(t)=\rho e^{i\sigma t},\qquad \int_0^T\frac{z'(t)}{z(t)}\,dt=i\sigma T`,

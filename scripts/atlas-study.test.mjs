@@ -148,3 +148,15 @@ test('sampled PI uses the held motor input and crosses the unit circle at 750 ms
   assert.ok(Math.abs(secondUpdate[1] - (-((b - a) ** 2) + b * 2 * 0.8)) < 1e-12)
   assert.ok(Math.abs(slow.secondary.value - 1.0768568597548465) < 1e-12)
 })
+
+test('motor identification fits the calibration run and measures independent validation errors', () => {
+  const matched = run('motor-identification', { sampleMs: 200, validationTau: 0.4 })
+  assert.ok(Math.abs(matched.value - 0.4) < 1e-12)
+  assert.ok(matched.secondary.value < 1e-12)
+
+  const slower = run('motor-identification', { sampleMs: 200, validationTau: 0.65 })
+  assert.equal(slower.value, matched.value)
+  assert.ok(slower.secondary.traces[0].points.slice(1).every(([, error]) => error < 0))
+  const coarse = run('motor-identification', { sampleMs: 250 })
+  assert.ok(coarse.value > 0.4 && coarse.value < 0.5)
+})

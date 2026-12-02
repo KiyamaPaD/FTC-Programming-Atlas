@@ -176,3 +176,14 @@ Migrare `20261202213000_atlas_master_audit_e3_sampled_pi.sql`. Două lecții exi
 Laboratorul `pi-sampled` leagă perioada de eșantionare de punctele vitezei și poziția polilor în planul z. Are serie de referință la 20 ms, cerc unitate și valoarea modulului maxim. Sursa University of Michigan CTMS explică discretizarea cu zero-order hold. Modelul folosește perioadă constantă, câștiguri fixe și comandă nesaturată. Pauzele izolate și aplicarea pe robot rămân de verificat cu loguri reale.
 
 Au trecut **56/56 teste**, verificarea de release, build-ul web mobil, 33 de expresii prin KaTeX strict și proba SQL cu rollback.
+
+## Lot E3/07 · Identificarea modelului și validarea pe o rulare separată
+
+Migrare `20261202214000_atlas_master_audit_e3_motor_identification.sql`. Două lecții existente aprofundate în Global și InfotronX. Progres cumulativ **30/149 lecții modificate**, **0/149 validate integral**, **2/13 probleme închise**.
+
+| Nod | Extindere verificată |
+| --- | --- |
+| 999560 · System Identification | Câștig de 200 TPS/V din două platouri, pragul de 63,2% și interpolarea constantei de timp la 0,412 s din probele exemplului. |
+| 999507 · Flywheel Characterization | Separarea platourilor de treapta dinamică și de rularea de validare. Urmărirea tensiunii aplicate și a reziduurilor din tranzient. |
+
+Laboratorul `motor-identification` folosește o treaptă de calibrare și o a doua treaptă sintetică, cu timpi reglabili și grafice de predicție și reziduuri. Calculează RMSE pe primele două secunde. Lecțiile trimit una la alta, iar laboratorul trimite și la Pole Placement. Sursa University of Michigan CTMS explică metoda pragului pentru motorul DC. Au trecut **57/57 teste**, verificarea de release, build-ul web mobil, 11 expresii KaTeX și proba SQL cu rollback. Probele din simulator sunt sintetice și folosesc platouri cunoscute exact. Calibrarea pe hardware rămâne deschisă.
