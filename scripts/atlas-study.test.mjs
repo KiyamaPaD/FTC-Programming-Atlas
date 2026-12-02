@@ -213,3 +213,18 @@ test('camera correction timing agrees at zero delay and removes lag in the const
   const [capture, arrival] = delayed.extraCharts[0].traces
   assert.ok(meanAbsolute(capture) < meanAbsolute(arrival))
 })
+
+test('Mahalanobis ellipse maintains the threshold and flips the two decisions when correlation flips', () => {
+  const positive = run('vision-gating', { rho: 0.8 })
+  const negative = run('vision-gating', { rho: -0.8 })
+  const [ellipse, a, b] = positive.traces
+  assert.match(a.label, /acceptată.*1\.6/)
+  assert.match(b.label, /respinsă.*14\.4/)
+  assert.match(negative.traces[1].label, /respinsă/)
+  assert.match(negative.traces[2].label, /acceptată/)
+  assert.deepEqual(positive.traces.slice(1).map(t => t.points), negative.traces.slice(1).map(t => t.points))
+  for (const [x, y] of ellipse.points) {
+    const score = (x * x - 1.6 * x * y + y * y) / 36
+    assert.ok(Math.abs(score + 2 * Math.log(0.05)) < 1e-10)
+  }
+})

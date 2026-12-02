@@ -422,6 +422,32 @@ export const experiments = [
           { ...trace('K la corecție', gains), dots: true }
         ] }] }
     }),
+  lab('vision-gating', 'Filtrare și estimare', 'Ce poziții acceptă estimatorul?',
+    'Compară două inovații la aceeași distanță de origine, cu semne diferite pe Y.',
+    String.raw`d^2=\nu^\mathsf{T} S^{-1}\nu,\qquad d^2\le-2\ln(0.05)\quad\text{(XY, 95\%)}`,
+    [slider('rho', 'Corelația X–Y', -0.9, 0.9, 0.05, 0.8),
+      slider('sigma', 'Abaterea standard pe fiecare axă (cm)', 4, 20, 1, 10),
+      slider('offset', 'Abaterea inovației pe fiecare axă (cm)', 1, 30, 1, 12)],
+    'Pornește cu o corelație de +0,8. Mută corelația la zero, apoi la −0,8. Verifică dacă punctele rămân în același loc și cum se schimbă deciziile.',
+    'Conturul marchează pragul scorului. Pentru o elipsă înclinată, două inovații de aceeași lungime pot primi decizii diferite.',
+    'Inovații XY în centimetri, cu aceeași varianță pe ambele axe și covarianță pozitiv definită. Pragul statistic presupune un model gaussian calibrat, după verificările de timp și geometrie.',
+    ['Ce se schimbă dacă dublezi abaterea standard?', 'De ce acest prag are altă interpretare când adaugi heading?'], [999556, 999502, 999696],
+    ({ rho, sigma, offset }) => {
+      const threshold = -2 * Math.log(0.05)
+      const scale = sigma * Math.sqrt(threshold)
+      const orthogonalScale = Math.sqrt(1 - rho ** 2)
+      const ellipse = series(2 * Math.PI, 160, angle => Math.cos(angle))
+        .map(([angle, cosine]) => [scale * cosine, scale * (rho * cosine + orthogonalScale * Math.sin(angle))])
+      const squaredOffset = (offset / sigma) ** 2
+      const samples = [1, -1].map(sign => {
+        const score = 2 * squaredOffset / (1 + sign * rho)
+        const decision = score <= threshold ? 'acceptată' : 'respinsă'
+        const name = sign > 0 ? 'Inovația A' : 'Inovația B'
+        return { ...trace(name + ' · ' + decision + ' · d² ≈ ' + Number(score.toFixed(2)), [[offset, sign * offset]]), dots: true }
+      })
+      return { x: 'Inovație X (cm)', y: 'Inovație Y (cm)', equalAxes: true,
+        traces: [trace('Conturul de 95%', ellipse), ...samples] }
+    }),
   lab('kalman-camera', 'Filtrare și estimare', 'Unghi, viteză și corecții de cameră întârziate',
     'Compară două filtre pe aceleași cadre: corecție la captură și corecție la recepție.',
     String.raw`x=(\theta,\omega)^T,\qquad A=\begin{bmatrix}1&\Delta t\\0&1\end{bmatrix},\qquad C=[1\ \ 0]`,

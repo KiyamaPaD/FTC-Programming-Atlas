@@ -225,3 +225,12 @@ Migrare `20261202222000_atlas_master_audit_e5_camera_replay.sql`. Două lecții 
 - 999694 · Limelight și predicție. Politică pentru un cadru nou, duplicat, prea vechi sau primit în afara ordinii.
 
 Laboratorul `kalman-camera` compară două filtre pe aceleași cadre și afișează erorile unghiulare. La întârziere zero estimările coincid. La 80 ms, corecția la captură reduce eroarea absolută medie pe porțiunea testată cu rotație constantă. Referința WPILib ilustrează compensarea latenței în fuziunea de poziție. Au trecut **61/61 teste**, verificarea numerică, randarea KaTeX, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Laboratorul folosește un model simplificat al unghiului și cadre sintetice cu întârziere constantă. Validarea cu loguri de pe robot rămâne deschisă.
+
+## Lot E5/05 · Scorul Mahalanobis și jurnalul deciziilor Limelight
+
+Migrare `20261202223000_atlas_master_audit_e5_vision_gating.sql`. Două lecții existente aprofundate în Global și InfotronX. Progres cumulativ **37/149 lecții modificate**, **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999556 · Vision Fusion. Conturul XY de 95% și două inovații de aceeași lungime, cu scoruri de 1,6 și 14,4 la corelația +0,8. Exemplu de verificare a pragului pe rulări separate.
+- 999502 · Limelight Result Validity. Replay în patru probe, cu motive distincte de respingere pentru duplicate, cadre prea vechi și inovații mari.
+
+Laboratorul `vision-gating` afișează elipsa și decizia pentru fiecare punct. Testul verifică scorul tuturor punctelor de pe contur și inversarea deciziilor când corelația își schimbă semnul. Au trecut **62/62 teste**, verificarea KaTeX, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Laboratorul presupune o inovație XY gaussiană calibrată. Datele etichetate de pe robot rămân de colectat.
