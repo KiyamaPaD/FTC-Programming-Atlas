@@ -423,13 +423,13 @@ export const experiments = [
         ] }] }
     }),
   lab('kalman-camera', 'Filtrare și estimare', 'Unghi, viteză și corecții de cameră întârziate',
-    'Compară ultimul cadru disponibil cu estimarea propagată la timpul curent și urmărește incertitudinea.',
+    'Compară două filtre pe aceleași cadre: corecție la captură și corecție la recepție.',
     String.raw`x=(\theta,\omega)^T,\qquad A=\begin{bmatrix}1&\Delta t\\0&1\end{bmatrix},\qquad C=[1\ \ 0]`,
     [slider('delay', 'Întârziere cameră (ms)', 0, 180, 20, 80),
       slider('variance', 'Varianță presupusă a accelerației pe pas', 10, 30000, 10, 2500),
       slider('r', 'Varianță presupusă a camerei (°²)', 0.5, 25, 0.5, 4),
       slider('dropout', 'Pierdere de cadre (s)', 0, 1.5, 0.1, 0.6)],
-    'Crește întârzierea păstrând traiectoria și zgomotul identice. Urmărește ce se întâmplă cu varianța în intervalul fără cadre care începe la 1,4 s.',
+    'Începe cu întârziere zero: estimările coincid. Crește întârzierea și compară erorile în porțiunea cu rotație constantă.',
     'Un cadru nou corectează starea estimată la momentul capturii. Predicția propagă corecția până la momentul curent. Viteza se corectează prin covarianța ei cu unghiul.',
     'Simulare în grade cu o singură cameră, ritm de 10 Hz și pas de 20 ms. Întârziere constantă, fără inversări ale ordinii cadrelor. Modelul presupune viteză constantă cu accelerație aleatoare pe fiecare pas. Semnalul de referință rămâne în interiorul intervalului unghiular fără salt de înfășurare.',
     ['De ce predicția poate cere varianță mai mare la schimbări de direcție?', 'De ce crește încrederea numai când există un cadru nou?'], [999502, 999554, 999555, 999556, 999696, 999693, 999694],
@@ -447,8 +447,12 @@ export const experiments = [
       const estimate = []
       const seen = []
       const uncertainty = []
+      const estimateAtArrival = []
+      const captureErrors = []
+      const arrivalErrors = []
       let filtered = { theta: 0, omega: 0, p00: 9, p01: 0, p11: 250 }
       let filteredAt = 0
+      let atArrival = filtered
 
       function predict(state) {
         const { theta, omega, p00, p01, p11 } = state
@@ -471,6 +475,7 @@ export const experiments = [
       }
       for (let k = 0; k <= 220; k++) {
         const t = k * dt
+        if (k > 0) atArrival = predict(atArrival)
         const capture = k - delaySteps
         const capturedAt = capture * dt
         const dropped = capturedAt >= 1.4 && capturedAt < 1.4 + dropout
@@ -481,17 +486,25 @@ export const experiments = [
           }
           const measurement = angle(capturedAt) + 2 * noise(capture / frameSteps)
           filtered = correct(filtered, measurement)
+          atArrival = correct(atArrival, measurement)
           seen.push([t, measurement])
         }
         let current = filtered
         for (let i = filteredAt; i < k; i++) current = predict(current)
-        truth.push([t, angle(t)])
+        const trueAngle = angle(t)
+        truth.push([t, trueAngle])
+        estimateAtArrival.push([t, atArrival.theta])
+        captureErrors.push([t, current.theta - trueAngle])
+        arrivalErrors.push([t, atArrival.theta - trueAngle])
         estimate.push([t, current.theta])
         uncertainty.push([t, current.p00])
       }
       return { x: 'Timp pe ceasul simulat (s)', y: 'Unghi (°)', traces: [
-        trace('Unghi real simulat', truth), { ...trace('Cadrul afișat la recepție', seen), dots: true }, trace('Estimare la timpul curent', estimate)
-      ], secondary: { x: 'Timp pe ceasul simulat (s)', y: 'Varianță unghi (°²)', traces: [trace('Pθθ', uncertainty)] } }
+        trace('Unghi real simulat', truth), { ...trace('Cadrul afișat la recepție', seen), dots: true }, trace('Corecție la captură', estimate), trace('Corecție la recepție', estimateAtArrival)
+      ], secondary: { x: 'Timp pe ceasul simulat (s)', y: 'Varianță unghi (°²)', traces: [trace('Pθθ cu corecție la captură', uncertainty)] },
+        extraCharts: [{ x: 'Timp pe ceasul simulat (s)', y: 'Eroare estimată minus adevăr (°)', traces: [
+          trace('Corecție la captură', captureErrors), trace('Corecție la recepție', arrivalErrors)
+        ] }] }
     }),
   lab('lqr', 'Control modern', 'LQR scalar și efectul ponderilor',
     'Leagă câștigul optim de compromisul dintre eroare și comandă.',

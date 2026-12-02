@@ -1,6 +1,6 @@
 import { hydrateAtlasMath } from './atlas-math.js?v=148'
 import { formulas } from './atlas-formulas.mjs?v=148'
-import { experiments } from './atlas-experiments.mjs?v=155'
+import { experiments } from './atlas-experiments.mjs?v=156'
 
 const params = new URLSearchParams(location.search)
 const isLab = params.get('view') === 'labs'

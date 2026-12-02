@@ -200,3 +200,16 @@ test('Kalman assumes R independently of the noise and skips the gain when observ
   assert.ok(gains.get(45) > gains.get(29))
   assert.equal(run('kalman', { amplitude: 0 }).value, 0)
 })
+
+test('camera correction timing agrees at zero delay and removes lag in the constant-speed section', () => {
+  const undelayed = run('kalman-camera', { delay: 0, dropout: 0 })
+  assert.deepEqual(undelayed.traces[2].points, undelayed.traces[3].points)
+  const delayed = run('kalman-camera', { delay: 80, dropout: 0 })
+  const window = trace => trace.points.filter(([t]) => t >= 1 && t <= 1.8)
+  const meanAbsolute = trace => {
+    const points = window(trace)
+    return points.reduce((sum, [, error]) => sum + Math.abs(error), 0) / points.length
+  }
+  const [capture, arrival] = delayed.extraCharts[0].traces
+  assert.ok(meanAbsolute(capture) < meanAbsolute(arrival))
+})

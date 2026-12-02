@@ -216,3 +216,12 @@ Migrare `20261202221000_atlas_master_audit_e5_kalman_tuning.sql`. Două lecții 
 - 999696 · Kalman matricial. Deducerea matricei Q pentru accelerație necunoscută constantă pe interval și independentă de la un interval la altul.
 
 Laboratorul scalar existent are control independent pentru amplitudinea zgomotului, RMSE față de starea sintetică, varianță înainte și după corecție și un grafic al câștigurilor aplicate. În golurile de observație nu apar puncte de câștig. Sursa Welch și Bishop descrie estimarea covarianțelor. Au trecut **60/60 teste**, 27 de expresii KaTeX, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Datele simulatorului sunt sintetice și calibrarea pe robot rămâne deschisă.
+
+## Lot E5/04 · EKF, cadre întârziate și refacerea traiectoriei
+
+Migrare `20261202222000_atlas_master_audit_e5_camera_replay.sql`. Două lecții existente aprofundate în Global și InfotronX. Progres cumulativ **35/149 lecții modificate**, **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999555 · EKF. Corecția de heading la captură schimbă proiecția a două deplasări succesive și impune reevaluarea Jacobienilor pe traiectoria refăcută.
+- 999694 · Limelight și predicție. Politică pentru un cadru nou, duplicat, prea vechi sau primit în afara ordinii.
+
+Laboratorul `kalman-camera` compară două filtre pe aceleași cadre și afișează erorile unghiulare. La întârziere zero estimările coincid. La 80 ms, corecția la captură reduce eroarea absolută medie pe porțiunea testată cu rotație constantă. Referința WPILib ilustrează compensarea latenței în fuziunea de poziție. Au trecut **61/61 teste**, verificarea numerică, randarea KaTeX, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Laboratorul folosește un model simplificat al unghiului și cadre sintetice cu întârziere constantă. Validarea cu loguri de pe robot rămâne deschisă.
