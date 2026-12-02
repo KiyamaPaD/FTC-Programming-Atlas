@@ -51,6 +51,15 @@ Au fost aprofundate explicațiile despre semantica <code>setPower()</code> în f
 | 20 · Hartă și Roadmap | Noduri în clusterele existente, pași opționali integrați și un parcurs matematic separat. Rework-ul de navigare este consemnat la Future Ideas. |
 | 21–24 · Surse, frontend și verificări | Surse primare pentru subiectele adăugate, verificare strictă KaTeX, teste pentru modele și build mobil. Exemplele nu sunt prezentate ca testate pe robot. Acoperirea completă a masterpromptului rămâne deschisă. |
 
+## Verificări executate
+
+- Suita proiectului a trecut cu 53 de teste. A trecut și verificarea de release, inclusiv generarea bundle-ului mobil.
+- Au trecut 997 de expresii prin KaTeX strict, din lecții și exemple publice validate, formulele bibliotecii, modelele simulatoarelor și lecțiile noi.
+- Cele patru clase Java au fost compilate și verificate local pe exemple numerice.
+- Tranzacția de probă și publicarea au confirmat perechile de noduri în Global și InfotronX. Verificarea geometrică a eșantionat curbele muchiilor noi între coordonatele folosite de Hartă.
+- În browser, sliderul a schimbat efectiv curba estimării Kalman. Căutarea formulelor, randarea determinantului și copierea sursei LaTeX au funcționat. Am inspectat vizual clusterele Kalman și anti-windup în harta publică.
+- Un overflow de un pixel producea bare de scroll la unele formule în rând. Barele sunt ascunse pentru formulele în rând, care rămân derulabile. Formulele afișate ca bloc au în continuare o bară când depășesc lățimea.
+
 ## Surse tehnice și versiuni
 
 - [FTCLib 2.1.1, sursa regulatorului PIDF](https://github.com/FTCLib/FTCLib/blob/98e921bf9eac506c2bbe80a0cddf51ae33f1cbb6/core/src/main/java/com/arcrobotics/ftclib/controller/PIDFController.java)

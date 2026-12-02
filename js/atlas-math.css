@@ -11,6 +11,9 @@
   overflow-x: auto;
   padding: .15em .05em;
 }
+.atlas-formula:not(.atlas-formula-block) .atlas-formula-value {
+  scrollbar-width: none;
+}
 .atlas-formula-block {
   display: flex;
   align-items: flex-start;
