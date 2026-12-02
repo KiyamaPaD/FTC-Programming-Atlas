@@ -207,3 +207,12 @@ Migrare `20261202220000_atlas_master_audit_e5_lift_observer.sql`. Două lecții 
 - 999696 · Kalman matricial. Legătura dintre corecția Kalman la pasul curent și actualizarea într-o singură ecuație, cu L = A_d K_k pentru aceeași convenție temporală.
 
 Laboratorul `lift-observer` compară viteza reală din model, viteza din două citiri de poziție și observatorul. Polii și abaterea alternantă a poziției sunt reglabile. Sursa University of Illinois ECE 486 documentează structura Luenberger și dinamica erorii. Au trecut **59/59 teste**, 25 de expresii KaTeX, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Accelerația este cunoscută exact în simulare, iar datele encoderului sunt sintetice. Verificarea pe robot rămâne deschisă.
+
+## Lot E5/03 · Calibrarea lui R, alegerea lui Q și diagnosticarea filtrului Kalman
+
+Migrare `20261202221000_atlas_master_audit_e5_kalman_tuning.sql`. Două lecții existente aprofundate în Global și InfotronX. Progres cumulativ **33/149 lecții modificate**, **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999554 · Kalman scalar. Estimarea lui R din cinci citiri la o referință fixă, separarea biasului și raportarea inovației la abaterea standard anticipată.
+- 999696 · Kalman matricial. Deducerea matricei Q pentru accelerație necunoscută constantă pe interval și independentă de la un interval la altul.
+
+Laboratorul scalar existent are control independent pentru amplitudinea zgomotului, RMSE față de starea sintetică, varianță înainte și după corecție și un grafic al câștigurilor aplicate. În golurile de observație nu apar puncte de câștig. Sursa Welch și Bishop descrie estimarea covarianțelor. Au trecut **60/60 teste**, 27 de expresii KaTeX, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Datele simulatorului sunt sintetice și calibrarea pe robot rămâne deschisă.

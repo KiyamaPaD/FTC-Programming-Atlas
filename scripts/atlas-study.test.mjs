@@ -186,3 +186,17 @@ test('lift observer converges and faster poles amplify alternating measurement e
   assert.ok(Math.min(...steadyErrors(run('lift-observer', { pole: 0.2 }))) >
     Math.max(...steadyErrors(run('lift-observer', { pole: 0.6 }))))
 })
+
+test('Kalman assumes R independently of the noise and skips the gain when observations are absent', () => {
+  const low = run('kalman', { r: 1, missing: 15 })
+  const high = run('kalman', { r: 8, missing: 15 })
+  assert.deepEqual(low.traces[1].points, high.traces[1].points)
+  const gains = new Map(low.extraCharts[0].traces[0].points)
+  assert.ok(gains.get(0) > high.extraCharts[0].traces[0].points[0][1])
+  for (let k = 30; k < 45; k++) {
+    assert.ok(!gains.has(k))
+    assert.equal(low.secondary.traces[0].points[k][1], low.secondary.traces[1].points[k][1])
+  }
+  assert.ok(gains.get(45) > gains.get(29))
+  assert.equal(run('kalman', { amplitude: 0 }).value, 0)
+})

@@ -377,12 +377,13 @@ export const experiments = [
     'Urmărește ce se întâmplă cu estimarea și incertitudinea atunci când senzorul tace.',
     String.raw`\hat x^- = \hat x + Bu,\quad P^- = P+Q,\quad K=\tfrac{P^-}{P^-+R}`,
     [slider('q', 'Q pe pas (unități²)', 0.01, 4, 0.01, 0.3), slider('r', 'R (unități²)', 0.1, 16, 0.1, 4), slider('missing', 'Gol de observație (probe)', 0, 30, 1, 15),
-      slider('model', 'Încredere în incrementul modelat (%)', 0, 100, 5, 100)],
-    'Compară 0% (random walk) cu 100% (increment prezis), pe același semnal. Mărește fereastra fără observații.',
+      slider('model', 'Increment folosit de model (%)', 0, 100, 5, 100),
+      slider('amplitude', 'Amplitudinea zgomotului simulat (unități)', 0, 6, 0.1, 3)],
+    'Păstrează zgomotul simulat fix și modifică R. Compară câștigul, RMSE și estimarea. Mărește apoi fereastra fără observații.',
     'Fără observație se face doar predicția. P crește cu Q la fiecare pas. La revenirea măsurătorilor, câștigul tinde să fie mai mare.',
-    'Model scalar cu increment cunoscut aproximativ și observație directă. Forma standard presupune erori necorelate. Zgomotul vizual este determinist și fix, pentru a putea compara reglajul lui R.',
+    'Model scalar cu increment cunoscut aproximativ și observație directă. Forma standard presupune erori necorelate. Zgomotul simulat folosește aceeași secvență deterministă la orice R. Amplitudinea ei este reglabilă separat.',
     ['Cât crește P în cinci pași fără măsurătoare?', 'Ce se întâmplă dacă ai un model greșit și Q foarte mic?'], [999552, 999554, 999555, 999696],
-    ({ q, r, missing, model }) => {
+    ({ q, r, missing, model, amplitude }) => {
       let x = 0
       let trueX = 0
       let variance = 1
@@ -390,14 +391,19 @@ export const experiments = [
       const samples = []
       const estimate = []
       const uncertainty = []
+      const predictedUncertainty = []
+      const gains = []
+      let squaredError = 0
       for (let k = 0; k <= 99; k++) {
         const increment = k > 15 && k <= 64 ? 0.35 : 0
         trueX += increment
         x += increment * model / 100
         variance += q
+        predictedUncertainty.push([k, variance])
         if (k < 30 || k >= 30 + missing) {
-          const measured = trueX + 3 * noise(k)
+          const measured = trueX + amplitude * noise(k)
           const gain = variance / (variance + r)
+          gains.push([k, gain])
           x += gain * (measured - x)
           variance *= 1 - gain
           samples.push([k, measured])
@@ -405,9 +411,16 @@ export const experiments = [
         actual.push([k, trueX])
         estimate.push([k, x])
         uncertainty.push([k, variance])
+        squaredError += (x - trueX) ** 2
       }
       return { x: 'Probă', y: 'Stare (unități)', traces: [trace('Stare simulată', actual), { ...trace('Observație', samples), dots: true }, trace('Estimare Kalman', estimate)],
-        secondary: { x: 'Probă', y: 'Varianță (unități²)', traces: [trace('P după actualizare', uncertainty)] } }
+        summary: 'RMSE pe rularea simulată (unități)', value: Math.sqrt(squaredError / actual.length),
+        secondary: { x: 'Probă', y: 'Varianță (unități²)', traces: [
+          trace('P după procesarea probei', uncertainty), trace('P înainte de corecție', predictedUncertainty)
+        ] },
+        extraCharts: [{ x: 'Probă', y: 'Câștig Kalman (0–1)', xDomain: [0, 99], traces: [
+          { ...trace('K la corecție', gains), dots: true }
+        ] }] }
     }),
   lab('kalman-camera', 'Filtrare și estimare', 'Unghi, viteză și corecții de cameră întârziate',
     'Compară ultimul cadru disponibil cu estimarea propagată la timpul curent și urmărește incertitudinea.',

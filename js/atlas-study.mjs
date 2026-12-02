@@ -1,6 +1,6 @@
 import { hydrateAtlasMath } from './atlas-math.js?v=148'
 import { formulas } from './atlas-formulas.mjs?v=148'
-import { experiments } from './atlas-experiments.mjs?v=154'
+import { experiments } from './atlas-experiments.mjs?v=155'
 
 const params = new URLSearchParams(location.search)
 const isLab = params.get('view') === 'labs'
@@ -195,6 +195,7 @@ function interactiveLab(card, entry) {
     charts.replaceChildren()
     drawChart(charts, data)
     if (data.secondary) drawChart(charts, data.secondary)
+    for (const chart of data.extraCharts ?? []) drawChart(charts, chart)
   }
 
   form.addEventListener('input', paint)
