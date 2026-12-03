@@ -95,6 +95,10 @@ export const lessonCatalog = {
     "title": "LynxModule Deep Dive — hubs, RS-485 și bulk I/O",
     "team": 75
   },
+  "999541": {
+    "title": "Pedro 3 Deep Dive — Follower, Foresight și architecture",
+    "team": 87
+  },
   "999542": {
     "title": "Pedro 3 Constraints — velocity, acceleration, braking și endpoints",
     "team": 88

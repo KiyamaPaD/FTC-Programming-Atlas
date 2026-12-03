@@ -447,3 +447,18 @@ test('action race short circuits in child order and explicit cleanup changes the
   assert.equal(betweenTicks.value, 100)
   assert.deepEqual(betweenTicks.secondary.traces[1].points, [[120, 0]])
 })
+
+test('Pedro HOLD timeout is strict and endpoint confirmation requires distinct timely frames', () => {
+  const events = (result, label) => result.secondary.traces.find(item => item.label === label)?.points
+  const normal = run('pedro-endpoint-gate')
+  assert.equal(normal.value, 120)
+  assert.deepEqual(events(normal, 'Prima sosire confirmată'), [[340, 160]])
+
+  const slowlySampled = run('pedro-endpoint-gate', { framePeriod: 80 })
+  assert.deepEqual(events(slowlySampled, 'Prima sosire confirmată'), [[400, 160]])
+  assert.deepEqual(events(slowlySampled, 'Fereastră susținută de cadre noi')[15], [300, 0])
+
+  const gapsTooLarge = run('pedro-endpoint-gate', { framePeriod: 120 })
+  assert.equal(events(gapsTooLarge, 'Prima sosire confirmată'), undefined)
+  assert.ok(events(gapsTooLarge, 'Fereastră susținută de cadre noi').every(([, value]) => value === 0))
+})

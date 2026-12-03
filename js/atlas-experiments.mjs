@@ -615,6 +615,56 @@ export const experiments = [
         ] }
       }
     }),
+  lab('pedro-endpoint-gate', 'Control modern', 'Pedro 3 · Timeout și sosire confirmată',
+    'Urmărește cât poate dura corecția în HOLD și câte măsurători proaspete confirmă sosirea.',
+    String.raw`t>t_{\mathrm{timeout}},\qquad t_k-t_0\ge150\,\mathrm{ms}`,
+    [slider('timeout', 'Timeout în HOLD (ms)', 60, 400, 10, 100),
+      slider('settling', 'Intrarea în toleranța mecanismului (ms)', 80, 400, 20, 180),
+      slider('framePeriod', 'Intervalul cadrelor noi (ms)', 20, 140, 20, 20)],
+    'La valorile implicite, compară ieșirea din busy la 120 ms cu confirmarea la 340 ms. Apoi mărește intervalul cadrelor la 120 ms.',
+    'Punctele sunt cadre noi. Linia ferestrei arată cât timp este susținut de aceste cadre și revine la zero după o pauză mai mare de 100 ms.',
+    'Model idealizat cu buclă la 20 ms, pornită la primul calcul HOLD. Eroarea XY trece de la 1,30 la 0,50 in, rămânând peste pragul intern de 0,10 in. Vitezele și eroarea de heading sunt sub pragurile gate-ului. Curba descrie măsurători sintetice fără a simula dinamica robotului.',
+    ['De ce bucla observă expirarea după valoarea setată?', 'De ce o măsurătoare repetată nu prelungește fereastra?'],
+    [999541, 999542],
+    ({ timeout, settling, framePeriod }) => {
+      const row = []
+      const frames = []
+      const window = []
+      const timeoutEvents = []
+      const readyEvents = []
+      let firstGood = null
+      let lastFresh = null
+      for (let time = 0; time <= 1000; time += 20) {
+        const error = time < settling ? 1.3 : 0.5
+        row.push([time, error])
+        if (time > timeout && timeoutEvents.length === 0) timeoutEvents.push([time, 0])
+        if (lastFresh !== null && time - lastFresh > 100) firstGood = null
+        if (time % framePeriod === 0) {
+          frames.push([time, error])
+          lastFresh = time
+          firstGood = error <= 0.75 ? (firstGood ?? time) : null
+          if (firstGood !== null && time - firstGood >= 150 && readyEvents.length === 0) {
+            readyEvents.push([time, time - firstGood])
+          }
+        }
+        // A held frame only supports the duration seen at its own timestamp.
+        window.push([time, firstGood === null ? 0 : lastFresh - firstGood])
+      }
+      return {
+        x: 'Timp de la primul HOLD (ms)', y: 'Eroare XY (in)', traces: [
+          trace('Eroare în model', row),
+          trace('Pragul mecanismului', [[0, 0.75], [1000, 0.75]]),
+          { ...trace('Cadre noi', frames), dots: true }
+        ],
+        summary: 'Prima observare a timeout-ului (ms)', value: timeoutEvents[0][0],
+        secondary: { x: 'Timp de la primul HOLD (ms)', y: 'Durata ferestrei (ms)', traces: [
+          trace('Fereastră susținută de cadre noi', window),
+          trace('Pragul de 150 ms', [[0, 150], [1000, 150]]),
+          { ...trace('Timeout observat', timeoutEvents), dots: true },
+          ...(readyEvents.length ? [{ ...trace('Prima sosire confirmată', readyEvents), dots: true }] : [])
+        ] }
+      }
+    }),
   lab('action-race-cleanup', 'Control modern', 'Când se termină cursa, cine oprește motorul?',
     'Compară sfârșitul unei RaceAction cu starea comenzii rămase la actuator.',
     String.raw`t_{\mathrm{final}}=\left\lceil\frac{t_{\mathrm{termen}}}{\Delta t}\right\rceil\Delta t`,

@@ -364,3 +364,14 @@ Migrare `20261203170000_atlas_master_audit_e4_action_race.sql`. Două lecții ex
 Laboratorul `action-race-cleanup` afișează apelurile și comanda rămasă, cu și fără oprirea explicită. Au trecut **75/75 teste**, **10 expresii KaTeX**, două calcule de distanță, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Laboratorul simulează comanda și timerul, iar viteza și frânarea robotului rămân de măsurat.
 
 Muchia Actions → Tuning și ordinea acestora din perechile 109/13, 117/21 și 120/32 au fost verificate în Global și InfotronX. Lecțiile trimit la aplicația complementară și la laboratorul din spațiul curent.
+
+## Lot E4/07 · Pedro 3, progres și confirmarea sosirii
+
+Migrare `20261203180000_atlas_master_audit_e4_pedro_end.sql`. Două lecții existente aprofundate în Global și InfotronX. Progres cumulativ **63/149 lecții modificate**, **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999541 · Pedro 3 Deep Dive. Proiecția pe un segment, abaterea laterală și distanța până la țintă, cu exemplu numeric. Explică tranziția FOLLOW → HOLD/IDLE și valoarea zero returnată de `distanceToEndpoint()` când tracker-ul lipsește.
+- 999542 · Pedro 3 Constraints. Corectează descrierea finalizării în v3.0.2 și dezvoltă pragul strict al timerului, proiecția vitezei în HOLD și fereastra calculată din măsurători distincte. Include un tabel de timp și exerciții.
+
+Laboratorul `pedro-endpoint-gate` compară timeout-ul cu confirmarea din cadre noi. Au trecut **76/76 teste**, verificarea KaTeX, exemplul numeric, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Laboratorul utilizează date sintetice și începe la primul calcul HOLD. Probele pe robot rămân deschise.
+
+Coordonatele și muchiile vecine au fost verificate în Global și InfotronX. Deep Dive precedă Constraints în parcursurile 109/13, 117/21 și 120/32. Legăturile noi trimit la aplicația complementară și la laborator din spațiul curent.
