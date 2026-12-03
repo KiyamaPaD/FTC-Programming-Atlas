@@ -524,3 +524,14 @@ Migrare `20261204080000_atlas_master_audit_gamepad_event_visibility.sql`. Lecți
 Laboratorul `gamepad-event-visibility` compară starea disponibilă în SDK, probele OpMode și cadrajul de telemetrie într-un model idealizat. Au trecut **90/90 teste**, **5 expresii KaTeX ale lecțiilor**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Probele pe Driver Station cu hardware real și revizia integrală a codurilor existente rămân deschise.
 
 Coordonatele, muchiile vecine și pozițiile din parcursuri au fost verificate în ambele spații. Legătura dintre lecții este disponibilă în text și în laborator.
+
+## Lot E6 · Bulk caching și vârsta datelor
+
+Migrare `20261204090000_atlas_master_audit_bulk_cache_freshness.sql`. Lecțiile 999491 și 999492 au fost aprofundate în Global și InfotronX. Progres cumulativ **92/149 lecții modificate**, **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999491 · REV Lynx Bulk Caching. Cronologia a două Hub-uri când unul păstrează o captură veche, consecința în odometrie și evidența separată a iterațiilor și achizițiilor.
+- 999492 · Data Validity & Freshness. Timpul real al probei, prag inclusiv și deducerea unui buget de vârstă din deplasarea maximă admisă.
+
+Laboratorul `bulk-cache-freshness` permite omiterea invalidării pe un Hub și separă poziția raportată de vârsta probei și la repaus. Au trecut **91/91 teste**, **10 expresii KaTeX ale lecțiilor**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Probele pe două Hub-uri reale și revizia integrală a codurilor existente rămân deschise.
+
+Coordonatele, muchiile vecine și pozițiile din parcursuri au fost verificate în ambele spații. Lecțiile trimit una la alta în text și în laborator.

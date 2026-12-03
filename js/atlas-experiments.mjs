@@ -1561,6 +1561,43 @@ export const experiments = [
         trace('Individuale și o citire separată', series(119, 119, k => duration(k, hubs * reads + 1))),
         trace('Bulk și o citire separată', series(119, 119, k => duration(k, hubs + 1)))] }
     }),
+  lab('bulk-cache-freshness', 'Fizică și hardware', 'O citire nouă dintr-un cache vechi',
+    'Urmărește ce se întâmplă cu poziția și vârsta datelor când unul dintre două Hub-uri nu mai primește clear.',
+    String.raw`a_k=t_k-t_{\text{achiziție}},\qquad \mathrm{expirat}\iff a_k>T_{\max}`,
+    [slider('skips', 'Iterații fără clear pe Hub B', 0, 8, 1, 4),
+      slider('maxAgeMs', 'Pragul de vârstă (ms)', 0, 160, 20, 40),
+      slider('speed', 'Mișcare simulată (ticks/iterație)', 0, 10, 1, 5)],
+    'Cu valorile inițiale, Hub B păstrează proba de la 60 ms până la următoarea achiziție, la 160 ms. Observă ce se întâmplă la pragul de 40 ms, apoi setează mișcarea la zero și urmărește aceleași vârste.',
+    'Vârsta depinde de momentul achiziției. Un contor poate fi neschimbat la repaus și totuși proaspăt. Marcarea fiecărei recitiri cu timpul curent ar ascunde vechimea probei.',
+    'Model idealizat la 20 ms, cu citiri eligibile reușite. Ambele Hub-uri văd același profil de test. Hub A primește clear în fiecare iterație, iar omisiunile pe B încep la 80 ms. Simulatorul nu modelează durata tranzacției, firmware-ul sau datele de substituție la erori.',
+    ['În ce iterație depășești prima dată 40 ms?', 'Poți depista problema numai din poziție dacă axul stă pe loc?'],
+    [999491, 999492],
+    ({ skips, maxAgeMs, speed }) => {
+      const periodMs = 20
+      const skipStart = 80
+      const position = time => speed * time / periodMs
+      const fresh = series(320, 16, position)
+      const cached = []
+      const ages = []
+      const expired = []
+      let acquiredAt = 0
+      for (const [time] of fresh) {
+        if (time < skipStart || time >= skipStart + skips * periodMs) acquiredAt = time
+        const age = time - acquiredAt
+        cached.push([time, position(acquiredAt)])
+        ages.push([time, age])
+        if (age > maxAgeMs) expired.push([time, age])
+      }
+      return { x: 'Timp (ms)', y: 'Poziția raportată (ticks)', traces: [
+        trace('Hub A · probă nouă în fiecare iterație', fresh), trace('Hub B · citire cu cache', cached)
+      ], summary: 'Probe Hub B peste prag', value: expired.length,
+      secondary: { x: 'Timp (ms)', y: 'Vârsta probei (ms)', traces: [
+        trace('Hub A · vârstă zero în model', [[0, 0], [320, 0]]),
+        trace('Hub B · vârsta achiziției', ages),
+        trace('Pragul acceptat', [[0, maxAgeMs], [320, maxAgeMs]]),
+        ...(expired.length ? [{ ...trace('Probe B expirate', expired), dots: true }] : [])
+      ] } }
+    }),
   lab('homing-contact-priority', 'Control clasic', 'Homing · Contact, confirmare și STOP',
     'Verifică separat comanda axei și evenimentul care stabilește zero.',
     String.raw`t_{\mathrm{valid}}-t_{\mathrm{start}}\ge T_{\mathrm{confirmare}}`,

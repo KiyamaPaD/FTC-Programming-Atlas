@@ -39,6 +39,10 @@ export const lessonCatalog = {
     "title": "REV Lynx — Bulk Caching AUTO vs MANUAL",
     "team": 35
   },
+  "999492": {
+    "title": "Data Validity & Freshness — null, NaN și stale data",
+    "team": 36
+  },
   "999494": {
     "title": "Experimentation & Reproducibility — CSV, A/B/A și Utility OpModes",
     "team": 38

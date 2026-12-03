@@ -664,3 +664,20 @@ test('button sampling separates an unobserved press from a press missed by telem
   assert.deepEqual(fastDisplay.secondary.traces[0].points.find(([time]) => time === 80), [80, 1])
   assert.equal(run(id, { start: 80, duration: 5 }).value, 1)
 })
+
+test('bulk cache freshness tracks acquisition across missed clears and at rest', () => {
+  const id = 'bulk-cache-freshness'
+  const nominal = run(id)
+  const at = (points, time) => points.find(([t]) => t === time)[1]
+  assert.equal(at(nominal.traces[1].points, 140), 15)
+  assert.equal(at(nominal.traces[1].points, 160), 40)
+  assert.equal(at(nominal.secondary.traces[1].points, 100), 40)
+  assert.equal(at(nominal.secondary.traces[1].points, 160), 0)
+  assert.deepEqual(nominal.secondary.traces.at(-1).points, [[120, 60], [140, 80]])
+  assert.equal(nominal.value, 2)
+  assert.equal(run(id, { maxAgeMs: 80 }).value, 0)
+  assert.equal(run(id, { skips: 0 }).value, 0)
+  const atRest = run(id, { speed: 0 })
+  assert.deepEqual(atRest.traces[0].points, atRest.traces[1].points)
+  assert.equal(atRest.value, nominal.value)
+})
