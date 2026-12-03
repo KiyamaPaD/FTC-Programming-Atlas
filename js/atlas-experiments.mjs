@@ -1495,6 +1495,45 @@ export const experiments = [
         trace('Individuale și o citire separată', series(119, 119, k => duration(k, hubs * reads + 1))),
         trace('Bulk și o citire separată', series(119, 119, k => duration(k, hubs + 1)))] }
     }),
+  lab('homing-contact-priority', 'Control clasic', 'Homing · Contact, confirmare și STOP',
+    'Verifică separat comanda axei și evenimentul care stabilește zero.',
+    String.raw`t_{\mathrm{valid}}-t_{\mathrm{start}}\ge T_{\mathrm{confirmare}}`,
+    [slider('hold', 'Durata minimă de confirmare (ms)', 20, 120, 20, 60),
+      slider('cancel', 'STOP în iterația confirmării (0 nu, 1 da)', 0, 1, 1, 0)],
+    'Uită-te întâi la contactele de la 100 și 160 ms. Apoi activează STOP în iterația confirmării și compară câte resetări sunt emise.',
+    'Comanda către senzor se oprește la prima probă apăsată. La un STOP simultan cu confirmarea, politica laboratorului suprimă și resetul.',
+    'Intrări sintetice la 20 ms, pentru un stand orizontal. Contact scurt la 100 ms și contact continuu începând de la 160 ms. Graficul arată comanda software, fără dinamica axei sau semnale electrice.',
+    ['De ce contactul scurt nu produce un zero?', 'Poți depista un reset nedorit dacă înregistrezi doar comanda motorului?'],
+    [999576, 999570],
+    ({ hold, cancel }) => {
+      const contact = series(360, 18, time => Number(time === 100 || time >= 160))
+      const commands = []
+      const resets = []
+      const stops = []
+      let pressedAt = null
+      let finished = false
+      for (const [time, pressed] of contact) {
+        pressedAt = pressed ? (pressedAt ?? time) : null
+        const confirmed = pressedAt !== null && time - pressedAt >= hold
+        if (!finished && confirmed) {
+          if (cancel) stops.push([time, 1])
+          else resets.push([time, 1])
+          finished = true
+        }
+        commands.push([time, pressed || finished ? 0 : -0.2])
+      }
+      const heldCommands = commands.flatMap(([time, value], index) =>
+        index === 0 ? [[time, value]] : [[time, commands[index - 1][1]], [time, value]])
+      return {
+        x: 'Timp (ms)', y: 'Comandă normalizată', traces: [trace('Comanda axei', heldCommands)],
+        summary: 'Număr resetări encoder', value: resets.length,
+        secondary: { x: 'Timp (ms)', y: 'Contact și evenimente (0 sau 1)', traces: [
+          { ...trace('Contact logic', contact), dots: true },
+          ...(resets.length ? [{ ...trace('Reset encoder', resets), dots: true }] : []),
+          ...(stops.length ? [{ ...trace('STOP', stops), dots: true }] : [])
+        ] }
+      }
+    }),
   lab('intake-current-persistence', 'Control clasic', 'Intake · Curent efectiv și blocaj observat',
     'Compară încălzirea rezistivă ideală cu verdictul unui detector bazat pe curent și viteză.',
     String.raw`I_{\mathrm{RMS}}=\sqrt{\frac{\sum_i I_i^2\Delta t_i}{\sum_i\Delta t_i}}`,

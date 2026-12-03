@@ -598,3 +598,20 @@ test('intake current lab distinguishes RMS from duration- and velocity-based jam
   assert.equal(moving.secondary.value, 0)
   assert.equal(moving.value, nominal.value)
 })
+
+test('homing stops on raw contact, resets once after persistence, and gives STOP priority', () => {
+  const id = 'homing-contact-priority'
+  const nominal = run(id)
+  const outputAt = time => nominal.traces[0].points.filter(([t]) => t === time).at(-1)[1]
+  assert.equal(outputAt(100), 0)
+  assert.equal(outputAt(120), -0.2)
+  assert.equal(outputAt(160), 0)
+  assert.equal(nominal.value, 1)
+  assert.deepEqual(nominal.secondary.traces[1].points, [[220, 1]])
+
+  const stopped = run(id, { cancel: 1 })
+  assert.equal(stopped.value, 0)
+  assert.deepEqual(stopped.secondary.traces[1].points, [[220, 1]])
+  assert.equal(stopped.secondary.traces[1].label, 'STOP')
+  assert.deepEqual(stopped.traces[0].points, nominal.traces[0].points)
+})

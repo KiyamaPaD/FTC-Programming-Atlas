@@ -55,6 +55,14 @@ export const lessonCatalog = {
     "title": "Shooter READY — tolerance, hysteresis și operator feedback",
     "team": 55
   },
+  "999570": {
+    "title": "Mechanism State Machines — intake, transfer, jam și override",
+    "team": 116
+  },
+  "999576": {
+    "title": "Homing și limite — zero, senzori și mecanisme",
+    "team": 128
+  },
   "999512": {
     "title": "Intake Jam Detection & Recovery",
     "team": 58

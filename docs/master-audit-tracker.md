@@ -480,3 +480,14 @@ Migrare `20261204040000_atlas_master_audit_e3_intake_current.sql`. Lecțiile 999
 Laboratorul `intake-current-persistence` compară curentul efectiv cu verdictul detectorului. Au trecut **86/86 teste**, **4 expresii KaTeX noi**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Modelul este idealizat. Probele pe robot rămân deschise.
 
 Coordonatele, muchia și pozițiile în parcursurile 104/8, 116/20 și 120/32 au fost verificate în ambele spații. Lecțiile trimit una la alta în text și la laborator din spațiul curent.
+
+## Lot E3 · Homing și prioritatea evenimentelor
+
+Migrare `20261204050000_atlas_master_audit_e3_homing_priority.sql`. Lecțiile 999570 și 999576 au fost aprofundate în Global și InfotronX. Progres cumulativ **84/149 lecții modificate**, **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999570 · Mechanism State Machines. Tabel pentru STOP simultan cu confirmarea originii și separarea între comanda actuatorului și evenimentul de reset.
+- 999576 · Homing și limite. Cronologia contactului instabil, polaritatea citirii brute și estimarea distanței de oprire înaintea confirmării.
+
+Laboratorul `homing-contact-priority` compară comanda și evenimentele la contact și STOP. Au trecut **87/87 teste**, **11 expresii KaTeX noi**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Probele pe robot rămân deschise.
+
+Coordonatele, muchiile vecine și pozițiile lecțiilor au fost verificate în ambele spații. Lecțiile trimit una la alta în text și la laborator din spațiul curent.
