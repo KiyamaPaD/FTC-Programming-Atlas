@@ -544,3 +544,13 @@ test('circular hue accepts both sides of the wrap and still requires adequate sa
   assert.equal(mask({ hue: 0, tolerance: 0 }), 1)
   assert.equal(mask({ hue: 179, tolerance: 0 }), 0)
 })
+
+test('shared vision and odometry errors prevent the independent variance reduction', () => {
+  const id = 'vision-shared-uncertainty'
+  assert.equal(run(id).value, Math.sqrt(14))
+  assert.equal(run(id, { correlation: 0 }).value, Math.sqrt(8))
+  assert.equal(run(id, { correlation: 1 }).value, 4)
+  assert.equal(run(id, { correlation: -1 }).value, 0)
+  assert.equal(run(id, { visionWeight: 0 }).value, 4)
+  assert.equal(run(id, { visionWeight: 1 }).value, 4)
+})

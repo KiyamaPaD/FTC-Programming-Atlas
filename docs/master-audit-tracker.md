@@ -436,3 +436,14 @@ Migrare `20261204000000_atlas_master_audit_e5_hue.sql`. Lecțiile 999504 și 999
 - 999594 · Matematica senzorului de culoare. Deducerea distanței circulare și exemplu cu două citiri aproape neutre. Capitolul 6 Vision include lecția ca pas opțional după VisionPortal în ambele spații.
 
 Laboratorul `hue-circular-mask` compară diferența liniară, diferența circulară și trecerea prin mască. Au trecut **82/82 teste**, **10 expresii KaTeX**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Pragurile sunt didactice. Probele cu imagini de pe robot rămân deschise.
+
+## Lot E5/14 · Limelight, heading de teren și erori corelate
+
+Migrare `20261204010000_atlas_master_audit_e5_shared_yaw.sql`. Lecțiile 999501 și 999505 au fost aprofundate în Global și InfotronX. Progres cumulativ **76/149 lecții modificate**, **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999501 · Limelight 3A. Două orientări fizice pentru a determina semnul și offsetul yaw, verificare pe o a treia direcție și un protocol staționar de diagnostic pentru MegaTag2.
+- 999505 · Vision + Odometry Fusion. Deducerea termenului de covarianță, exemplu cu dispersii egale și măsurarea erorilor pereche față de teren.
+
+Laboratorul `vision-shared-uncertainty` compară covarianța zero cu erori corelate. Au trecut **83/83 teste**, **27 de expresii KaTeX**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Modelul este scalar și idealizat. Probele cu camera și odometria pe robot rămân deschise.
+
+Coordonatele, muchiile vecine și pozițiile din parcursurile 103/7, 115/19 și 120/32 au fost verificate în ambele spații. Lecțiile trimit una la alta în text și la laborator din spațiul curent.

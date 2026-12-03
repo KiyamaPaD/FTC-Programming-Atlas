@@ -187,6 +187,14 @@ export const lessonCatalog = {
     "title": "HuskyLens în FTC — I²C, algorithms și Color Recognition",
     "team": 44
   },
+  "999501": {
+    "title": "Limelight 3A în FTC — setup, pipelines și status",
+    "team": 46
+  },
+  "999505": {
+    "title": "Vision + Odometry Fusion — gating, latency și relocalization",
+    "team": 50
+  },
   "999504": {
     "title": "VisionPortal & OpenCV Color Processing",
     "team": 49

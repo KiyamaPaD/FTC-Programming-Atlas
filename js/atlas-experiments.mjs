@@ -994,6 +994,33 @@ export const experiments = [
           traces: plots((segment, u) => Math.hypot(...segment.derivative(u))) }]
       }
     }),
+  lab('vision-shared-uncertainty', 'Filtrare și estimare', 'Viziune și odometrie · Ce se schimbă când erorile sunt corelate?',
+    'Compară precizia estimării combinate cu și fără termenul de covarianță.',
+    String.raw`\sigma_f^2=\sigma^2\left[(1-w)^2+w^2+2w(1-w)\rho\right]`,
+    [slider('correlation', 'Corelația erorilor ρ', -1, 1, 0.05, 0.75),
+      slider('visionWeight', 'Ponderea viziunii w', 0, 1, 0.05, 0.5)],
+    'Lasă ponderea la 0,5 și compară ρ = 0, 0,75 și 1. Mută apoi ponderea la 0 și verifică dacă sursa vizuală mai influențează rezultatul.',
+    'Erorile corelate pozitiv se reduc mai puțin prin mediere. Dacă sunt identice, toate ponderile păstrează aceeași deviație standard.',
+    'Model scalar cu deviații standard de 4 cm pentru ambele surse. Corelația este un parametru didactic, nu o valoare măsurată pentru Limelight. Un bias fix necesită analiză separată.',
+    ['Când poate corelația să schimbe rezultatul?', 'Care este deviația standard la ponderi egale și ρ = 1?'],
+    [999501, 999505],
+    ({ correlation, visionWeight }) => {
+      const sigma = 4
+      const deviation = (weight, rho) => {
+        const odometryWeight = 1 - weight
+        const mixture = odometryWeight ** 2 + weight ** 2 + 2 * odometryWeight * weight * rho
+        return sigma * Math.sqrt(Math.max(0, mixture))
+      }
+      const selected = deviation(visionWeight, correlation)
+      return {
+        x: 'Ponderea viziunii', y: 'Deviația standard (cm)', traces: [
+          trace('Covarianță zero', series(1, 80, weight => deviation(weight, 0))),
+          trace('Corelația aleasă', series(1, 80, weight => deviation(weight, correlation))),
+          { ...trace('Ponderea aleasă', [[visionWeight, selected]]), dots: true }
+        ],
+        summary: 'Deviația standard la ponderea aleasă (cm)', value: selected
+      }
+    }),
   lab('hue-circular-mask', 'Matematică', 'HSV · De ce 179 este lângă 0',
     'Compară distanțele de hue și verifică ce pixeli trec prin masca roșie.',
     String.raw`d_H=\min(|h_1-h_2|,180-|h_1-h_2|)`,
