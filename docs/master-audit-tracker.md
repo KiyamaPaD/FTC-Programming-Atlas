@@ -535,3 +535,14 @@ Migrare `20261204090000_atlas_master_audit_bulk_cache_freshness.sql`. Lecțiile 
 Laboratorul `bulk-cache-freshness` permite omiterea invalidării pe un Hub și separă poziția raportată de vârsta probei și la repaus. Au trecut **91/91 teste**, **10 expresii KaTeX ale lecțiilor**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Probele pe două Hub-uri reale și revizia integrală a codurilor existente rămân deschise.
 
 Coordonatele, muchiile vecine și pozițiile din parcursuri au fost verificate în ambele spații. Lecțiile trimit una la alta în text și în laborator.
+
+## Lot E6 · Perioada buclei și gruparea depășirilor
+
+Migrare `20261204100000_atlas_master_audit_loop_overrun_clusters.sql`. Lecțiile 999524 și 999494 au fost aprofundate în Global și InfotronX. Progres cumulativ **94/149 lecții modificate**, **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999524 · FTC Runtime. Două secvențe cu distribuții identice și serii diferite de depășiri. Calculul diferenței dintre începuturile iterațiilor și al lungimii maxime a unei serii.
+- 999494 · Experimentation & Reproducibility. Comparație A/B/A pe rulări, convenția p95, prag declarat înainte de probă și coloane CSV care păstrează ordinea.
+
+Laboratorul `loop-overrun-clusters` compară întârzieri izolate și grupate, cu buget reglabil. Au trecut **92/92 teste**, **9 expresii KaTeX ale lecțiilor**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Probele pe Control Hub și revizia integrală a codurilor existente rămân deschise.
+
+Coordonatele, muchiile vecine și pozițiile din parcursuri au fost verificate în ambele spații. Lecțiile trimit una la alta în text și în laborator.

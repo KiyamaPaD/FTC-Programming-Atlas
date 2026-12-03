@@ -1561,6 +1561,41 @@ export const experiments = [
         trace('Individuale și o citire separată', series(119, 119, k => duration(k, hubs * reads + 1))),
         trace('Bulk și o citire separată', series(119, 119, k => duration(k, hubs + 1)))] }
     }),
+  lab('loop-overrun-clusters', 'Fizică și hardware', 'Intervale lente izolate sau consecutive',
+    'Compară două bucle cu aceeași distribuție a perioadelor și vezi ce schimbă ordinea intervalelor lente.',
+    String.raw`r_k=\begin{cases}r_{k-1}+1,&\Delta t_k>T\\0,&\Delta t_k\le T\end{cases},\qquad r_0=0`,
+    [slider('slowCount', 'Număr intervale lente', 1, 20, 1, 4),
+      slider('slowMs', 'Perioada intervalelor lente (ms)', 12, 60, 2, 28),
+      slider('budgetMs', 'Bugetul unei perioade (ms)', 10, 40, 2, 20)],
+    'Compară vârfurile izolate cu grupul de vârfuri. Ridică bugetul exact la perioada lentă și urmărește cum se schimbă numărătoarea depășirilor.',
+    'Media, p95, maximul și numărul total de depășiri coincid între configurații. Seria consecutivă poate diferenția cele două rulări.',
+    '100 de perioade sintetice pe rulare, 8 ms pentru perioadele obișnuite. Depășirea este strict peste buget. Graficul nu simulează dinamica robotului sau cauza întârzierilor.',
+    ['Când pot p95 și maximul să coincidă?', 'În câte intervale consecutive depășești bugetul în fiecare rulare?'],
+    [999524, 999494],
+    ({ slowCount, slowMs, budgetMs }) => {
+      const sampleCount = 100
+      const separated = new Set(Array.from({ length: slowCount }, (_, index) =>
+        Math.floor((index + 0.5) * sampleCount / slowCount)))
+      const groupedStart = 40
+      const isolated = Array.from({ length: sampleCount }, (_, index) => [index + 1, separated.has(index) ? slowMs : 8])
+      const grouped = Array.from({ length: sampleCount }, (_, index) =>
+        [index + 1, index >= groupedStart && index < groupedStart + slowCount ? slowMs : 8])
+      const streaks = periods => {
+        let length = 0
+        return periods.map(([index, period]) => {
+          length = period > budgetMs ? length + 1 : 0
+          return [index, length]
+        })
+      }
+      const groupedStreak = streaks(grouped)
+      return { x: 'Interval', y: 'Perioada buclei (ms)', traces: [
+        trace('Întârzieri izolate', isolated), trace('Întârzieri grupate', grouped),
+        trace('Bugetul unei perioade', [[1, budgetMs], [sampleCount, budgetMs]])
+      ], summary: 'Media ambelor rulări (ms)', value: ((sampleCount - slowCount) * 8 + slowCount * slowMs) / sampleCount,
+      secondary: { x: 'Interval', y: 'Depășiri consecutive', traces: [
+        trace('Rulare cu întârzieri izolate', streaks(isolated)), trace('Rulare cu întârzieri grupate', groupedStreak)
+      ], summary: 'Cea mai lungă serie grupată', value: Math.max(...groupedStreak.map(([, length]) => length)) } }
+    }),
   lab('bulk-cache-freshness', 'Fizică și hardware', 'O citire nouă dintr-un cache vechi',
     'Urmărește ce se întâmplă cu poziția și vârsta datelor când unul dintre două Hub-uri nu mai primește clear.',
     String.raw`a_k=t_k-t_{\text{achiziție}},\qquad \mathrm{expirat}\iff a_k>T_{\max}`,

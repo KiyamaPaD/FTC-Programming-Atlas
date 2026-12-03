@@ -681,3 +681,16 @@ test('bulk cache freshness tracks acquisition across missed clears and at rest',
   assert.deepEqual(atRest.traces[0].points, atRest.traces[1].points)
   assert.equal(atRest.value, nominal.value)
 })
+
+test('loop overrun clusters distinguish ordering from the distribution and use a strict budget', () => {
+  const id = 'loop-overrun-clusters'
+  const nominal = run(id)
+  const sortedPeriods = ({ points }) => points.map(([, period]) => period).sort((a, b) => a - b)
+  assert.deepEqual(sortedPeriods(nominal.traces[0]), sortedPeriods(nominal.traces[1]))
+  assert.equal(sortedPeriods(nominal.traces[0])[94], 8)
+  assert.equal(nominal.value, 8.8)
+  assert.equal(Math.max(...nominal.secondary.traces[0].points.map(([, count]) => count)), 1)
+  assert.equal(nominal.secondary.value, 4)
+  assert.equal(run(id, { budgetMs: 28 }).secondary.value, 0)
+  assert.equal(run(id, { slowCount: 1 }).secondary.value, 1)
+})

@@ -47,6 +47,10 @@ export const lessonCatalog = {
     "title": "Experimentation & Reproducibility — CSV, A/B/A și Utility OpModes",
     "team": 38
   },
+  "999524": {
+    "title": "FTC Runtime — referințe Java, GC și timp de loop",
+    "team": 70
+  },
   "999495": {
     "title": "Step Response & Tuning Lab — rise time, overshoot și settling",
     "team": 40
