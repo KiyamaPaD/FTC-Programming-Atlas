@@ -167,6 +167,14 @@ export const lessonCatalog = {
     "title": "SLAM în FTC — când este util și când este overkill",
     "team": 111
   },
+  "999496": {
+    "title": "goBILDA Pinpoint V2 — setup, Pose2D și diagnostics",
+    "team": 41
+  },
+  "999497": {
+    "title": "Pedro Pathing — Follower, Foresight și tuning",
+    "team": 42
+  },
   "999498": {
     "title": "Autonomous → TeleOp Pose Handoff",
     "team": 43

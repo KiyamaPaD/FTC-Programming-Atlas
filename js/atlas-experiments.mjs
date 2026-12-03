@@ -615,6 +615,33 @@ export const experiments = [
         ] }
       }
     }),
+  lab('pinpoint-offset-scale', 'Control modern', 'Pinpoint · Eroare de offset și eroare de scară',
+    'Compară rotația pe loc cu o deplasare dreaptă care se termină la ținta estimată.',
+    String.raw`\|e(\varphi)\|=2|\varepsilon\sin(\varphi/2)|,\qquad x=\frac{r}{k}`,
+    [slider('offsetError', 'Offset X configurat minus offset X real (mm)', -60, 60, 5, 20),
+      slider('scale', 'Raport distanță estimată / distanță fizică', 0.6, 1.4, 0.05, 1.2)],
+    'Urmărește eroarea după 90°, 180° și 360°. În al doilea grafic, citește poziția fizică unde estimarea ajunge la 60 in.',
+    'Un offset greșit poate lăsa o eroare mare la jumătatea manevrei și zero la finalul turei. O scară greșită schimbă poziția fizică la care atingi ținta estimată.',
+    'Model geometric idealizat pentru rotație, cu heading exact, un singur offset incorect și fără translația centrului. Modelul pe linie folosește un punct de pornire corect și oprirea la pragul estimat, fără dinamica Foresight.',
+    ['Poate o tură completă fără abatere finală să valideze offsetul?', 'La raportul 0,8, câți inch parcurge fizic robotul până când estimarea indică 60 in?'],
+    [999496, 999497],
+    ({ offsetError, scale }) => {
+      const target = 60
+      const physicalAtTarget = target / scale
+      const errorAtAngle = degrees => 2 * Math.abs(offsetError * Math.sin(degrees * Math.PI / 360))
+      return {
+        x: 'Unghi parcurs (°)', y: 'Eroare de poziție (mm)', traces: [
+          trace('Eroare de offset în timpul rotației', series(360, 72, errorAtAngle))
+        ],
+        summary: 'Eroare de poziție la 180° (mm)', value: errorAtAngle(180),
+        secondary: { x: 'Poziția fizică (in)', y: 'Poziția indicată (in)', traces: [
+          trace('Localizare fără eroare de scară', [[0, 0], [100, 100]]),
+          trace('Localizare cu scara aleasă', [[0, 0], [100, 100 * scale]]),
+          trace('Ținta de 60 in', [[0, target], [100, target]]),
+          { ...trace('Poziție fizică la atingerea țintei estimate', [[physicalAtTarget, target]]), dots: true }
+        ] }
+      }
+    }),
   lab('pose-handoff-frames', 'Control modern', 'Pose handoff · Poziția salvată și heading-ul folosit',
     'Compară navigarea spre un marcaj fix cu deplasarea field-centric cerută de stick.',
     String.raw`d_{\mathrm{executat}}=R(\theta-\hat\theta)d,\qquad d_{\mathrm{marcaj}}=q-\hat p`,

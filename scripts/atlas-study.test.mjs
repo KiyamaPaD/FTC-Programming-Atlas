@@ -481,3 +481,17 @@ test('pose handoff distinguishes a stale translation from a heading frame error'
   close(stickY, 1)
   close(run('pose-handoff-frames', { shift: 0, headingDelta: 0 }).value, 0)
 })
+
+test('Pinpoint offset error can close after a full turn while scale error shifts the physical stop', () => {
+  const close = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-10)
+  const normal = run('pinpoint-offset-scale')
+  const rotation = normal.traces[0].points
+  const errorAt = degrees => rotation.find(([angle]) => angle === degrees)[1]
+  close(errorAt(90), 20 * Math.SQRT2)
+  close(errorAt(180), 40)
+  close(errorAt(360), 0)
+  assert.deepEqual(normal.secondary.traces[3].points, [[50, 60]])
+  const slower = run('pinpoint-offset-scale', { offsetError: 0, scale: 0.8 })
+  assert.ok(slower.traces[0].points.every(([, error]) => error === 0))
+  assert.deepEqual(slower.secondary.traces[3].points, [[75, 60]])
+})

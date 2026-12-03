@@ -386,3 +386,14 @@ Migrare `20261203190000_atlas_master_audit_e4_pose_handoff.sql`. Două lecții e
 Laboratorul `pose-handoff-frames` compară vectorul spre marcaj și direcția stickului. Au trecut **77/77 teste**, **27 de expresii KaTeX**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Probele pe robot rămân deschise.
 
 Coordonatele, muchiile vecine și pozițiile din roadmap au fost verificate în ambele spații. Lecțiile trimit una la alta în text și la laboratorul din spațiul curent.
+
+## Lot E4/09 · Pinpoint și diagnosticul localizării înainte de tuning
+
+Migrare `20261203200000_atlas_master_audit_e4_pinpoint.sql`. Două lecții existente aprofundate în Global și InfotronX. Progres cumulativ **67/149 lecții modificate**, **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999496 · Pinpoint V2. Deducerea semnelor offseturilor din mișcarea la rotație și a erorii de teren prin integrarea proiecțiilor. Exemplul explică abaterea de la 90° și 180° și compensarea ei la 360°. Convențiile au fost verificate în ghidul goBILDA 0001 și documentația Pedro.
+- 999497 · Pedro Pathing. Deducerea distanței fizice la un endpoint cu scară incorectă și probă separată pentru scară, offseturi și control. Include comparația dintre eroarea raportată și măsurarea independentă pe teren.
+
+Laboratorul `pinpoint-offset-scale` separă rotația de translație. Au trecut **78/78 teste**, **31 de expresii KaTeX**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Modelele sunt idealizate, iar probele pe robot rămân deschise.
+
+Coordonatele și muchiile vecine au fost verificate în ambele spații. Pinpoint precedă lecția de Follower în parcursurile 102/6, 114/18 și 120/32. Ambele lecții trimit una la alta în text și la laboratorul din spațiul curent.
