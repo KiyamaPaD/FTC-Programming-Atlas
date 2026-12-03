@@ -1466,6 +1466,33 @@ export const experiments = [
       return { x: 'x', y: 'y', equalAxes: true, summary: 'Determinant', value: a * d - b * c, traces: [
         trace('Pătrat unitate', square), trace('Imaginea pătratului', square.map(([x, y]) => [a*x+b*y, c*x+d*y])), trace('Prima coloană', [[0, 0], [a, c]])] }
     }),
+  lab('encoder-velocity-window', 'Fizică și hardware', 'Viteza encoderului între două citiri',
+    'Vezi de ce un ax care se rotește lent poate da alternativ zero și valori mari când estimezi viteza din poziție.',
+    String.raw`\widehat v(t)=\frac{N(t)-N(t-T)}{T}\quad[\mathrm{ticks/s}]`,
+    [slider('speed', 'Viteza axului (ticks/s)', -100, 100, 5, 15),
+      slider('windowMs', 'Fereastra de măsurare (ms)', 20, 300, 20, 200)],
+    'Compară ferestrele de 20 ms și 200 ms la 15 ticks/s. La oprirea de la 1,4 s, urmărește cât timp mai apare o valoare nenulă. Repetă cu semn negativ.',
+    'O fereastră mai lungă reduce pasul dintre valorile estimate, dar păstrează în calcul mișcarea din trecut o perioadă mai mare.',
+    'Contor ideal, probe la fiecare 20 ms, mișcare de la 0,4 s la 1,4 s. Viteza de referință se schimbă instantaneu. Simulăm o estimare din poziții în codul utilizatorului, fără să modelăm getVelocity() sau firmware-ul Hub-ului.',
+    ['Câți ticks se adună în 200 ms la 15 ticks/s?', 'Cum deosebești o probă zero de o poziție neschimbată pe tot intervalul de mișcare?'],
+    [999473, 999485],
+    ({ speed, windowMs }) => {
+      const sampleMs = 20
+      const lag = windowMs / sampleMs
+      const counts = Array.from({ length: 101 }, (_, index) => {
+        const timeMs = index * sampleMs
+        const movingMs = Math.max(0, Math.min(timeMs - 400, 1000))
+        return [timeMs / 1000, Math.floor(0.25 + speed * movingMs / 1000)]
+      })
+      const velocity = counts.slice(lag).map(([time, count], index) =>
+        [time, (count - counts[index][1]) / (windowMs / 1000)])
+      const heldCounts = counts.flatMap(([time, count], index) =>
+        index === 0 ? [[time, count]] : [[time, counts[index - 1][1]], [time, count]])
+      const reference = [[0, 0], [0.4, 0], [0.4, speed], [1.4, speed], [1.4, 0], [2, 0]]
+      return { x: 'Timp (s)', y: 'Viteză (ticks/s)', summary: 'Pasul estimării (ticks/s)', value: 1000 / windowMs,
+        traces: [trace('Referință ideală', reference), trace('Viteză estimată din poziții', velocity)],
+        secondary: { x: 'Timp (s)', y: 'Poziție (ticks)', traces: [trace('Contor la probe', heldCounts)] } }
+    }),
   lab('motor-commutation', 'Fizică și hardware', 'Comutația unei spire într-un motor DC',
     'Compară semnul cuplului pentru aceeași spiră înainte și după inversarea curentului.',
     String.raw`\tau=NIAB\sin\theta,\qquad \tau_{\mathrm{comutat}}=N|I|AB|\sin\theta|`,

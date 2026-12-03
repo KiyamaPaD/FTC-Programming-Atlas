@@ -502,3 +502,14 @@ Migrare `20261204060000_atlas_master_audit_contour_imu.sql`. Lecțiile 999686 ș
 Laboratorul existent `contour` compară unghiul principal și rotația continuă când centrul cercului se deplasează. Au trecut **88/88 teste**, **29 de expresii de lecție în KaTeX**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Verificarea codurilor existente și probele IMU fizice rămân deschise.
 
 Parcursurile și muchiile vecine au fost verificate în ambele spații. Legătura interdisciplinară este disponibilă în textul lecțiilor și în laborator.
+
+## Lot E6 · Motor DC, semnale A/B și estimarea vitezei
+
+Migrare `20261204070000_atlas_master_audit_encoder_velocity_window.sql`. Lecțiile 999473 și 999485 au fost aprofundate în Global și InfotronX. Progres cumulativ **88/149 lecții modificate**, **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999473 · Motoare DC. Traseul comenzii și cel al feedback-ului, tabel de diagnostic și protocol care compară estimări calculate din același log. Titlul despre alegerea comenzii a fost rescris neutru.
+- 999485 · Encodere. Secvențele A/B, determinarea semnului, deducerea erorii de cuantizare față de viteza medie și efectul ferestrei de măsurare la o oprire.
+
+Laboratorul `encoder-velocity-window` simulează contorul și estimarea vitezei pentru două sensuri și ferestre între 20 și 300 ms. Au trecut **89/89 teste**, **16 expresii KaTeX ale lecțiilor**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Probele pe robot și revizia integrală a codurilor existente rămân deschise.
+
+Muchia Motor–Encoder, coordonatele și pozițiile în parcursuri au fost verificate în ambele spații. Lecțiile trimit una la alta în text și la laborator din spațiul curent.

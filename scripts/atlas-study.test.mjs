@@ -634,3 +634,15 @@ test('contour separates principal angle, winding, and an undefined integral on t
   }
   close(run('contour', { center: 1, signedTurns: 0.25 }).value, Math.PI / 4)
 })
+
+test('encoder velocity estimates expose quantization, signed motion, and trailing-window lag', () => {
+  const id = 'encoder-velocity-window'
+  const estimates = (options = {}) => run(id, options).traces[1].points
+  const steady = points => points.filter(([time]) => time >= 0.6 && time <= 1.4).map(([, value]) => value)
+  assert.deepEqual(new Set(steady(estimates({ windowMs: 20 }))), new Set([0, 50]))
+  assert.deepEqual(new Set(steady(estimates())), new Set([15]))
+  assert.deepEqual(new Set(steady(estimates({ speed: -15 }))), new Set([-15]))
+  assert.equal(estimates().find(([time]) => time === 1.5)[1], 10)
+  assert.equal(estimates().find(([time]) => time === 1.6)[1], 0)
+  assert.equal(run(id).secondary.traces[0].points.at(-1)[1], 15)
+})

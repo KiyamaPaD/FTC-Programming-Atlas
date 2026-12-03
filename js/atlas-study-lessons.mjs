@@ -7,6 +7,10 @@ export const lessonCatalog = {
     "title": "PID în FTC — feedback, eroare și P/I/D",
     "team": 26
   },
+  "999485": {
+    "title": "Encodere în FTC — ticks, RPM, gear ratio și distanță",
+    "team": 29
+  },
   "999486": {
     "title": "Feedforward în FTC — kS, kV, kA și kG",
     "team": 30
