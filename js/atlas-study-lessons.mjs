@@ -187,6 +187,14 @@ export const lessonCatalog = {
     "title": "HuskyLens în FTC — I²C, algorithms și Color Recognition",
     "team": 44
   },
+  "999504": {
+    "title": "VisionPortal & OpenCV Color Processing",
+    "team": 49
+  },
+  "999594": {
+    "title": "Matematica senzorului de culoare — RGB, Euclid, Manhattan și saturație",
+    "team": 139
+  },
   "999500": {
     "title": "Robust HuskyLens Detection — filtering, confirmation și fallback",
     "team": 45

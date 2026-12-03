@@ -427,3 +427,12 @@ Migrare `20261203230000_atlas_master_audit_e5_huskylens.sql`. Lecțiile 999499 �
 Au trecut **81/81 teste**, **12 expresii KaTeX**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Datele laboratorului sunt sintetice. Probele pe robot rămân deschise.
 
 Coordonatele, muchia dintre lecții și ordinea în parcursurile 103/7, 115/19 și 120/32 au fost verificate în Global și InfotronX.
+
+## Lot E5/13 · HSV, distanță circulară și măști de culoare
+
+Migrare `20261204000000_atlas_master_audit_e5_hue.sql`. Lecțiile 999504 și 999594 au fost aprofundate în Global și InfotronX. Progres cumulativ **74/149 lecții modificate**, **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999504 · VisionPortal & OpenCV. Intervalele incluse ale măștii roșii, pragurile S și V și integrarea în procesorul existent.
+- 999594 · Matematica senzorului de culoare. Deducerea distanței circulare și exemplu cu două citiri aproape neutre. Capitolul 6 Vision include lecția ca pas opțional după VisionPortal în ambele spații.
+
+Laboratorul `hue-circular-mask` compară diferența liniară, diferența circulară și trecerea prin mască. Au trecut **82/82 teste**, **10 expresii KaTeX**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Pragurile sunt didactice. Probele cu imagini de pe robot rămân deschise.

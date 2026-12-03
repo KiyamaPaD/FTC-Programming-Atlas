@@ -994,6 +994,34 @@ export const experiments = [
           traces: plots((segment, u) => Math.hypot(...segment.derivative(u))) }]
       }
     }),
+  lab('hue-circular-mask', 'Matematică', 'HSV · De ce 179 este lângă 0',
+    'Compară distanțele de hue și verifică ce pixeli trec prin masca roșie.',
+    String.raw`d_H=\min(|h_1-h_2|,180-|h_1-h_2|)`,
+    [slider('hue', 'Hue măsurat (cod OpenCV)', 0, 179, 1, 178),
+      slider('tolerance', 'Toleranța față de hue 0 (coduri)', 0, 30, 1, 6),
+      slider('saturation', 'Saturație măsurată (cod OpenCV)', 0, 255, 1, 210)],
+    'Compară nuanțele 178 și 3. Păstrează nuanța fixă și micșorează saturația la 55.',
+    'La aceeași distanță circulară, un pixel cu saturație sub prag iese din mască. Zona acceptată poate continua de la capătul axei până la începutul ei, pe cerc.',
+    'Conversie HSV standard pe 8 biți. Ținta este H=0. Praguri inclusive pentru S ≥ 100 și V ≥ 60, cu V fixat la 180. Laboratorul nu simulează procesarea imaginii.',
+    ['Care este distanța circulară la hue 174?', 'Ce condiție eșuează la hue 178 și saturație 55?'],
+    [999594, 999504],
+    ({ hue, tolerance, saturation }) => {
+      const circular = code => Math.min(code, 180 - code)
+      const accepted = code => Number(saturation >= 100 && circular(code) <= tolerance)
+      return {
+        x: 'Hue OpenCV', y: 'Distanță față de codul 0', traces: [
+          trace('Diferență obișnuită', [[0, 0], [179, 179]]),
+          trace('Distanță circulară', [[0, 0], [90, 90], [179, 1]]),
+          trace('Toleranță', [[0, tolerance], [179, tolerance]]),
+          { ...trace('Nuanța selectată', [[hue, circular(hue)]]), dots: true }
+        ],
+        summary: 'Distanța circulară pentru pixelul ales (coduri)', value: circular(hue),
+        secondary: { x: 'Hue OpenCV', y: 'Rezultatul măștii (0 respins, 1 acceptat)', traces: [
+          { ...trace('Criteriile măștii', series(179, 179, accepted)), dots: true },
+          { ...trace('Pixelul ales', [[hue, accepted(hue)]]), dots: true }
+        ], summary: accepted(hue) ? 'Pixel acceptat' : 'Pixel respins', value: accepted(hue) }
+      }
+    }),
   lab('husky-confirmation-deadline', 'Filtrare și estimare', 'HuskyLens · Reflexie, confirmare și deadline',
     'Compară acceptarea primei citiri cu o fereastră minimă de persistență.',
     String.raw`\Delta t=P\max\!\left(N-1,\left\lceil W/P\right\rceil\right)`,

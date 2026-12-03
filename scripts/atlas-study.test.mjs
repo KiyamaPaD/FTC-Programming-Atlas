@@ -532,3 +532,15 @@ test('HuskyLens persistence rejects a short reflection but admits a sustained on
   assert.deepEqual(decision({ reflection: 175 }), [150, 1])
   assert.deepEqual(decision({ reflection: 0 }), [400, 2])
 })
+
+test('circular hue accepts both sides of the wrap and still requires adequate saturation', () => {
+  const mask = overrides => run('hue-circular-mask', overrides).secondary.value
+  assert.equal(run('hue-circular-mask').value, 2)
+  assert.equal(mask({ hue: 174, saturation: 100 }), 1)
+  assert.equal(mask({ hue: 6, saturation: 100 }), 1)
+  assert.equal(mask({ hue: 173 }), 0)
+  assert.equal(mask({ hue: 7 }), 0)
+  assert.equal(mask({ hue: 179, saturation: 99 }), 0)
+  assert.equal(mask({ hue: 0, tolerance: 0 }), 1)
+  assert.equal(mask({ hue: 179, tolerance: 0 }), 0)
+})
