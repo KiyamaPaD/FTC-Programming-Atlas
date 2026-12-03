@@ -55,6 +55,14 @@ export const lessonCatalog = {
     "title": "Shooter READY — tolerance, hysteresis și operator feedback",
     "team": 55
   },
+  "999512": {
+    "title": "Intake Jam Detection & Recovery",
+    "team": 58
+  },
+  "999517": {
+    "title": "Current-Aware Motor Control — alerts, derating și stall protection",
+    "team": 63
+  },
   "999516": {
     "title": "Soft Start & Slew Rate Limiting",
     "team": 62

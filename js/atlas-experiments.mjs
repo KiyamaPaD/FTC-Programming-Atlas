@@ -1495,6 +1495,37 @@ export const experiments = [
         trace('Individuale și o citire separată', series(119, 119, k => duration(k, hubs * reads + 1))),
         trace('Bulk și o citire separată', series(119, 119, k => duration(k, hubs + 1)))] }
     }),
+  lab('intake-current-persistence', 'Control clasic', 'Intake · Curent efectiv și blocaj observat',
+    'Compară încălzirea rezistivă ideală cu verdictul unui detector bazat pe curent și viteză.',
+    String.raw`I_{\mathrm{RMS}}=\sqrt{\frac{\sum_i I_i^2\Delta t_i}{\sum_i\Delta t_i}}`,
+    [slider('pulse', 'Durata impulsului (ms)', 25, 350, 25, 200),
+      slider('peak', 'Curent în impuls (A)', 3, 8, 0.5, 6),
+      slider('speed', 'Viteza în impuls (ticks/s)', 0, 400, 25, 50)],
+    'Pornește cu valorile implicite. Compară 150 și 175 ms, apoi ridică viteza peste 100 ticks/s fără să schimbi curentul.',
+    'Detectorul cere persistență și viteză mică. Curentul efectiv depinde de istoricul curentului, indiferent de verdict.',
+    'Date sintetice pe 400 ms, cu 2 A în afara impulsului și comandă activă. Probele vin la 50 ms, cu praguri ilustrative de 5 A, 100 ticks/s și 150 ms. RMS este exact pentru semnalul ideal, fără model termic sau PWM.',
+    ['De ce la 150 ms impulsul se termină înainte de confirmare?', 'Ce efect are modificarea exclusivă a vitezei asupra RMS?'],
+    [999512, 999517],
+    ({ pulse, peak, speed }) => {
+      const duration = 400
+      const baseline = 2
+      const weight = pulse / duration
+      const average = weight * peak + (1 - weight) * baseline
+      const rms = Math.sqrt(weight * peak ** 2 + (1 - weight) * baseline ** 2)
+      const candidates = series(duration, 8, time => Number(time < pulse && peak >= 5 && speed <= 100))
+      const confirmation = candidates.find(([time, candidate]) => candidate && time >= 150)
+      return {
+        x: 'Timp (ms)', y: 'Curent (A)', traces: [
+          trace('Impuls și curent de bază', [[0, peak], [pulse, peak], [pulse, baseline], [duration, baseline]]),
+          trace('Curent constant de aceeași medie', [[0, average], [duration, average]])
+        ],
+        summary: 'Curent efectiv al impulsului și bazei (A)', value: rms,
+        secondary: { x: 'Timp (ms)', y: '0 normal, 1 suspect, 2 confirmat', traces: [
+          { ...trace('Probe ale detectorului', candidates), dots: true },
+          ...(confirmation ? [{ ...trace('Prima confirmare', [[confirmation[0], 2]]), dots: true }] : [])
+        ], summary: confirmation ? 'Prima confirmare (ms)' : 'Blocaj neconfirmat (0)', value: confirmation?.[0] ?? 0 }
+      }
+    }),
   lab('asymmetric-motion-profile', 'Control clasic', 'Accelerație și frânare cu limite diferite',
     'Compară inversarea unei referințe de viteză cu un profil de poziție de la repaus la repaus.',
     String.raw`v_{\text{vârf}}=\min\!\left(v_{\max},\sqrt{\frac{2d}{1/a+1/b}}\right)`,

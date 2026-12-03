@@ -585,3 +585,16 @@ test('asymmetric motion profile computes separate braking and acceleration phase
   const symmetric = run(id, { brake: 1 })
   assert.deepEqual(symmetric.traces[0].points, symmetric.traces[1].points)
 })
+
+test('intake current lab distinguishes RMS from duration- and velocity-based jam evidence', () => {
+  const id = 'intake-current-persistence'
+  const nominal = run(id)
+  assert.equal(nominal.value, Math.sqrt(20))
+  assert.deepEqual(nominal.traces[1].points, [[0, 4], [400, 4]])
+  assert.equal(nominal.secondary.value, 150)
+  assert.equal(run(id, { pulse: 150 }).secondary.value, 0)
+  assert.equal(run(id, { pulse: 175 }).secondary.value, 150)
+  const moving = run(id, { speed: 250 })
+  assert.equal(moving.secondary.value, 0)
+  assert.equal(moving.value, nominal.value)
+})

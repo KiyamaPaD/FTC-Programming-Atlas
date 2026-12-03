@@ -469,3 +469,14 @@ Migrare `20261204030000_atlas_master_audit_e3_asymmetric_profile.sql`. Lecțiile
 Laboratorul `asymmetric-motion-profile` compară inversarea și profilul de poziție. Au trecut **85/85 teste**, **31 de expresii KaTeX**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Probele pe robot rămân deschise.
 
 Coordonatele, muchiile vecine și ordinea în parcursurile 101/5, 114/18, 120/32 și 121/33 au fost verificate în ambele spații. Lecțiile trimit la aplicația complementară și la laborator din spațiul curent.
+
+## Lot E3 · Monitorizarea curentului și confirmarea unui blocaj
+
+Migrare `20261204040000_atlas_master_audit_e3_intake_current.sql`. Lecțiile 999512 și 999517 au fost aprofundate în Global și InfotronX. Progres cumulativ **82/149 lecții modificate**, **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999512 · Intake Jam Detection. Au fost adăugate alinierea observată a măsurărilor și un exemplu de confirmare la limita ferestrei. A fost corectată și o formulare specifică echipei.
+- 999517 · Current-Aware Motor Control. Deducerea RMS ponderat cu durata, comparație la același curent mediu și limitele citirilor FTC host.
+
+Laboratorul `intake-current-persistence` compară curentul efectiv cu verdictul detectorului. Au trecut **86/86 teste**, **4 expresii KaTeX noi**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Modelul este idealizat. Probele pe robot rămân deschise.
+
+Coordonatele, muchia și pozițiile în parcursurile 104/8, 116/20 și 120/32 au fost verificate în ambele spații. Lecțiile trimit una la alta în text și la laborator din spațiul curent.
