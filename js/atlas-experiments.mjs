@@ -1,3 +1,5 @@
+import { curveCurvature, makeCurve, makeQuadraticBezier } from './atlas-autonomy-lab.mjs?v=164'
+
 const slider = (key, label, min, max, step, initial) => ({ key, label, min, max, step, initial })
 const trace = (label, points) => ({ label, points })
 const series = (length, count, value) =>
@@ -548,6 +550,43 @@ export const experiments = [
           trace('Cost pătratic', cost(quadraticLoss)),
           trace('Cost cu Huber', cost(huberLoss))
         ] }
+      }
+    }),
+  lab('bezier-join', 'Matematică', 'Taie o curbă Bézier și verifică îmbinarea',
+    'Subdivide aceeași curbă și urmărește ce se întâmplă cu tangenta și curbura dacă muți capătul din dreapta.',
+    String.raw`L=(1-a)P_0+aP_1,\quad R=(1-a)P_1+aP_2,\quad M=(1-a)L+aR`,
+    [slider('split', 'Parametrul la tăietură', 0.1, 0.9, 0.05, 0.25),
+      slider('offset', 'Deplasarea verticală a capătului din dreapta (in)', -6, 8, 0.5, 0)],
+    'Pornește la 0,25 și 0 in. Mută capătul din dreapta la +6 in și compară curburile în punctul comun.',
+    'La offset zero cele două bucăți coincid cu traseul original. Mișcarea capătului păstrează prima tangentă a segmentului din dreapta, dar poate schimba curbura.',
+    'Două curbe Bézier pătratice plane, cu scară egală pentru axele geometrice. Derivatele se calculează în parametrii locali. Nu se simulează viteza fizică sau cadrul robotului.',
+    ['De ce normele derivatelor locale se potrivesc la tăietura 0,50?', 'Se schimbă direcția în punctul comun când deplasezi doar capătul din dreapta?'],
+    [999620, 999621],
+    ({ split, offset }) => {
+      const curve = makeCurve('bezier')
+      const [start, , end] = curve.control
+      const [l, r] = curve.construction(split)
+      const join = curve.point(split)
+      const left = makeQuadraticBezier([start, l, join])
+      const right = makeQuadraticBezier([join, r, [end[0], end[1] + offset]])
+      const path = segment => Array.from({ length: 61 }, (_, i) => segment.point(i / 60))
+      const plots = measure => [
+        trace('Bucata stângă', series(1, 60, u => measure(left, u))),
+        trace('Bucata dreaptă', series(1, 60, u => measure(right, u)).map(([u, value]) => [1 + u, value]))
+      ]
+      return {
+        x: 'X (in)', y: 'Y (in)', equalAxes: true, traces: [
+          trace('Curba inițială', path(curve)),
+          trace('Bucata stângă', path(left)),
+          trace('Bucata dreaptă', path(right)),
+          trace('Poligoanele de control', [start, l, join, r, right.control[2]]),
+          { ...trace('Îmbinarea', [join]), dots: true }
+        ],
+        summary: 'Curbură din dreapta minus cea din stânga (in⁻¹)',
+        value: curveCurvature(right, 0) - curveCurvature(left, 1),
+        secondary: { x: 'Parametru local concatenat', y: 'Curbură cu semn (in⁻¹)', traces: plots(curveCurvature) },
+        extraCharts: [{ x: 'Parametru local concatenat', y: 'Norma derivatei (in / unitate de parametru)',
+          traces: plots((segment, u) => Math.hypot(...segment.derivative(u))) }]
       }
     }),
   lab('vision-frame-age', 'Filtrare și estimare', 'Cât de vechi este cadrul folosit de robot?',

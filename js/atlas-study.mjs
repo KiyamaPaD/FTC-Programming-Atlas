@@ -1,6 +1,6 @@
 import { hydrateAtlasMath } from './atlas-math.js?v=148'
 import { formulas } from './atlas-formulas.mjs?v=148'
-import { experiments } from './atlas-experiments.mjs?v=163'
+import { experiments } from './atlas-experiments.mjs?v=164'
 
 const params = new URLSearchParams(location.search)
 const isLab = params.get('view') === 'labs'
@@ -252,7 +252,7 @@ function fold(value) {
   return value.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
 }
 
-const catalog = (await import('./atlas-study-lessons.mjs?v=163')).lessonCatalog
+const catalog = (await import('./atlas-study-lessons.mjs?v=164')).lessonCatalog
 document.querySelector('#formulasNav').href = studyURL('formulas')
 document.querySelector('#labsNav').href = studyURL('labs')
 document.querySelector(isLab ? '#labsNav' : '#formulasNav').setAttribute('aria-current', 'page')

@@ -331,3 +331,18 @@ test('frame-age simulation separates throughput and latency when the worker is o
   assert.deepEqual(hasCapacity.traces[0].points, hasCapacity.traces[1].points)
   assert.ok(hasCapacity.traces[0].points.every(([, age]) => Math.abs(age - 25) < 1e-9))
 })
+
+test('Bezier subdivision preserves the path and signed curvature, with distinct local derivatives', () => {
+  const close = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-12)
+  const original = run('bezier-join')
+  assert.deepEqual(original.traces[4].points[0], [3, 3])
+  assert.deepEqual(original.traces[2].points[30], [7.5, 3.75])
+  const [leftDerivative, rightDerivative] = original.extraCharts[0].traces
+  close(leftDerivative.points.at(-1)[1], Math.hypot(3, 2))
+  close(rightDerivative.points[0][1], Math.hypot(9, 6))
+  for (const split of [0.1, 0.25, 0.5, 0.9]) close(run('bezier-join', { split }).value, 0)
+  const modified = run('bezier-join', { offset: 6 })
+  const [leftCurvature, rightCurvature] = modified.secondary.traces
+  close(rightCurvature.points[0][1], leftCurvature.points.at(-1)[1] / 3)
+  close(modified.extraCharts[0].traces[1].points[0][1], Math.hypot(9, 6))
+})

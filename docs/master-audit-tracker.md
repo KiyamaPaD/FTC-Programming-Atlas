@@ -51,7 +51,7 @@ Continuarea E2 rămâne la electricitate, motor, inductanță și modelare. Prob
 | E1 · Corecții urgente și contracte | IN_PROGRESS |
 | E2 · Matematică și fizică | IN_PROGRESS |
 | E3 · Control, filtre, shooter | IN_PROGRESS |
-| E4 · Autonomie și geometrie | TODO |
+| E4 · Autonomie și geometrie | IN_PROGRESS |
 | E5 · Estimare, vision și control avansat | IN_PROGRESS |
 | E6 · Restul inventarului și deduplicare | TODO |
 | E7 · Hartă, categorii și Roadmap | TODO |
@@ -298,3 +298,14 @@ Migrare `20261203110000_atlas_master_audit_e5_vision_timing.sql`. Două lecții 
 Laboratorul `vision-frame-age` compară FIFO și cadrul cel mai recent într-un worker idealizat. Au trecut **68/68 teste**, **15 expresii KaTeX**, verificările numerice ale unghiului și bugetului temporal, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Surse consultate: FIRST FTC Docs pentru clustere, pose și VisionPortal. Valorile simulatorului provin din modelul de coadă, iar măsurătorile pe webcam și Control Hub rămân deschise.
 
 Prerechizitele din harta Global și InfotronX și ordinea celor două lecții din parcursurile 115/19 și 120/32 au fost verificate. Legăturile noi sunt în corpul lecțiilor și în laborator.
+
+## Lot E4/01 · Subdivizarea Bézier și continuitatea la îmbinare
+
+Migrare `20261203120000_atlas_master_audit_e4_bezier_joins.sql`. Două lecții existente aprofundate în Global și InfotronX. Progres cumulativ **51/149 lecții modificate**, **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999620 · Bézier. Subdivizarea de Casteljau cu demonstrația că bucățile reparametrizate recompun exact curba și un exemplu numeric la un sfert din parametru.
+- 999621 · Continuitate. Derivatele locale la tăietură, invarianța curburii și un contraexemplu în care tangenta se păstrează, iar curbura sare.
+
+Laboratorul `bezier-join` folosește aceeași geometrie pătratică precum laboratorul de autonomie și afișează curba originală, cele două bucăți, norma derivatei și curbura cu semn. Au trecut **69/69 teste**, **65 expresii KaTeX**, comparația a 808 puncte pe curba originală și pe bucăți, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Au fost consultate documentațiile Pedro Pathing pentru controale și Road Runner 1.0 pentru îmbinări. Efectul asupra profilului temporal și al heading-ului rămâne de verificat într-o traiectorie executată pe robot.
+
+Ordinea Bézier → Continuitate apare deja în parcursurile 109/13, 117/21 și 120/32. Sunt păstrate coordonatele și muchiile ramurilor Bézier și Hermite. Legăturile noi dintre lecții și laborator folosesc spațiul curent.

@@ -179,6 +179,10 @@ export const lessonCatalog = {
     "title": "Curba Bézier — de la LERP la De Casteljau",
     "team": 165
   },
+  "999621": {
+    "title": "Continuitatea între curbe — C¹, C², G¹ și G²",
+    "team": 166
+  },
   "999622": {
     "title": "Spline Hermite cubic — poziții și tangente",
     "team": 167

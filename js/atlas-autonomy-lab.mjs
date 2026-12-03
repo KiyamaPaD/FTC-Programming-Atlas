@@ -31,14 +31,22 @@ export function makeCurve(type, height = 8) {
     }
   }
 
-  const control = [[0, 0], [6, height], [12, 0]]
-  const construction = u => [lerpPoint(control[0], control[1], u), lerpPoint(control[1], control[2], u)]
+  return makeQuadraticBezier([[0, 0], [6, height], [12, 0]])
+}
+
+export function makeQuadraticBezier(control) {
+  const [start, middle, end] = control
+  const difference = (from, to) => from.map((value, axis) => to[axis] - value)
+  const firstDifference = difference(start, middle)
+  const secondDifference = difference(middle, end)
+  const acceleration = difference(firstDifference, secondDifference).map(value => 2 * value)
+  const construction = u => [lerpPoint(start, middle, u), lerpPoint(middle, end, u)]
   return {
     control,
     construction,
     point: u => lerpPoint(...construction(u), u),
-    derivative: u => [12, 2 * height * (1 - 2 * u)],
-    secondDerivative: () => [0, -4 * height]
+    derivative: u => lerpPoint(firstDifference, secondDifference, u).map(value => 2 * value),
+    secondDerivative: () => acceleration
   }
 }
 
@@ -240,4 +248,4 @@ function mountLab() {
   drawFit()
 }
 
-if (typeof document !== 'undefined') mountLab()
+if (typeof document !== 'undefined' && document.getElementById('curve-chart')) mountLab()
