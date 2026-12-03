@@ -568,3 +568,20 @@ test('complementary heading isolates transport lag from gyro bias', () => {
   const noDelay = run(id, { delay: 0 })
   assert.deepEqual(noDelay.traces[1].points, noDelay.traces[2].points)
 })
+
+test('asymmetric motion profile computes separate braking and acceleration phases', () => {
+  const close = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-10)
+  const id = 'asymmetric-motion-profile'
+  const nominal = run(id)
+  assert.equal(nominal.value, 0.5)
+  assert.deepEqual(nominal.traces[0].points[1], [1, 0])
+  assert.deepEqual(nominal.secondary.traces[0].points, [[0, 0], [1, 1], [1.25, 1], [1.75, 0]])
+  assert.equal(nominal.secondary.value, 0.25)
+
+  const short = run(id, { distance: 0.5 }).secondary
+  close(short.value, 0)
+  close(short.traces[0].points[1][1], Math.sqrt(2 / 3))
+
+  const symmetric = run(id, { brake: 1 })
+  assert.deepEqual(symmetric.traces[0].points, symmetric.traces[1].points)
+})

@@ -458,3 +458,14 @@ Migrare `20261204020000_atlas_master_audit_e5_heading_delay.sql`. Lecțiile 9995
 Laboratorul `complementary-heading-delay` compară integrarea gyro, corecția cu observația veche și transportul în prezent. Au trecut **84/84 teste**, **35 de expresii KaTeX**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Modelul presupune rotație uniformă și observare periodică. Probele pe robot și verificarea codului de integrare a standului rămân deschise.
 
 Coordonatele, muchiile vecine și pozițiile din roadmap au fost verificate în ambele spații. Lecțiile trimit la aplicația complementară și la laborator din spațiul curent.
+
+## Lot E3 · Inversarea sensului și profilul asimetric
+
+Migrare `20261204030000_atlas_master_audit_e3_asymmetric_profile.sql`. Lecțiile 999516 și 999519 au fost aprofundate în Global și InfotronX. Progres cumulativ **80/149 lecții modificate**, **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999516 · Slew Rate Limiting. Derivarea unui pas care frânează până la zero, apoi accelerează în sens opus. Exemplu comparat cu limitarea algebrică.
+- 999519 · Motion Profiles. Deducerea vitezei de vârf pentru limite diferite de accelerație și frânare. Exemplu de țintă nouă cu distanță insuficientă pentru oprire.
+
+Laboratorul `asymmetric-motion-profile` compară inversarea și profilul de poziție. Au trecut **85/85 teste**, **31 de expresii KaTeX**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Probele pe robot rămân deschise.
+
+Coordonatele, muchiile vecine și ordinea în parcursurile 101/5, 114/18, 120/32 și 121/33 au fost verificate în ambele spații. Lecțiile trimit la aplicația complementară și la laborator din spațiul curent.

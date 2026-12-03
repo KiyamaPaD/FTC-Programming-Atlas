@@ -1495,6 +1495,42 @@ export const experiments = [
         trace('Individuale și o citire separată', series(119, 119, k => duration(k, hubs * reads + 1))),
         trace('Bulk și o citire separată', series(119, 119, k => duration(k, hubs + 1)))] }
     }),
+  lab('asymmetric-motion-profile', 'Control clasic', 'Accelerație și frânare cu limite diferite',
+    'Compară inversarea unei referințe de viteză cu un profil de poziție de la repaus la repaus.',
+    String.raw`v_{\text{vârf}}=\min\!\left(v_{\max},\sqrt{\frac{2d}{1/a+1/b}}\right)`,
+    [slider('accel', 'Accelerația a (m/s²)', 0.5, 3, 0.25, 1),
+      slider('brake', 'Decelerația b (m/s²)', 0.5, 3, 0.25, 2),
+      slider('distance', 'Distanța până la țintă (m)', 0.1, 2, 0.05, 1)],
+    'Cu a = 1 și b = 2, compară timpul până la zero în primul grafic. În al doilea, scade distanța la 0,5 m și observă dispariția croazierei.',
+    'Într-o inversare, frânarea reduce modulul vitezei până la zero. În profilul de poziție, aria de sub graficul viteză–timp este distanța.',
+    'Referințe ideale. Inversare de la −1 la +1 m/s. Profil rectiliniu cu viteza maximă 1 m/s și fără simularea urmăririi fizice sau a limitării jerk-ului.',
+    ['Ce se schimbă la inversare dacă a este egal cu b?', 'De ce frânarea mai slabă poate elimina croaziera?'],
+    [999516, 999519],
+    ({ accel, brake, distance }) => {
+      const stopAt = 1 / brake
+      const reverseAt = stopAt + 1 / accel
+      const algebraicEnd = 2 / accel
+      const reversalDuration = Math.max(reverseAt, algebraicEnd)
+      const peak = Math.min(1, Math.sqrt(2 * distance / (1 / accel + 1 / brake)))
+      const accelerateFor = peak / accel
+      const brakeFor = peak / brake
+      const accelDistance = peak ** 2 / (2 * accel)
+      const decelDistance = peak ** 2 / (2 * brake)
+      const cruiseFor = Math.max(0, distance - accelDistance - decelDistance) / peak
+      const brakeStart = accelerateFor + cruiseFor
+      const end = brakeStart + brakeFor
+      return {
+        x: 'Timp (s)', y: 'Referința la inversare (m/s)', traces: [
+          trace('Limitare algebrică', [[0, -1], [1 / accel, 0], [algebraicEnd, 1], [reversalDuration, 1]]),
+          trace('Frânare, apoi accelerare', [[0, -1], [stopAt, 0], [reverseAt, 1], [reversalDuration, 1]])
+        ],
+        summary: 'Timp până la zero cu frânare separată (s)', value: stopAt,
+        secondary: { x: 'Timp (s)', y: 'Viteza profilului de poziție (m/s)', traces: [
+          trace('Profil asimetric', [[0, 0], [accelerateFor, peak], [brakeStart, peak], [end, 0]]),
+          trace('Viteza maximă permisă', [[0, 1], [end, 1]])
+        ], summary: 'Durata croazierei (s)', value: cruiseFor }
+      }
+    }),
   lab('slew', 'Control clasic', 'Rampă de țintă și limitarea comenzii',
     'Pune în evidență unde se aplică o limită de variație și cum afectează recuperarea.',
     String.raw`w_k=w_{k-1}+\operatorname{clip}(w^*_k-w_{k-1},-L\Delta t,L\Delta t)`,
