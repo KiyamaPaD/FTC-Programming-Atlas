@@ -651,6 +651,57 @@ export const experiments = [
         extraCharts: [{ x: 'Timp (s)', y: 'Accelerație comandată (m/s²)', traces: comparison('command') }]
       }
     }),
+  lab('mpc-terminal', 'Control modern', 'MPC cu sosire exactă și fezabilitate recursivă',
+    'Verifică dacă planul poate fi refolosit și cum se schimbă costul după fiecare măsurătoare.',
+    String.raw`x_{k+1}=x_k+u_k,\qquad |u_k|\le 0{,}25,\qquad x_2=0\text{ la capătul fiecărui plan}`,
+    [slider('start', 'Poziția inițială (m)', 0.1, 0.5, 0.01, 0.5),
+      slider('disturbance', 'Perturbarea după prima comandă (m)', -0.5, 0.5, 0.01, 0.3)],
+    'Pornește fără perturbare, apoi aplică +0,30 m. Compară poziția și costul cu rularea nominală.',
+    'Dacă starea iese din intervalul fezabil, simularea acelei rulări se oprește. Linia costului se termină la ultimul plan calculat.',
+    'Model scalar idealizat, cu orizont fix de doi pași, stare cunoscută exact și o singură deplasare neprevăzută. Comanda este deplasare pe interval. Nu se simulează inerția sau un mod de rezervă.',
+    ['De ce trebuie să poți rămâne la reper pentru a refolosi planul?', 'La ce perturbare pozitivă maximă rămâne fezabil primul plan refăcut?'],
+    [999559, 999688],
+    ({ start, disturbance }) => {
+      const limit = 0.25
+      const horizonReach = 2 * limit
+      const run = offset => {
+        let x = start
+        const states = []
+        const costs = []
+        const commands = []
+        let failedAt = null
+        for (let k = 0; k <= 8; k++) {
+          states.push([k, x])
+          // Eliminate the second command with u1 = -x - u0.
+          const minimum = Math.max(-limit, -x - limit, -1 - x)
+          const maximum = Math.min(limit, -x + limit, 1 - x)
+          if (Math.abs(x) > 1 || minimum > maximum + 1e-12) {
+            failedAt = k
+            break
+          }
+          const first = Math.max(minimum, Math.min(maximum, -2 * x / 3))
+          const predicted = x + first
+          costs.push([k, x ** 2 + first ** 2 + 2 * predicted ** 2])
+          if (k < 8) commands.push([k, first], [k + 1, first])
+          x = predicted + (k === 0 ? offset : 0)
+        }
+        return { states, costs, commands, failedAt }
+      }
+      const nominal = run(0)
+      const measured = run(disturbance)
+      const comparison = key => [trace('Nominal', nominal[key]), trace('Cu perturbarea aleasă', measured[key])]
+      return {
+        x: 'Pasul buclei', y: 'Poziție (m)', traces: [
+          ...comparison('states'),
+          trace('Limita superioară de fezabilitate', [[0, horizonReach], [8, horizonReach]]),
+          trace('Limita inferioară de fezabilitate', [[0, -horizonReach], [8, -horizonReach]])
+        ],
+        summary: measured.failedAt === null ? 'Fezabil · cost optim după prima comandă' : 'Infezabil la pasul',
+        value: measured.failedAt ?? measured.costs[1][1],
+        secondary: { x: 'Pasul buclei', y: 'Cost optim', traces: comparison('costs') },
+        extraCharts: [{ x: 'Pasul buclei', y: 'Deplasare comandată (m pe interval)', traces: comparison('commands') }]
+      }
+    }),
   lab('mpc', 'Control modern', 'MPC scalar cu orizont reglabil',
     'Urmărește o optimizare cu constrângeri care se repetă după fiecare comandă.',
     String.raw`x_{k+1}=x_k+u_k,\qquad J=\sum_{j=0}^{H-1}\big[(x_{k+j+1}-r)^2+\lambda u_{k+j}^2\big]`,

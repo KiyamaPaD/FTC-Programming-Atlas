@@ -254,3 +254,14 @@ Migrare `20261203070000_atlas_master_audit_e5_lqr_lift.sql`. Două lecții exist
 Laboratorul `lift-braking` calculează poziția, viteza și accelerația. Cele două grafice de mișcare folosesc soluția exactă în interiorul fiecărui pas. Exemplul numeric și testul de margine au trecut, împreună cu **64/64 teste**, **38 expresii KaTeX** din corpul lecțiilor, reziduul Riccati, verificarea polilor eșantionați, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Sursa matematică este capitolul LQR din *Underactuated Robotics* (MIT), deja legat în ambele lecții.
 
 Relațiile State Space → LQR → comparație există în ambele hărți. Cele trei perechi de roadmap-uri 112/16, 118/22 și 120/32 așază comparația după LQR și MPC. Lotul păstrează coordonatele, relațiile și pașii roadmap. Modelul idealizat și comparația în simulare rămân de completat cu date măsurate pe un lift FTC.
+
+## Lot E5/08 · Fezabilitate recursivă și stabilitate Lyapunov în MPC
+
+Migrare `20261203080000_atlas_master_audit_e5_mpc_terminal.sql`. Două lecții existente aprofundate în Global și InfotronX. Progres cumulativ **43/149 lecții modificate**, **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999559 · MPC. Deducerea regiunii fezabile pentru orizontul de doi pași, minimizarea în raport cu prima comandă și reconstrucția candidatului din planul anterior. Exemplul distinge o problemă infezabilă de un timeout.
+- 999688 · Stabilitate Lyapunov. Scăderea costului optim dovedită prin deplasarea candidatului, cu exemple pentru egalitate terminală și regiune invariantă cu feedback terminal.
+
+Laboratorul `mpc-terminal` compară starea, costul și deplasarea comandată. Testele verifică inegalitatea de scădere la fiecare pas nominal și oprirea la ieșirea din regiunea fezabilă. Au trecut **65/65 teste**, **44 expresii KaTeX** din corpul lecțiilor, exemplul pentru feedback terminal, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Sursa matematică este capitolul despre optimizarea traiectoriilor din *Underactuated Robotics* (MIT), legat în ambele lecții.
+
+Lecțiile au linkuri reciproce. Pe hartă rămân lângă prerechizitele proprii, State Space și ecuații diferențiale. Parcursurile 112/16 și 120/32 au deja MPC urmat de Lyapunov în Global și InfotronX. Laboratorul folosește un model scalar cu o perturbare simulată. Probele cu măsurători reale și comportamentul de rezervă pe mecanism rămân deschise.

@@ -261,3 +261,25 @@ test('lift braking finds the minimum-effort feasible two-step commands and expos
   close(run('lift-braking', { distance: 0.36 }).value, -1)
   close(run('lift-braking', { distance: 0.5 }).value, -0.8)
 })
+
+test('terminal MPC replans with descending nominal cost and stops when the measured state is infeasible', () => {
+  const close = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-12)
+  const plot = run('mpc-terminal')
+  const [nominal, disturbed] = plot.traces
+  const costs = plot.secondary.traces[0].points
+  const commands = plot.extraCharts[0].traces[0].points
+  close(costs[0][1], 0.4375)
+  close(costs[1][1], 0.10416666666666667)
+  close(nominal.points[2][1], 1 / 12)
+  for (let k = 0; k + 1 < costs.length; k++) {
+    const state = nominal.points[k][1]
+    const command = commands[k * 2][1]
+    assert.ok(costs[k + 1][1] <= costs[k][1] - state ** 2 - command ** 2 + 1e-12)
+  }
+  assert.equal(disturbed.points.length, 2)
+  close(disturbed.points[1][1], 0.55)
+  assert.equal(plot.secondary.traces[1].points.length, 1)
+  assert.equal(plot.value, 1)
+  assert.match(run('mpc-terminal', { disturbance: 0.25 }).summary, /^Fezabil/)
+  assert.match(run('mpc-terminal', { disturbance: 0.26 }).summary, /^Infezabil/)
+})
