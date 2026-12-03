@@ -1514,9 +1514,8 @@ export const experiments = [
       const peak = Math.min(1, Math.sqrt(2 * distance / (1 / accel + 1 / brake)))
       const accelerateFor = peak / accel
       const brakeFor = peak / brake
-      const accelDistance = peak ** 2 / (2 * accel)
-      const decelDistance = peak ** 2 / (2 * brake)
-      const cruiseFor = Math.max(0, distance - accelDistance - decelDistance) / peak
+      const distanceAtMaxSpeed = 1 / (2 * accel) + 1 / (2 * brake)
+      const cruiseFor = Math.max(0, distance - distanceAtMaxSpeed) / peak
       const brakeStart = accelerateFor + cruiseFor
       const end = brakeStart + brakeFor
       return {

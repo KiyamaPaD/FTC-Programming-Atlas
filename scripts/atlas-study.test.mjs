@@ -579,7 +579,7 @@ test('asymmetric motion profile computes separate braking and acceleration phase
   assert.equal(nominal.secondary.value, 0.25)
 
   const short = run(id, { distance: 0.5 }).secondary
-  close(short.value, 0)
+  assert.equal(short.value, 0)
   close(short.traces[0].points[1][1], Math.sqrt(2 / 3))
 
   const symmetric = run(id, { brake: 1 })
