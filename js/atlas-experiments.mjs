@@ -550,6 +550,52 @@ export const experiments = [
         ] }
       }
     }),
+  lab('vision-frame-age', 'Filtrare și estimare', 'Cât de vechi este cadrul folosit de robot?',
+    'Compară simularea unei cozi FIFO cu alegerea celui mai recent cadru disponibil.',
+    String.raw`a=t_u-t_c=(t_s-t_c)+(t_u-t_s)`,
+    [slider('fps', 'Cadre capturate pe secundă', 10, 60, 1, 30),
+      slider('processing', 'Timpul de analiză pe cadru (ms)', 15, 150, 5, 100),
+      slider('budget', 'Buget de vârstă (ms)', 20, 200, 5, 40)],
+    'Pornește la 30 FPS și 100 ms. Redu analiza la 25 ms și compară din nou cele două grafice.',
+    'Când analiza devine mai lentă decât sosirea cadrelor, debitul poate rămâne constant chiar dacă rezultatele din FIFO se învechesc.',
+    'Model pentru un worker propriu, cu sosiri regulate, durată constantă și consum imediat la final. Nu modelează stiva VisionPortal, transportul USB sau timpul până la următorul loop.',
+    ['De ce cele două politici pot furniza același număr de rezultate?', 'Când o analiză de 100 ms poate satisface un buget de 40 ms?'],
+    [999567, 999568],
+    ({ fps, processing, budget }) => {
+      const interval = 1000 / fps
+      const duration = 2000
+      const run = newest => {
+        let next = 0
+        let finished = 0
+        const age = []
+        const remaining = []
+        for (;;) {
+          const start = Math.max(finished, next * interval)
+          finished = start + processing
+          if (finished > duration + 1e-9) break
+          const lastArrived = Math.floor(start / interval + 1e-9)
+          const selected = newest ? lastArrived : next
+          age.push([finished, finished - selected * interval])
+          remaining.push([start, lastArrived - selected])
+          next = selected + 1
+        }
+        return { age, remaining }
+      }
+      const fifo = run(false)
+      const latest = run(true)
+      return {
+        x: 'Timp de la pornire (ms)', y: 'Vârsta observației la consum (ms)', traces: [
+          trace('Prima intrată, prima procesată', fifo.age),
+          trace('Cel mai recent cadru disponibil', latest.age),
+          trace('Buget de vârstă', [[0, budget], [duration, budget]])
+        ],
+        summary: 'Ultima vârstă din FIFO (ms)', value: fifo.age.at(-1)[1],
+        secondary: { x: 'Începutul analizei (ms)', y: 'Cadre rămase în coadă după selecție', traces: [
+          trace('Prima intrată, prima procesată', fifo.remaining),
+          trace('Cel mai recent cadru disponibil', latest.remaining)
+        ] }
+      }
+    }),
   lab('vision-gating', 'Filtrare și estimare', 'Ce poziții acceptă estimatorul?',
     'Compară două inovații la aceeași distanță de origine, cu semne diferite pe Y.',
     String.raw`d^2=\nu^\mathsf{T} S^{-1}\nu,\qquad d^2\le-2\ln(0.05)\quad\text{(XY, 95\%)}`,

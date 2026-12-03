@@ -287,3 +287,14 @@ Migrare `20261203100000_atlas_master_audit_e5_loop_closure.sql`. Două lecții e
 Laboratorul `loop-closure` calculează soluțiile pătratică și Huber din același model 1D și afișează traseele și costurile. Au trecut **67/67 teste**, **20 de expresii KaTeX**, verificarea numerică a transformării, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Surse consultate: documentația estimatorului Huber din GTSAM și ROS REP-105 pentru repere, folosite ca referințe de arhitectură și matematică. Testele cu loguri de pe robot și follower activ rămân deschise.
 
 Relația Pose Graph → SLAM în FTC și ordinea din parcursurile 113/17, 118/22 și 120/32 au fost verificate în Global și InfotronX. Legăturile noi din lecții trimit către perechea din spațiul curent și către laborator.
+
+## Lot E5/11 · Originea clusterelor AprilTag și vârsta cadrelor
+
+Migrare `20261203110000_atlas_master_audit_e5_vision_timing.sql`. Două lecții existente aprofundate în Global și InfotronX. Progres cumulativ **49/149 lecții modificate**, **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999567 · AprilTag Clusters. Exemplu geometric pentru diferența dintre centrul unui sticker și originea clusterului. Documentația FIRST pentru SDK 12.0 confirmă o detecție per cluster și metadate pentru detecțiile de cluster întoarse de procesor.
+- 999568 · Vision Performance. Diferența dintre debitul raportat de `getFps()` și vârsta unei observații. Exemplu de buget temporal dedus din viteza robotului, plus protocol de măsurare înainte și după schimbarea unei singure setări.
+
+Laboratorul `vision-frame-age` compară FIFO și cadrul cel mai recent într-un worker idealizat. Au trecut **68/68 teste**, **15 expresii KaTeX**, verificările numerice ale unghiului și bugetului temporal, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Surse consultate: FIRST FTC Docs pentru clustere, pose și VisionPortal. Valorile simulatorului provin din modelul de coadă, iar măsurătorile pe webcam și Control Hub rămân deschise.
+
+Prerechizitele din harta Global și InfotronX și ordinea celor două lecții din parcursurile 115/19 și 120/32 au fost verificate. Legăturile noi sunt în corpul lecțiilor și în laborator.

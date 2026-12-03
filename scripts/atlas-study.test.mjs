@@ -316,3 +316,18 @@ test('loop closure solves the quadratic and Huber branches and agrees at the thr
   close(boundary.value, boundary.traces[1].points.at(-1)[1])
   close(run('loop-closure', { closure: 2.6, delta: 0.5 }).value, 2.3)
 })
+
+test('frame-age simulation separates throughput and latency when the worker is overloaded', () => {
+  const close = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-9)
+  const overloaded = run('vision-frame-age')
+  const [fifo, latest] = overloaded.traces
+  assert.equal(fifo.points.length, 20)
+  assert.equal(latest.points.length, 20)
+  close(fifo.points.at(-1)[1], 2000 - 19 * 1000 / 30)
+  close(latest.points.at(-1)[1], 100)
+  assert.equal(overloaded.secondary.traces[0].points.at(-1)[1], 38)
+  assert.equal(overloaded.secondary.traces[1].points.at(-1)[1], 0)
+  const hasCapacity = run('vision-frame-age', { processing: 25 })
+  assert.deepEqual(hasCapacity.traces[0].points, hasCapacity.traces[1].points)
+  assert.ok(hasCapacity.traces[0].points.every(([, age]) => Math.abs(age - 25) < 1e-9))
+})

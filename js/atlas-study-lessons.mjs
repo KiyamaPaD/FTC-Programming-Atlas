@@ -159,6 +159,14 @@ export const lessonCatalog = {
     "title": "Kinematics & Coordinate Transforms — forward, inverse, robot-centric și field-centric",
     "team": 112
   },
+  "999567": {
+    "title": "AprilTag Clusters & SDK 12.0 — Single vs Cluster detections",
+    "team": 113
+  },
+  "999568": {
+    "title": "Vision Performance & Camera Lifecycle — FPS, resolution, decimation și CPU",
+    "team": 114
+  },
   "999592": {
     "title": "Matematică pentru control FTC — grafice, limită, derivată și integrală",
     "team": 138
