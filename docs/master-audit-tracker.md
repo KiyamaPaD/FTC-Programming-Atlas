@@ -342,3 +342,14 @@ Migrare `20261203150000_atlas_master_audit_e4_regression.sql`. Două lecții exi
 Laboratoarele `regression-plateau` și `regression-ramp-bias` reutilizează ajustarea liniară a laboratorului de autonomie. Au trecut **73/73 teste**, **47 de expresii KaTeX**, 319 combinații de platou și perturbație, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Datele sunt sintetice. Rulările de validare pe robot rămân deschise.
 
 Prerechizitele din ambele hărți și ordinea din perechile de parcursuri 109/13, 117/21 și 120/32 au fost verificate. Legăturile noi trimit la exemplul complementar și la laborator din spațiul curent.
+
+## Lot E4/05 · Markeri și confirmarea checkpointului
+
+Migrare `20261203160000_atlas_master_audit_e4_checkpoint.sql`. Două lecții existente aprofundate în Global și InfotronX. Progres cumulativ **59/149 lecții modificate**, **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999624 · Markeri. Exemplu cu marker programat înaintea trecerii măsurate, semantica `afterDisp` și `afterTime` verificată în Road Runner v1.0.1, diferența dintre parametrul Bézier și distanță, cu trimitere la condițiile Pedro.
+- 999591 · Prima autonomie. Tabel pentru sosire, abatere, deadline și alunecare în pauză, cu exemple pentru momentul în care comanda spre parcare poate pleca.
+
+Laboratorul `autonomy-checkpoint` compară profilul planificat cu progresul într-un model scalar cu întârziere, confirmare și deadline. Au trecut **74/74 teste**, **11 expresii KaTeX** din corpul lecțiilor, exemplul parametric numeric, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Modelul tratează poziția drept cunoscută exact și simplifică oprirea. Telemetria, heading-ul, eroarea estimatorului și alunecarea pe robot rămân de verificat pe teren.
+
+Au fost verificate prerechizitele din ambele hărți și pozițiile din cele două perechi de parcursuri comune 109/13 și 120/32. Legăturile noi trimit la aplicația complementară și la laborator din spațiul curent.

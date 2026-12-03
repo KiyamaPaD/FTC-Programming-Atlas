@@ -167,6 +167,10 @@ export const lessonCatalog = {
     "title": "Vision Performance & Camera Lifecycle — FPS, resolution, decimation și CPU",
     "team": 114
   },
+  "999591": {
+    "title": "Prima autonomie completă — Pedro, Road Runner și simulare",
+    "team": 131
+  },
   "999592": {
     "title": "Matematică pentru control FTC — grafice, limită, derivată și integrală",
     "team": 138
@@ -190,6 +194,10 @@ export const lessonCatalog = {
   "999623": {
     "title": "Curbura și accelerația laterală",
     "team": 168
+  },
+  "999624": {
+    "title": "Markeri în autonomie — timp și distanță",
+    "team": 169
   },
   "999625": {
     "title": "Traseu, heading și traiectorie",

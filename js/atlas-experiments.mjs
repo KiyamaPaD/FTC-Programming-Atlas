@@ -615,6 +615,48 @@ export const experiments = [
         ] }
       }
     }),
+  lab('autonomy-checkpoint', 'Control modern', 'Marker programat și checkpoint confirmat',
+    'Compară progresul din plan cu distanța din proba idealizată și verifică decizia înaintea parcării.',
+    String.raw`x_{\mathrm{plan}}=\min(24,v_p t),\qquad x=\min(24,v_m\max(0,\min(t,t_d)-t_0))`,
+    [slider('planSpeed', 'Viteză planificată (in/s)', 8, 18, 1, 12),
+      slider('measuredSpeed', 'Viteză după pornire (in/s)', 5, 16, 1, 9),
+      slider('delay', 'Întârziere la pornire (s)', 0, 0.8, 0.05, 0.4),
+      slider('deadline', 'Deadline pentru sosirea în B (s)', 2, 5, 0.05, 4)],
+    'Încearcă mai întâi valorile implicite. Apoi mută deadline-ul la 2,80 s și verifică dacă ruta pleacă spre parcare.',
+    'Un marker din plan se poate declanșa înainte ca robotul să treacă efectiv de prag. Checkpointul verificat permite plecarea după pauza de 0,35 s.',
+    'Model scalar cu traseu de 24 in, viteză constantă după întârzierea t₀ și oprire instantanee la B sau la deadline-ul t_d. Presupune că poziția din model este disponibilă exact. Progresul lateral și heading-ul nu sunt simulate.',
+    ['Când se declanșează markerul de deplasare dacă reduci doar viteza planificată?', 'Ce condiție împiedică plecarea la parcare după deadline?'],
+    [999624, 999591],
+    ({ planSpeed, measuredSpeed, delay, deadline }) => {
+      const checkpoint = 24
+      const threshold = 18
+      const dwell = 0.35
+      const fixedTime = 1.5
+      const arrival = delay + checkpoint / measuredSpeed
+      const observedCrossing = delay + threshold / measuredSpeed
+      const scheduledCrossing = threshold / planSpeed
+      const arrived = arrival <= deadline + 1e-12
+      const parking = arrival + dwell
+      const duration = Math.max(deadline, checkpoint / planSpeed, arrived ? parking : 0) + 0.25
+      const planned = time => Math.min(checkpoint, planSpeed * time)
+      const measured = time => Math.min(checkpoint, measuredSpeed * Math.max(0, Math.min(time, deadline) - delay))
+      const marker = (label, time, position) => ({ ...trace(label, [[time, position]]), dots: true })
+
+      return {
+        x: 'Timp de la START (s)', y: 'Deplasare către B (in)', traces: [
+          trace('Progres planificat', series(duration, 140, planned)),
+          trace('Progres în modelul robotului', series(duration, 140, measured)),
+          marker('Marker temporal din plan', fixedTime, planned(fixedTime)),
+          marker('Marker de 18 in din plan', scheduledCrossing, threshold),
+          ...(observedCrossing <= deadline + 1e-12
+            ? [marker('Trecere măsurată de 18 in', observedCrossing, threshold)] : []),
+          arrived ? marker('Plecare permisă spre C', parking, checkpoint)
+            : marker('Deadline depășit', deadline, measured(deadline))
+        ],
+        summary: arrived ? 'Plecare spre C după confirmare (s)' : 'Oprit înainte de B · poziția la deadline (in)',
+        value: arrived ? parking : measured(deadline)
+      }
+    }),
   lab('path-speed-budget', 'Control modern', 'Cât de repede poți lua același viraj?',
     'Construiește profilul pe un sfert de cerc, cu limite de accelerație laterală, rotire și frânare.',
     String.raw`a_N=v^2/R,\qquad \dot\psi=v\frac{\mathrm d\psi}{\mathrm ds},\qquad v_{i+1}^2-v_i^2=2a_T\Delta s`,

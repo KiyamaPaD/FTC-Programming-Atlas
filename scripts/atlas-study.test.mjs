@@ -414,3 +414,23 @@ test('Forward Ramp can fit with zero training error and fail on steady-speed val
   for (const [, error] of baseOnly.secondary.traces[1].points) close(error, 0.04)
   close(run('regression-ramp-bias', { baseAcceleration: 0, correlation: 0 }).value, 0)
 })
+
+test('autonomous checkpoint separates planned triggers from measured crossing and aborts at deadline', () => {
+  const close = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-10)
+  const point = (plot, label) => plot.traces.find(item => item.label === label).points[0]
+  const normal = run('autonomy-checkpoint')
+  close(point(normal, 'Marker de 18 in din plan')[0], 1.5)
+  close(point(normal, 'Trecere măsurată de 18 in')[0], 2.4)
+  close(normal.value, 0.4 + 24 / 9 + 0.35)
+
+  const slowerPlan = run('autonomy-checkpoint', { planSpeed: 8 })
+  close(point(slowerPlan, 'Marker temporal din plan')[1], 12)
+  close(point(slowerPlan, 'Marker de 18 in din plan')[0], 2.25)
+  close(point(slowerPlan, 'Trecere măsurată de 18 in')[0], 2.4)
+
+  const timedOut = run('autonomy-checkpoint', { deadline: 2.8 })
+  close(timedOut.value, 21.6)
+  assert.ok(timedOut.traces.every(item => item.label !== 'Plecare permisă spre C'))
+  const slowRobot = run('autonomy-checkpoint', { measuredSpeed: 5, deadline: 2 })
+  assert.ok(slowRobot.traces.every(item => item.label !== 'Trecere măsurată de 18 in'))
+})
