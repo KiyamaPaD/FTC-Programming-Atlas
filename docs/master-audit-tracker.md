@@ -408,3 +408,11 @@ Migrare `20261203210000_atlas_master_audit_e4_replan.sql`. Două lecții existen
 Laboratorul `route-replan-clearance` compară coridorul geometric cu referința temporală. Au trecut **79/79 teste**, **39 de expresii KaTeX**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Laboratorul ilustrează un segment cu obstacol fix și profil cubic didactic. Probele pe robot rămân deschise.
 
 Coordonatele, muchiile vecine și pozițiile din parcursurile 109/13, 117/21 și 120/32 au fost verificate în Global și InfotronX. Lecțiile trimit la aplicația complementară și la laborator din spațiul curent.
+
+## Lot E4/11 · Tangenta Bézier și întoarcerea pe aceeași linie
+
+Migrare `20261203220000_atlas_master_audit_e4_tangent.sql`. Lecția 999630 a fost aprofundată în Global și InfotronX. Progres cumulativ **70/149 lecții modificate**, **0/149 validate integral**, **2/13 probleme închise**. Toate lecțiile inventariate în E4 au acum o primă revizie.
+
+Lecția deduce derivata pătratică, compară capătul cu derivată nulă și întoarcerea în interior și leagă tangenta geometrică de heading și de continuitatea la îmbinare. Laboratorul `bezier-tangent-reversal` urmărește poziția și derivata semnată. Au trecut **80/80 teste**, **20 de expresii KaTeX**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Probele pe robot rămân deschise.
+
+Coordonatele, muchiile vecine și pozițiile din parcursurile 109/13, 117/21 și 120/32 au fost verificate în Global și InfotronX. Lecția trimite la continuitate și la laborator din spațiul curent.

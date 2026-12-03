@@ -932,6 +932,31 @@ export const experiments = [
           traces: compare(curve => series(1, 80, u => speed ** 2 * curveCurvature(curve, u))) }]
       }
     }),
+  lab('bezier-tangent-reversal', 'Matematică', 'Bézier · Când se inversează sensul?',
+    'Mută punctul de control al unei curbe pătratice aflate pe axa X.',
+    String.raw`x(u)=2hu+(12-2h)u^2,\qquad x'(u)=2h+2(12-2h)u`,
+    [slider('handle', 'Coordonata mânerului h (in)', -6, 6, 0.5, -3)],
+    'Încearcă h = −3, 0 și +3 in. Urmărește minimul poziției și semnul derivatei în vecinătatea lui.',
+    'Un mâner negativ face curba să pornească spre stânga și apoi să se întoarcă. La h = 0, derivata se anulează numai la start și curba continuă spre dreapta.',
+    'Punctele de control sunt (0, 0), (h, 0) și (12, 0) in. Graficele folosesc parametrul geometric și nu simulează comanda de heading sau viteza fizică.',
+    ['De ce graficul x(u) poate avea un minim chiar dacă drumul se află pe o linie?', 'Cum deosebești anularea derivatei la start de cea din interior?'],
+    [999630, 999621],
+    ({ handle }) => {
+      const curve = makeQuadraticBezier([[0, 0], [handle, 0], [12, 0]])
+      const minimumAt = handle < 0 ? -handle / (12 - 2 * handle) : 0
+      const minimumX = curve.point(minimumAt)[0]
+      return {
+        x: 'Parametru u', y: 'Poziția X (in)', traces: [
+          trace('Poziție', series(1, 120, u => curve.point(u)[0])),
+          { ...trace('Poziție minimă', [[minimumAt, minimumX]]), dots: true }
+        ],
+        summary: 'Poziția minimă (in)', value: minimumX,
+        secondary: { x: 'Parametru u', y: 'Derivata X (in / unitate de parametru)', traces: [
+          trace('Derivata semnată', series(1, 120, u => curve.derivative(u)[0])),
+          trace('Nivelul zero', [[0, 0], [1, 0]])
+        ] }
+      }
+    }),
   lab('bezier-join', 'Matematică', 'Taie o curbă Bézier și verifică îmbinarea',
     'Subdivide aceeași curbă și urmărește ce se întâmplă cu tangenta și curbura dacă muți capătul din dreapta.',
     String.raw`L=(1-a)P_0+aP_1,\quad R=(1-a)P_1+aP_2,\quad M=(1-a)L+aR`,

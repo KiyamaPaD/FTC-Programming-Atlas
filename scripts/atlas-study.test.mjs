@@ -507,3 +507,18 @@ test('replanning can reduce geometric clearance independently of the profile dur
   assert.equal(run('route-replan-clearance', { startY: 0 }).value, 1)
   assert.equal(run('route-replan-clearance', { startY: 0, radius: 4 }).value, 0)
 })
+
+test('Bézier tangent lab distinguishes stationary start from interior reversal', () => {
+  const close = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-10)
+  const reversed = run('bezier-tangent-reversal')
+  close(reversed.value, -0.5)
+  close(reversed.traces[1].points[0][0], 1 / 6)
+  assert.ok(reversed.secondary.traces[0].points[0][1] < 0)
+  assert.ok(reversed.secondary.traces[0].points.at(-1)[1] > 0)
+
+  const stationary = run('bezier-tangent-reversal', { handle: 0 })
+  assert.equal(stationary.value, 0)
+  assert.equal(stationary.secondary.traces[0].points[0][1], 0)
+  assert.ok(stationary.secondary.traces[0].points[1][1] > 0)
+  assert.ok(run('bezier-tangent-reversal', { handle: 3 }).secondary.traces[0].points[0][1] > 0)
+})
