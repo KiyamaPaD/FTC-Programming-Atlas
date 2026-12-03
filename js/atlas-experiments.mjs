@@ -461,6 +461,55 @@ export const experiments = [
         summary: 'Eroare dacă tratezi lentila drept centru (cm)', value: Math.hypot(dx, dy) * 100
       }
     }),
+  lab('landmark-association', 'Filtrare și estimare', 'Ce reper a generat detecția?',
+    'Compară trei poziții ale robotului care explică prima detecție și folosește a doua distanță pentru a le evalua.',
+    String.raw`x=m_i-z_1,\qquad d^2=\left(\frac{z_2-(m_j-x)}{\sigma}\right)^2`,
+    [slider('visible', 'A doua detecție (0 absentă, 1 prezentă)', 0, 1, 1, 1),
+      slider('range', 'Distanța celei de-a doua detecții (m)', 1.65, 3.75, 0.05, 2.5)],
+    'Ascunde a doua detecție. Apoi activeaz-o și compară distanțele de 2,50 m, 2,25 m și 3,50 m.',
+    'Un scor mai mic indică o potrivire geometrică mai bună. Două ipoteze pot trece poarta sau pot avea același scor.',
+    'Hartă pe o axă, heading fix și prima detecție exactă la 1 m. Pentru a doua detecție, σ = 0,20 m și pragul este d² = 9. Fiecare detecție reprezintă un reper distinct din fața robotului. Scorurile nu sunt probabilități.',
+    ['De ce ipoteza C trece când avem o singură detecție?', 'Care ipoteze au același scor la 2,25 m?'],
+    [999562, 999563],
+    ({ visible, range }) => {
+      const landmarks = [{ name: 'A', position: 3 }, { name: 'B', position: 4 }, { name: 'C', position: 5.5 }]
+      const sigma = 0.2
+      const threshold = 9
+      const dots = (label, points) => ({ ...trace(label, points), dots: true })
+      const hypotheses = landmarks.map(first => {
+        const position = first.position - 1
+        const followups = landmarks
+          .filter(point => point !== first && point.position > position)
+          .map(point => ({ name: point.name, score: ((range - (point.position - position)) / sigma) ** 2 }))
+        const best = followups.reduce((lowest, point) => !lowest || point.score < lowest.score ? point : lowest, null)
+        return { first, position, best, passes: !visible || (best !== null && best.score <= threshold + 1e-12) }
+      })
+
+      const feasible = hypotheses.filter(candidate => candidate.passes)
+      const description = ({ first, best, passes }) => {
+        if (!visible) return `Prima detecție → ${first.name} · compatibilă`
+        if (!best) return `Prima detecție → ${first.name} · fără al doilea reper eligibil`
+        const score = best.score.toLocaleString('ro-RO', { maximumFractionDigits: 2 })
+        return `${first.name} → ${best.name} · d² = ${score} · ${passes ? 'în prag' : 'respinsă'}`
+      }
+
+      return {
+        x: 'Coordonată pe hartă (m)', y: 'Nivel (0 robot, 1 reper)', traces: [
+          ...landmarks.map(point => dots(`Reperul ${point.name}`, [[point.position, 1]])),
+          ...hypotheses.map(candidate => dots(description(candidate), [[candidate.position, 0]]))
+        ],
+        summary: 'Ipoteze care explică detecțiile în prag',
+        value: feasible.length,
+        ...(visible ? { secondary: {
+          x: 'Poziția posibilă a robotului (m)', y: 'Scorul celei de-a doua detecții',
+          traces: [
+            ...hypotheses.filter(candidate => candidate.best).map(candidate =>
+              dots(description(candidate), [[candidate.position, candidate.best.score]])),
+            trace('Prag', [[2, threshold], [4.5, threshold]])
+          ]
+        } } : {})
+      }
+    }),
   lab('vision-gating', 'Filtrare și estimare', 'Ce poziții acceptă estimatorul?',
     'Compară două inovații la aceeași distanță de origine, cu semne diferite pe Y.',
     String.raw`d^2=\nu^\mathsf{T} S^{-1}\nu,\qquad d^2\le-2\ln(0.05)\quad\text{(XY, 95\%)}`,

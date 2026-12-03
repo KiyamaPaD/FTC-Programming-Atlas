@@ -265,3 +265,14 @@ Migrare `20261203080000_atlas_master_audit_e5_mpc_terminal.sql`. Două lecții e
 Laboratorul `mpc-terminal` compară starea, costul și deplasarea comandată. Testele verifică inegalitatea de scădere la fiecare pas nominal și oprirea la ieșirea din regiunea fezabilă. Au trecut **65/65 teste**, **44 expresii KaTeX** din corpul lecțiilor, exemplul pentru feedback terminal, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Sursa matematică este capitolul despre optimizarea traiectoriilor din *Underactuated Robotics* (MIT), legat în ambele lecții.
 
 Lecțiile au linkuri reciproce. Pe hartă rămân lângă prerechizitele proprii, State Space și ecuații diferențiale. Parcursurile 112/16 și 120/32 au deja MPC urmat de Lyapunov în Global și InfotronX. Laboratorul folosește un model scalar cu o perturbare simulată. Probele cu măsurători reale și comportamentul de rezervă pe mecanism rămân deschise.
+
+## Lot E5/09 · Localizare comună și asocierea reperelor
+
+Migrare `20261203090000_atlas_master_audit_e5_landmark_association.sql`. Două lecții existente aprofundate în Global și InfotronX. Progres cumulativ **45/149 lecții modificate**, **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999562 · Localizare, cartografiere și SLAM. Două observații și o deplasare odometrică incompatibile sunt reconciliate prin minime pătrate, cu origine ancorată și estimare comună a robotului și reperului.
+- 999563 · Asocierea reperelor. Trei ipoteze de poziție, asocieri distincte, vizibilitate, scoruri egale și diferența dintre cel mai bun candidat și probabilitatea unei ipoteze.
+
+Laboratorul `landmark-association` permite scoaterea celei de-a doua detecții și modificarea distanței sale. Sunt testate cazul cu trei ipoteze, egalitatea scorurilor, limita pragului și o asociere unică. Au trecut **66/66 teste**, **20 expresii KaTeX** din corpul lecțiilor, calculul numeric al reziduurilor, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Sursa suplimentară este lucrarea lui Zhang și colaboratorii despre SLAM cu asocieri necunoscute, ICRA 2023. Laboratorul folosește un model 1D idealizat. Replay-ul cu cadre FTC etichetate rămâne deschis.
+
+Hărțile păstrează traseul Vision Fusion → Localizare → Asocierea reperelor → Pose Graph. Ordinea Localizare → Asociere este deja prezentă în cele trei perechi de roadmap-uri 113/17, 118/22 și 120/32. Legăturile noi din lecții duc la perechea corespunzătoare din fiecare spațiu.

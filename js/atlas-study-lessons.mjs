@@ -139,6 +139,14 @@ export const lessonCatalog = {
     "title": "PID vs LQR vs MPC — când merită complexitatea",
     "team": 107
   },
+  "999562": {
+    "title": "Localization vs Mapping vs SLAM — ce problemă rezolvi",
+    "team": 108
+  },
+  "999563": {
+    "title": "Landmarks & Data Association — ce observație aparține cui",
+    "team": 109
+  },
   "999566": {
     "title": "Kinematics & Coordinate Transforms — forward, inverse, robot-centric și field-centric",
     "team": 112
