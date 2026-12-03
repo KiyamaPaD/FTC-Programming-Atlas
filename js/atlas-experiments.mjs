@@ -615,6 +615,46 @@ export const experiments = [
         ] }
       }
     }),
+  lab('route-replan-clearance', 'Control modern', 'Replanificare · Coridor și referință în timp',
+    'Verifică dacă segmentul refăcut din poziția actuală mai are loc pe teren.',
+    String.raw`m=d(C,[A,B])-R,\qquad u=3(t/T)^2-2(t/T)^3`,
+    [slider('startY', 'Poziția nouă pe axa Y (in)', -12, 20, 1, 8),
+      slider('radius', 'Raza de excludere (in)', 1, 8, 0.5, 3),
+      slider('duration', 'Durata profilului didactic (s)', 2, 6, 0.5, 3)],
+    'Pornește cu valorile implicite. Mută startul la 0 in, apoi schimbă doar durata și urmărește ce rămâne identic în planul terenului.',
+    'Marja pozitivă înseamnă separare în model. Marja zero înseamnă atingere, iar o valoare negativă indică intrarea în zona de excludere.',
+    'Segment rectiliniu cu o zonă de excludere circulară fixă. Axele desenului pot avea scări diferite. Profilul cubic din graficul temporal este didactic și nu simulează constrângerile sau feedback-ul bibliotecilor.',
+    ['Poate o viteză mai mică să schimbe marja geometrică a aceleiași linii?', 'La ce poziție Y trece segmentul direct prin centrul obstacolului?'],
+    [999543, 999544],
+    ({ startY, radius, duration }) => {
+      const start = [0, startY]
+      const goal = [24, 0]
+      const obstacle = [12, 4]
+      const dy = -startY
+      const fraction = (24 * obstacle[0] + dy * (obstacle[1] - startY)) / (24 ** 2 + dy ** 2)
+      const u = Math.min(1, Math.max(0, fraction))
+      const closest = [24 * u, startY + dy * u]
+      const margin = Math.hypot(obstacle[0] - closest[0], obstacle[1] - closest[1]) - radius
+      const exclusion = series(2 * Math.PI, 72, angle => [
+        obstacle[0] + radius * Math.cos(angle), obstacle[1] + radius * Math.sin(angle)
+      ]).map(([, point]) => point)
+      return {
+        x: 'X teren (in)', y: 'Y teren (in)', traces: [
+          trace('Traseu vechi', [[0, 0], goal]),
+          trace('Traseu refăcut', [start, goal]),
+          trace('Limită de excludere', exclusion),
+          { ...trace('Cel mai apropiat punct de pe ruta nouă', [closest]), dots: true }
+        ],
+        summary: 'Marja rutei noi (in)', value: margin,
+        secondary: { x: 'Timp (s)', y: 'Referința Y (in)', traces: [
+          trace('Y plan vechi', [[0, 0], [duration, 0]]),
+          trace('Y plan refăcut', series(duration, 60, time => {
+            const z = time / duration
+            return startY * (1 - 3 * z ** 2 + 2 * z ** 3)
+          }))
+        ] }
+      }
+    }),
   lab('pinpoint-offset-scale', 'Control modern', 'Pinpoint · Eroare de offset și eroare de scară',
     'Compară rotația pe loc cu o deplasare dreaptă care se termină la ținta estimată.',
     String.raw`\|e(\varphi)\|=2|\varepsilon\sin(\varphi/2)|,\qquad x=\frac{r}{k}`,

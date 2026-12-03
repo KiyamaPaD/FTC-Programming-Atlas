@@ -175,6 +175,14 @@ export const lessonCatalog = {
     "title": "Pedro Pathing — Follower, Foresight și tuning",
     "team": 42
   },
+  "999543": {
+    "title": "Pedro 3 AutoTune, Debugging și Dynamic Pathing",
+    "team": 89
+  },
+  "999544": {
+    "title": "Road Runner 1.0.x — core, actions, ftc și architecture",
+    "team": 90
+  },
   "999498": {
     "title": "Autonomous → TeleOp Pose Handoff",
     "team": 43

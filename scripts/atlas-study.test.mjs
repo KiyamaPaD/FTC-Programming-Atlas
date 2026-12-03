@@ -495,3 +495,15 @@ test('Pinpoint offset error can close after a full turn while scale error shifts
   assert.ok(slower.traces[0].points.every(([, error]) => error === 0))
   assert.deepEqual(slower.secondary.traces[3].points, [[75, 60]])
 })
+
+test('replanning can reduce geometric clearance independently of the profile duration', () => {
+  const crossing = run('route-replan-clearance')
+  assert.equal(crossing.value, -3)
+  assert.deepEqual(crossing.traces[3].points, [[12, 4]])
+  assert.deepEqual(crossing.secondary.traces[1].points[30], [1.5, 4])
+  const slower = run('route-replan-clearance', { duration: 6 })
+  assert.equal(slower.value, crossing.value)
+  assert.deepEqual(slower.secondary.traces[1].points[30], [3, 4])
+  assert.equal(run('route-replan-clearance', { startY: 0 }).value, 1)
+  assert.equal(run('route-replan-clearance', { startY: 0, radius: 4 }).value, 0)
+})

@@ -397,3 +397,14 @@ Migrare `20261203200000_atlas_master_audit_e4_pinpoint.sql`. Două lecții exist
 Laboratorul `pinpoint-offset-scale` separă rotația de translație. Au trecut **78/78 teste**, **31 de expresii KaTeX**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Modelele sunt idealizate, iar probele pe robot rămân deschise.
 
 Coordonatele și muchiile vecine au fost verificate în ambele spații. Pinpoint precedă lecția de Follower în parcursurile 102/6, 114/18 și 120/32. Ambele lecții trimit una la alta în text și la laboratorul din spațiul curent.
+
+## Lot E4/10 · Replanificare, coridor și referință în timp
+
+Migrare `20261203210000_atlas_master_audit_e4_replan.sql`. Două lecții existente aprofundate în Global și InfotronX. Progres cumulativ **69/149 lecții modificate**, **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999543 · Pedro 3 AutoTune, Debugging și Dynamic Pathing. Deducerea distanței de la centrul obstacolului la segment, cazul segmentului degenerat și exemplul în care un start nou schimbă marja de la +1 la −3 in.
+- 999544 · Road Runner 1.0.x. Separarea erorii inițiale de geometrie și urmărirea unei traiectorii în timp. Exemplu pentru același endpoint cu două starturi și viteze deduse prin regula lanțului. API-ul TimeTrajectory 1.0.1 și ghidul de urmărire au fost verificate.
+
+Laboratorul `route-replan-clearance` compară coridorul geometric cu referința temporală. Au trecut **79/79 teste**, **39 de expresii KaTeX**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Laboratorul ilustrează un segment cu obstacol fix și profil cubic didactic. Probele pe robot rămân deschise.
+
+Coordonatele, muchiile vecine și pozițiile din parcursurile 109/13, 117/21 și 120/32 au fost verificate în Global și InfotronX. Lecțiile trimit la aplicația complementară și la laborator din spațiul curent.
