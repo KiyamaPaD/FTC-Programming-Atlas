@@ -243,3 +243,14 @@ Migrare `20261202224000_atlas_master_audit_e5_camera_frames.sql`. Două lecții 
 - 999489 · Odometrie. Exemplu la trei heading-uri și diagnostic pentru un decalaj care se rotește cu șasiul.
 
 Laboratorul `camera-offset` afișează tagul, lentila și centrul reconstruit. Verificarea numerică acoperă patru orientări și montura fără offset. Au trecut **63/63 teste**, randarea KaTeX, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Laboratorul folosește un model plan cu observație ideală și montură aliniată unghiular. Calibrarea monturii 3D pe robot rămâne deschisă.
+
+## Lot E5/07 · LQR matricial și frânarea înaintea unei limite
+
+Migrare `20261203070000_atlas_master_audit_e5_lqr_lift.sql`. Două lecții existente aprofundate în Global și InfotronX. Progres cumulativ **41/149 lecții modificate**, **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999558 · LQR. Deducerea ecuației Riccati continue din costul viitor, câștigurile de poziție și viteză pentru un lift, interpretarea unităților și echivalența cu PD la referință constantă.
+- 999561 · PID vs LQR vs MPC. Aceeași stare inițială și aceeași limită de accelerație. Feedback-ul ales depășește obstacolul în simulare, iar planul constrâns alege frânarea în două etape. Lecția explică și cazul în care problema devine infezabilă.
+
+Laboratorul `lift-braking` calculează poziția, viteza și accelerația. Cele două grafice de mișcare folosesc soluția exactă în interiorul fiecărui pas. Exemplul numeric și testul de margine au trecut, împreună cu **64/64 teste**, **38 expresii KaTeX** din corpul lecțiilor, reziduul Riccati, verificarea polilor eșantionați, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Sursa matematică este capitolul LQR din *Underactuated Robotics* (MIT), deja legat în ambele lecții.
+
+Relațiile State Space → LQR → comparație există în ambele hărți. Cele trei perechi de roadmap-uri 112/16, 118/22 și 120/32 așază comparația după LQR și MPC. Lotul păstrează coordonatele, relațiile și pașii roadmap. Modelul idealizat și comparația în simulare rămân de completat cu date măsurate pe un lift FTC.

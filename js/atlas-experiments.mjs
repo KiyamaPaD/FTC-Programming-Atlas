@@ -585,6 +585,72 @@ export const experiments = [
       return { x: 'Timp (s)', y: 'Stare normalizată', traces: [trace('Stare', series(5, 200, state))],
         secondary: { x: 'Timp (s)', y: 'Comandă', traces: [trace('u', series(5, 200, t => -gain * state(t)))] } }
     }),
+  lab('lift-braking', 'Control modern', 'Frânarea liftului lângă o limită',
+    'Compară feedback-ul LQR, echivalent aici cu PD, cu un plan de frânare care include limita de poziție.',
+    String.raw`v_{k+1}=v_k+hu_k,\qquad p_{k+1}=p_k+hv_k+\tfrac12 h^2u_k`,
+    [slider('distance', 'Distanța inițială până la obstacol (m)', 0.30, 0.80, 0.01, 0.37),
+      slider('speed', 'Viteza inițială în sus (m/s)', 0.40, 1.10, 0.01, 0.80)],
+    'Pornește de la 0,37 m și 0,80 m/s. Apropie punctul de pornire la 0,35 m și urmărește când dispare planul.',
+    'Planul verifică dacă există două accelerații care opresc liftul la o secundă și păstrează marja de 1 cm. Dintre ele, alege perechea cu suma pătratelor minimă.',
+    'Model idealizat cu accelerație netă între −1 și +1 m/s². Graficul arată un singur plan pe doi pași, calculat din starea inițială. Poziția planificată crește până la oprire. Feedback-ul are câștiguri continue aplicate la fiecare 0,5 s.',
+    ['De ce limitarea accelerației nu limitează singură poziția?', 'La ce distanță inițială devine din nou posibilă oprirea cu marjă?'],
+    [999558, 999561],
+    ({ distance, speed }) => {
+      const dt = 0.5
+      const positionLimit = -0.01
+      const accelerationLimit = 1
+      const start = -distance
+      const sum = -speed / dt
+      // Eliminate u1 using v2 = 0 and intersect both position bounds with the actuator bounds.
+      const minimum = Math.max(-accelerationLimit, sum - accelerationLimit)
+      const maximum = Math.min(
+        accelerationLimit, sum + accelerationLimit,
+        (positionLimit - start - dt * speed) / (0.5 * dt ** 2),
+        (positionLimit - start - 1.5 * dt * speed) / dt ** 2
+      )
+      const feasible = minimum <= maximum + 1e-12
+      const first = Math.max(minimum, Math.min(maximum, sum / 2))
+
+      const trajectory = choose => {
+        let p = start
+        let v = speed
+        const position = [[0, p]]
+        const velocity = [[0, v]]
+        const command = []
+        for (let k = 0; k < 2; k++) {
+          const u = choose(k, p, v)
+          command.push([k * dt, u], [(k + 1) * dt, u])
+          for (let i = 1; i <= 25; i++) {
+            const time = i * dt / 25
+            position.push([k * dt + time, p + v * time + u * time ** 2 / 2])
+            velocity.push([k * dt + time, v + u * time])
+          }
+          p = position.at(-1)[1]
+          v = velocity.at(-1)[1]
+        }
+        return { position, velocity, command }
+      }
+
+      const feedback = trajectory((_, position, velocity) =>
+        clip(-0.1 * position - Math.sqrt(0.21) * velocity, accelerationLimit))
+      const plan = feasible ? trajectory(k => k === 0 ? first : sum - first) : null
+      const comparison = key => [
+        trace('Feedback LQR / PD', feedback[key]),
+        ...(plan ? [trace('Plan cu limite', plan[key])] : [])
+      ]
+      const horizontal = y => [[0, y], [1, y]]
+      return {
+        x: 'Timp (s)', y: 'Poziția față de obstacol (m)', traces: [
+          ...comparison('position'),
+          trace('Obstacol', horizontal(0)),
+          trace('Marjă de oprire', horizontal(positionLimit))
+        ],
+        summary: feasible ? 'Plan fezabil · prima accelerație (m/s²)' : 'Plan infezabil · distanța maximă de parcurs cu marjă (m)',
+        value: feasible ? first : distance + positionLimit,
+        secondary: { x: 'Timp (s)', y: 'Viteză (m/s)', traces: comparison('velocity') },
+        extraCharts: [{ x: 'Timp (s)', y: 'Accelerație comandată (m/s²)', traces: comparison('command') }]
+      }
+    }),
   lab('mpc', 'Control modern', 'MPC scalar cu orizont reglabil',
     'Urmărește o optimizare cu constrângeri care se repetă după fiecare comandă.',
     String.raw`x_{k+1}=x_k+u_k,\qquad J=\sum_{j=0}^{H-1}\big[(x_{k+j+1}-r)^2+\lambda u_{k+j}^2\big]`,

@@ -242,3 +242,22 @@ test('camera pose reconstruction recovers the robot center and rotates the lever
   const aligned = run('camera-offset', { forward: 0, left: 0 })
   assert.deepEqual(aligned.traces[2].points, aligned.traces[3].points)
 })
+
+test('lift braking finds the minimum-effort feasible two-step commands and exposes infeasibility', () => {
+  const close = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-12)
+  const plot = run('lift-braking')
+  const [feedback, plan] = plot.traces
+  close(feedback.points.at(-1)[1], 0.2701522610341774)
+  close(plan.points[25][1], -0.09)
+  close(plan.points.at(-1)[1], -0.01)
+  close(plot.secondary.traces[1].points.at(-1)[1], 0)
+  close(plot.extraCharts[0].traces[1].points[0][1], -0.96)
+  close(plot.extraCharts[0].traces[1].points.at(-1)[1], -0.64)
+  for (const [speed, distance] of [[0.8, 0.35], [1.01, 0.8]]) {
+    const impossible = run('lift-braking', { speed, distance })
+    assert.match(impossible.summary, /infezabil/)
+    assert.equal(impossible.secondary.traces.length, 1)
+  }
+  close(run('lift-braking', { distance: 0.36 }).value, -1)
+  close(run('lift-braking', { distance: 0.5 }).value, -0.8)
+})
