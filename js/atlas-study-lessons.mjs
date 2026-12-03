@@ -167,6 +167,10 @@ export const lessonCatalog = {
     "title": "SLAM în FTC — când este util și când este overkill",
     "team": 111
   },
+  "999498": {
+    "title": "Autonomous → TeleOp Pose Handoff",
+    "team": 43
+  },
   "999566": {
     "title": "Kinematics & Coordinate Transforms — forward, inverse, robot-centric și field-centric",
     "team": 112

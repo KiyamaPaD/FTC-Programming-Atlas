@@ -375,3 +375,14 @@ Migrare `20261203180000_atlas_master_audit_e4_pedro_end.sql`. Două lecții exis
 Laboratorul `pedro-endpoint-gate` compară timeout-ul cu confirmarea din cadre noi. Au trecut **76/76 teste**, verificarea KaTeX, exemplul numeric, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Laboratorul utilizează date sintetice și începe la primul calcul HOLD. Probele pe robot rămân deschise.
 
 Coordonatele și muchiile vecine au fost verificate în Global și InfotronX. Deep Dive precedă Constraints în parcursurile 109/13, 117/21 și 120/32. Legăturile noi trimit la aplicația complementară și la laborator din spațiul curent.
+
+## Lot E4/08 · Pose handoff și rotația field-centric
+
+Migrare `20261203190000_atlas_master_audit_e4_pose_handoff.sql`. Două lecții existente aprofundate în Global și InfotronX. Progres cumulativ **65/149 lecții modificate**, **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999498 · Autonomous → TeleOp Pose Handoff. Caz cu 6 in deplasare după salvare, tabel de diagnostic și deducerea offsetului care păstrează heading-ul terenului după reset. Semantica `resetYaw()` a fost verificată în documentația FIRST pentru Universal IMU.
+- 999566 · Kinematics & Coordinate Transforms. Deducerea erorii de comandă prin compunerea rotațiilor, cu exemplu la 10° și legătura dintre navigarea spre o țintă fixă și schimbarea originii.
+
+Laboratorul `pose-handoff-frames` compară vectorul spre marcaj și direcția stickului. Au trecut **77/77 teste**, **27 de expresii KaTeX**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Probele pe robot rămân deschise.
+
+Coordonatele, muchiile vecine și pozițiile din roadmap au fost verificate în ambele spații. Lecțiile trimit una la alta în text și la laboratorul din spațiul curent.

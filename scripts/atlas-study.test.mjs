@@ -462,3 +462,22 @@ test('Pedro HOLD timeout is strict and endpoint confirmation requires distinct t
   assert.equal(events(gapsTooLarge, 'Prima sosire confirmată'), undefined)
   assert.ok(events(gapsTooLarge, 'Fereastră susținută de cadre noi').every(([, value]) => value === 0))
 })
+
+test('pose handoff distinguishes a stale translation from a heading frame error', () => {
+  const close = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-10)
+  const moved = run('pose-handoff-frames')
+  assert.deepEqual(moved.traces[0].points, [[6, 0], [0, 24]])
+  assert.deepEqual(moved.traces[1].points, [[6, 0], [6, 24]])
+  assert.deepEqual(moved.secondary.traces[1].points, [[0, 0], [1, 0]])
+  assert.equal(moved.value, 6)
+
+  const rotated = run('pose-handoff-frames', { shift: 0, headingDelta: 90 })
+  const [x, y] = rotated.traces[1].points.at(-1)
+  close(x, -24)
+  close(y, 0)
+  close(rotated.value, 24 * Math.SQRT2)
+  const [stickX, stickY] = rotated.secondary.traces[1].points.at(-1)
+  close(stickX, 0)
+  close(stickY, 1)
+  close(run('pose-handoff-frames', { shift: 0, headingDelta: 0 }).value, 0)
+})

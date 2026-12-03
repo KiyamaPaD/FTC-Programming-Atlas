@@ -615,6 +615,36 @@ export const experiments = [
         ] }
       }
     }),
+  lab('pose-handoff-frames', 'Control modern', 'Pose handoff · Poziția salvată și heading-ul folosit',
+    'Compară navigarea spre un marcaj fix cu deplasarea field-centric cerută de stick.',
+    String.raw`d_{\mathrm{executat}}=R(\theta-\hat\theta)d,\qquad d_{\mathrm{marcaj}}=q-\hat p`,
+    [slider('shift', 'Deplasarea după salvare pe axa X (in)', -12, 12, 1, 6),
+      slider('headingDelta', 'Heading real minus heading folosit (°)', -90, 90, 5, 0)],
+    'Lasă diferența de heading la 0° și schimbă deplasarea. Apoi fixează deplasarea la 0 in și modifică diferența de heading.',
+    'Un snapshot vechi deplasează destinația calculată spre marcaj. O eroare de heading rotește atât vectorul spre marcaj, cât și direcția stickului.',
+    'Model geometric idealizat. Poziția salvată este (0, 0), marcajul este (0, 24) in, iar stickul cere +X. Vectorul de navigare este aplicat integral într-un singur pas, fără feedback ulterior sau alunecare.',
+    ['Care grafic se schimbă la deplasarea robotului dacă heading-ul a rămas corect?', 'Ce se întâmplă cu norma vectorului când modifici doar heading-ul folosit?'],
+    [999498, 999566],
+    ({ shift, headingDelta }) => {
+      const radians = headingDelta * Math.PI / 180
+      const cos = Math.cos(radians)
+      const sin = Math.sin(radians)
+      const start = [shift, 0]
+      const target = [0, 24]
+      const estimate = [shift - 24 * sin, 24 * cos]
+      return {
+        x: 'X teren (in)', y: 'Y teren (in)', traces: [
+          { ...trace('Vector corect spre marcaj', [start, target]), dots: true },
+          { ...trace('Vector executat cu snapshotul și heading-ul folosit', [start, estimate]), dots: true }
+        ],
+        summary: 'Distanța dintre destinația executată și marcaj (in)',
+        value: Math.hypot(estimate[0] - target[0], estimate[1] - target[1]),
+        secondary: { x: 'Componenta X a stickului', y: 'Componenta Y a stickului', traces: [
+          { ...trace('Direcție cerută de stick', [[0, 0], [1, 0]]), dots: true },
+          { ...trace('Direcție executată în teren', [[0, 0], [cos, sin]]), dots: true }
+        ] }
+      }
+    }),
   lab('pedro-endpoint-gate', 'Control modern', 'Pedro 3 · Timeout și sosire confirmată',
     'Urmărește cât poate dura corecția în HOLD și câte măsurători proaspete confirmă sosirea.',
     String.raw`t>t_{\mathrm{timeout}},\qquad t_k-t_0\ge150\,\mathrm{ms}`,
