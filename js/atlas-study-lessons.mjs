@@ -183,6 +183,14 @@ export const lessonCatalog = {
     "title": "Road Runner 1.0.x — core, actions, ftc și architecture",
     "team": 90
   },
+  "999499": {
+    "title": "HuskyLens în FTC — I²C, algorithms și Color Recognition",
+    "team": 44
+  },
+  "999500": {
+    "title": "Robust HuskyLens Detection — filtering, confirmation și fallback",
+    "team": 45
+  },
   "999498": {
     "title": "Autonomous → TeleOp Pose Handoff",
     "team": 43

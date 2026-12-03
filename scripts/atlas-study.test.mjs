@@ -522,3 +522,13 @@ test('Bézier tangent lab distinguishes stationary start from interior reversal'
   assert.ok(stationary.secondary.traces[0].points[1][1] > 0)
   assert.ok(run('bezier-tangent-reversal', { handle: 3 }).secondary.traces[0].points[0][1] > 0)
 })
+
+test('HuskyLens persistence rejects a short reflection but admits a sustained one', () => {
+  const decision = overrides => run('husky-confirmation-deadline', overrides).traces[3].points[0]
+  assert.deepEqual(run('husky-confirmation-deadline').traces[2].points[0], [0, 1])
+  assert.deepEqual(decision({}), [400, 2])
+  assert.deepEqual(decision({ deadline: 350 }), [350, 0])
+  assert.deepEqual(decision({ deadline: 400 }), [400, 2])
+  assert.deepEqual(decision({ reflection: 175 }), [150, 1])
+  assert.deepEqual(decision({ reflection: 0 }), [400, 2])
+})

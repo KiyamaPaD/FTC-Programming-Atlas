@@ -416,3 +416,14 @@ Migrare `20261203220000_atlas_master_audit_e4_tangent.sql`. Lecția 999630 a fos
 Lecția deduce derivata pătratică, compară capătul cu derivată nulă și întoarcerea în interior și leagă tangenta geometrică de heading și de continuitatea la îmbinare. Laboratorul `bezier-tangent-reversal` urmărește poziția și derivata semnată. Au trecut **80/80 teste**, **20 de expresii KaTeX**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Probele pe robot rămân deschise.
 
 Coordonatele, muchiile vecine și pozițiile din parcursurile 109/13, 117/21 și 120/32 au fost verificate în Global și InfotronX. Lecția trimite la continuitate și la laborator din spațiul curent.
+
+## Lot E5/12 · HuskyLens, evaluare și timp de confirmare
+
+Migrare `20261203230000_atlas_master_audit_e5_huskylens.sql`. Lecțiile 999499 și 999500 au fost aprofundate în Global și InfotronX. Progres cumulativ **72/149 lecții modificate**, **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999499 · HuskyLens în FTC. Separă evaluarea de training și calculează precizia și rata de detecție dintr-un tabel cu două clase și probe goale. Procedura Learn Multiple a fost verificată în ghidul FIRST.
+- 999500 · Robust HuskyLens Detection. Deducerea timpului minim de confirmare și diferența dintre contorul de citiri, persistență și deadline. Laboratorul `husky-confirmation-deadline` compară o reflexie scurtă, o reflexie persistentă și fallback-ul.
+
+Au trecut **81/81 teste**, **12 expresii KaTeX**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Datele laboratorului sunt sintetice. Probele pe robot rămân deschise.
+
+Coordonatele, muchia dintre lecții și ordinea în parcursurile 103/7, 115/19 și 120/32 au fost verificate în Global și InfotronX.

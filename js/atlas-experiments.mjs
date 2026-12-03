@@ -994,6 +994,48 @@ export const experiments = [
           traces: plots((segment, u) => Math.hypot(...segment.derivative(u))) }]
       }
     }),
+  lab('husky-confirmation-deadline', 'Filtrare și estimare', 'HuskyLens · Reflexie, confirmare și deadline',
+    'Compară acceptarea primei citiri cu o fereastră minimă de persistență.',
+    String.raw`\Delta t=P\max\!\left(N-1,\left\lceil W/P\right\rceil\right)`,
+    [slider('reflection', 'Durata reflexiei A (ms)', 0, 225, 25, 100),
+      slider('deadline', 'Deadline-ul deciziei (ms)', 100, 600, 25, 500)],
+    'Încearcă deadline-ul 350 ms, apoi 400 ms. Revino la 500 ms și prelungește reflexia la 175 ms.',
+    'O reflexie scurtă poate trece regula primei citiri. O reflexie persistentă poate trece și confirmarea. Un deadline scurt poate împiedica alegerea unei piese reale.',
+    'Date sintetice. Se citește la 50 ms, iar piesa B apare la 250 ms. Se cer trei citiri consecutive și 120 ms între prima și ultima. Citirea de la deadline este eligibilă. Nu se simulează cadre interne, întârzieri I²C sau jitter.',
+    ['De ce cele trei citiri din 250, 300 și 350 ms nu sunt suficiente?', 'Ce devine imposibil de deosebit dacă reflexia produce același ID destul timp?'],
+    [999499, 999500],
+    ({ reflection, deadline }) => {
+      const samples = series(600, 12, time => time < reflection ? 1 : time >= 250 ? 2 : 0)
+      let firstRead = [deadline, 0]
+      let confirmed = [deadline, 0]
+      let previous = 0
+      let firstTime = 0
+      let count = 0
+      for (const [time, id] of samples) {
+        if (time > deadline) break
+        if (id && !firstRead[1]) firstRead = [time, id]
+        if (id !== previous) {
+          firstTime = time
+          count = 0
+        }
+        count = id ? count + 1 : 0
+        previous = id
+        if (id && count >= 3 && time - firstTime >= 120) {
+          confirmed = [time, id]
+          break
+        }
+      }
+      const result = ['fallback', 'reflexie A', 'piesă B'][confirmed[1]]
+      return {
+        x: 'Timp host (ms)', y: 'Candidat (0 lipsă, 1 reflexie A, 2 piesă B)', traces: [
+          { ...trace('Citiri sintetice', samples), dots: true },
+          trace('Deadline', [[deadline, 0], [deadline, 2]]),
+          { ...trace('Decizie la prima citire validă', [firstRead]), dots: true },
+          { ...trace('Decizie cu persistență', [confirmed]), dots: true }
+        ],
+        summary: 'Decizie cu persistență · ' + result + ' (ms)', value: confirmed[0]
+      }
+    }),
   lab('vision-frame-age', 'Filtrare și estimare', 'Cât de vechi este cadrul folosit de robot?',
     'Compară simularea unei cozi FIFO cu alegerea celui mai recent cadru disponibil.',
     String.raw`a=t_u-t_c=(t_s-t_c)+(t_u-t_s)`,
