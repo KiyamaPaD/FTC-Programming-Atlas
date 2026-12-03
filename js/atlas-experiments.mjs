@@ -1,4 +1,4 @@
-import { curveCurvature, makeCurve, makeQuadraticBezier } from './atlas-autonomy-lab.mjs?v=164'
+import { curveCurvature, makeCurve, makeHermiteShift, makeQuadraticBezier } from './atlas-autonomy-lab.mjs?v=165'
 
 const slider = (key, label, min, max, step, initial) => ({ key, label, min, max, step, initial })
 const trace = (label, points) => ({ label, points })
@@ -550,6 +550,33 @@ export const experiments = [
           trace('Cost pătratic', cost(quadraticLoss)),
           trace('Cost cu Huber', cost(huberLoss))
         ] }
+      }
+    }),
+  lab('hermite-transition', 'Matematică', 'Aceeași schimbare de bandă, cubică și quintică',
+    'Compară traseele cu aceleași poziții și tangente la capete și vezi ce schimbă condiția pe derivata a doua.',
+    String.raw`x(u)=12u,\qquad \kappa=\frac{12y''}{(12^2+(y')^2)^{3/2}},\qquad a_n=v^2\kappa`,
+    [slider('speed', 'Viteză fizică constantă (in/s)', 0, 24, 1, 12),
+      slider('endSecond', 'Derivata a doua laterală la final (in / unitate de parametru²)', -48, 48, 6, 0)],
+    'Pornește cu derivata a doua finală zero. Seteaz-o apoi la −48 și verifică dacă valorile curburii la ieșire coincid.',
+    'Schimbarea vitezei fizice modifică accelerația normală cerută. Forma și curbura sunt determinate de datele Hermite.',
+    'Model geometric plan. Ambele trasee au x = 12u și tangente orizontale la capete. Viteza fizică este o ipoteză pentru calculul accelerației normale, iar axa graficului rămâne parametrul u.',
+    ['De ce quintica poate avea curbură zero la intrare?', 'Ce se întâmplă cu accelerația normală când dublezi viteza?'],
+    [999622, 999628],
+    ({ speed, endSecond }) => {
+      const cubic = makeHermiteShift('cubic')
+      const quintic = makeHermiteShift('quintic', endSecond)
+      const compare = measure => [
+        trace('Hermite cubic', measure(cubic)),
+        trace('Hermite quintic', measure(quintic))
+      ]
+      const path = curve => Array.from({ length: 81 }, (_, i) => curve.point(i / 80))
+      const signedCurvature = curve => series(1, 80, u => curveCurvature(curve, u))
+      return {
+        x: 'X (in)', y: 'Y (in)', equalAxes: true, traces: compare(path),
+        summary: 'Curbura quinticii la ieșire (in⁻¹)', value: curveCurvature(quintic, 1),
+        secondary: { x: 'Parametru geometric u', y: 'Curbură cu semn (in⁻¹)', traces: compare(signedCurvature) },
+        extraCharts: [{ x: 'Parametru geometric u', y: 'Accelerație normală cu semn (in/s²)',
+          traces: compare(curve => series(1, 80, u => speed ** 2 * curveCurvature(curve, u))) }]
       }
     }),
   lab('bezier-join', 'Matematică', 'Taie o curbă Bézier și verifică îmbinarea',

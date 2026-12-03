@@ -346,3 +346,24 @@ test('Bezier subdivision preserves the path and signed curvature, with distinct 
   close(rightCurvature.points[0][1], leftCurvature.points.at(-1)[1] / 3)
   close(modified.extraCharts[0].traces[1].points[0][1], Math.hypot(9, 6))
 })
+
+test('Hermite transitions preserve endpoint directions and let the quintic match terminal curvature', () => {
+  const close = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-12)
+  const defaultRun = run('hermite-transition')
+  const [cubic, quintic] = defaultRun.traces
+  for (const curve of [cubic, quintic]) {
+    assert.deepEqual(curve.points[0], [0, 0])
+    assert.deepEqual(curve.points.at(-1), [12, 8])
+  }
+  close(cubic.points[20][1], 1.25)
+  const [cubicCurvature, quinticCurvature] = defaultRun.secondary.traces
+  close(cubicCurvature.points[0][1], 1 / 3)
+  close(cubicCurvature.points.at(-1)[1], -1 / 3)
+  close(quinticCurvature.points[0][1], 0)
+  close(defaultRun.value, 0)
+  close(run('hermite-transition', { endSecond: -48 }).value, -1 / 3)
+  close(defaultRun.extraCharts[0].traces[0].points[0][1], 48)
+  const faster = run('hermite-transition', { speed: 24 })
+  assert.deepEqual(faster.secondary, defaultRun.secondary)
+  close(faster.extraCharts[0].traces[0].points[0][1], 192)
+})

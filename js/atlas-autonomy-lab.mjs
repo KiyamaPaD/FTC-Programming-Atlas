@@ -23,15 +23,30 @@ export function makeCurve(type, height = 8) {
     }
   }
 
-  if (type === 'hermite') {
+  if (type === 'hermite') return makeHermiteShift('quintic')
+
+  return makeQuadraticBezier([[0, 0], [6, height], [12, 0]])
+}
+
+export function makeHermiteShift(degree, endSecondDerivative = 0) {
+  const displacement = 8
+  if (degree === 'cubic') {
     return {
-      point: u => [12 * u, 8 * u ** 3 * (10 + u * (-15 + 6 * u))],
-      derivative: u => [12, 240 * u ** 2 * (1 - u) ** 2],
-      secondDerivative: u => [0, 480 * u * (1 - u) * (1 - 2 * u)]
+      point: u => [12 * u, displacement * u ** 2 * (3 - 2 * u)],
+      derivative: u => [12, 6 * displacement * u * (1 - u)],
+      secondDerivative: u => [0, 6 * displacement * (1 - 2 * u)]
     }
   }
 
-  return makeQuadraticBezier([[0, 0], [6, height], [12, 0]])
+  // The start value, both first derivatives and the initial second derivative of y are zero.
+  const a = 10 * displacement + endSecondDerivative / 2
+  const b = -15 * displacement - endSecondDerivative
+  const c = 6 * displacement + endSecondDerivative / 2
+  return {
+    point: u => [12 * u, u ** 3 * (a + u * (b + u * c))],
+    derivative: u => [12, u ** 2 * (3 * a + u * (4 * b + u * 5 * c))],
+    secondDerivative: u => [0, u * (6 * a + u * (12 * b + u * 20 * c))]
+  }
 }
 
 export function makeQuadraticBezier(control) {

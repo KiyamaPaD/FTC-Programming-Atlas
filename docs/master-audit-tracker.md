@@ -309,3 +309,14 @@ Migrare `20261203120000_atlas_master_audit_e4_bezier_joins.sql`. Două lecții e
 Laboratorul `bezier-join` folosește aceeași geometrie pătratică precum laboratorul de autonomie și afișează curba originală, cele două bucăți, norma derivatei și curbura cu semn. Au trecut **69/69 teste**, **65 expresii KaTeX**, comparația a 808 puncte pe curba originală și pe bucăți, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Au fost consultate documentațiile Pedro Pathing pentru controale și Road Runner 1.0 pentru îmbinări. Efectul asupra profilului temporal și al heading-ului rămâne de verificat într-o traiectorie executată pe robot.
 
 Ordinea Bézier → Continuitate apare deja în parcursurile 109/13, 117/21 și 120/32. Sunt păstrate coordonatele și muchiile ramurilor Bézier și Hermite. Legăturile noi dintre lecții și laborator folosesc spațiul curent.
+
+## Lot E4/02 · Hermite cubic și quintic la schimbarea de bandă
+
+Migrare `20261203130000_atlas_master_audit_e4_hermite.sql`. Două lecții existente aprofundate în Global și InfotronX. Progres cumulativ **53/149 lecții modificate**, **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999622 · Hermite cubic. Exemplu plan cu tangente orizontale, conversia numerică în Bézier și deducerea saltului de curbură între dreaptă și cubică.
+- 999628 · Hermite quintic. Rezolvarea sistemului general de șase condiții, conversia în șase puncte de control Bézier și comparația cu datele interne ale builderului. Verificat `Builders.kt` la tagul Road Runner core v1.0.1.
+
+Laboratorul `hermite-transition` compară traseul, curbura cu semn și accelerația normală la viteză reglabilă. Aceeași implementare quintică alimentează cazul implicit din laboratorul de autonomie. Au trecut **70/70 teste**, **59 de expresii KaTeX**, verificarea numerică a celor șase condiții pentru cinci quintice, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Laboratorul folosește un model geometric și o viteză fizică presupusă. Măsurarea unui profil executat pe robot rămâne deschisă.
+
+Relația Hermite cubic → Hermite quintic există pe ambele hărți, iar lecțiile rămân consecutive în perechile de parcursuri 109/13, 117/21 și 120/32. Legăturile noi trimit către perechea din spațiul curent și către laborator.
