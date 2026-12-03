@@ -510,6 +510,46 @@ export const experiments = [
         } } : {})
       }
     }),
+  lab('loop-closure', 'Filtrare și estimare', 'Cum deformează traseul o închidere greșită?',
+    'Compară traseul odometric cu două ajustări ale aceluiași graf folosind pierdere pătratică și Huber.',
+    String.raw`r=(t-c)/\sigma_c,\qquad J(t)=\tfrac{(t-2{,}20)^2}{2\cdot0{,}02}+\rho(r)`,
+    [slider('closure', 'Capăt propus de închidere (m)', 0.6, 2.6, 0.05, 0.9),
+      slider('sigma', 'Abaterea standard a închiderii (m)', 0.05, 0.3, 0.01, 0.1),
+      slider('delta', 'Prag Huber (abateri standard)', 0.5, 5, 0.1, 1.5)],
+    'Compară o închidere la 0,90 m cu una la 2,00 m. Apoi mărește încrederea în închiderea greșită micșorând abaterea standard.',
+    'Pierderea pătratică trage mai puternic de traseu când reziduul crește. Huber limitează contribuția acestui factor la gradient.',
+    'Graf scalar idealizat, cu origine ancorată, două segmente odometrice independente cu varianțe egale și un singur factor de închidere.',
+    ['Când coincid soluțiile?', 'De ce poate un factor greșit cu abatere standard foarte mică să deformeze și graful robust?'],
+    [999564, 999565],
+    ({ closure, sigma, delta }) => {
+      const odometry = 2.2
+      const variance = 0.02
+      const quadratic = (sigma ** 2 * odometry + variance * closure) / (sigma ** 2 + variance)
+      const residual = (quadratic - closure) / sigma
+      const robust = Math.abs(residual) <= delta ? quadratic
+        : odometry - variance * delta / sigma * Math.sign(residual)
+      const trajectory = end => [[0, 0], [1, end / 2], [2, end]]
+      const odometryCost = end => (end - odometry) ** 2 / (2 * variance)
+      const quadraticLoss = error => error ** 2 / 2
+      const huberLoss = error => Math.abs(error) <= delta ? quadraticLoss(error)
+        : delta * (Math.abs(error) - delta / 2)
+      const cost = loss => series(2.8, 140,
+        end => odometryCost(end) + loss((end - closure) / sigma))
+
+      return {
+        x: 'Indicele pose-ului', y: 'Poziția estimată (m)', traces: [
+          trace('Odometrie', trajectory(odometry)),
+          trace('Ajustare pătratică', trajectory(quadratic)),
+          trace('Ajustare Huber', trajectory(robust)),
+          { ...trace('Capătul propus de închidere', [[2, closure]]), dots: true }
+        ],
+        summary: 'Capăt estimat cu Huber (m)', value: robust,
+        secondary: { x: 'Poziție terminală candidată (m)', y: 'Cost total', traces: [
+          trace('Cost pătratic', cost(quadraticLoss)),
+          trace('Cost cu Huber', cost(huberLoss))
+        ] }
+      }
+    }),
   lab('vision-gating', 'Filtrare și estimare', 'Ce poziții acceptă estimatorul?',
     'Compară două inovații la aceeași distanță de origine, cu semne diferite pe Y.',
     String.raw`d^2=\nu^\mathsf{T} S^{-1}\nu,\qquad d^2\le-2\ln(0.05)\quad\text{(XY, 95\%)}`,

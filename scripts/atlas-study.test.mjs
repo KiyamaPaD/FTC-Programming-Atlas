@@ -301,3 +301,18 @@ test('landmark association retains ambiguity and enforces a distinct visible sec
   assert.equal(shifted.value, 1)
   assert.equal(run('landmark-association', { range: 3.1 }).value, 2)
 })
+
+test('loop closure solves the quadratic and Huber branches and agrees at the threshold', () => {
+  const close = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-12)
+  const wrong = run('loop-closure')
+  close(wrong.traces[1].points.at(-1)[1], 4 / 3)
+  close(wrong.value, 1.9)
+  close(wrong.traces[2].points[1][1], 0.95)
+  close(run('loop-closure', { sigma: 0.05 }).value, 1.6)
+  const plausible = run('loop-closure', { closure: 2 })
+  close(plausible.value, 31 / 15)
+  close(plausible.value, plausible.traces[1].points.at(-1)[1])
+  const boundary = run('loop-closure', { closure: 1.75 })
+  close(boundary.value, boundary.traces[1].points.at(-1)[1])
+  close(run('loop-closure', { closure: 2.6, delta: 0.5 }).value, 2.3)
+})

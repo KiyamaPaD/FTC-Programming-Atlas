@@ -147,6 +147,14 @@ export const lessonCatalog = {
     "title": "Landmarks & Data Association — ce observație aparține cui",
     "team": 109
   },
+  "999564": {
+    "title": "Pose Graph & Loop Closure — corectarea drift-ului global",
+    "team": 110
+  },
+  "999565": {
+    "title": "SLAM în FTC — când este util și când este overkill",
+    "team": 111
+  },
   "999566": {
     "title": "Kinematics & Coordinate Transforms — forward, inverse, robot-centric și field-centric",
     "team": 112

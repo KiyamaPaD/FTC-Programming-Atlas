@@ -276,3 +276,14 @@ Migrare `20261203090000_atlas_master_audit_e5_landmark_association.sql`. Două l
 Laboratorul `landmark-association` permite scoaterea celei de-a doua detecții și modificarea distanței sale. Sunt testate cazul cu trei ipoteze, egalitatea scorurilor, limita pragului și o asociere unică. Au trecut **66/66 teste**, **20 expresii KaTeX** din corpul lecțiilor, calculul numeric al reziduurilor, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Sursa suplimentară este lucrarea lui Zhang și colaboratorii despre SLAM cu asocieri necunoscute, ICRA 2023. Laboratorul folosește un model 1D idealizat. Replay-ul cu cadre FTC etichetate rămâne deschis.
 
 Hărțile păstrează traseul Vision Fusion → Localizare → Asocierea reperelor → Pose Graph. Ordinea Localizare → Asociere este deja prezentă în cele trei perechi de roadmap-uri 113/17, 118/22 și 120/32. Legăturile noi din lecții duc la perechea corespunzătoare din fiecare spațiu.
+
+## Lot E5/10 · Loop closure robust și corecții globale în FTC
+
+Migrare `20261203100000_atlas_master_audit_e5_loop_closure.sql`. Două lecții existente aprofundate în Global și InfotronX. Progres cumulativ **47/149 lecții modificate**, **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999564 · Pose Graph. Eliminarea pose-ului intermediar, deducerea efectului pierderii Huber și comparația numerică pentru o închidere corectă și una falsă.
+- 999565 · SLAM în FTC. Calculul transformării map–odom la timpul capturii, verificarea semnului printr-o țintă de teren și protocol de replay pentru corecții globale în prezența unui follower.
+
+Laboratorul `loop-closure` calculează soluțiile pătratică și Huber din același model 1D și afișează traseele și costurile. Au trecut **67/67 teste**, **20 de expresii KaTeX**, verificarea numerică a transformării, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Surse consultate: documentația estimatorului Huber din GTSAM și ROS REP-105 pentru repere, folosite ca referințe de arhitectură și matematică. Testele cu loguri de pe robot și follower activ rămân deschise.
+
+Relația Pose Graph → SLAM în FTC și ordinea din parcursurile 113/17, 118/22 și 120/32 au fost verificate în Global și InfotronX. Legăturile noi din lecții trimit către perechea din spațiul curent și către laborator.
