@@ -554,3 +554,17 @@ test('shared vision and odometry errors prevent the independent variance reducti
   assert.equal(run(id, { visionWeight: 0 }).value, 4)
   assert.equal(run(id, { visionWeight: 1 }).value, 4)
 })
+
+test('complementary heading isolates transport lag from gyro bias', () => {
+  const close = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-10)
+  const id = 'complementary-heading-delay'
+  const keep = Math.exp(-0.25 / 0.5)
+  const asymptoticBias = 0.25 * keep / (1 - keep)
+  const finiteTime = 1 - keep ** 24
+  close(run(id).value, (0.1 + asymptoticBias) * finiteTime)
+  const noBias = run(id, { bias: 0 })
+  close(noBias.traces[1].points.at(-1)[1], -6 * finiteTime)
+  assert.equal(noBias.value, 0)
+  const noDelay = run(id, { delay: 0 })
+  assert.deepEqual(noDelay.traces[1].points, noDelay.traces[2].points)
+})

@@ -327,6 +327,10 @@ export const lessonCatalog = {
     "title": "Anti-windup — integrarea condiționată în ambele sensuri",
     "team": 237
   },
+  "999553": {
+    "title": "Complementary Filter — fusion simplu înainte de Kalman",
+    "team": 99
+  },
   "999693": {
     "title": "Limelight 3A — urmărirea unui AprilTag cu un suport panoramic",
     "team": 238

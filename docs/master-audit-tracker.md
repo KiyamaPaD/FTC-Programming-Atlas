@@ -447,3 +447,14 @@ Migrare `20261204010000_atlas_master_audit_e5_shared_yaw.sql`. Lecțiile 999501 
 Laboratorul `vision-shared-uncertainty` compară covarianța zero cu erori corelate. Au trecut **83/83 teste**, **27 de expresii KaTeX**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Modelul este scalar și idealizat. Probele cu camera și odometria pe robot rămân deschise.
 
 Coordonatele, muchiile vecine și pozițiile din parcursurile 103/7, 115/19 și 120/32 au fost verificate în ambele spații. Lecțiile trimit una la alta în text și la laborator din spațiul curent.
+
+## Lot E5/15 · Filtru complementar și timpul observației
+
+Migrare `20261204020000_atlas_master_audit_e5_heading_delay.sql`. Lecțiile 999553 și 999693 au fost aprofundate în Global și InfotronX. Progres cumulativ **78/149 lecții modificate**, **0/149 validate integral**, **2/13 probleme închise**. Toate lecțiile inventariate în E5 au acum o primă revizie.
+
+- 999553 · Complementary Filter. Deducerea erorii staționare după corecție și separarea derivei gyro de latența unui reper.
+- 999693 · Stand panoramic cu Limelight. Exemplu de măsurare cu marker fix și rotație manuală, alinierea unghiurilor la timpul capturii și interpolarea encoderului.
+
+Laboratorul `complementary-heading-delay` compară integrarea gyro, corecția cu observația veche și transportul în prezent. Au trecut **84/84 teste**, **35 de expresii KaTeX**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Modelul presupune rotație uniformă și observare periodică. Probele pe robot și verificarea codului de integrare a standului rămân deschise.
+
+Coordonatele, muchiile vecine și pozițiile din roadmap au fost verificate în ambele spații. Lecțiile trimit la aplicația complementară și la laborator din spațiul curent.

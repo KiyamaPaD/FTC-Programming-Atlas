@@ -994,6 +994,41 @@ export const experiments = [
           traces: plots((segment, u) => Math.hypot(...segment.derivative(u))) }]
       }
     }),
+  lab('complementary-heading-delay', 'Filtrare și estimare', 'Filtru complementar · Derivă și observații întârziate',
+    'Compară orientarea integrată din gyro cu două moduri de a aplica observația camerei.',
+    String.raw`e_k=a(e_{k-1}+bP)+(1-a)D,\qquad a=e^{-P/\tau}`,
+    [slider('delay', 'Vârsta observației (ms)', 0, 200, 10, 100),
+      slider('bias', 'Bias gyro (°/s)', -3, 3, 0.25, 1),
+      slider('tau', 'Constanta de timp (s)', 0.15, 2, 0.05, 0.5)],
+    'Pune biasul la zero și compară curbele cu vârsta de 100 ms. Apoi mărește constanta de timp și urmărește cât de repede apare eroarea.',
+    'Un gyro fără bias poate transporta exact observația în prezent în acest model. Cu bias, transportul adaugă propria abatere pe durata dintre captură și utilizare.',
+    'Robotul se rotește uniform la 60°/s. Camera este exactă la captură și furnizează o observație nouă la 250 ms. Graficele afișează eroarea la momentele imediat după corecție, fără zgomot sau saturație.',
+    ['De ce observația întârziată duce la −6° când biasul este zero?', 'Ce erori mai rămân dacă întârzierea devine zero?'],
+    [999553, 999693],
+    ({ delay, bias, tau }) => {
+      const period = 0.25
+      const age = delay / 1000
+      const keep = Math.exp(-period / tau)
+      const rawObservationError = -60 * age
+      const alignedObservationError = bias * age
+      const applyCorrection = (previous, observation) =>
+        keep * (previous + bias * period) + (1 - keep) * observation
+      const delayed = [[0, 0]]
+      const aligned = [[0, 0]]
+      for (let step = 1; step <= 24; step++) {
+        const time = period * step
+        delayed.push([time, applyCorrection(delayed.at(-1)[1], rawObservationError)])
+        aligned.push([time, applyCorrection(aligned.at(-1)[1], alignedObservationError)])
+      }
+      return {
+        x: 'Timp (s)', y: 'Eroare de heading (°)', traces: [
+          trace('Doar gyro', [[0, 0], [6, 6 * bias]]),
+          trace('Corecție cu observația veche', delayed),
+          trace('Corecție cu observația transportată', aligned)
+        ],
+        summary: 'Eroare cu observația transportată la 6 s (°)', value: aligned.at(-1)[1]
+      }
+    }),
   lab('vision-shared-uncertainty', 'Filtrare și estimare', 'Viziune și odometrie · Ce se schimbă când erorile sunt corelate?',
     'Compară precizia estimării combinate cu și fără termenul de covarianță.',
     String.raw`\sigma_f^2=\sigma^2\left[(1-w)^2+w^2+2w(1-w)\rho\right]`,
