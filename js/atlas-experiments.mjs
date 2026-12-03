@@ -615,6 +615,52 @@ export const experiments = [
         ] }
       }
     }),
+  lab('action-race-cleanup', 'Control modern', 'Când se termină cursa, cine oprește motorul?',
+    'Compară sfârșitul unei RaceAction cu starea comenzii rămase la actuator.',
+    String.raw`t_{\mathrm{final}}=\left\lceil\frac{t_{\mathrm{termen}}}{\Delta t}\right\rceil\Delta t`,
+    [slider('timeout', 'Termenul timerului (ms)', 45, 205, 5, 100),
+      slider('period', 'Perioada buclei (ms)', 10, 40, 5, 20),
+      slider('motorFirst', 'Ordinea (0 timer primul, 1 motor primul)', 0, 1, 1, 0)],
+    'Încearcă ambele ordini la termenul de 100 ms. Apoi folosește un termen de 105 ms și vezi când se observă expirarea.',
+    'În ordinea timer → motor, apelul motorului lipsește din iterația finală. Comanda deja emisă dispare doar dacă ownerul o schimbă.',
+    'Executare cooperativă idealizată pentru Road Runner v1.0.1. Modelul presupune o buclă regulată și afișează comanda, fără a simula viteza motorului.',
+    ['Ce comandă poate rămâne după ce se termină cursa?', 'De ce diferă ultima iterație a motorului când schimbi ordinea?'],
+    [999545, 999546],
+    ({ timeout, period, motorFirst }) => {
+      const commanded = 0.6
+      const bare = [[0, 0]]
+      const withCleanup = [[0, 0]]
+      const motorCalls = []
+      const expiry = []
+      const timer = time => time < timeout
+      const motor = time => {
+        motorCalls.push([time, 1])
+        return true
+      }
+      const children = motorFirst ? [motor, timer] : [timer, motor]
+      for (let time = 0; ; time += period) {
+        const finished = children.some(run => !run(time))
+        bare.push([time, commanded])
+        withCleanup.push([time, commanded])
+        if (finished) {
+          expiry.push([time, 0])
+          withCleanup.push([time, 0], [time + 2 * period, 0])
+          bare.push([time + 2 * period, commanded])
+          break
+        }
+      }
+      return {
+        x: 'Timp (ms)', y: 'Comandă normalizată a motorului', traces: [
+          trace('Cursă fără comandă de oprire', bare),
+          trace('Cursă cu oprire explicită la final', withCleanup)
+        ],
+        summary: 'Ultimul apel al copilului motor (ms)', value: motorCalls.at(-1)[0],
+        secondary: { x: 'Timp (ms)', y: 'Evenimente (1 motor, 0 final)', traces: [
+          { ...trace('Apel motor', motorCalls), dots: true },
+          { ...trace('Cursa devine terminată', expiry), dots: true }
+        ] }
+      }
+    }),
   lab('autonomy-checkpoint', 'Control modern', 'Marker programat și checkpoint confirmat',
     'Compară progresul din plan cu distanța din proba idealizată și verifică decizia înaintea parcării.',
     String.raw`x_{\mathrm{plan}}=\min(24,v_p t),\qquad x=\min(24,v_m\max(0,\min(t,t_d)-t_0))`,

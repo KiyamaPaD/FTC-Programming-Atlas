@@ -434,3 +434,16 @@ test('autonomous checkpoint separates planned triggers from measured crossing an
   const slowRobot = run('autonomy-checkpoint', { measuredSpeed: 5, deadline: 2 })
   assert.ok(slowRobot.traces.every(item => item.label !== 'Trecere măsurată de 18 in'))
 })
+
+test('action race short circuits in child order and explicit cleanup changes the final command', () => {
+  const timerFirst = run('action-race-cleanup')
+  assert.equal(timerFirst.value, 80)
+  assert.deepEqual(timerFirst.secondary.traces[1].points, [[100, 0]])
+  assert.deepEqual(timerFirst.traces[0].points.at(-1), [140, 0.6])
+  assert.deepEqual(timerFirst.traces[1].points.at(-1), [140, 0])
+  assert.deepEqual(timerFirst.traces[1].points.at(-2), [100, 0])
+  assert.equal(run('action-race-cleanup', { motorFirst: 1 }).value, 100)
+  const betweenTicks = run('action-race-cleanup', { timeout: 105 })
+  assert.equal(betweenTicks.value, 100)
+  assert.deepEqual(betweenTicks.secondary.traces[1].points, [[120, 0]])
+})

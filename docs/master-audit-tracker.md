@@ -353,3 +353,14 @@ Migrare `20261203160000_atlas_master_audit_e4_checkpoint.sql`. Două lecții exi
 Laboratorul `autonomy-checkpoint` compară profilul planificat cu progresul într-un model scalar cu întârziere, confirmare și deadline. Au trecut **74/74 teste**, **11 expresii KaTeX** din corpul lecțiilor, exemplul parametric numeric, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Modelul tratează poziția drept cunoscută exact și simplifică oprirea. Telemetria, heading-ul, eroarea estimatorului și alunecarea pe robot rămân de verificat pe teren.
 
 Au fost verificate prerechizitele din ambele hărți și pozițiile din cele două perechi de parcursuri comune 109/13 și 120/32. Legăturile noi trimit la aplicația complementară și la laborator din spațiul curent.
+
+## Lot E4/06 · Road Runner Actions, ordine și anulare
+
+Migrare `20261203170000_atlas_master_audit_e4_action_race.sql`. Două lecții existente aprofundate în Global și InfotronX. Progres cumulativ **61/149 lecții modificate**, **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999545 · Road Runner Actions. Tabel pentru continuarea în aceeași iterație după timeout și exemplu cu ordinea copiilor din RaceAction. Semantica SequentialAction, ParallelAction și RaceAction este verificată în implementarea Road Runner v1.0.1.
+- 999546 · Road Runner cancellation. Diferența dintre cerere, reacția software și oprirea fizică. Deducerea distanței de oprire într-un model cu reacție și decelerație constantă, cu protocol de probă și log.
+
+Laboratorul `action-race-cleanup` afișează apelurile și comanda rămasă, cu și fără oprirea explicită. Au trecut **75/75 teste**, **10 expresii KaTeX**, două calcule de distanță, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Laboratorul simulează comanda și timerul, iar viteza și frânarea robotului rămân de măsurat.
+
+Muchia Actions → Tuning și ordinea acestora din perechile 109/13, 117/21 și 120/32 au fost verificate în Global și InfotronX. Lecțiile trimit la aplicația complementară și la laboratorul din spațiul curent.

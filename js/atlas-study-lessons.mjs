@@ -103,6 +103,14 @@ export const lessonCatalog = {
     "title": "FTC Real-Time-ish Design — loop jitter, deadlines și non-blocking",
     "team": 97
   },
+  "999545": {
+    "title": "Road Runner Actions — sequential, parallel și cooperative execution",
+    "team": 91
+  },
+  "999546": {
+    "title": "Road Runner 1.0 — tuning, constraints, pose mapping și cancellation",
+    "team": 92
+  },
   "999552": {
     "title": "State Estimation — state, measurement, noise și covariance",
     "team": 98
