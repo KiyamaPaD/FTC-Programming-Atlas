@@ -1,4 +1,4 @@
-import { curveCurvature, makeCurve, makeHermiteShift, makeQuadraticBezier } from './atlas-autonomy-lab.mjs?v=165'
+import { curveCurvature, fitLine, makeCurve, makeHermiteShift, makeQuadraticBezier } from './atlas-autonomy-lab.mjs?v=165'
 
 const slider = (key, label, min, max, step, initial) => ({ key, label, min, max, step, initial })
 const trace = (label, points) => ({ label, points })
@@ -549,6 +549,69 @@ export const experiments = [
         secondary: { x: 'Poziție terminală candidată (m)', y: 'Cost total', traces: [
           trace('Cost pătratic', cost(quadraticLoss)),
           trace('Cost cu Huber', cost(huberLoss))
+        ] }
+      }
+    }),
+  lab('regression-plateau', 'Matematică', 'Cum schimbă platoul timpul estimat în Pedro?',
+    'Aplică regresia logaritmică aceleiași trepte sintetice cu mai multe estimări ale platoului.',
+    String.raw`w(t)=40(1-e^{-t/0{,}40}),\qquad \widehat T=-1/m`,
+    [slider('plateau', 'Platou estimat (in/s per unitate de comandă)', 34, 48, 0.5, 40),
+      slider('noise', 'Amplitudinea perturbației de măsurare (in/s)', 0, 1, 0.1, 0)],
+    'Începe cu platoul 40 și fără perturbație. Apoi încearcă 36 și 44 și compară timpul obținut.',
+    'Punctele folosite provin din intervalul 10–80% din platoul ales. Schimbarea estimării platoului modifică atât logaritmul deficitului, cât și fereastra de date.',
+    'Semnal sintetic de ordinul întâi cu T = 0,40 s. Alegerea platoului este manuală în acest laborator. Perturbația opțională este deterministă.',
+    ['De ce scade estimarea lui T dacă alegi un platou prea mic?', 'Cealaltă rulare ar trebui să fie comparată în viteză sau numai în coordonate logaritmice?'],
+    [999626, 999629],
+    ({ plateau, noise: amplitude }) => {
+      const expected = t => 40 * (1 - Math.exp(-t / 0.4))
+      const measured = series(1.6, 40, t => expected(t) + amplitude * Math.sin(22 * t))
+      const accepted = measured.filter(([, speed]) => speed >= 0.1 * plateau && speed <= 0.8 * plateau)
+      // The reference speed makes the logarithm dimensionless and only shifts the intercept.
+      const logPoints = accepted.map(([time, speed]) => [time, Math.log((plateau - speed) / 40)])
+      const { slope, intercept } = fitLine(logPoints)
+      const fittedSpeed = t => plateau - 40 * Math.exp(intercept + slope * t)
+      const first = logPoints[0][0]
+      const last = logPoints.at(-1)[0]
+      return {
+        x: 'Timp (s)', y: 'Viteză normalizată (in/s)', traces: [
+          trace('Răspunsul adevărat', series(1.6, 100, expected)),
+          trace('Reconstrucție din regresie', series(1.6, 100, fittedSpeed)),
+          { ...trace('Probe acceptate', accepted), dots: true }
+        ],
+        summary: 'Constanta de timp estimată (s)', value: -1 / slope,
+        secondary: { x: 'Timp (s)', y: 'Logaritmul deficitului normalizat', traces: [
+          { ...trace('Probe din fereastra 10–80%', logPoints), dots: true },
+          trace('Dreapta ajustată', [[first, intercept + slope * first], [last, intercept + slope * last]])
+        ] }
+      }
+    }),
+  lab('regression-ramp-bias', 'Matematică', 'Forward Ramp și accelerația ascunsă în pantă',
+    'Compară regresia obținută în rampă cu o probă independentă la viteză constantă.',
+    String.raw`V=k_S+k_Vv+k_Aa,\qquad a=b+\gamma v`,
+    [slider('baseAcceleration', 'Accelerația de bază b (in/s²)', 0, 6, 0.5, 2),
+      slider('correlation', 'Factorul γ dintre accelerație și viteză (s⁻¹)', 0, 0.4, 0.02, 0.2)],
+    'Pune γ la zero și urmărește cum rămâne un decalaj constant. Apoi pune b la zero și verifică rularea la viteză constantă.',
+    'Dreapta poate trece exact prin punctele rampei și totuși să supraestimeze tensiunea din proba de validare.',
+    'Date sintetice pe sens pozitiv, fără zgomot sau saturație, cu kS = 0,50 V, kV = 0,040 V/(in/s) și kA = 0,020 V/(in/s²).',
+    ['Ce se schimbă în ajustare dacă γ este zero și b rămâne pozitiv?', 'Ce informație lipsește pentru a separa kV de kA pe această singură rampă?'],
+    [999626, 999629],
+    ({ baseAcceleration, correlation }) => {
+      const steadyVoltage = speed => 0.5 + 0.04 * speed
+      const speeds = [10, 20, 30, 40]
+      const training = speeds.map(speed => [speed, steadyVoltage(speed) + 0.02 * (baseAcceleration + correlation * speed)])
+      const { slope, intercept } = fitLine(training)
+      const predicted = speed => intercept + slope * speed
+      const validation = speeds.map(speed => [speed, steadyVoltage(speed)])
+      return {
+        x: 'Viteză (in/s)', y: 'Tensiune (V)', traces: [
+          trace('Dreapta ajustată pe rampă', [[10, predicted(10)], [40, predicted(40)]]),
+          { ...trace('Probe de rampă', training), dots: true },
+          { ...trace('Validare la accelerație zero', validation), dots: true }
+        ],
+        summary: 'Eroare de predicție la 30 in/s (V)', value: predicted(30) - steadyVoltage(30),
+        secondary: { x: 'Viteză (in/s)', y: 'Tensiune prezisă minus valoarea de referință (V)', traces: [
+          trace('Eroare în rampă', training.map(([speed, actual]) => [speed, predicted(speed) - actual])),
+          trace('Eroare în validare', validation.map(([speed, actual]) => [speed, predicted(speed) - actual]))
         ] }
       }
     }),

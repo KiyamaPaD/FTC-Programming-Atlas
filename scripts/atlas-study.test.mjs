@@ -395,3 +395,22 @@ test('path profile respects lateral, heading and braking limits across each cell
     }
   }
 })
+
+test('Pedro plateau bias changes the estimated time constant even without measurement error', () => {
+  const close = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-10)
+  const exact = run('regression-plateau')
+  close(exact.value, 0.4)
+  assert.ok(run('regression-plateau', { plateau: 36 }).value < 0.4)
+  assert.ok(run('regression-plateau', { plateau: 44 }).value > 0.4)
+  for (const [, measured] of exact.traces[2].points) assert.ok(measured >= 4 && measured <= 32)
+})
+
+test('Forward Ramp can fit with zero training error and fail on steady-speed validation', () => {
+  const close = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-10)
+  const plot = run('regression-ramp-bias')
+  close(plot.value, 0.16)
+  for (const [, error] of plot.secondary.traces[0].points) close(error, 0)
+  const baseOnly = run('regression-ramp-bias', { correlation: 0 })
+  for (const [, error] of baseOnly.secondary.traces[1].points) close(error, 0.04)
+  close(run('regression-ramp-bias', { baseAcceleration: 0, correlation: 0 }).value, 0)
+})

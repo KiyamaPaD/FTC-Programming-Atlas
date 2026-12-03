@@ -331,3 +331,14 @@ Migrare `20261203140000_atlas_master_audit_e4_path_speed.sql`. Două lecții exi
 Laboratorul `path-speed-budget` calculează viteza, accelerația laterală, rotația șasiului și durata cu pornire și oprire din repaus. Au trecut **71/71 teste**, **41 de expresii KaTeX**, verificările limitelor între punctele de eșantionare, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Surse consultate: OpenStax pentru accelerație tangențială și normală, respectiv ghidul Road Runner 1.0 pentru constrângeri variabile. Modelul are limite independente și nu reprezintă cinematica roților unui robot anume. Validarea cu date măsurate rămâne deschisă.
 
 Prerechizitele fiecărei lecții și cele două perechi de parcursuri comune 109/13 și 120/32 au fost verificate. Legăturile noi trimit la exemplul complementar și la laborator din spațiul curent.
+
+## Lot E4/04 · Ipotezele regresiei în Pedro și Road Runner
+
+Migrare `20261203150000_atlas_master_audit_e4_regression.sql`. Două lecții existente aprofundate în Global și InfotronX. Progres cumulativ **57/149 lecții modificate**, **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999626 · Pedro AutoTune. Deducerea pantei cu platou eronat, regresia în fereastra 10–80% și interpretarea termenilor din modelul de oprire. Fereastra și estimarea platoului au fost verificate în `ForesightTuner.java` la tagul Quickstart v3.0.2.
+- 999629 · Road Runner Forward Ramp. Exemplu cu reziduu zero pe rampă și eroare în validare la accelerație zero. Deducerea efectului termenului omis, rangul datelor și conversia pantei. Etichetele și axele regresiei au fost verificate în `road-runner-ftc` v0.1.25.
+
+Laboratoarele `regression-plateau` și `regression-ramp-bias` reutilizează ajustarea liniară a laboratorului de autonomie. Au trecut **73/73 teste**, **47 de expresii KaTeX**, 319 combinații de platou și perturbație, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Datele sunt sintetice. Rulările de validare pe robot rămân deschise.
+
+Prerechizitele din ambele hărți și ordinea din perechile de parcursuri 109/13, 117/21 și 120/32 au fost verificate. Legăturile noi trimit la exemplul complementar și la laborator din spațiul curent.
