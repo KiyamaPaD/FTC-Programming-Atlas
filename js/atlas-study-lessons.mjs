@@ -315,6 +315,10 @@ export const lessonCatalog = {
     "title": "Transformări liniare — coloane, determinant și direcții proprii",
     "team": 230
   },
+  "999478": {
+    "title": "IMU și orientarea robotului",
+    "team": 22
+  },
   "999686": {
     "title": "Integrale de contur — cum apare 2πi pe cercul unitate",
     "team": 231

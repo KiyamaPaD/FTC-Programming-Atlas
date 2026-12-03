@@ -615,3 +615,22 @@ test('homing stops on raw contact, resets once after persistence, and gives STOP
   assert.equal(stopped.secondary.traces[1].label, 'STOP')
   assert.deepEqual(stopped.traces[0].points, nominal.traces[0].points)
 })
+
+test('contour separates principal angle, winding, and an undefined integral on the path', () => {
+  const close = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-10)
+  const enclosed = run('contour', { center: 0.5 })
+  close(enclosed.value, 2 * Math.PI)
+  close(enclosed.secondary.traces[0].points.at(-1)[1], 0)
+  close(enclosed.secondary.traces[1].points.at(-1)[1], 2 * Math.PI)
+  close(run('contour', { center: 0.5, signedTurns: -1 }).value, -2 * Math.PI)
+  close(run('contour', { center: 1.5 }).value, 0)
+  close(run('contour', { center: 0, signedTurns: -0.5 }).value, -Math.PI)
+
+  for (const signedTurns of [0.5, -0.5, 1, -1]) {
+    const singular = run('contour', { center: 1, signedTurns })
+    assert.equal(singular.value, undefined)
+    assert.equal(singular.secondary, undefined)
+    assert.match(singular.traces.at(-1).label, /integrală nedefinită/)
+  }
+  close(run('contour', { center: 1, signedTurns: 0.25 }).value, Math.PI / 4)
+})

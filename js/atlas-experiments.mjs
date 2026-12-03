@@ -1772,20 +1772,39 @@ export const experiments = [
     ['Ce efect are o constantă de validare mai mare decât estimarea?', 'Când poate fereastra RMSE să ascundă o abatere din tranzient?'],
     [999560, 999507, 999627], motorIdentification),
   lab('contour', 'Matematică', 'Integrala lui 1/z pe cerc',
-    'Vezi cum orientarea conturului schimbă semnul sumei integrale.',
-    String.raw`z(t)=\rho e^{i\sigma t},\qquad \int_0^T\frac{z'(t)}{z(t)}\,dt=i\sigma T`,
-    [slider('radius', 'Raza ρ', 0.5, 2, 0.1, 1), slider('signedTurns', 'Fracțiune orientată dintr-o tură', -1, 1, 0.05, 1)],
-    'Parcurge cercul în ambele direcții. Modifică apoi raza, păstrând orientarea și numărul de ture.',
-    'Factorul ρ se simplifică din raport. Argumentul acumulat schimbă semnul la inversarea orientării.',
-    'Cercul este centrat în origine, cu rază strict pozitivă. Pentru fracțiune de tură rezultatul este o integrală pe un arc deschis.',
-    ['De ce raza nu schimbă integrala?', 'Cum arată traseul și rezultatul la o jumătate de tură în sens orar?'], [999619, 999592, 999686],
-    ({ radius, signedTurns }) => {
+    'Mută cercul față de origine și compară unghiul afișat cu rotația acumulată.',
+    String.raw`z(t)=c+\rho e^{it},\qquad \Im\!\int_0^T\frac{z'(t)}{z(t)}\,dt=\theta(T)-\theta(0)`,
+    [slider('radius', 'Raza ρ', 0.5, 2, 0.1, 1), slider('signedTurns', 'Fracțiune orientată dintr-o tură', -1, 1, 0.05, 1),
+      slider('center', 'Centrul pe axa reală c', 0, 3, 0.1, 0)],
+    'Cu raza 1 și o tură completă, încearcă c = 0,5, c = 1 și c = 1,5. Compară graficele, apoi schimbă sensul de parcurgere.',
+    'Pentru o tură, partea imaginară este ±2π dacă originea e în interior și zero dacă e în exterior. Dacă arcul atinge originea, integrala obișnuită nu este definită.',
+    'Model geometric ideal, cu raza strict pozitivă. Graficul compară argumentul principal cu valoarea continuă. Pentru o fracțiune de tură, rezultatul aparține unui arc deschis.',
+    ['Când poate un cerc care trece prin origine să aibă totuși un arc fără singularitate?', 'De ce pot coincide unghiurile afișate la capete chiar dacă ai acumulat o tură?'],
+    [999619, 999592, 999686, 999478],
+    ({ radius, signedTurns, center }) => {
       const sweep = 2 * Math.PI * signedTurns
-      const point = parameter => [radius * Math.cos(parameter), radius * Math.sin(parameter)]
-      const path = series(1, 200, t => sweep * t).map(([, t]) => point(t))
-      return { x: 'Re(z)', y: 'Im(z)', equalAxes: true, summary: 'Partea imaginară a integralei', value: sweep,
+      const point = angle => [center + radius * Math.cos(angle), radius * Math.sin(angle)]
+      const samples = series(1, 200, fraction => sweep * fraction)
+      const path = samples.map(([, angle]) => point(angle))
+      const hitsOrigin = center === radius && Math.abs(signedTurns) >= 0.5
+      const plot = { x: 'Re(z)', y: 'Im(z)', equalAxes: true,
         traces: [trace('Cerc de referință', series(2 * Math.PI, 200, t => t).map(([, t]) => point(t))), trace('Arc parcurs', path),
-                 { ...trace('Capătul arcului', [path.at(-1)]), dots: true }] }
+          { ...trace('Capătul arcului', [path.at(-1)]), dots: true },
+          { ...trace(hitsOrigin ? 'Singularitate pe arc · integrală nedefinită' : 'Origine', [[0, 0]]), dots: true }] }
+      if (hitsOrigin) return plot
+
+      const principal = path.map(([x, y], i) => [samples[i][0], Math.atan2(y, x)])
+      // When the origin is enclosed, factor out e^(it). The other factor stays in the right half-plane.
+      const continuous = center < radius
+        ? samples.map(([fraction, angle]) => [fraction,
+          angle + Math.atan2(-center * Math.sin(angle), radius + center * Math.cos(angle))])
+        : principal
+      const imaginaryIntegral = center > radius && Number.isInteger(signedTurns) ? 0 : continuous.at(-1)[1]
+      return { ...plot, summary: 'Partea imaginară a integralei (rad)', value: imaginaryIntegral,
+        secondary: { x: 'Fracțiune parcursă din arcul ales', y: 'Unghi (rad)', traces: [
+          { ...trace('Argument principal (probe)', principal), dots: true },
+          trace('Argument continuu', continuous)
+        ] } }
     }),
   lab('lyapunov', 'Control modern', 'Funcția Lyapunov pentru o dinamică scalară',
     'Compară starea cu o mărime pozitivă care scade sau crește pe măsură ce sistemul evoluează.',

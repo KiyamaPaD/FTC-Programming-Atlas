@@ -491,3 +491,14 @@ Migrare `20261204050000_atlas_master_audit_e3_homing_priority.sql`. Lecțiile 99
 Laboratorul `homing-contact-priority` compară comanda și evenimentele la contact și STOP. Au trecut **87/87 teste**, **11 expresii KaTeX noi**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Probele pe robot rămân deschise.
 
 Coordonatele, muchiile vecine și pozițiile lecțiilor au fost verificate în ambele spații. Lecțiile trimit una la alta în text și la laborator din spațiul curent.
+
+## Lot E2 și E6 · Integrale de contur și yaw acumulat
+
+Migrare `20261204060000_atlas_master_audit_contour_imu.sql`. Lecțiile 999686 și 999478 au fost aprofundate în Global și InfotronX. Progres cumulativ **86/149 lecții modificate**, **0/149 validate integral**, **2/13 probleme închise**. Toate cele opt lecții E2 au primit completări și sunt în revizie.
+
+- 999686 · Integrale de contur. Deducerea părților reală și imaginară din forma polară, indicele de înfășurare și diferența dintre o singularitate în interiorul cercului și una pe arc.
+- 999478 · IMU și orientarea robotului. Eroarea de heading față de țintă, rotația totală recuperată din citiri, ambiguitatea la eșantionare și efectul resetării reperului.
+
+Laboratorul existent `contour` compară unghiul principal și rotația continuă când centrul cercului se deplasează. Au trecut **88/88 teste**, **29 de expresii de lecție în KaTeX**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Verificarea codurilor existente și probele IMU fizice rămân deschise.
+
+Parcursurile și muchiile vecine au fost verificate în ambele spații. Legătura interdisciplinară este disponibilă în textul lecțiilor și în laborator.
