@@ -552,6 +552,61 @@ export const experiments = [
         ] }
       }
     }),
+  lab('path-speed-budget', 'Control modern', 'Cât de repede poți lua același viraj?',
+    'Construiește profilul pe un sfert de cerc, cu limite de accelerație laterală, rotire și frânare.',
+    String.raw`a_N=v^2/R,\qquad \dot\psi=v\frac{\mathrm d\psi}{\mathrm ds},\qquad v_{i+1}^2-v_i^2=2a_T\Delta s`,
+    [slider('radius', 'Raza virajului (in)', 6, 30, 1, 12),
+      slider('lateralLimit', 'Limită laterală (in/s²)', 12, 96, 6, 48),
+      slider('rotation', 'Rotația șasiului pe arc (°)', 0, 180, 5, 90)],
+    'Pornește la 90° rotație, apoi treci la 0°. Privește plafonul de viteză și locul în care începe frânarea.',
+    'Viteza profilată stă sub plafon. Frânarea poate începe înainte de porțiunea cu plafon mic, ca să-l poată respecta când ajunge acolo.',
+    'Sfert de cerc, repaus la capete, maximum 36 in/s în translație, 24 in/s² tangențial și 1,50 rad/s la rotire. Modelul folosește limite independente pe componente și accelerație tangențială constantă pe celule.',
+    ['De ce trebuie o trecere de calcul dinspre final spre început?', 'Ce limită domină la jumătate când șasiul se rotește cu 90°?'],
+    [999623, 999625],
+    ({ radius, lateralLimit, rotation }) => {
+      const count = 100
+      const length = Math.PI * radius / 2
+      const ds = length / count
+      const angularLimit = 1.5
+      const maxLateralSpeed = Math.sqrt(lateralLimit * radius)
+      const mechanicalCap = Math.min(36, maxLateralSpeed)
+      const slope = fraction => 6 * (rotation * Math.PI / 180) * fraction * (1 - fraction) / length
+      const cellLimit = Array.from({ length: count }, (_, i) => {
+        // The rotation slope is quadratic and peaks at the midpoint of the arc.
+        const peak = Math.min((i + 1) / count, Math.max(i / count, 0.5))
+        return Math.min(mechanicalCap, angularLimit / slope(peak))
+      })
+      const cap = Array.from({ length: count + 1 }, (_, i) =>
+        Math.min(cellLimit[Math.max(i - 1, 0)], cellLimit[Math.min(i, count - 1)]))
+      const squared = cap.map(speed => speed ** 2)
+      const step = 2 * 24 * ds
+      squared[0] = 0
+      squared[count] = 0
+      for (let i = 1; i < count; i++) squared[i] = Math.min(squared[i], squared[i - 1] + step)
+      for (let i = count - 1; i > 0; i--) squared[i] = Math.min(squared[i], squared[i + 1] + step)
+
+      const speed = squared.map(Math.sqrt)
+      let duration = 0
+      for (let i = 1; i <= count; i++) duration += 2 * ds / (speed[i - 1] + speed[i])
+      const samples = values => values.map((value, i) => [i * ds, value])
+      const horizontal = value => [[0, value], [length, value]]
+      return {
+        x: 'Distanță parcursă (in)', y: 'Viteză (in/s)', traces: [
+          trace('Profil din repaus până la repaus', samples(speed)),
+          trace('Plafon combinat', samples(cap)),
+          trace('Plafon din accelerația laterală', horizontal(maxLateralSpeed))
+        ],
+        summary: 'Durata profilului (s)', value: duration,
+        secondary: { x: 'Distanță parcursă (in)', y: 'Accelerație laterală (in/s²)', traces: [
+          trace('Accelerație laterală', samples(squared.map(value => value / radius))),
+          trace('Limită laterală', horizontal(lateralLimit))
+        ] },
+        extraCharts: [{ x: 'Distanță parcursă (in)', y: 'Viteză unghiulară (rad/s)', traces: [
+          trace('Rotația șasiului', samples(speed.map((value, i) => value * slope(i / count)))),
+          trace('Limită unghiulară', horizontal(angularLimit))
+        ] }]
+      }
+    }),
   lab('hermite-transition', 'Matematică', 'Aceeași schimbare de bandă, cubică și quintică',
     'Compară traseele cu aceleași poziții și tangente la capete și vezi ce schimbă condiția pe derivata a doua.',
     String.raw`x(u)=12u,\qquad \kappa=\frac{12y''}{(12^2+(y')^2)^{3/2}},\qquad a_n=v^2\kappa`,

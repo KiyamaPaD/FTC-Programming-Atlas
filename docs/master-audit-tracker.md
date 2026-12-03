@@ -320,3 +320,14 @@ Migrare `20261203130000_atlas_master_audit_e4_hermite.sql`. Două lecții existe
 Laboratorul `hermite-transition` compară traseul, curbura cu semn și accelerația normală la viteză reglabilă. Aceeași implementare quintică alimentează cazul implicit din laboratorul de autonomie. Au trecut **70/70 teste**, **59 de expresii KaTeX**, verificarea numerică a celor șase condiții pentru cinci quintice, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Laboratorul folosește un model geometric și o viteză fizică presupusă. Măsurarea unui profil executat pe robot rămâne deschisă.
 
 Relația Hermite cubic → Hermite quintic există pe ambele hărți, iar lecțiile rămân consecutive în perechile de parcursuri 109/13, 117/21 și 120/32. Legăturile noi trimit către perechea din spațiul curent și către laborator.
+
+## Lot E4/03 · Curbură, heading și profilul de viteză
+
+Migrare `20261203140000_atlas_master_audit_e4_path_speed.sql`. Două lecții existente aprofundate în Global și InfotronX. Progres cumulativ **55/149 lecții modificate**, **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999623 · Curbură și accelerație laterală. Deducerea descompunerii accelerației, a plafonului de viteză în viraj și a distanței de frânare.
+- 999625 · Traseu, heading și traiectorie. Același arc cu heading fix și variabil, limita de translație rezultată din viteza unghiulară și trecerile înainte și înapoi pentru profilarea vitezei. Exemplul avansat urmează după proba introductivă.
+
+Laboratorul `path-speed-budget` calculează viteza, accelerația laterală, rotația șasiului și durata cu pornire și oprire din repaus. Au trecut **71/71 teste**, **41 de expresii KaTeX**, verificările limitelor între punctele de eșantionare, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Surse consultate: OpenStax pentru accelerație tangențială și normală, respectiv ghidul Road Runner 1.0 pentru constrângeri variabile. Modelul are limite independente și nu reprezintă cinematica roților unui robot anume. Validarea cu date măsurate rămâne deschisă.
+
+Prerechizitele fiecărei lecții și cele două perechi de parcursuri comune 109/13 și 120/32 au fost verificate. Legăturile noi trimit la exemplul complementar și la laborator din spațiul curent.

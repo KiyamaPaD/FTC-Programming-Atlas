@@ -367,3 +367,31 @@ test('Hermite transitions preserve endpoint directions and let the quintic match
   assert.deepEqual(faster.secondary, defaultRun.secondary)
   close(faster.extraCharts[0].traces[0].points[0][1], 192)
 })
+
+test('path profile respects lateral, heading and braking limits across each cell', () => {
+  const close = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-10)
+  const turning = run('path-speed-budget')
+  const [speed, cap, lateral] = turning.traces.map(item => item.points)
+  close(speed[0][1], 0)
+  close(speed.at(-1)[1], 0)
+  close(cap[50][1], 12)
+  close(speed[50][1], 12)
+  close(lateral[0][1], 24)
+  const fixedHeading = run('path-speed-budget', { rotation: 0 })
+  assert.ok(fixedHeading.value < turning.value)
+  close(fixedHeading.traces[1].points[50][1], 24)
+
+  const length = speed.at(-1)[0]
+  for (let i = 1; i < speed.length; i++) {
+    const [start, v0] = speed[i - 1]
+    const [end, v1] = speed[i]
+    const delta = v1 ** 2 - v0 ** 2
+    assert.ok(Math.abs(delta / (2 * (end - start))) <= 24 + 1e-10)
+    for (const fraction of [0, 0.25, 0.5, 0.75, 1]) {
+      const vSquared = v0 ** 2 + fraction * delta
+      const w = (start + fraction * (end - start)) / length
+      assert.ok(vSquared / 12 <= 48 + 1e-10)
+      assert.ok(Math.sqrt(vSquared) * (6 * (Math.PI / 2) / length) * w * (1 - w) <= 1.5 + 1e-10)
+    }
+  }
+})
