@@ -646,3 +646,21 @@ test('encoder velocity estimates expose quantization, signed motion, and trailin
   assert.equal(estimates().find(([time]) => time === 1.6)[1], 0)
   assert.equal(run(id).secondary.traces[0].points.at(-1)[1], 15)
 })
+
+test('button sampling separates an unobserved press from a press missed by telemetry', () => {
+  const id = 'gamepad-event-visibility'
+  const nominal = run(id)
+  assert.equal(nominal.value, 1)
+  assert.deepEqual(nominal.traces.at(-1).points, [[80, 1]])
+  assert.ok(nominal.secondary.traces[0].points.every(([, pressed]) => pressed === 0))
+  assert.deepEqual(nominal.secondary.traces[1].points.slice(0, 2), [[0, 0], [100, 1]])
+
+  const missed = run(id, { duration: 5, displayMs: 20 })
+  assert.equal(missed.value, 0)
+  assert.ok(missed.secondary.traces[1].points.every(([, count]) => count === 0))
+
+  const fastDisplay = run(id, { displayMs: 20 })
+  assert.equal(fastDisplay.value, nominal.value)
+  assert.deepEqual(fastDisplay.secondary.traces[0].points.find(([time]) => time === 80), [80, 1])
+  assert.equal(run(id, { start: 80, duration: 5 }).value, 1)
+})

@@ -513,3 +513,14 @@ Migrare `20261204070000_atlas_master_audit_encoder_velocity_window.sql`. Lecții
 Laboratorul `encoder-velocity-window` simulează contorul și estimarea vitezei pentru două sensuri și ferestre între 20 și 300 ms. Au trecut **89/89 teste**, **16 expresii KaTeX ale lecțiilor**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Probele pe robot și revizia integrală a codurilor existente rămân deschise.
 
 Muchia Motor–Encoder, coordonatele și pozițiile în parcursuri au fost verificate în ambele spații. Lecțiile trimit una la alta în text și la laborator din spațiul curent.
+
+## Lot E6 · Gamepad și vizibilitatea evenimentelor în telemetrie
+
+Migrare `20261204080000_atlas_master_audit_gamepad_event_visibility.sql`. Lecțiile 999475 și 999476 au fost aprofundate în Global și InfotronX. Progres cumulativ **90/149 lecții modificate**, **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999475 · Gamepad. Detecția discretă a frontului, efectul poziției apăsării între probe, exemplu pentru eliberarea ratată și precizarea că un toggle reacționează la frontul detectat.
+- 999476 · Telemetry și debugging. Cronologia unui eveniment care nu apare în câmpul de stare, contorul persistent, momentul ultimului front și verificarea acceptării comenzii de către subsistem.
+
+Laboratorul `gamepad-event-visibility` compară starea disponibilă în SDK, probele OpMode și cadrajul de telemetrie într-un model idealizat. Au trecut **90/90 teste**, **5 expresii KaTeX ale lecțiilor**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Probele pe Driver Station cu hardware real și revizia integrală a codurilor existente rămân deschise.
+
+Coordonatele, muchiile vecine și pozițiile din parcursuri au fost verificate în ambele spații. Legătura dintre lecții este disponibilă în text și în laborator.

@@ -1466,6 +1466,45 @@ export const experiments = [
       return { x: 'x', y: 'y', equalAxes: true, summary: 'Determinant', value: a * d - b * c, traces: [
         trace('Pătrat unitate', square), trace('Imaginea pătratului', square.map(([x, y]) => [a*x+b*y, c*x+d*y])), trace('Prima coloană', [[0, 0], [a, c]])] }
     }),
+  lab('gamepad-event-visibility', 'Fizică și hardware', 'Apăsarea pe care telemetria o poate rata',
+    'Urmărește același buton la intrare, în bucla OpMode și în afișajul Driver Station simulat.',
+    String.raw`e_k=\mathbf{1}_{\{b_{k-1}=0,\ b_k=1\}},\qquad C_k=C_{k-1}+e_k`,
+    [slider('start', 'Începutul apăsării simulate (ms)', 45, 95, 5, 65),
+      slider('duration', 'Durata apăsării (ms)', 5, 80, 5, 25),
+      slider('displayMs', 'Intervalul afișajului simulat (ms)', 20, 200, 20, 100)],
+    'La 65–90 ms, bucla detectează apăsarea la 80 ms. Afișajul de la 100 ms arată butonul eliberat, dar contorul a crescut. Redu durata la 5 ms, apoi încearcă un interval de afișare de 20 ms.',
+    'Contorul păstrează dovada unui front observat. Dacă frontul cade între două citiri ale buclei, reducerea intervalului de afișare nu îl poate recupera.',
+    'Model idealizat: o singură apăsare disponibilă ca stare în SDK, buclă la fiecare 20 ms și afișaj sincronizat la multipli ai buclei. Fără întârziere de rețea, cozi sau pierderi de pachete.',
+    ['De ce pot afișa două cadre eliberat deși contorul a crescut?', 'Ce s-ar schimba dacă mutăm începutul apăsării de 5 ms exact la 80 ms?'],
+    [999475, 999476],
+    ({ start, duration, displayMs }) => {
+      const end = start + duration
+      const input = [[0, 0], [start, 0], [start, 1], [end, 1], [end, 0], [400, 0]]
+      const readings = series(400, 20, time => Number(time >= start && time < end))
+      const edges = []
+      const shownButton = []
+      const shownCount = []
+      let previous = 0
+      let count = 0
+      for (const [time, pressed] of readings) {
+        if (pressed && !previous) {
+          count++
+          edges.push([time, 1])
+        }
+        previous = pressed
+        if (time % displayMs === 0) {
+          shownButton.push([time, pressed])
+          shownCount.push([time, count])
+        }
+      }
+      return { x: 'Timp (ms)', y: 'Starea butonului', summary: 'Apăsări detectate de OpMode', value: count,
+        traces: [trace('Stare disponibilă în SDK (simulată)', input), { ...trace('Citiri ale buclei', readings), dots: true },
+          ...(edges.length ? [{ ...trace('Front detectat', edges), dots: true }] : [])],
+        secondary: { x: 'Timp (ms)', y: 'Valori publicate în afișaj', xDomain: [0, 400], traces: [
+          { ...trace('Buton apăsat acum (0 sau 1)', shownButton), dots: true },
+          { ...trace('Apăsări detectate de la START', shownCount), dots: true }
+        ] } }
+    }),
   lab('encoder-velocity-window', 'Fizică și hardware', 'Viteza encoderului între două citiri',
     'Vezi de ce un ax care se rotește lent poate da alternativ zero și valori mari când estimezi viteza din poziție.',
     String.raw`\widehat v(t)=\frac{N(t)-N(t-T)}{T}\quad[\mathrm{ticks/s}]`,

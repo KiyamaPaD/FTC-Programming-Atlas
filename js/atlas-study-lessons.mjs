@@ -3,6 +3,14 @@ export const lessonCatalog = {
     "title": "DC Motors în FTC",
     "team": 17
   },
+  "999475": {
+    "title": "Gamepad în FTC",
+    "team": 19
+  },
+  "999476": {
+    "title": "Telemetry și debugging în FTC",
+    "team": 20
+  },
   "999482": {
     "title": "PID în FTC — feedback, eroare și P/I/D",
     "team": 26
