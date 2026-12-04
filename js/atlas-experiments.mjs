@@ -317,6 +317,61 @@ export const experiments = [
         summary: 'Rotiri manuale raportate sub numele opus (din 2)',
         value: reportedNames.filter((name, wheel) => name !== wheel).length } }
     }),
+  lab('servo-arrival-feedback', 'Fizică și hardware', 'Când a ajuns servo-ul la poziția comandată?',
+    'Compară un temporizator fix cu confirmarea din probe fizice succesive.',
+    String.raw`e_k=|\theta_k-\theta_{\mathrm{ref}}|,\qquad e_k\le 2^{\circ}\quad\text{timp de 100 ms}`,
+    [slider('speed', 'Viteză ipotetică (°/s)', 60, 240, 10, 180),
+      slider('limit', 'Capăt disponibil în model (°)', 65, 90, 1, 90),
+      slider('gap', 'Pauză în feedback începând la 360 ms (ms)', 0, 200, 20, 0)],
+    'Ținta este 90° și timerul permite următorul pas la 400 ms. Încearcă un capăt disponibil de 75°. Revino la 90°, apoi setează pauza semnalului la 100 ms.',
+    'Confirmarea cere probe noi în toleranță, apoi o fereastră de 100 ms. O pauză de cel puțin 40 ms între probe întrerupe fereastra. Un capăt sub banda țintei împiedică orice confirmare.',
+    'Date sintetice: pornire la 30°, viteză constantă, probe la 20 ms, feedback ideal în grade și pas de simulare de 10 ms. Capătul este o constrângere a modelului; testarea reală nu se face forțând un opritor.',
+    ['De ce timerul poate permite pasul chiar dacă poziția nu poate fi atinsă?', 'De ce repetarea aceleiași valori din cache nu dovedește o fereastră de 100 ms?'], [999474, 999511],
+    ({ speed, limit, gap }) => {
+      const duration = 900
+      const target = 90
+      const timerMs = 400
+      const sampleMs = 20
+      const staleMs = 40
+      const holdMs = 100
+      const actual = series(duration, 90, time => Math.min(limit, 30 + speed * time / 1000))
+      const samples = []
+      const permission = []
+      let lastSample = -Infinity
+      let inBandSince = null
+      let ready = false
+      let confirmedAt = null
+      for (const [time, angle] of actual) {
+        if (time - lastSample >= staleMs) {
+          inBandSince = null
+          ready = false
+        }
+        if (time % sampleMs === 0 && (time < 360 || time >= 360 + gap)) {
+          lastSample = time
+          samples.push([time, angle])
+          if (Math.abs(angle - target) <= 2) {
+            inBandSince ??= time
+            ready = time - inBandSince >= holdMs
+            if (ready) confirmedAt ??= time
+          } else {
+            inBandSince = null
+            ready = false
+          }
+        }
+        const nextPermission = Number(ready)
+        const previous = permission.at(-1)?.[1] ?? nextPermission
+        if (nextPermission !== previous) permission.push([time, previous])
+        permission.push([time, nextPermission])
+      }
+      return { x: 'Timp (ms)', y: 'Poziție (°)', traces: [
+        trace('Țintă', [[0, target], [duration, target]]), trace('Unghi fizic simulat', actual),
+        { ...trace('Probe de feedback noi', samples), dots: true }
+      ], secondary: { x: 'Timp (ms)', y: 'Permisiune pentru următorul pas (0/1)', traces: [
+        trace('Timer fix', [[0, 0], [timerMs, 0], [timerMs, 1], [duration, 1]]),
+        trace('Confirmare din feedback', permission)
+      ], summary: confirmedAt === null ? 'Poziție neconfirmată până la (ms)' : 'Prima confirmare (ms)',
+      value: confirmedAt ?? duration } }
+    }),
   lab('watchdog-rearm', 'Programare FTC', 'Termenul watchdogului și rearmarea după fault',
     'Compară expirarea heartbeatului, prima verificare a ownerului și reluarea comenzii.',
     String.raw`t_{\mathrm{exp}}=t_h+T,\qquad t_{\mathrm{det}}=\min\{t_k:t_k\ge t_{\mathrm{exp}}\}`,

@@ -135,6 +135,14 @@ export const lessonCatalog = {
     "title": "FTC SDK Advanced Hardware APIs — VoltageSensor și DcMotorEx",
     "team": 72
   },
+  "999474": {
+    "title": "Servos în FTC",
+    "team": 18
+  },
+  "999511": {
+    "title": "Axon MAX MK2 & Programmer MK2 — limits, inversion și analog feedback",
+    "team": 57
+  },
   "999514": {
     "title": "Runtime Safety & Watchdogs — timeouts, safe stop și fault containment",
     "team": 60

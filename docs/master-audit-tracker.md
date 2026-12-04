@@ -612,3 +612,14 @@ Migrare `20261204160000_atlas_master_audit_watchdog_rearm.sql`. Lecțiile 999514
 Laboratorul `watchdog-rearm` compară termenul, prima verificare după pauză și reluarea cu sau fără rearmare explicită. Au trecut **98/98 teste**, **8 expresii KaTeX în cele două copii ale completărilor cu formule**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Măsurătorile pe Hub și revizia integrală a fragmentelor Java rămân deschise.
 
 Relațiile vecine și pozițiile din parcursuri au fost verificate în ambele spații. Lecțiile trimit una la alta în text și în laborator.
+
+## Lot E6 · Servo, confirmarea poziției și feedback proaspăt
+
+Migrare `20261204170000_atlas_master_audit_servo_arrival_feedback.sql`. Lecțiile 999474 și 999511 au fost aprofundate în Global și InfotronX. Progres cumulativ **108/149 lecții modificate**, **41 fără rework** (35 în E6 și 6 în E3), **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999474 · Servos în FTC. Diferența dintre comanda de poziție, timpul estimat de deplasare și confirmarea fizică înainte de un pas dependent.
+- 999511 · Axon MAX MK2. Fereastra de confirmare în toleranță, reset la absența probelor proaspete și logarea motivului.
+
+Laboratorul `servo-arrival-feedback` compară timerul cu confirmarea analogică într-un model cu viteză reglabilă, cursă limitată și întrerupere a probelor. Au trecut **99/99 teste**, **16 expresii KaTeX în cele patru completări**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Calibrarea și măsurătorile pe banc, precum și revizia integrală a fragmentelor Java, rămân deschise.
+
+Muchia dintre lecții, relațiile vecine și pozițiile din parcursuri au fost verificate în ambele spații. Lecțiile trimit una la alta în text și în laborator.

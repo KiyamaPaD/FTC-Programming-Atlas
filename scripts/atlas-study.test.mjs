@@ -705,6 +705,23 @@ test('late iterations shorten or miss fixed windows while preserving relative du
   assert.deepEqual(run(id).secondary.traces[0].points.filter(([time]) => time === 260), [[260, 1], [260, 0]])
 })
 
+test('servo arrival requires a fresh hold window and does not confirm a limited mechanism', () => {
+  const id = 'servo-arrival-feedback'
+  const nominal = run(id)
+  const gap = run(id, { gap: 100 })
+  const limited = run(id, { limit: 75 })
+  const exactBand = run(id, { limit: 88 })
+  const at = (item, ms) => item.points.findLast(([time]) => time === ms)[1]
+  assert.equal(nominal.secondary.value, 440)
+  assert.equal(at(nominal.secondary.traces[1], 400), 0)
+  assert.equal(at(nominal.secondary.traces[1], 440), 1)
+  assert.equal(gap.secondary.value, 560)
+  assert.equal(exactBand.secondary.value, 440)
+  assert.equal(limited.secondary.summary, 'Poziție neconfirmată până la (ms)')
+  assert.ok(limited.secondary.traces[1].points.every(([, permission]) => permission === 0))
+  assert.deepEqual(limited.secondary.traces[0].points, nominal.secondary.traces[0].points)
+})
+
 test('local watchdog detects expiry at the next check and fresh data alone cannot rearm', () => {
   const id = 'watchdog-rearm'
   const nominal = run(id)
