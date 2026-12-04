@@ -135,6 +135,14 @@ export const lessonCatalog = {
     "title": "FTC SDK Advanced Hardware APIs — VoltageSensor și DcMotorEx",
     "team": 72
   },
+  "999530": {
+    "title": "RobotLog & Match Diagnostics — logs care chiar salvează un meci",
+    "team": 76
+  },
+  "999569": {
+    "title": "Simulation & Offline Testing — pure Java, replay și EOCV-Sim",
+    "team": 115
+  },
   "999549": {
     "title": "Mutex, Semaphore și Deadlock — semaforul pe bune",
     "team": 95

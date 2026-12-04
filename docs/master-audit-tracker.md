@@ -645,3 +645,14 @@ Migrare `20261204190000_atlas_master_audit_lock_snapshot_freshness.sql`. Lecții
 Laboratorul `lock-snapshot-freshness` compară verificările amânate de lock cu citirea dintr-un snapshot imuabil publicat atomic. Au trecut **101/101 teste**, **12 expresii KaTeX în cele patru completări**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Măsurătorile pe Hub și revizia integrală a fragmentelor Java rămân deschise.
 
 Muchia dintre lecții, relațiile vecine și pozițiile din parcursuri au fost verificate în ambele spații. Lecțiile trimit una la alta în text și în laborator.
+
+## Lot E6 · Loguri cu ordine explicită și replay al tranzițiilor
+
+Migrare `20261204200000_atlas_master_audit_replay_event_order.sql`. Lecțiile 999530 și 999569 au fost aprofundate în Global și InfotronX. Progres cumulativ **114/149 lecții modificate**, **35 fără rework** (29 în E6 și 6 în E3), **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999530 · RobotLog & Match Diagnostics. Timpul monoton, timpul afișat și secvența ownerului. Schema minimă pentru reproducerea unui incident cu timestampuri egale.
+- 999569 · Simulation & Offline Testing. Replay cu stare inițială și intrări ordonate. Verificarea tranzițiilor surprinde o activare tranzitorie chiar și când starea finală coincide.
+
+Laboratorul `replay-event-order` compară ordinea înregistrată cu o reconstrucție greșită când evenimentele au același timp afișat. Au trecut **102/102 teste**, **4 expresii KaTeX în cele două copii ale completării cu formule**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Proba cu un log real pe Hub și revizia integrală a fragmentelor Java rămân deschise.
+
+Relațiile vecine și pozițiile din parcursuri au fost verificate în ambele spații. Lecțiile trimit una la alta în text și în laborator.

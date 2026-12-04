@@ -317,6 +317,48 @@ export const experiments = [
         summary: 'Rotiri manuale raportate sub numele opus (din 2)',
         value: reportedNames.filter((name, wheel) => name !== wheel).length } }
     }),
+  lab('replay-event-order', 'Programare FTC', 'Ce se pierde când două evenimente au același timp în log?',
+    'Reia o anulare și un semnal READY, apoi compară ordinea înregistrată cu o sortare pe timpul afișat.',
+    String.raw`t_{\mathrm{afisat}}=q\left\lfloor\frac{t_{\mathrm{real}}}{q}\right\rfloor`,
+    [slider('cancelMs', 'Timpul anulării (ms)', 45, 80, 1, 62),
+      slider('bucketMs', 'Pasul timpului afișat (ms)', 1, 40, 1, 20)],
+    'READY se produce la 65 ms. Cu anulare la 62 ms și un pas de afișare de 20 ms, ambele evenimente apar la 60 ms. Redu pasul la 1 ms, apoi încearcă o anulare la 65 ms.',
+    'Replay-ul cu secvență aplică ordinea înregistrată. Celălalt replay ilustrează o reconstrucție greșită: la egalitate pune READY primul. La final, ambele sunt inactive, dar pot avea un număr diferit de porniri.',
+    'Date sintetice: un singur owner, o acțiune în așteptare înainte de primul eveniment, fără rearmare. Dacă evenimentele au efectiv același timp, ownerul procesează anularea prima. Pornirea este o tranziție logică fără comandă de motor.',
+    ['Când simpla sortare crescătoare după timpul afișat devine ambiguă?', 'De ce compararea doar a stării finale nu ar prinde diferența?'], [999530, 999569],
+    ({ cancelMs, bucketMs }) => {
+      const duration = 100
+      const readyMs = 65
+      const recorded = [{ time: cancelMs, kind: 'cancel' }, { time: readyMs, kind: 'ready' }]
+        .sort((a, b) => a.time - b.time)
+      const quantize = time => Math.floor(time / bucketMs) * bucketMs
+      const displayed = recorded.map(event => ({ ...event, time: quantize(event.time) }))
+        .sort((a, b) => a.time - b.time || Number(a.kind === 'cancel') - Number(b.kind === 'cancel'))
+      const replay = events => {
+        let cancelled = false
+        let starts = 0
+        const points = [[0, 0]]
+        for (const { time, kind } of events) {
+          if (kind === 'cancel') cancelled = true
+          if (kind === 'ready' && !cancelled) {
+            points.push([time, starts])
+            starts++
+            points.push([time, starts])
+          }
+        }
+        points.push([duration, starts])
+        return { points, starts }
+      }
+      const intact = replay(recorded)
+      const rounded = replay(displayed)
+      return { x: 'Timp (ms)', y: 'Eveniment (1 · anulare, 2 · READY)', traces: [
+        { ...trace('Evenimente la timpul inițial', [[cancelMs, 1], [readyMs, 2]]), dots: true },
+        { ...trace('Evenimente la timpul afișat', [[quantize(cancelMs), 1], [quantize(readyMs), 2]]), dots: true }
+      ], summary: 'Porniri cu ordinea înregistrată', value: intact.starts,
+      secondary: { x: 'Timp folosit de replay (ms)', y: 'Porniri cumulate', traces: [
+        trace('Ordine înregistrată', intact.points), trace('Timp afișat, READY primul la egalitate', rounded.points)
+      ], summary: 'Porniri în replay-ul reconstruit', value: rounded.starts } }
+    }),
   lab('lock-snapshot-freshness', 'Programare FTC', 'Cât costă un calcul făcut sub lock?',
     'Compară așteptarea buclei cu vârsta ultimului rezultat publicat.',
     String.raw`w=\max(0,t_{\mathrm{eliberare}}-t_{\mathrm{cerere}}),\qquad a=t_{\mathrm{consum}}-t_{\mathrm{captura}}`,

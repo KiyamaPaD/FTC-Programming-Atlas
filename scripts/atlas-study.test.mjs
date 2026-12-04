@@ -705,6 +705,20 @@ test('late iterations shorten or miss fixed windows while preserving relative du
   assert.deepEqual(run(id).secondary.traces[0].points.filter(([time]) => time === 260), [[260, 1], [260, 0]])
 })
 
+test('replay preserves cancellation order when display timestamps collide', () => {
+  const id = 'replay-event-order'
+  const lossy = run(id)
+  assert.equal(lossy.value, 0)
+  assert.equal(lossy.secondary.value, 1)
+  assert.deepEqual(lossy.traces[1].points, [[60, 1], [60, 2]])
+  assert.deepEqual(lossy.secondary.traces[1].points.slice(1, 3), [[60, 0], [60, 1]])
+  assert.equal(run(id, { bucketMs: 1 }).secondary.value, 0)
+  assert.equal(run(id, { cancelMs: 65, bucketMs: 1 }).value, 0)
+  assert.equal(run(id, { cancelMs: 65, bucketMs: 1 }).secondary.value, 1)
+  assert.equal(run(id, { cancelMs: 66, bucketMs: 1 }).value, 1)
+  assert.equal(run(id, { cancelMs: 66, bucketMs: 1 }).secondary.value, 1)
+})
+
 test('a long lock delays control checks while snapshot reads can see stale data', () => {
   const id = 'lock-snapshot-freshness'
   const result = run(id)
