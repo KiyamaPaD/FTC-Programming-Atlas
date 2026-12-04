@@ -705,6 +705,23 @@ test('late iterations shorten or miss fixed windows while preserving relative du
   assert.deepEqual(run(id).secondary.traces[0].points.filter(([time]) => time === 260), [[260, 1], [260, 0]])
 })
 
+test('worker queue policy bounds pending samples and checks target generation even with a generous age limit', () => {
+  const id = 'worker-result-age'
+  const nominal = run(id)
+  assert.ok(Math.max(...nominal.traces[0].points.map(([, size]) => size)) > 1)
+  assert.equal(Math.max(...nominal.traces[1].points.map(([, size]) => size)), 1)
+  assert.deepEqual(nominal.secondary.traces[0].points.slice(0, 3), [[50, 50], [100, 80], [150, 110]])
+  assert.deepEqual(nominal.secondary.traces[1].points.slice(0, 3), [[50, 50], [100, 60], [150, 50]])
+  assert.equal(nominal.value, 2)
+  assert.equal(nominal.secondary.value, 7)
+  const generous = run(id, { maxAgeMs: 200, switchMs: 100 })
+  assert.equal(generous.secondary.value, 7)
+  assert.deepEqual(generous.secondary.traces.find(item => item.label === 'Respins · ultima probă').points, [[100, 60]])
+  const fast = run(id, { workMs: 10 })
+  assert.equal(fast.value, 20)
+  assert.equal(fast.secondary.value, 20)
+})
+
 test('independent rotation exposes crossed encoders even when commanded readouts match', () => {
   const id = 'motor-port-mapping'
   const normal = run(id)

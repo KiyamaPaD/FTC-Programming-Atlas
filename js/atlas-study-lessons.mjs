@@ -135,6 +135,14 @@ export const lessonCatalog = {
     "title": "FTC SDK Advanced Hardware APIs — VoltageSensor și DcMotorEx",
     "team": 72
   },
+  "999547": {
+    "title": "Threads în FTC — concurrency, scheduling și costul real",
+    "team": 93
+  },
+  "999548": {
+    "title": "Shared State — volatile, synchronized și atomics",
+    "team": 94
+  },
   "999472": {
     "title": "HardwareMap și configurarea hardware",
     "team": 16

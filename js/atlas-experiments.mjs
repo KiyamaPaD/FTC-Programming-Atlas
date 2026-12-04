@@ -317,6 +317,61 @@ export const experiments = [
         summary: 'Rotiri manuale raportate sub numele opus (din 2)',
         value: reportedNames.filter((name, wheel) => name !== wheel).length } }
     }),
+  lab('worker-result-age', 'Programare FTC', 'Coada workerului și vârsta rezultatului',
+    'Compară un worker cu FIFO și unul care păstrează doar ultima probă în așteptare.',
+    String.raw`a=t_{\mathrm{final}}-t_{\mathrm{cap}},\qquad \mathrm{acceptare}:\ a\le A_{\max}\ \land\ g_{\mathrm{job}}=g_{\mathrm{curent}}`,
+    [slider('workMs', 'Durata calculului (ms)', 10, 100, 10, 50),
+      slider('maxAgeMs', 'Vârsta maximă acceptată (ms)', 20, 200, 10, 80),
+      slider('switchMs', 'Momentul schimbării țintei (ms)', 40, 360, 20, 120)],
+    'Pornește cu probe la 20 ms și calcule de 50 ms. Compară graficele, apoi scade calculul la 10 ms. Mută momentul schimbării țintei la 100 ms.',
+    'FIFO procesează probele în ordine. Dacă probele vin mai repede decât se termină calculele, așteptarea se acumulează. Înlocuirea probei în așteptare nu oprește calculul început. La final, rezultatele pentru ținta anterioară se resping chiar dacă sunt încă proaspete.',
+    'Model determinist, o sesiune, un singur worker per simulare și cel mult o probă în așteptare pentru politica „ultima probă”. La același timp se schimbă ținta, se capturează proba, se validează rezultatul terminat și apoi se poate începe alt calcul. Citirea rezultatului este instantanee în model.',
+    ['Dacă mărești toleranța de vârstă, poate trece un rezultat pentru ținta veche?', 'Când ultima probă ar pierde evenimente pe care FIFO le păstrează?'], [999547, 999548],
+    ({ workMs, maxAgeMs, switchMs }) => {
+      const duration = 400
+      const probePeriod = 20
+      const generationAt = time => Number(time >= switchMs)
+      const runWorker = keepLatest => {
+        const pending = []
+        const backlog = []
+        const ages = []
+        const rejected = []
+        let job = null
+        let accepted = 0
+        for (let time = 0; time <= duration; time += 10) {
+          if (time < duration && time % probePeriod === 0) {
+            if (keepLatest) pending.length = 0
+            pending.push(time)
+          }
+          if (job?.finish === time) {
+            const age = time - job.capture
+            const point = [time, age]
+            if (age <= maxAgeMs && generationAt(job.capture) === generationAt(time)) accepted++
+            else rejected.push(point)
+            ages.push(point)
+            job = null
+          }
+          if (!job && pending.length) {
+            job = { capture: pending.shift(), finish: time + workMs }
+          }
+          backlog.push([time, pending.length])
+        }
+        return { backlog, ages, rejected, accepted }
+      }
+      const fifo = runWorker(false)
+      const latest = runWorker(true)
+      return { x: 'Timp (ms)', y: 'Probe în așteptare', traces: [
+        trace('FIFO', fifo.backlog), trace('Ultima probă', latest.backlog)
+      ], summary: 'Rezultate FIFO acceptate', value: fifo.accepted,
+      secondary: { x: 'Timpul finalizării (ms)', y: 'Vârsta la finalizare (ms)', traces: [
+        { ...trace('Vârstă FIFO', fifo.ages), dots: true },
+        { ...trace('Vârstă ultima probă', latest.ages), dots: true },
+        trace('Vârsta maximă acceptată', [[0, maxAgeMs], [duration, maxAgeMs]]),
+        ...[ ['Respins · FIFO', fifo], ['Respins · ultima probă', latest] ]
+          .filter(([, run]) => run.rejected.length)
+          .map(([label, run]) => ({ ...trace(label, run.rejected), dots: true }))
+      ], summary: 'Rezultate acceptate cu ultima probă', value: latest.accepted } }
+    }),
   lab('pid', 'Control clasic', 'PID și cele trei metode anti-windup',
     'Compară aceeași plantă și aceleași câștiguri cu patru reguli de integrare.',
     String.raw`\dot y=(u-y)/0.45,\qquad u=\operatorname{clip}(K_Pe+I_u-K_D\dot y)`,

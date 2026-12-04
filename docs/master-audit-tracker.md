@@ -590,3 +590,14 @@ Migrare `20261204140000_atlas_master_audit_motor_port_mapping.sql`. Lecțiile 99
 Laboratorul `motor-port-mapping` permite inversarea independentă a numelor configurate, a cablurilor de putere și a cablurilor de encoder. Au trecut **96/96 teste**, **26 expresii KaTeX în cele patru completări**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Probele pe Hub cu un șasiu și revizia integrală a fragmentelor Java rămân deschise.
 
 Muchia dintre lecții, relațiile vecine și pozițiile din parcursuri au fost verificate în ambele spații. Lecțiile trimit una la alta în text și în laborator.
+
+## Lot E6 · Worker, vârsta rezultatului și revizia țintei
+
+Migrare `20261204150000_atlas_master_audit_worker_result_age.sql`. Lecțiile 999547 și 999548 au fost aprofundate în Global și InfotronX. Progres cumulativ **104/149 lecții modificate**, **45 fără rework** (38 în E6 și 7 în E3), **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999547 · Threads în FTC. Diferența dintre durata calculului și vârsta la final sau la consum. Comparație între FIFO și o singură probă în așteptare, înlocuită de ultima probă disponibilă.
+- 999548 · Shared State. Verificarea sesiunii, secvenței, vârstei și reviziei țintei înainte de aplicare. Exemplu cu un rezultat proaspăt pentru ținta anterioară și probă A → B → A.
+
+Laboratorul `worker-result-age` compară lungimea cozii, vârsta la finalizare și rezultatele acceptate când se schimbă ținta. Au trecut **97/97 teste**, **22 expresii KaTeX în cele patru completări**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Măsurătorile pe Hub și revizia integrală a fragmentelor Java rămân deschise.
+
+Muchia dintre lecții, relațiile vecine și pozițiile din parcursuri au fost verificate în ambele spații. Lecțiile trimit una la alta în text și în laborator.
