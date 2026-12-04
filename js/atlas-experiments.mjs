@@ -317,6 +317,30 @@ export const experiments = [
         summary: 'Rotiri manuale raportate sub numele opus (din 2)',
         value: reportedNames.filter((name, wheel) => name !== wheel).length } }
     }),
+  lab('command-group-requirements', 'Programare FTC', 'Când revine comanda implicită după o secvență?',
+    'Urmărește cât timp grupul rezervă Drive după ce alinierea șasiului s-a terminat.',
+    String.raw`R(\mathrm{grup})=R(\mathrm{aliniere})\cup R(\mathrm{brat})`,
+    [slider('driveTicks', 'Durata alinierii (iterații)', 1, 8, 1, 3),
+      slider('armTicks', 'Durata comenzii brațului (iterații)', 1, 12, 1, 4)],
+    'Pornește cu 3 iterații pentru aliniere și 4 pentru braț. Pe primul grafic urmărește când se termină alinierea și când se eliberează Drive. Pe al doilea compară prima execuție a comenzii implicite.',
+    'Grupul FTCLib păstrează reuniunea cerințelor până la sfârșit. Cu două comenzi programate separat, coordonatorul poate lăsa Drive liber după aliniere, dacă mișcarea brațului permite acest lucru.',
+    'Model discret bazat pe FTCLib 2.1.1. Prima iterație este 1, iar alinierea începe înainte de ea. Un interval pentru iterația k descrie faza execute din iterația k. Comanda implicită cere doar Drive, se inițializează la finalul iterației care eliberează Drive și execută la următoarea. Modelul exclude cereri concurente și STOP.',
+    ['De ce comanda implicită nu revine imediat ce se încheie alinierea din grup?', 'Când ar fi greșit să lași șasiul liber cât timp brațul încă se mișcă?'], [999536, 999539],
+    ({ driveTicks, armTicks }) => {
+      const lastGroupTick = driveTicks + armTicks
+      const end = lastGroupTick + 3
+      const interval = (first, afterLast) => [[1, 0], [first, 0], [first, 1], [afterLast, 1], [afterLast, 0], [end, 0]]
+      const onwards = first => [[1, 0], [first, 0], [first, 1], [end, 1]]
+      return { x: 'Iterația schedulerului', y: 'Execută sau rezervă resursa (0/1)', traces: [
+        trace('Grupul rezervă Drive', interval(1, lastGroupTick + 1)),
+        trace('Comanda de aliniere execută', interval(1, driveTicks + 1)),
+        trace('Comanda brațului execută', interval(driveTicks + 1, lastGroupTick + 1))
+      ], summary: 'Iterații în care grupul rezervă Drive după aliniere', value: lastGroupTick - driveTicks,
+      secondary: { x: 'Iterația schedulerului', y: 'Comanda implicită execută (0/1)', traces: [
+        trace('Comenzi programate separat', onwards(driveTicks + 1)),
+        trace('Într-un grup secvențial', onwards(lastGroupTick + 1))
+      ], summary: 'Prima execuție a comenzii implicite după grup', value: lastGroupTick + 1 } }
+    }),
   lab('servo-arrival-feedback', 'Fizică și hardware', 'Când a ajuns servo-ul la poziția comandată?',
     'Compară un temporizator fix cu confirmarea din probe fizice succesive.',
     String.raw`e_k=|\theta_k-\theta_{\mathrm{ref}}|,\qquad e_k\le 2^{\circ}\quad\text{timp de 100 ms}`,

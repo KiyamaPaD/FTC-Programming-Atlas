@@ -135,6 +135,14 @@ export const lessonCatalog = {
     "title": "FTC SDK Advanced Hardware APIs — VoltageSensor și DcMotorEx",
     "team": 72
   },
+  "999536": {
+    "title": "Command Architecture — scheduler, subsystem, requirement și lifecycle",
+    "team": 82
+  },
+  "999539": {
+    "title": "FTCLib Command-Based — CommandScheduler, groups și CommandOpMode",
+    "team": 85
+  },
   "999474": {
     "title": "Servos în FTC",
     "team": 18

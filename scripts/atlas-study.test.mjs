@@ -705,6 +705,19 @@ test('late iterations shorten or miss fixed windows while preserving relative du
   assert.deepEqual(run(id).secondary.traces[0].points.filter(([time]) => time === 260), [[260, 1], [260, 0]])
 })
 
+test('a sequential group retains the union of requirements through its last child', () => {
+  const id = 'command-group-requirements'
+  const result = run(id)
+  const firstActiveTick = ({ points }) => points.find(([, active]) => active === 1)[0]
+  assert.equal(result.value, 4)
+  assert.equal(result.secondary.value, 8)
+  assert.deepEqual(result.secondary.traces.map(firstActiveTick), [4, 8])
+  assert.deepEqual(result.traces[2].points.slice(1, 5), [[4, 0], [4, 1], [8, 1], [8, 0]])
+  const longer = run(id, { driveTicks: 1, armTicks: 12 })
+  assert.equal(longer.value, 12)
+  assert.deepEqual(longer.secondary.traces.map(firstActiveTick), [2, 14])
+})
+
 test('servo arrival requires a fresh hold window and does not confirm a limited mechanism', () => {
   const id = 'servo-arrival-feedback'
   const nominal = run(id)

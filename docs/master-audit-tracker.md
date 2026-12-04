@@ -623,3 +623,14 @@ Migrare `20261204170000_atlas_master_audit_servo_arrival_feedback.sql`. Lecțiil
 Laboratorul `servo-arrival-feedback` compară timerul cu confirmarea analogică într-un model cu viteză reglabilă, cursă limitată și întrerupere a probelor. Au trecut **99/99 teste**, **16 expresii KaTeX în cele patru completări**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Calibrarea și măsurătorile pe banc, precum și revizia integrală a fragmentelor Java, rămân deschise.
 
 Muchia dintre lecții, relațiile vecine și pozițiile din parcursuri au fost verificate în ambele spații. Lecțiile trimit una la alta în text și în laborator.
+
+## Lot E6 · Cerințele unui grup secvențial și revenirea comenzii implicite
+
+Migrare `20261204180000_atlas_master_audit_command_group_requirements.sql`. Lecțiile 999536 și 999539 au fost aprofundate în Global și InfotronX. Progres cumulativ **110/149 lecții modificate**, **39 fără rework** (33 în E6 și 6 în E3), **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999536 · Command Architecture. Alegerea între rezervarea șasiului până la final și eliberarea lui după aliniere, cu condiție de finalizare și diagnostic pe iterații.
+- 999539 · FTCLib Command-Based. Reuniunea cerințelor, diferența dintre inițializare și execuție pentru comanda implicită și efectul unei întreruperi asupra copilului activ.
+
+Laboratorul `command-group-requirements` compară o secvență cu două comenzi programate separat. Au trecut **100/100 teste**, **6 expresii KaTeX în cele două copii ale completărilor cu formule**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Proba într-un OpMode pasiv pe Hub și revizia integrală a fragmentelor Java rămân deschise.
+
+Muchia dintre lecții, relațiile vecine și pozițiile din parcursuri au fost verificate în ambele spații. Lecțiile trimit una la alta în text și în laborator.
