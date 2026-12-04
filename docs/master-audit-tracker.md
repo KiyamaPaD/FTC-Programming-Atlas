@@ -802,3 +802,12 @@ Migrare `20261205005000_atlas_master_audit_ftc_advancement_slots.sql`. Lecțiile
 - 999588 · Events & competiții FTC. Calcul fictiv cu date furnizate, total de avansare, departajarea prin premiu și distribuirea locurilor.
 
 Laboratorul `ftc-advancement-slots` compară alocarea locurilor în exemplul istoric DECODE TU32. Au trecut **115/115 teste**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Lecțiile trimit una la alta în text și în laborator. Poziția lecției Introducere în FIRST a fost verificată în parcursul introductiv Global și InfotronX. Verificarea integrală a exemplelor pentru sezonul și evenimentul activ rămâne deschisă.
+
+## Lot E6 · Replay pentru regresii de validare și diagnostic ESD
+
+Migrare `20261205010000_atlas_master_audit_pr_sensor_replay_regression.sql`. Lecțiile 999513 și 999575 au fost aprofundate în Global și InfotronX. Progres cumulativ **142/149 lecții modificate**, **7 fără rework** (1 în E6 și 6 în E3), **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999513 · GitHub PR Workflow. Aceleași intrări rulate înainte de PR, cu PR-ul și după revert, cu verificarea separată a APK-ului.
+- 999575 · ESD în FTC. Diferența dintre repetarea valorii și repetarea probei, plus ce arată replay-ul despre reacția software.
+
+Laboratorul `pr-sensor-replay-regression` compară o probă nouă, un duplicat și o valoare NaN. Au trecut **116/116 teste**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Într-un repository de probă, `git revert` a refăcut rezultatul de bază și a păstrat un commit ulterior fără legătură. Pozițiile din parcursuri au fost verificate în ambele spații. Verificarea cu un log fizic și build identificat rămâne deschisă.

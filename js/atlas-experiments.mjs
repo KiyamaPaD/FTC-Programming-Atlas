@@ -317,6 +317,26 @@ export const experiments = [
         summary: 'Rotiri manuale raportate sub numele opus (din 2)',
         value: reportedNames.filter((name, wheel) => name !== wheel).length } }
     }),
+  lab('pr-sensor-replay-regression', 'Programare FTC', 'Ce arată replay-ul înainte și după revert?',
+    'Trimite aceeași probă de orientare către versiunea de bază, PR și versiunea cu revert.',
+    String.raw`\mathrm{acceptare}=\mathrm{valoare\ finita}\land\mathrm{secventa\ noua}`,
+    [slider('sampleKind', 'Probă (0 · nouă, 1 · duplicată, 2 · NaN)', 0, 2, 1, 1),
+      slider('removedCheck', 'PR elimină verificarea (1 · secvență, 2 · valoare finită)', 1, 2, 1, 1)],
+    'În toate versiunile, ultima probă acceptată are numărul 42 și unghiul 30°. Încearcă mai întâi duplicatul numărului 42, apoi o probă 43 cu același unghi. Comută pe NaN și verifică ce se întâmplă dacă PR-ul elimină verificarea valorii finite.',
+    'O probă cu număr nou poate repeta unghiul și poate fi validă. Când răspunsul diferă numai în PR, replay-ul reproduce o regresie în validare pentru șirul dat.',
+    'Model offline care compară doar cele două verificări indicate. Versiunea cu revert restaurează verificarea eliminată. Datele sunt sintetice și laboratorul nu identifică sursa fizică a unei anomalii.',
+    ['De ce proba 43 cu unghi identic poate fi acceptată?', 'Ce poți afirma când doar PR-ul acceptă duplicatul, fără o măsurătoare fizică a incidentului?'], [999513, 999575],
+    ({ sampleKind, removedCheck }) => {
+      const newer = sampleKind !== 1
+      const finite = sampleKind !== 2
+      const baseline = newer && finite
+      const candidate = (newer || removedCheck === 1) && (finite || removedCheck === 2)
+      const states = [baseline, candidate, baseline]
+      const points = states.map((accepts, build) => [build + 1, Number(accepts)])
+      return { x: 'Versiune (1 · bază, 2 · PR, 3 · revert)', y: 'Decizia (0 · respinsă, 1 · acceptată)', xDomain: [0, 4],
+        traces: [{ ...trace('Rezultatul validării', points), dots: true }],
+        summary: 'PR acceptă o probă respinsă de bază (0/1)', value: Number(candidate && !baseline) }
+    }),
   lab('ftc-advancement-slots', 'Competiție FTC', 'Când ajung punctele pentru un loc de avansare?',
     'Compară totalul punctelor, departajarea și numărul de locuri la un eveniment fictiv.',
     String.raw`P_{\mathrm{total}}=P_{\mathrm{calificari}}+P_{\mathrm{selectie}}+P_{\mathrm{playoff}}+P_{\mathrm{premiu}}`,

@@ -175,6 +175,14 @@ export const lessonCatalog = {
     "title": "Introducere în FIRST",
     "team": 4
   },
+  "999513": {
+    "title": "GitHub PR Workflow — branches, review, merge și rollback",
+    "team": 59
+  },
+  "999575": {
+    "title": "ESD în FTC — efecte, prevenție și diagnostic",
+    "team": 127
+  },
   "999588": {
     "title": "Events & competiții FTC",
     "team": 9

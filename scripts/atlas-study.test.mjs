@@ -988,3 +988,13 @@ test('DECODE advancement example applies the award tiebreaker and skips teams th
   assert.deepEqual(allocation({ awardPoints: 6, alreadyAdvanced: 1 }), [1, 0, 0])
   assert.deepEqual(allocation({ awardPoints: 12, slots: 3, alreadyAdvanced: 1 }), [1, 1, 0])
 })
+
+test('sensor replay reveals the exact validation regression and the revert restores it', () => {
+  const id = 'pr-sensor-replay-regression'
+  const decisions = options => run(id, options).traces[0].points.map(([, accepted]) => accepted)
+  assert.deepEqual(decisions({}), [0, 1, 0])
+  assert.deepEqual(decisions({ sampleKind: 0 }), [1, 1, 1])
+  assert.deepEqual(decisions({ sampleKind: 2 }), [0, 0, 0])
+  assert.deepEqual(decisions({ sampleKind: 2, removedCheck: 2 }), [0, 1, 0])
+  assert.deepEqual(decisions({ sampleKind: 1, removedCheck: 2 }), [0, 0, 0])
+})
