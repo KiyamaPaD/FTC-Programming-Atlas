@@ -251,6 +251,39 @@ export const experiments = [
       const staircase = Array.from({ length: count }, (_, code) => [[v * code / count, code], [v * (code + 1) / count, code]]).flat()
       return { x: 'Tensiune la intrare (V)', y: 'Cod digital', traces: [trace('Cod cuantizat', staircase)] }
     }),
+  lab('analog-calibration-validation', 'Fizică și hardware', 'Calibrare analogică și eroare între capete',
+    'Compară unghiul de referință cu estimările înainte și după cuantizare.',
+    String.raw`x=\theta/90^\circ,\qquad V=0.8+1.8x+4b\,x(1-x),\qquad \widehat\theta=50^\circ/\mathrm{V}\,(V-0.8\,\mathrm{V})`,
+    [slider('biasMv', 'Abaterea tensiunii la mijloc, b (mV)', -300, 300, 10, 180),
+      slider('bits', 'Rezoluția ADC ipotetic (biți)', 5, 12, 1, 8),
+      slider('tolerance', 'Toleranța mecanismului (°)', 0.5, 15, 0.5, 2)],
+    'Pornește cu b = 180 mV. Compară eroarea la 45° cu toleranța, apoi crește numărul de biți. Repetă cu b = 0.',
+    'Curba fără cuantizare arată eroarea calibrării liniare. Diferența față de punctele raportate de ADC vine din treptele în tensiune. Indicatorul numără pozițiile de validare din afara toleranței.',
+    'Date sintetice. În formulă V și b sunt în volți. Conversia folosește capetele cunoscute exact, 0,8 V și 2,6 V, ca să izoleze efectul ADC. Convertorul ideal folosește 3,2 V și raportează centrul intervalului. Validarea verifică nouă poziții de la 9° la 81°, la pas de 9°.',
+    ['De ce calibrarea rămâne fixă la capete când schimbi b?', 'La ce poziții ar trebui să mai măsori înainte să accepți modelul pentru robot?'], [999477, 999528],
+    ({ biasMv, bits, tolerance }) => {
+      const stepV = 3.2 / 2 ** bits
+      const voltage = angle => {
+        const x = angle / 90
+        return 0.8 + 1.8 * x + 4 * (biasMv / 1000) * x * (1 - x)
+      }
+      const angleFromVoltage = volts => 50 * (volts - 0.8)
+      const estimate = angle => angleFromVoltage(voltage(angle))
+      const quantized = angle => angleFromVoltage((Math.floor(voltage(angle) / stepV) + 0.5) * stepV)
+      const checks = Array.from({ length: 9 }, (_, i) => (i + 1) * 9)
+      const residuals = checks.map(angle => [angle, quantized(angle) - angle])
+      return { x: 'Unghi de referință (°)', y: 'Unghi estimat (°)', traces: [
+        trace('Estimare ideală', [[0, 0], [90, 90]]),
+        trace('Calibrare liniară înainte de cuantizare', series(90, 90, estimate)),
+        { ...trace('Estimare după cuantizare', series(90, 90, quantized)), dots: true }
+      ], secondary: { x: 'Unghi de referință (°)', y: 'Eroare semnată (°)', traces: [
+        trace('Eroare înainte de cuantizare', series(90, 90, angle => estimate(angle) - angle)),
+        { ...trace('Puncte de validare după cuantizare', residuals), dots: true },
+        trace('Toleranță superioară', [[0, tolerance], [90, tolerance]]),
+        trace('Toleranță inferioară', [[0, -tolerance], [90, -tolerance]])
+      ], summary: 'Poziții de validare în afara toleranței (din 9)',
+      value: residuals.filter(([, error]) => Math.abs(error) > tolerance).length } }
+    }),
   lab('pid', 'Control clasic', 'PID și cele trei metode anti-windup',
     'Compară aceeași plantă și aceleași câștiguri cu patru reguli de integrare.',
     String.raw`\dot y=(u-y)/0.45,\qquad u=\operatorname{clip}(K_Pe+I_u-K_D\dot y)`,

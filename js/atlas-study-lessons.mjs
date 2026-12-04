@@ -135,6 +135,10 @@ export const lessonCatalog = {
     "title": "FTC SDK Advanced Hardware APIs — VoltageSensor și DcMotorEx",
     "team": 72
   },
+  "999477": {
+    "title": "Senzori în FTC",
+    "team": 21
+  },
   "999528": {
     "title": "FTC SDK Raw I/O — Analog, Digital, I²C și PWM",
     "team": 74

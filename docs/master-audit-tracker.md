@@ -568,3 +568,14 @@ Migrare `20261204120000_atlas_master_audit_mecanum_coordinate_frames.sql`. Lecț
 Laboratorul `field-robot-point-vector` compară o țintă fixă și o comandă de direcție în timp ce utilizatorul mută și rotește șasiul. Au trecut **94/94 teste**, **25 expresii KaTeX ale lecțiilor**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Probele pe robot și revizia integrală a codurilor existente rămân deschise.
 
 Coordonatele, muchiile vecine și pozițiile din parcursuri au fost verificate în ambele spații. Lecțiile trimit una la alta în text și în laborator.
+
+## Lot E6 · Calibrare analogică și validarea între capete
+
+Migrare `20261204130000_atlas_master_audit_analog_calibration_validation.sql`. Lecțiile 999477 și 999528 au fost aprofundate în Global și InfotronX. Progres cumulativ **100/149 lecții modificate**, **49 fără rework** (42 în E6 și 7 în E3), **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999477 · Senzori în FTC. Deducerea calibrării din fracția de cursă, verificare pe poziții interioare și protocol cu probe de referință din ambele sensuri.
+- 999528 · FTC SDK Raw I/O. Conversia treptei de cuantizare din volți în grade, ipotezele limitei de jumătate de treaptă și comparația cu eroarea mapării.
+
+Laboratorul `analog-calibration-validation` modelează abaterea la mijloc, cuantizarea și verificarea toleranței pe nouă poziții de referință. Au trecut **95/95 teste**, **30 expresii KaTeX în cele patru completări**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Probele pe Hub cu un senzor și revizia integrală a fragmentelor Java rămân deschise.
+
+Muchia dintre lecții, relațiile vecine și pozițiile din parcursuri au fost verificate în ambele spații. Lecțiile trimit una la alta în text și în laborator.

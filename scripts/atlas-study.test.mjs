@@ -705,6 +705,20 @@ test('late iterations shorten or miss fixed windows while preserving relative du
   assert.deepEqual(run(id).secondary.traces[0].points.filter(([time]) => time === 260), [[260, 1], [260, 0]])
 })
 
+test('analog calibration keeps nonlinear error as ADC quantization shrinks', () => {
+  const id = 'analog-calibration-validation'
+  const coarse = run(id, { bits: 5 })
+  const fine = run(id, { bits: 12 })
+  const residualAt = plot => plot.secondary.traces[1].points.find(([angle]) => angle === 45)[1]
+  assert.deepEqual(coarse.traces[1].points, fine.traces[1].points)
+  assert.ok(Math.abs(fine.traces[1].points[45][1] - 54) < 1e-10)
+  assert.ok(Math.abs(residualAt(fine) - 9) < 0.02)
+  assert.ok(Math.abs(residualAt(coarse) - 9) > Math.abs(residualAt(fine) - 9))
+  assert.equal(fine.secondary.value, 9)
+  assert.equal(run(id, { bits: 12, tolerance: 10 }).secondary.value, 0)
+  assert.equal(run(id, { bits: 12, biasMv: 0 }).secondary.value, 0)
+})
+
 test('field-to-robot changes the point with position, leaves the command invariant, and preserves distance under rotation', () => {
   const id = 'field-robot-point-vector'
   const closePair = (actual, expected) => actual.forEach((value, i) => assert.ok(Math.abs(value - expected[i]) < 1e-10))
