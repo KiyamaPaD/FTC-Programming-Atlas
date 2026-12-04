@@ -1561,6 +1561,37 @@ export const experiments = [
         trace('Individuale și o citire separată', series(119, 119, k => duration(k, hubs * reads + 1))),
         trace('Bulk și o citire separată', series(119, 119, k => duration(k, hubs + 1)))] }
     }),
+  lab('state-entry-vs-schedule', 'Control clasic', 'Timpul programat și timpul petrecut într-o stare',
+    'Compară o fereastră fixă de semnalizare cu o durată minimă măsurată de la intrarea efectivă în stare.',
+    String.raw`t_{\mathrm{final}}^{\mathrm{fix}}=t_0+200\,\mathrm{ms},\qquad t_{\mathrm{final}}^{\mathrm{rel}}=t_{\mathrm{intrare}}+100\,\mathrm{ms}`,
+    [slider('resumeMs', 'Prima iterație după pauză (ms)', 100, 260, 20, 160)],
+    'La 160 ms, compară ieșirile la 200 și 260 ms. Mută revenirea la 220 ms ca să vezi ce se întâmplă dacă întreaga fereastră fixă a trecut.',
+    'Varianta absolută respectă reperul global, chiar dacă semnalul se scurtează. Varianta relativă păstrează durata minimă și mută în timp sfârșitul.',
+    'Semnalizare simulată. Iterații la 20 ms, cu o pauză după 80 ms. Fereastra nominală este 100–200 ms. În afara iterațiilor se păstrează comanda precedentă.',
+    ['Când dau același rezultat cele două variante?', 'De ce un semnal ratat nu poate fi emis retroactiv?'],
+    [999471, 999481],
+    ({ resumeMs }) => {
+      const sampleTimes = series(400, 20, () => 0).map(([time]) => time)
+        .filter(time => time <= 80 || time >= resumeMs)
+      const signal = endMs => {
+        let last = 0
+        let activeMs = 0
+        const points = []
+        for (const [index, time] of sampleTimes.entries()) {
+          const value = Number(time >= resumeMs && time < endMs)
+          if (index > 0) activeMs += last * (time - sampleTimes[index - 1])
+          points.push([time, last], [time, value])
+          last = value
+        }
+        return { points, activeMs }
+      }
+      const fixed = signal(200)
+      const relative = signal(resumeMs + 100)
+      return { x: 'Timp (ms)', y: 'Semnal (0 sau 1)', traces: [trace('Fereastră fixă', fixed.points)],
+        summary: 'Durată activă în fereastra fixă (ms)', value: fixed.activeMs,
+        secondary: { x: 'Timp (ms)', y: 'Semnal (0 sau 1)', traces: [trace('Durată de la intrare', relative.points)],
+          summary: 'Durată activă de la intrare (ms)', value: relative.activeMs } }
+    }),
   lab('loop-overrun-clusters', 'Fizică și hardware', 'Intervale lente izolate sau consecutive',
     'Compară două bucle cu aceeași distribuție a perioadelor și vezi ce schimbă ordinea intervalelor lente.',
     String.raw`r_k=\begin{cases}r_{k-1}+1,&\Delta t_k>T\\0,&\Delta t_k\le T\end{cases},\qquad r_0=0`,

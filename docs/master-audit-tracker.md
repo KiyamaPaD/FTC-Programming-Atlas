@@ -546,3 +546,14 @@ Migrare `20261204100000_atlas_master_audit_loop_overrun_clusters.sql`. Lecțiile
 Laboratorul `loop-overrun-clusters` compară întârzieri izolate și grupate, cu buget reglabil. Au trecut **92/92 teste**, **9 expresii KaTeX ale lecțiilor**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Probele pe Control Hub și revizia integrală a codurilor existente rămân deschise.
 
 Coordonatele, muchiile vecine și pozițiile din parcursuri au fost verificate în ambele spații. Lecțiile trimit una la alta în text și în laborator.
+
+## Lot E6 · OpModes și timpul unei stări
+
+Migrare `20261204110000_atlas_master_audit_state_entry_vs_schedule.sql`. Lecțiile 999471 și 999481 au fost aprofundate în Global și InfotronX. Progres cumulativ **96/149 lecții modificate**, **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999471 · OpModes. Diferența dintre trecerea unui prag temporal și prima iterație care poate acționa.
+- 999481 · State machines. Fereastra globală, durata minimă de la intrare și tratamentul etapelor expirate.
+
+Laboratorul `state-entry-vs-schedule` compară cele două reguli pentru același semnal și aceeași pauză. Au trecut **93/93 teste**, **6 expresii KaTeX ale lecțiilor**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Probele pe Control Hub și revizia integrală a codurilor existente rămân deschise.
+
+Coordonatele, muchiile vecine și pozițiile din parcursuri au fost verificate în ambele spații. Lecțiile trimit una la alta în text și în laborator.

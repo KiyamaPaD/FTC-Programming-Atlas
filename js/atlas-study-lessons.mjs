@@ -1,4 +1,8 @@
 export const lessonCatalog = {
+  "999471": {
+    "title": "OpModes în FTC",
+    "team": 14
+  },
   "999473": {
     "title": "DC Motors în FTC",
     "team": 17
@@ -10,6 +14,10 @@ export const lessonCatalog = {
   "999476": {
     "title": "Telemetry și debugging în FTC",
     "team": 20
+  },
+  "999481": {
+    "title": "State machines în FTC",
+    "team": 25
   },
   "999482": {
     "title": "PID în FTC — feedback, eroare și P/I/D",

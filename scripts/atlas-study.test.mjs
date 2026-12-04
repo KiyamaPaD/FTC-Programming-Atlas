@@ -694,3 +694,13 @@ test('loop overrun clusters distinguish ordering from the distribution and use a
   assert.equal(run(id, { budgetMs: 28 }).secondary.value, 0)
   assert.equal(run(id, { slowCount: 1 }).secondary.value, 1)
 })
+
+test('late iterations shorten or miss fixed windows while preserving relative duration', () => {
+  const id = 'state-entry-vs-schedule'
+  assert.equal(run(id, { resumeMs: 100 }).value, 100)
+  assert.equal(run(id).value, 40)
+  assert.equal(run(id).secondary.value, 100)
+  assert.equal(run(id, { resumeMs: 200 }).value, 0)
+  assert.equal(run(id, { resumeMs: 220 }).secondary.value, 100)
+  assert.deepEqual(run(id).secondary.traces[0].points.filter(([time]) => time === 260), [[260, 1], [260, 0]])
+})
