@@ -317,6 +317,65 @@ export const experiments = [
         summary: 'Rotiri manuale raportate sub numele opus (din 2)',
         value: reportedNames.filter((name, wheel) => name !== wheel).length } }
     }),
+  lab('watchdog-rearm', 'Programare FTC', 'Termenul watchdogului și rearmarea după fault',
+    'Compară expirarea heartbeatului, prima verificare a ownerului și reluarea comenzii.',
+    String.raw`t_{\mathrm{exp}}=t_h+T,\qquad t_{\mathrm{det}}=\min\{t_k:t_k\ge t_{\mathrm{exp}}\}`,
+    [slider('timeoutMs', 'Termen de la ultimul heartbeat (ms)', 30, 180, 10, 80),
+      slider('resumeMs', 'Sfârșitul pauzei ownerului (ms)', 40, 220, 10, 140)],
+    'Ultimul heartbeat este la 0 ms. Ownerul sare peste iterațiile de la 40 ms până la reluare. Datele revin la 240 ms, butonul se eliberează la 280 ms și este apăsat din nou la 340 ms. Mută reluarea la 40 ms pentru comparația fără pauză.',
+    'Termenul este o valoare de pe ceas. Un watchdog local poate schimba comanda abia la o iterație care observă expirarea. După revenirea datelor, compară reluarea automată cu o regulă care cere neutru și o apăsare nouă.',
+    'Model sintetic cu pas de 10 ms și aceeași bază de timp pentru toate evenimentele. După recuperare vine câte o probă nouă la 20 ms. În pauză graficul păstrează ultima comandă din model. Nu reprezintă comportamentul firmware-ului, latența comunicației sau oprirea fizică a unui mecanism.',
+    ['De ce scurtarea termenului poate lăsa momentul detecției neschimbat?', 'La ce moment poate porni din nou o acțiune dacă butonul era încă ținut la recuperare?'], [999514, 999577],
+    ({ timeoutMs, resumeMs }) => {
+      const duration = 400
+      const recoveryMs = 240
+      const gapStartMs = 40
+      const releaseMs = 280
+      const pressMs = 340
+      let output = 1
+      let autoOutput = 1
+      let faultAt = null
+      let rearmAt = null
+      let sawNeutral = false
+      const age = []
+      const checks = []
+      const commands = []
+      const autoCommands = []
+      const button = []
+      for (let time = 0; time <= duration; time += 10) {
+        const fresh = time >= recoveryMs
+        const ageMs = fresh ? (time - recoveryMs) % 20 : time
+        const pressed = time < releaseMs || time >= pressMs
+        age.push([time, ageMs])
+        button.push([time, Number(pressed)])
+        if (time < gapStartMs || time >= resumeMs) {
+          checks.push([time, ageMs])
+          if (ageMs >= timeoutMs) faultAt ??= time
+          const healthy = ageMs < timeoutMs
+          autoOutput = Number(healthy && pressed)
+          if (faultAt !== null && healthy) {
+            if (!pressed) sawNeutral = true
+            else if (sawNeutral) rearmAt ??= time
+          }
+          output = Number(healthy && pressed && (faultAt === null || rearmAt !== null))
+        }
+        commands.push([time, output])
+        autoCommands.push([time, autoOutput])
+      }
+      const stepPoints = samples => samples.flatMap(([time, value], index) => {
+        const previous = samples[index - 1]?.[1] ?? value
+        return previous === value ? [[time, value]] : [[time, previous], [time, value]]
+      })
+      return { x: 'Timp (ms)', y: 'Vârsta heartbeatului (ms)', traces: [
+        trace('Vârstă', age),
+        { ...trace('Verificări ale ownerului', checks), dots: true },
+        trace('Termen', [[0, timeoutMs], [duration, timeoutMs]])
+      ], summary: 'Întârziere între expirare și detecție (ms)', value: faultAt - timeoutMs,
+      secondary: { x: 'Timp (ms)', y: 'Comandă (0/1)', traces: [
+        trace('Buton', stepPoints(button)), trace('Reluare automată la date proaspete', stepPoints(autoCommands)),
+        trace('Rearmare cu apăsare nouă', stepPoints(commands))
+      ], summary: 'Prima comandă după rearmare (ms)', value: rearmAt } }
+    }),
   lab('worker-result-age', 'Programare FTC', 'Coada workerului și vârsta rezultatului',
     'Compară un worker cu FIFO și unul care păstrează doar ultima probă în așteptare.',
     String.raw`a=t_{\mathrm{final}}-t_{\mathrm{cap}},\qquad \mathrm{acceptare}:\ a\le A_{\max}\ \land\ g_{\mathrm{job}}=g_{\mathrm{curent}}`,

@@ -601,3 +601,14 @@ Migrare `20261204150000_atlas_master_audit_worker_result_age.sql`. Lecțiile 999
 Laboratorul `worker-result-age` compară lungimea cozii, vârsta la finalizare și rezultatele acceptate când se schimbă ținta. Au trecut **97/97 teste**, **22 expresii KaTeX în cele patru completări**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Măsurătorile pe Hub și revizia integrală a fragmentelor Java rămân deschise.
 
 Muchia dintre lecții, relațiile vecine și pozițiile din parcursuri au fost verificate în ambele spații. Lecțiile trimit una la alta în text și în laborator.
+
+## Lot E6 · Watchdog local și rearmare după revenirea datelor
+
+Migrare `20261204160000_atlas_master_audit_watchdog_rearm.sql`. Lecțiile 999514 și 999577 au fost aprofundate în Global și InfotronX. Progres cumulativ **106/149 lecții modificate**, **43 fără rework** (36 în E6 și 7 în E3), **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999514 · Runtime Safety & Watchdogs. Diferența dintre termenul heartbeatului, detecția efectivă în buclă și oprirea comandată sau observată fizic. Exemplu cu un termen de 80 ms și detecție abia la 140 ms.
+- 999577 · Oprire, restart și reluare. Tabel pentru recuperarea datelor, neutru observat și o apăsare nouă. Explică prioritatea STOP și revalidarea contextului.
+
+Laboratorul `watchdog-rearm` compară termenul, prima verificare după pauză și reluarea cu sau fără rearmare explicită. Au trecut **98/98 teste**, **8 expresii KaTeX în cele două copii ale completărilor cu formule**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Măsurătorile pe Hub și revizia integrală a fragmentelor Java rămân deschise.
+
+Relațiile vecine și pozițiile din parcursuri au fost verificate în ambele spații. Lecțiile trimit una la alta în text și în laborator.

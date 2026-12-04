@@ -135,6 +135,14 @@ export const lessonCatalog = {
     "title": "FTC SDK Advanced Hardware APIs — VoltageSensor și DcMotorEx",
     "team": 72
   },
+  "999514": {
+    "title": "Runtime Safety & Watchdogs — timeouts, safe stop și fault containment",
+    "team": 60
+  },
+  "999577": {
+    "title": "Oprire, restart și reluarea programului FTC",
+    "team": 129
+  },
   "999547": {
     "title": "Threads în FTC — concurrency, scheduling și costul real",
     "team": 93

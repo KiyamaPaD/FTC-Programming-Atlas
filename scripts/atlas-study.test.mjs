@@ -705,6 +705,22 @@ test('late iterations shorten or miss fixed windows while preserving relative du
   assert.deepEqual(run(id).secondary.traces[0].points.filter(([time]) => time === 260), [[260, 1], [260, 0]])
 })
 
+test('local watchdog detects expiry at the next check and fresh data alone cannot rearm', () => {
+  const id = 'watchdog-rearm'
+  const nominal = run(id)
+  const at = (item, ms) => item.points.findLast(([time]) => time === ms)[1]
+  assert.equal(nominal.value, 60)
+  assert.equal(nominal.secondary.value, 340)
+  assert.equal(at(nominal.secondary.traces[2], 130), 1)
+  assert.equal(at(nominal.secondary.traces[2], 140), 0)
+  assert.equal(at(nominal.secondary.traces[1], 240), 1)
+  assert.equal(at(nominal.secondary.traces[2], 240), 0)
+  assert.equal(at(nominal.secondary.traces[2], 340), 1)
+  assert.equal(run(id, { resumeMs: 40 }).value, 0)
+  assert.equal(run(id, { timeoutMs: 30 }).value, 0)
+  assert.equal(run(id, { timeoutMs: 40 }).value, 100)
+})
+
 test('worker queue policy bounds pending samples and checks target generation even with a generous age limit', () => {
   const id = 'worker-result-age'
   const nominal = run(id)
