@@ -135,6 +135,14 @@ export const lessonCatalog = {
     "title": "FTC SDK Advanced Hardware APIs — VoltageSensor și DcMotorEx",
     "team": 72
   },
+  "999472": {
+    "title": "HardwareMap și configurarea hardware",
+    "team": 16
+  },
+  "999483": {
+    "title": "Cablarea și conectarea hardware-ului FTC",
+    "team": 27
+  },
   "999477": {
     "title": "Senzori în FTC",
     "team": 21

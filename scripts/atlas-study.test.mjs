@@ -705,6 +705,24 @@ test('late iterations shorten or miss fixed windows while preserving relative du
   assert.deepEqual(run(id).secondary.traces[0].points.filter(([time]) => time === 260), [[260, 1], [260, 0]])
 })
 
+test('independent rotation exposes crossed encoders even when commanded readouts match', () => {
+  const id = 'motor-port-mapping'
+  const normal = run(id)
+  const crossed = run(id, { powerSwap: 1, encoderSwap: 1 })
+  assert.equal(normal.value, 0)
+  assert.equal(normal.secondary.value, 0)
+  assert.equal(crossed.value, 2)
+  assert.equal(crossed.secondary.value, 2)
+  assert.deepEqual(crossed.traces.slice(2), normal.traces.slice(2))
+  assert.deepEqual(crossed.traces[0].points, normal.traces[1].points)
+  assert.deepEqual(crossed.secondary.traces[0].points, normal.secondary.traces[1].points)
+
+  const remapped = run(id, { configSwap: 1, powerSwap: 1 })
+  assert.equal(remapped.value, 0)
+  assert.equal(remapped.secondary.value, 2)
+  assert.deepEqual(run(id, { configSwap: 1, powerSwap: 1, encoderSwap: 1 }), normal)
+})
+
 test('analog calibration keeps nonlinear error as ADC quantization shrinks', () => {
   const id = 'analog-calibration-validation'
   const coarse = run(id, { bits: 5 })

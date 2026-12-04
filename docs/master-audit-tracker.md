@@ -579,3 +579,14 @@ Migrare `20261204130000_atlas_master_audit_analog_calibration_validation.sql`. L
 Laboratorul `analog-calibration-validation` modelează abaterea la mijloc, cuantizarea și verificarea toleranței pe nouă poziții de referință. Au trecut **95/95 teste**, **30 expresii KaTeX în cele patru completări**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Probele pe Hub cu un senzor și revizia integrală a fragmentelor Java rămân deschise.
 
 Muchia dintre lecții, relațiile vecine și pozițiile din parcursuri au fost verificate în ambele spații. Lecțiile trimit una la alta în text și în laborator.
+
+## Lot E6 · HardwareMap, porturi de motor și feedback
+
+Migrare `20261204140000_atlas_master_audit_motor_port_mapping.sql`. Lecțiile 999472 și 999483 au fost aprofundate în Global și InfotronX. Progres cumulativ **102/149 lecții modificate**, **47 fără rework** (40 în E6 și 7 în E3), **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999472 · HardwareMap. Traseul nume–Hub–port–roată, cazuri de diagnostic când INIT reușește și verificarea portului prin contractul SDK 12.
+- 999483 · Cablarea FTC. Două conexiuni inversate care lasă telemetria aparent corectă și probă de feedback independentă de comanda motorului.
+
+Laboratorul `motor-port-mapping` permite inversarea independentă a numelor configurate, a cablurilor de putere și a cablurilor de encoder. Au trecut **96/96 teste**, **26 expresii KaTeX în cele patru completări**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Probele pe Hub cu un șasiu și revizia integrală a fragmentelor Java rămân deschise.
+
+Muchia dintre lecții, relațiile vecine și pozițiile din parcursuri au fost verificate în ambele spații. Lecțiile trimit una la alta în text și în laborator.

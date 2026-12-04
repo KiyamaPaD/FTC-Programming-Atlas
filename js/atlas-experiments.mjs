@@ -284,6 +284,39 @@ export const experiments = [
       ], summary: 'Poziții de validare în afara toleranței (din 9)',
       value: residuals.filter(([, error]) => Math.abs(error) > tolerance).length } }
     }),
+  lab('motor-port-mapping', 'Fizică și hardware', 'Porturile motorului și encoderului',
+    'Urmărește ce roată mișcă o comandă și ce nume din cod raportează ticks.',
+    String.raw`r=P(C(n)),\qquad \text{citire}=C^{-1}(F(r))`,
+    [slider('configSwap', 'Nume inversate în configurație (0/1)', 0, 1, 1, 0),
+      slider('powerSwap', 'Cabluri de putere inversate (0/1)', 0, 1, 1, 0),
+      slider('encoderSwap', 'Cabluri de encoder inversate (0/1)', 0, 1, 1, 0)],
+    'În prima probă, comandă stânga între 0–100 ms și dreapta între 200–300 ms. În a doua, rotește manual stânga și apoi dreapta în aceleași ferestre. Activează inversarea cablurilor de putere și a celor de encoder.',
+    'C transformă numele în port, P duce puterea de la port la roată, iar F trimite feedbackul roții la intrarea de encoder. Două inversări în cablare pot face ca telemetria din prima probă să pară corectă în timp ce roata fizică este greșită.',
+    'Date sintetice: un Hub, două motoare de tracțiune, câte 100 ticks echivalenți pe probă și același sens pozitiv. Fiecare grafic pornește de la zero ca diferență față de poziția de la început. Modelul exclude inerția, cablurile întrerupte și reglarea în buclă închisă.',
+    ['Care probă identifică independent traseul feedbackului?', 'De ce aceleași rezultate la roți și în telemetrie nu identifică întotdeauna porturile fizice?'], [999472, 999483],
+    ({ configSwap, powerSwap, encoderSwap }) => {
+      const roster = ['stânga', 'dreapta']
+      const portForName = name => configSwap ? 1 - name : name
+      const wheelForPort = port => powerSwap ? 1 - port : port
+      const encoderPortForWheel = wheel => encoderSwap ? 1 - wheel : wheel
+      // With two ports, the name-to-port permutation is its own inverse.
+      const commandedWheels = roster.map((_, name) => wheelForPort(portForName(name)))
+      const reportedNames = roster.map((_, wheel) => portForName(encoderPortForWheel(wheel)))
+      const cumulativeTicks = slot => {
+        const start = slot * 200
+        return [[0, 0], [start, 0], [start + 100, 100], [300, 100]]
+      }
+      const readouts = wheels => roster.map((name, index) =>
+        trace(`Citire ${name}`, cumulativeTicks(wheels.findIndex(wheel => reportedNames[wheel] === index))))
+      return { x: 'Timp (ms)', y: 'Deplasare (ticks)', traces: [
+        ...roster.map((wheel, index) => trace(`Roată fizică ${wheel}`, cumulativeTicks(commandedWheels.indexOf(index)))),
+        ...readouts(commandedWheels)
+      ], summary: 'Comenzi care mișcă roata din partea opusă (din 2)',
+      value: commandedWheels.filter((wheel, name) => wheel !== name).length,
+      secondary: { x: 'Timp (ms)', y: 'Citire la rotirea manuală (ticks)', traces: readouts([0, 1]),
+        summary: 'Rotiri manuale raportate sub numele opus (din 2)',
+        value: reportedNames.filter((name, wheel) => name !== wheel).length } }
+    }),
   lab('pid', 'Control clasic', 'PID și cele trei metode anti-windup',
     'Compară aceeași plantă și aceleași câștiguri cu patru reguli de integrare.',
     String.raw`\dot y=(u-y)/0.45,\qquad u=\operatorname{clip}(K_Pe+I_u-K_D\dot y)`,
