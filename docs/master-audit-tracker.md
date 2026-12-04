@@ -634,3 +634,14 @@ Migrare `20261204180000_atlas_master_audit_command_group_requirements.sql`. Lec�
 Laboratorul `command-group-requirements` compară o secvență cu două comenzi programate separat. Au trecut **100/100 teste**, **6 expresii KaTeX în cele două copii ale completărilor cu formule**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Proba într-un OpMode pasiv pe Hub și revizia integrală a fragmentelor Java rămân deschise.
 
 Muchia dintre lecții, relațiile vecine și pozițiile din parcursuri au fost verificate în ambele spații. Lecțiile trimit una la alta în text și în laborator.
+
+## Lot E6 · Contendența unui lock și vârsta snapshotului
+
+Migrare `20261204190000_atlas_master_audit_lock_snapshot_freshness.sql`. Lecțiile 999549 și 999550 au fost aprofundate în Global și InfotronX. Progres cumulativ **112/149 lecții modificate**, **37 fără rework** (31 în E6 și 6 în E3), **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999549 · Mutex, Semaphore și Deadlock. Timpii cererii, achiziției și eliberării pentru un lock ținut de worker. Diferența dintre așteptare și omiterea unei citiri opționale.
+- 999550 · Producer–Consumer & ExecutorService. Vârsta calculată de la captură, copia coerentă înainte de lucru și decizia de fallback pentru un rezultat expirat.
+
+Laboratorul `lock-snapshot-freshness` compară verificările amânate de lock cu citirea dintr-un snapshot imuabil publicat atomic. Au trecut **101/101 teste**, **12 expresii KaTeX în cele patru completări**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Măsurătorile pe Hub și revizia integrală a fragmentelor Java rămân deschise.
+
+Muchia dintre lecții, relațiile vecine și pozițiile din parcursuri au fost verificate în ambele spații. Lecțiile trimit una la alta în text și în laborator.

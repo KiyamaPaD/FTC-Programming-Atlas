@@ -317,6 +317,46 @@ export const experiments = [
         summary: 'Rotiri manuale raportate sub numele opus (din 2)',
         value: reportedNames.filter((name, wheel) => name !== wheel).length } }
     }),
+  lab('lock-snapshot-freshness', 'Programare FTC', 'Cât costă un calcul făcut sub lock?',
+    'Compară așteptarea buclei cu vârsta ultimului rezultat publicat.',
+    String.raw`w=\max(0,t_{\mathrm{eliberare}}-t_{\mathrm{cerere}}),\qquad a=t_{\mathrm{consum}}-t_{\mathrm{captura}}`,
+    [slider('startMs', 'Începutul calculului workerului (ms)', 15, 45, 5, 35),
+      slider('workMs', 'Durata calculului (ms)', 10, 60, 5, 30),
+      slider('maxAgeMs', 'Vârsta maximă a unei probe (ms)', 20, 100, 5, 45)],
+    'La 0 ms există deja un rezultat. Workerul captează o probă nouă când începe calculul și o publică după ce termină. Compară ce se întâmplă la verificările planificate la 40, 50 și 60 ms cu setările inițiale.',
+    'Dacă workerul ține lock-ul în timpul calculului, prima citire concurentă așteaptă. Cu publicare atomică, verificările pot continua și văd rezultatul anterior până la publicare. Vârsta acelui rezultat poate depăși limita înainte să apară unul nou.',
+    'Un singur calcul sintetic, cu aceeași durată în ambele variante. Bucla încearcă să citească din 10 în 10 ms și sare peste verificările care au trecut în timp ce era blocată. Captura este la începutul calculului. Copierea intrării și publicarea sunt instantanee în model. Costurile JVM, hardware și ale planificatorului nu sunt simulate.',
+    ['De ce rezultatul publicat la 65 ms are deja 30 ms vechime?', 'Ce devine indisponibil dacă limita de vârstă este mai scurtă decât durata calculului?'], [999549, 999550],
+    ({ startMs, workMs, maxAgeMs }) => {
+      const duration = 120
+      const publishedAt = startMs + workMs
+      const waits = []
+      const blockingAges = []
+      const snapshotAges = []
+      let lastBlockingCheck = -1
+      let expiredDuringWork = 0
+      for (let planned = 0; planned <= duration; planned += 10) {
+        const calculating = planned >= startMs && planned < publishedAt
+        const snapshotAge = planned - (planned < publishedAt ? 0 : startMs)
+        snapshotAges.push([planned, snapshotAge])
+        if (calculating && snapshotAge > maxAgeMs) expiredDuringWork++
+        if (planned > lastBlockingCheck) {
+          const actual = calculating ? publishedAt : planned
+          waits.push([planned, actual - planned])
+          blockingAges.push([actual, actual - (actual < publishedAt ? 0 : startMs)])
+          lastBlockingCheck = actual
+        }
+      }
+      return { x: 'Moment planificat (ms)', y: 'Așteptare la citire (ms)', traces: [
+        { ...trace('Citire cu lock ținut de worker', waits), dots: true },
+        trace('Citire din snapshot atomic · idealizată', [[0, 0], [duration, 0]])
+      ], summary: 'Așteptare maximă la lock (ms)', value: Math.max(...waits.map(([, wait]) => wait)),
+      secondary: { x: 'Momentul verificării efective (ms)', y: 'Vârsta probei disponibile (ms)', traces: [
+        { ...trace('Citire cu lock', blockingAges), dots: true },
+        { ...trace('Citire din snapshot atomic', snapshotAges), dots: true },
+        trace('Limită de vârstă', [[0, maxAgeMs], [duration, maxAgeMs]])
+      ], summary: 'Verificări cu snapshot expirat în timpul calculului', value: expiredDuringWork } }
+    }),
   lab('command-group-requirements', 'Programare FTC', 'Când revine comanda implicită după o secvență?',
     'Urmărește cât timp grupul rezervă Drive după ce alinierea șasiului s-a terminat.',
     String.raw`R(\mathrm{grup})=R(\mathrm{aliniere})\cup R(\mathrm{brat})`,

@@ -705,6 +705,21 @@ test('late iterations shorten or miss fixed windows while preserving relative du
   assert.deepEqual(run(id).secondary.traces[0].points.filter(([time]) => time === 260), [[260, 1], [260, 0]])
 })
 
+test('a long lock delays control checks while snapshot reads can see stale data', () => {
+  const id = 'lock-snapshot-freshness'
+  const result = run(id)
+  assert.equal(result.value, 25)
+  assert.equal(result.secondary.value, 2)
+  assert.deepEqual(result.traces[0].points.filter(([time]) => time >= 40 && time <= 70), [[40, 25], [70, 0]])
+  assert.ok(result.secondary.traces[0].points.some(([time, age]) => time === 65 && age === 30))
+  assert.ok(result.secondary.traces[1].points.some(([time, age]) => time === 60 && age === 60))
+  const exactBoundary = run(id, { startMs: 40, workMs: 20, maxAgeMs: 50 })
+  assert.equal(exactBoundary.value, 20)
+  assert.equal(exactBoundary.secondary.value, 0)
+  assert.deepEqual(exactBoundary.traces[0].points.filter(([time]) => time >= 40 && time <= 70), [[40, 20], [70, 0]])
+  assert.equal(run(id, { maxAgeMs: 20 }).secondary.value, 3)
+})
+
 test('a sequential group retains the union of requirements through its last child', () => {
   const id = 'command-group-requirements'
   const result = run(id)

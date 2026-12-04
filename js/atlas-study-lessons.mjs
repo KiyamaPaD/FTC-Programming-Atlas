@@ -135,6 +135,14 @@ export const lessonCatalog = {
     "title": "FTC SDK Advanced Hardware APIs — VoltageSensor și DcMotorEx",
     "team": 72
   },
+  "999549": {
+    "title": "Mutex, Semaphore și Deadlock — semaforul pe bune",
+    "team": 95
+  },
+  "999550": {
+    "title": "Producer–Consumer & ExecutorService — workers fără haos",
+    "team": 96
+  },
   "999536": {
     "title": "Command Architecture — scheduler, subsystem, requirement și lifecycle",
     "team": 82
