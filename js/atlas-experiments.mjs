@@ -317,6 +317,26 @@ export const experiments = [
         summary: 'Rotiri manuale raportate sub numele opus (din 2)',
         value: reportedNames.filter((name, wheel) => name !== wheel).length } }
     }),
+  lab('sloth-reload-provenance', 'Programare FTC', 'Ce versiune rulează după hot reload?',
+    'Urmărește separat codul încărcat dinamic și versiunea instalată în APK.',
+    String.raw`\mathrm{APK}\quad\text{și}\quad\text{cod activ}`,
+    [slider('scope', 'Schimbare (1 · TeamCode eligibil, 2 · clasă pinned, 3 · dependență)', 1, 3, 1, 1),
+      slider('cleanInstall', 'Instalare completă la final (0/1)', 0, 1, 1, 0)],
+    'Versiunea inițială este 1. Încearcă o schimbare eligibilă, apoi una pinned sau de dependență. Citește etapele: 0 — inițial, 1 — upload în timpul OpMode-ului, 2 — OpMode încheiat, 3 — restart, 4 — verificare finală.',
+    'În model, codul eligibil devine activ după încheierea OpMode-ului și rămâne activ după restart. Versiunea APK rămâne 1 până la instalarea completă, care în model include eliminarea codului încărcat dinamic.',
+    'Model didactic pentru o singură modificare. Schimbările din afara domeniului sunt desenate fără efect; în realitate, un upload poate eșua sau un proiect cu schimbări mixte poate avea efecte parțiale. Marcajele sunt revizii ale componentei urmărite.',
+    ['Ce verifici după upload, cât timp OpMode-ul vechi rulează?', 'De ce restartul nu înlocuiește proba cu un APK instalat complet?'], [999533, 999534],
+    ({ scope, cleanInstall }) => {
+      const afterReload = scope === 1 ? 2 : 1
+      const installed = cleanInstall ? 2 : 1
+      const active = cleanInstall ? installed : afterReload
+      const revisionTrace = (label, revisions) =>
+        ({ ...trace(label, revisions.map((value, stage) => [stage, value])), dots: true })
+      return { x: 'Etapă (0–4)', y: 'Revizie a componentei', xDomain: [0, 4], traces: [
+        revisionTrace('APK instalat', [1, 1, 1, 1, installed]),
+        revisionTrace('Componentă activă', [1, 1, afterReload, afterReload, active])
+      ], summary: 'Revizie activă la final', value: active }
+    }),
   lab('power-sample-skew', 'Fizică și hardware', 'Tensiunea și curentul au fost citite în aceeași fază?',
     'Compară două citiri succesive când sarcina se termină între ele.',
     String.raw`V_{\mathrm{repaus}}-V_{\text{sarcină}}=R\,(I_{\text{sarcină}}-I_{\mathrm{repaus}})`,

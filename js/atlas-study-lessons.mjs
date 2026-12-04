@@ -167,6 +167,14 @@ export const lessonCatalog = {
     "title": "Arhitectura codului FTC — hardware classes și subsystems",
     "team": 24
   },
+  "999533": {
+    "title": "Sloth — hot reload, @Pinned și full install",
+    "team": 79
+  },
+  "999534": {
+    "title": "Slothboard, FTC Dashboard & Panels — cine îl înlocuiește pe cine",
+    "team": 80
+  },
   "999531": {
     "title": "Gradle & Maven în FTC — group, artifact, version și transitive dependencies",
     "team": 77

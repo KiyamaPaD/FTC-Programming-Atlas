@@ -748,3 +748,12 @@ Migrare `20261204235500_atlas_master_audit_power_sample_skew.sql`. Lecțiile 999
 - 999529 · LynxModule Deep Dive. Diferența dintre durata măsurată a unui apel, timpul probei din cache și citirile pe hub-uri diferite.
 
 Laboratorul `power-sample-skew` arată efectul decalajului dintre citirile de tensiune și curent. Au trecut **109/109 teste**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Pozițiile din parcursuri au fost verificate în ambele spații. Proba cu loggerul pe un Hub fizic rămâne deschisă.
+
+## Lot E6 · Cod activ după hot reload și APK instalat
+
+Migrare `20261205000000_atlas_master_audit_sloth_reload_provenance.sql`. Lecțiile 999533 și 999534 au fost aprofundate în Global și InfotronX. Progres cumulativ **130/149 lecții modificate**, **19 fără rework** (13 în E6 și 6 în E3), **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999533 · Sloth. Urmărirea marcajului de cod la upload, după încheierea OpMode-ului, după restart și după instalare completă.
+- 999534 · Slothboard, FTC Dashboard și Panels. Separarea marcajului de cod, a valorii primite din browser și a rezultatului calculat în OpMode.
+
+Laboratorul `sloth-reload-provenance` compară o schimbare eligibilă, o clasă pinned și o dependență. Au trecut **110/110 teste**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Muchia dintre lecții și ordinea în parcursurile comune au fost verificate în ambele spații. Proba Sloth și Slothboard pe un Hub fizic rămâne deschisă.

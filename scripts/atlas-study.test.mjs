@@ -928,3 +928,12 @@ test('power sampling pairs the same load phase only before the pulse ends', () =
   assert.equal(run(id, { gapMs: 80 }).secondary.value, 2)
   assert.equal(run(id, { gapMs: 100, durationMs: 160 }).secondary.value, 10)
 })
+
+test('Sloth reload model keeps the APK revision separate from the active component', () => {
+  const id = 'sloth-reload-provenance'
+  const revisions = options => run(id, options).traces.map(item => item.points.map(([, value]) => value))
+  assert.deepEqual(revisions({}), [[1, 1, 1, 1, 1], [1, 1, 2, 2, 2]])
+  assert.deepEqual(revisions({ scope: 2 }), [[1, 1, 1, 1, 1], [1, 1, 1, 1, 1]])
+  assert.deepEqual(revisions({ scope: 3 }), revisions({ scope: 2 }))
+  assert.deepEqual(revisions({ scope: 3, cleanInstall: 1 }), [[1, 1, 1, 1, 2], [1, 1, 1, 1, 2]])
+})
