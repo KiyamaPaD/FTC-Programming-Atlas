@@ -905,3 +905,13 @@ test('a telemetry delivery gap and a producer pause look identical until recover
   assert.deepEqual(nominal.traces[0].points, nominal.traces[1].points)
   assert.equal(run(id, { producerPause: 1, gapMs: 400 }).value, 5)
 })
+
+test('combined Driver Hub updates hide which version change was sufficient', () => {
+  const id = 'driver-hub-update-matrix'
+  const points = options => run(id, options).traces[0].points
+  assert.deepEqual(points({}), [[1, 0], [4, 1]])
+  for (const scenario of [2, 3]) assert.deepEqual(points({ scenario }), points({}))
+  assert.deepEqual(points({ scenario: 1, protocol: 1 }), [[1, 0], [2, 1], [4, 1]])
+  assert.deepEqual(points({ scenario: 2, protocol: 2 }), [[1, 0], [3, 1], [4, 1]])
+  assert.deepEqual(points({ scenario: 3, protocol: 3 }), [[1, 0], [2, 0], [3, 0], [4, 1]])
+})

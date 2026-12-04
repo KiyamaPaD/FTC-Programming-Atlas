@@ -317,6 +317,24 @@ export const experiments = [
         summary: 'Rotiri manuale raportate sub numele opus (din 2)',
         value: reportedNames.filter((name, wheel) => name !== wheel).length } }
     }),
+  lab('driver-hub-update-matrix', 'Programare FTC', 'Ce a schimbat rezultatul după update?',
+    'Compară un update simultan cu probe în care schimbi separat sistemul și aplicația Driver Station.',
+    String.raw`r=r(\mathrm{OS},\mathrm{DS})`,
+    [slider('scenario', 'Scenariu (1 · OS suficient, 2 · DS suficient, 3 · ambele necesare)', 1, 3, 1, 1),
+      slider('protocol', 'Probe (0 · simultan, 1 · OS întâi, 2 · DS întâi, 3 · toate)', 0, 3, 1, 0)],
+    'În etapa 1 ambele versiuni sunt vechi. În etapa 2 schimbi doar OS, în etapa 3 doar DS, iar în etapa 4 le schimbi pe ambele. Alege întâi probele simultane și schimbă scenariul. Apoi include câte o probă separată.',
+    'Cu update simultan ai aceleași rezultate în toate cele trei scenarii. Probele separate arată dacă fiecare schimbare este suficientă în combinație cu versiunea veche a celeilalte componente.',
+    'Matrice sintetică, cu același gamepad, cablu și aceeași configurație în toate probele. Graficul omite combinațiile netestate. Pe hardware, testează doar combinații acceptate de producător.',
+    ['Dacă trece proba cu OS nou și DS vechi, ce ai demonstrat pentru acea configurație?', 'Dacă ambele combinații separate eșuează, ce poți spune despre cele două versiuni noi împreună?'], [999573, 999493],
+    ({ scenario, protocol }) => {
+      const trials = [[1, 0]]
+      if (protocol === 1 || protocol === 3) trials.push([2, Number(scenario === 1)])
+      if (protocol === 2 || protocol === 3) trials.push([3, Number(scenario === 2)])
+      trials.push([4, 1])
+      return { x: 'Combinație testată (1–4)', y: 'Rezultat (0 · eșec, 1 · trece)',
+        xDomain: [0, 4], traces: [{ ...trace('Probe efectuate', trials), dots: true }],
+        summary: 'Combinații testate', value: trials.length }
+    }),
   lab('driver-station-telemetry-gap', 'Programare FTC', 'De ce a înghețat telemetria din Driver Station?',
     'Compară contorul produs pe Robot Controller cu ultima valoare văzută pe Driver Station.',
     String.raw`n_{\mathrm{DS}}=n_{\mathrm{ultimul\ mesaj\ primit}}`,

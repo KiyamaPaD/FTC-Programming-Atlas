@@ -730,3 +730,12 @@ Migrare `20261204234000_atlas_master_audit_driver_telemetry_gap.sql`. Lecțiile 
 - 999574 · Comunicații FTC. Compararea logului local cu probele observate și diferența dintre probe lipsă și pachete pierdute.
 
 Laboratorul `driver-station-telemetry-gap` compară o pauză de producere cu una de livrare. Au trecut **107/107 teste**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Muchia dintre lecții și ordinea lor în parcursurile comune au fost verificate în ambele spații. Captura pereche de pe Robot Controller și Driver Station rămâne de verificat pe banc.
+
+## Lot E6 · Teste după actualizarea Driver Hub
+
+Migrare `20261204235000_atlas_master_audit_driver_hub_update_matrix.sql`. Lecțiile 999573 și 999493 au fost aprofundate în Global și InfotronX. Progres cumulativ **126/149 lecții modificate**, **23 fără rework** (17 în E6 și 6 în E3), **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999573 · Driver Hub. Procedură repetabilă de test pentru alocarea gamepadului și recepția intrării în OpMode.
+- 999493 · REV Hardware Client. Inventarul versiunilor și matricea de comparație pentru actualizarea OS și a aplicației Driver Station.
+
+Laboratorul `driver-hub-update-matrix` compară o actualizare simultană cu probe separate. Au trecut **108/108 teste**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Lecțiile trimit una la alta în text și în laborator. Pozițiile din parcursuri au fost verificate în ambele spații. Proba pe Driver Hub fizic cu versiuni suportate rămâne deschisă.

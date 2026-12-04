@@ -135,6 +135,14 @@ export const lessonCatalog = {
     "title": "FTC SDK Advanced Hardware APIs — VoltageSensor și DcMotorEx",
     "team": 72
   },
+  "999573": {
+    "title": "Driver Hub — pornire, baterie, USB și recuperare",
+    "team": 125
+  },
+  "999493": {
+    "title": "REV Hardware Client — firmware, logs, backup și diagnostic",
+    "team": 37
+  },
   "999572": {
     "title": "Driver Station — stări, E-STOP, warning-uri și erori",
     "team": 124
