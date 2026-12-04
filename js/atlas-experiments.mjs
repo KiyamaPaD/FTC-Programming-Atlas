@@ -317,6 +317,35 @@ export const experiments = [
         summary: 'Rotiri manuale raportate sub numele opus (din 2)',
         value: reportedNames.filter((name, wheel) => name !== wheel).length } }
     }),
+  lab('driver-station-telemetry-gap', 'Programare FTC', 'De ce a înghețat telemetria din Driver Station?',
+    'Compară contorul produs pe Robot Controller cu ultima valoare văzută pe Driver Station.',
+    String.raw`n_{\mathrm{DS}}=n_{\mathrm{ultimul\ mesaj\ primit}}`,
+    [slider('producerPause', 'Pauză în producerea probelor (0/1)', 0, 1, 1, 0),
+      slider('deliveryGap', 'Pauză în livrarea probelor (0/1)', 0, 1, 1, 1),
+      slider('gapMs', 'Durata pauzei (ms)', 100, 400, 100, 300)],
+    'Probele sunt programate din 100 în 100 ms. Pauza începe la 300 ms. Cu o singură pauză activă, mut-o de pe livrare pe producere și compară cele două serii.',
+    'În pauza de producere, se oprește și contorul local. În pauza de livrare, contorul local avansează, iar Driver Station păstrează ultima valoare primită. La revenire, o săritură în numărul probei arată că lipsesc valori intermediare din afișaj.',
+    'Modelul sare peste probele programate în pauza producătorului și peste livrările din pauza canalului. Nu simulează protocolul FTC, ping-ul sau repetarea pachetelor. Pe robot, o săritură poate proveni și din limitarea frecvenței telemetriei.',
+    ['De ce cele două pauze pot arăta la fel pe Driver Station în timpul incidentului?', 'Ce compari în logul de pe Robot Controller pentru a le deosebi?'], [999572, 999574],
+    ({ producerPause, deliveryGap, gapMs }) => {
+      let produced = 0
+      let delivered = 0
+      const local = [[0, 0]]
+      const station = [[0, 0]]
+      for (let time = 100; time <= 900; time += 100) {
+        const insideGap = time >= 300 && time < 300 + gapMs
+        if (!(insideGap && producerPause)) {
+          produced++
+          if (!(insideGap && deliveryGap)) delivered = produced
+        }
+        local.push([time, produced])
+        station.push([time, delivered])
+      }
+      return { x: 'Timp (ms)', y: 'Număr de probă', traces: [
+        trace('Produsă pe Robot Controller', local),
+        trace('Ultima văzută pe Driver Station', station)
+      ], summary: 'Probe produse în 900 ms', value: produced }
+    }),
   lab('ftc-deploy-checkpoint', 'Programare FTC', 'Ce versiune rulează pe robot?',
     'Urmărește o modificare din TeamCode până la mesajul văzut după INIT pe Driver Station.',
     String.raw`\mathrm{TeamCode}\to\mathrm{APK}\to\mathrm{Hub}\to\mathrm{INIT}`,

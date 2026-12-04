@@ -708,3 +708,25 @@ Feedback de la testeri. Cititorii întâlnesc simboluri pe care nu le pot interp
 - Integrală reală. Pornește de la o acumulare în bucăți mici și arată în desen ce delimitează `a` și `b`, ce reprezintă `f(x)` și ce rol are `dx`. Include un exemplu numeric cu unități, apoi arată ce se schimbă la inversarea capetelor. Separă aria cu semn de aria geometrică.
 - Integrală complexă. Definește `i` prin `i² = −1` și `z = x + iy` ca punct în plan. Introdu apoi curba orientată, parametrul ei și relația dintre `dz` și deplasarea pe curbă. Citește formula cu voce tare în cuvinte înainte de exemplul `2πi`. Arată de ce schimbarea sensului schimbă semnul și cum se citesc capetele intervalului parametrului pentru o curbă închisă.
 - Criteriu de verificare cu testeri. Un începător poate numi fiecare simbol la prima apariție, preciza ce se acumulează, arăta intervalul sau traseul și explica ce se schimbă când inversezi sensul. Verifică aceeași explicație pe mobil, în lecție și în fișa de formulă.
+
+### Laboratoare pentru auditul ulterior de matematică
+
+Fiecare laborator pornește de la o întrebare la care utilizatorul poate răspunde schimbând un parametru. Leagă lecția, fișa de formulă și laboratorul. Definește simbolurile lângă diagramă și arată care valoare se schimbă în formula citită. Folosește exemple exacte pentru verificare numerică și o probă pe mobil.
+
+| Temă | Experiment interactiv |
+| --- | --- |
+| Integrala definită | Mută capetele pe axă, schimbă numărul de dreptunghiuri și compară suma Riemann cu acumularea exactă. Încearcă și o zonă sub axă. |
+| Lungime de arc | Schimbă intervalul parametrului și numărul punctelor. Compară suma segmentelor cu integrala vitezei de parcurgere și explică de ce lungimea rămâne aceeași la inversarea traseului. |
+| Numere complexe și integrale de contur | Arată întâi punctul `z = x + iy` și deplasarea pe curba orientată. Extinde laboratorul existent `contour` cu citirea simbolurilor și cu schimbarea sensului înainte de calcul. |
+| Derivate și Jacobian | Deplasează un punct și compară panta secantei cu tangenta. Schimbă separat fiecare intrare a unei transformări a robotului și urmărește coloana corespunzătoare a Jacobianului. |
+| Bézier și Hermite | Pornește de la laboratoarele Bézier existente. Leagă punctele de control, tangentele și parametrul de curbă de ce vede robotul pe traseu. Compară cu o curbă Hermite cu aceleași capete. |
+| Ecuații diferențiale și control | Schimbă pasul lui Euler și compară cu o soluție exactă. Urmărește apoi unde se vede eroarea de discretizare într-un răspuns simplu de motor. |
+
+## Lot E6 · Probe lipsă pe Driver Station
+
+Migrare `20261204234000_atlas_master_audit_driver_telemetry_gap.sql`. Lecțiile 999572 și 999574 au fost aprofundate în Global și InfotronX. Progres cumulativ **124/149 lecții modificate**, **25 fără rework** (19 în E6 și 6 în E3), **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999572 · Driver Station. Număr de probă și ID de sesiune pentru diagnosticarea unui afișaj care stă pe loc.
+- 999574 · Comunicații FTC. Compararea logului local cu probele observate și diferența dintre probe lipsă și pachete pierdute.
+
+Laboratorul `driver-station-telemetry-gap` compară o pauză de producere cu una de livrare. Au trecut **107/107 teste**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Muchia dintre lecții și ordinea lor în parcursurile comune au fost verificate în ambele spații. Captura pereche de pe Robot Controller și Driver Station rămâne de verificat pe banc.

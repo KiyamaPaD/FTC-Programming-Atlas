@@ -891,3 +891,17 @@ test('deploy checkpoint separates the built version, installed Hub and OpMode re
   assert.deepEqual(values({ buildOk: 0, opModeEnabled: 0 }), [0, 1, 1, 1])
   assert.deepEqual(values({ opModeEnabled: 0 }), [2, 2, 1, 0])
 })
+
+test('a telemetry delivery gap and a producer pause look identical until recovery', () => {
+  const id = 'driver-station-telemetry-gap'
+  const delivery = run(id)
+  const producer = run(id, { producerPause: 1, deliveryGap: 0 })
+  const nominal = run(id, { deliveryGap: 0 })
+  assert.deepEqual(delivery.traces[1].points.slice(0, 6), producer.traces[1].points.slice(0, 6))
+  assert.deepEqual(delivery.traces[0].points[5], [500, 5])
+  assert.deepEqual(producer.traces[0].points[5], [500, 2])
+  assert.deepEqual(delivery.traces[1].points[6], [600, 6])
+  assert.deepEqual(producer.traces[1].points[6], [600, 3])
+  assert.deepEqual(nominal.traces[0].points, nominal.traces[1].points)
+  assert.equal(run(id, { producerPause: 1, gapMs: 400 }).value, 5)
+})

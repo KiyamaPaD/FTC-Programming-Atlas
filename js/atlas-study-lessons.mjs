@@ -135,6 +135,14 @@ export const lessonCatalog = {
     "title": "FTC SDK Advanced Hardware APIs — VoltageSensor și DcMotorEx",
     "team": 72
   },
+  "999572": {
+    "title": "Driver Station — stări, E-STOP, warning-uri și erori",
+    "team": 124
+  },
+  "999574": {
+    "title": "Comunicații FTC — Wi-Fi, ping, deconectări și diagnostic",
+    "team": 126
+  },
   "999032": {
     "title": "Introducere în programarea FTC",
     "team": 11
