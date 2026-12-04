@@ -667,3 +667,14 @@ Migrare `20261204210000_atlas_master_audit_telemetry_peak_window.sql`. Lecțiile
 Laboratorul `telemetry-peak-window` compară ultima probă cu maximul pe fereastră, folosind aceeași serie de control. Au trecut **103/103 teste**, **10 expresii KaTeX în cele două copii ale completării cu formule**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Proba de achiziție și export pe Hub și revizia integrală a fragmentelor Java rămân deschise.
 
 Relațiile vecine și pozițiile din parcursuri au fost verificate în ambele spații. Lecțiile trimit una la alta în text și în laborator.
+
+## Lot E6 · Classpath-uri Gradle și furnizorii unei clase
+
+Migrare `20261204220000_atlas_master_audit_gradle_classpath_providers.sql`. Lecțiile 999531 și 999532 au fost aprofundate în Global și InfotronX. Progres cumulativ **118/149 lecții modificate**, **31 fără rework** (25 în E6 și 6 în E3), **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999531 · Gradle & Maven. Selecția independentă a versiunii la compilare și rulare, cu două rapoarte `dependencyInsight`.
+- 999532 · Dependency Conflicts. Excludere pe căi distincte, verificarea clasei în JAR sau AAR și diferența dintre unicitate și compatibilitate binară.
+
+Laboratorul `gradle-classpath-providers` compară selecția versiunii și numărul furnizorilor aceleiași clase. Au trecut **104/104 teste**, verificarea formulei KaTeX, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Cinci scenarii au fost confirmate separat cu Gradle 8.14.3 pe un depozit Maven local sintetic, cu configurații explicite și JAR-uri inspectate pentru clasa duplicată. Verificarea într-un build Android FTC rămâne deschisă.
+
+Muchia dintre lecții, relațiile vecine și pozițiile din parcursuri au fost verificate în ambele spații. Lecțiile trimit una la alta în text și în laborator.

@@ -705,6 +705,21 @@ test('late iterations shorten or miss fixed windows while preserving relative du
   assert.deepEqual(run(id).secondary.traces[0].points.filter(([time]) => time === 260), [[260, 1], [260, 0]])
 })
 
+test('excluding a module on one Gradle path leaves the other provider at runtime', () => {
+  const id = 'gradle-classpath-providers'
+  const baseline = run(id)
+  assert.deepEqual(baseline.traces[0].points, [[1, 2], [2, 2]])
+  assert.deepEqual(baseline.secondary.traces[0].points, [[1, 1], [2, 2]])
+  const excludedA = run(id, { excludeCompilePath: 1 })
+  assert.deepEqual(excludedA.traces[0].points, [[1, 1], [2, 2]])
+  assert.equal(excludedA.secondary.value, 2)
+  const excludedB = run(id, { excludeRuntimePath: 1 })
+  assert.equal(excludedB.value, 2)
+  assert.equal(excludedB.secondary.value, 1)
+  assert.equal(run(id, { excludeCompilePath: 1, excludeRuntimePath: 1 }).value, 1)
+  assert.equal(run(id, { excludeCompilePath: 1, excludeRuntimePath: 1, replacement: 0 }).value, 0)
+})
+
 test('telemetry window maxima preserve a measured peak missed by sparse reporting', () => {
   const id = 'telemetry-peak-window'
   const sparse = run(id)

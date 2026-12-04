@@ -317,6 +317,29 @@ export const experiments = [
         summary: 'Rotiri manuale raportate sub numele opus (din 2)',
         value: reportedNames.filter((name, wheel) => name !== wheel).length } }
     }),
+  lab('gradle-classpath-providers', 'Programare FTC', 'Când rămâne clasa duplicată după un exclude?',
+    'Urmărește ce versiune se rezolvă și câte module furnizează aceeași clasă.',
+    String.raw`n_{\mathrm{providers}}=\left|\{m:\mathrm{TelemetryBridge}\in m\}\right|`,
+    [slider('excludeCompilePath', 'Excludere pe calea A (0/1)', 0, 1, 1, 0),
+      slider('excludeRuntimePath', 'Excludere pe calea B (0/1)', 0, 1, 1, 0),
+      slider('replacement', 'Provider alternativ prezent (0/1)', 0, 1, 1, 1)],
+    'Calea A cere org.example:telemetry:1.0 în compilare și rulare. Calea B cere versiunea 2.0 doar la rulare. Providerul alternativ are alte coordonate și aceeași clasă. Exclude întâi A, apoi și B.',
+    'Cele două cereri pentru modulul org.example:telemetry se reduc la o versiune pe classpath. Excluderea pe o singură cale poate elimina modulul din compilare, dar îl poate lăsa la rulare prin cealaltă cale. Verifică numărul de provideri pentru fiecare configurație.',
+    'Graf sintetic: modulele au versiuni fixe, selecția implicită folosește versiunea mai mare și nu există constrângeri, substituții sau alte căi. Rezultatul compară prezența clasei. Compatibilitatea metodelor și a build-ului trebuie verificată separat.',
+    ['De ce selectarea versiunii 2.0 nu repară duplicarea cu modulul alternativ?', 'Ce se întâmplă dacă excluzi ambele căi și elimini și providerul alternativ?'], [999531, 999532],
+    ({ excludeCompilePath, excludeRuntimePath, replacement }) => {
+      const compileVersion = excludeCompilePath ? 0 : 1
+      const runtimeVersion = excludeRuntimePath ? compileVersion : 2
+      const compileProviders = Number(compileVersion > 0) + replacement
+      const runtimeProviders = Number(runtimeVersion > 0) + replacement
+      const classpath = 'Classpath (1 · compilare, 2 · rulare)'
+      return { x: classpath, y: 'Module care furnizează aceeași clasă', xDomain: [0.5, 2.5], traces: [
+        { ...trace('Număr de provideri', [[1, compileProviders], [2, runtimeProviders]]), dots: true }
+      ], summary: 'Provideri la rulare', value: runtimeProviders,
+      secondary: { x: classpath, y: 'Versiunea org.example:telemetry (0 · absent)', xDomain: [0.5, 2.5], traces: [
+        { ...trace('Versiune selectată', [[1, compileVersion], [2, runtimeVersion]]), dots: true }
+      ], summary: 'Versiunea la rulare (0 · absent)', value: runtimeVersion } }
+    }),
   lab('telemetry-peak-window', 'Programare FTC', 'Vârful dintre două puncte din Dashboard',
     'Compară ultima probă transmisă cu maximul măsurat în același interval.',
     String.raw`m_j=\max\{y_k:t_{j-1}<t_k\le t_j\}`,
