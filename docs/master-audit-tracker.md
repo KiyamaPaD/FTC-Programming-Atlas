@@ -557,3 +557,14 @@ Migrare `20261204110000_atlas_master_audit_state_entry_vs_schedule.sql`. Lecții
 Laboratorul `state-entry-vs-schedule` compară cele două reguli pentru același semnal și aceeași pauză. Au trecut **93/93 teste**, **6 expresii KaTeX ale lecțiilor**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Probele pe Control Hub și revizia integrală a codurilor existente rămân deschise.
 
 Coordonatele, muchiile vecine și pozițiile din parcursuri au fost verificate în ambele spații. Lecțiile trimit una la alta în text și în laborator.
+
+## Lot E6 · Mecanum field-centric și cadre de coordonate
+
+Migrare `20261204120000_atlas_master_audit_mecanum_coordinate_frames.sql`. Lecțiile 999479 și 999527 au fost aprofundate în Global și InfotronX. Progres cumulativ **98/149 lecții modificate**, **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999479 · Mecanum drive. Deducerea rotației inverse prin proiecții pe axele șasiului și testul de strafe la heading ±90°.
+- 999527 · Navigation Types. Exemplu calculat pentru transformarea unui punct și a unui vector între teren și robot, formula inversă și rolul unităților Pose2D.
+
+Laboratorul `field-robot-point-vector` compară o țintă fixă și o comandă de direcție în timp ce utilizatorul mută și rotește șasiul. Au trecut **94/94 teste**, **25 expresii KaTeX ale lecțiilor**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Probele pe robot și revizia integrală a codurilor existente rămân deschise.
+
+Coordonatele, muchiile vecine și pozițiile din parcursuri au fost verificate în ambele spații. Lecțiile trimit una la alta în text și în laborator.

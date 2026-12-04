@@ -1452,6 +1452,38 @@ export const experiments = [
       return { x: 'Pas', y: 'Stare', traces: [trace('Țintă', [[0, target], [15, target]]), trace('Stare', states)],
         secondary: { x: 'Pas', y: 'Comandă', traces: [trace('Prima comandă aplicată la fiecare pas', commands)] } }
     }),
+  lab('field-robot-point-vector', 'Matematică', 'Din coordonatele terenului în coordonatele robotului',
+    'Mută și rotește robotul. Vezi cum se schimbă poziția unei ținte față de șasiu și componentele unei comenzi de direcție.',
+    String.raw`p_R=R(-h)(p_F-o_F),\qquad d_R=R(-h)d_F`,
+    [slider('robotX', 'Poziția robotului pe X (m)', -1, 4, 0.5, 2),
+      slider('robotY', 'Poziția robotului pe Y (m)', -1, 3, 0.5, 1),
+      slider('heading', 'Heading antiorar (°)', -180, 180, 5, 90)],
+    'Cu ținta fixă la (3, 1), mută robotul fără să-i schimbi heading-ul. Urmărește ținta locală și comanda +Y teren. Apoi rotește robotul și compară din nou.',
+    'Schimbarea originii afectează poziția țintei. O comandă de direcție deja exprimată ca vector are nevoie doar de schimbarea axelor.',
+    'Model geometric plan. În poziția de referință, +X este dreapta și +Y înainte. Săgeata de comandă este reprezentată printr-o deplasare de referință de 1 m pe +Y; nu simulează dinamica roților.',
+    ['Ce coordonate locale are ținta când robotul se află chiar la (3, 1)?', 'La +90°, ce semn are comanda de strafe ca să mergi spre +Y teren?'],
+    [999479, 999527],
+    ({ robotX, robotY, heading }) => {
+      const radians = heading * Math.PI / 180
+      const cosine = Math.cos(radians)
+      const sine = Math.sin(radians)
+      const origin = [robotX, robotY]
+      const target = [3, 1]
+      const toRobot = (x, y) => [cosine * x + sine * y, -sine * x + cosine * y]
+      const localTarget = toRobot(target[0] - robotX, target[1] - robotY)
+      return { x: 'Teren X (m)', y: 'Teren Y (m)', equalAxes: true,
+        traces: [
+          trace('Axa robotului +X', [origin, [robotX + cosine, robotY + sine]]),
+          trace('Axa robotului +Y', [origin, [robotX - sine, robotY + cosine]]),
+          trace('Comanda +Y teren', [origin, [robotX, robotY + 1]]),
+          { ...trace('De la robot la țintă', [origin, target]), dots: true }
+        ],
+        secondary: { x: 'Robot X (m)', y: 'Robot Y (m)', equalAxes: true, traces: [
+          { ...trace('Ținta în cadrul robotului', [[0, 0], localTarget]), dots: true },
+          { ...trace('Comanda +Y teren în cadrul robotului', [[0, 0], toRobot(0, 1)]), dots: true }
+        ], summary: 'Distanța până la țintă (m)', value: Math.hypot(...localTarget) }
+      }
+    }),
   lab('linear-transform', 'Matematică', 'Transformări liniare și determinant',
     'Vezi cum o matrice transformă cele două laturi ale unui pătrat și îi schimbă aria.',
     String.raw`A=\begin{bmatrix}a&b\\c&d\end{bmatrix},\qquad \det A=ad-bc`,

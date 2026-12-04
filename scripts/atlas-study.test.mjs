@@ -704,3 +704,19 @@ test('late iterations shorten or miss fixed windows while preserving relative du
   assert.equal(run(id, { resumeMs: 220 }).secondary.value, 100)
   assert.deepEqual(run(id).secondary.traces[0].points.filter(([time]) => time === 260), [[260, 1], [260, 0]])
 })
+
+test('field-to-robot changes the point with position, leaves the command invariant, and preserves distance under rotation', () => {
+  const id = 'field-robot-point-vector'
+  const closePair = (actual, expected) => actual.forEach((value, i) => assert.ok(Math.abs(value - expected[i]) < 1e-10))
+  const endpoints = options => run(id, options).secondary.traces.map(item => item.points.at(-1))
+  const [target, command] = endpoints()
+  closePair(target, [0, -1])
+  closePair(command, [1, 0])
+  const [movedTarget, movedCommand] = endpoints({ robotX: 3 })
+  closePair(movedTarget, [0, 0])
+  closePair(movedCommand, command)
+  const [unrotatedTarget, unrotatedCommand] = endpoints({ heading: 0 })
+  closePair(unrotatedTarget, [1, 0])
+  closePair(unrotatedCommand, [0, 1])
+  assert.ok(Math.abs(run(id, { heading: 35, robotY: 0 }).secondary.value - Math.SQRT2) < 1e-10)
+})

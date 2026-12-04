@@ -15,6 +15,10 @@ export const lessonCatalog = {
     "title": "Telemetry și debugging în FTC",
     "team": 20
   },
+  "999479": {
+    "title": "Mecanum drive în FTC",
+    "team": 23
+  },
   "999481": {
     "title": "State machines în FTC",
     "team": 25
@@ -134,6 +138,10 @@ export const lessonCatalog = {
   "999528": {
     "title": "FTC SDK Raw I/O — Analog, Digital, I²C și PWM",
     "team": 74
+  },
+  "999527": {
+    "title": "FTC SDK Navigation Types — Pose2D, Pose3D, Quaternion și Units",
+    "team": 73
   },
   "999529": {
     "title": "LynxModule Deep Dive — hubs, RS-485 și bulk I/O",
