@@ -171,6 +171,14 @@ export const lessonCatalog = {
     "title": "Competition Manual / Game Manual",
     "team": 5
   },
+  "999030": {
+    "title": "Introducere în FIRST",
+    "team": 4
+  },
+  "999588": {
+    "title": "Events & competiții FTC",
+    "team": 9
+  },
   "999585": {
     "title": "Robotul FTC",
     "team": 6

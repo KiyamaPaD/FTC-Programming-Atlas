@@ -317,6 +317,32 @@ export const experiments = [
         summary: 'Rotiri manuale raportate sub numele opus (din 2)',
         value: reportedNames.filter((name, wheel) => name !== wheel).length } }
     }),
+  lab('ftc-advancement-slots', 'Competiție FTC', 'Când ajung punctele pentru un loc de avansare?',
+    'Compară totalul punctelor, departajarea și numărul de locuri la un eveniment fictiv.',
+    String.raw`P_{\mathrm{total}}=P_{\mathrm{calificari}}+P_{\mathrm{selectie}}+P_{\mathrm{playoff}}+P_{\mathrm{premiu}}`,
+    [slider('awardPoints', 'Punctele echipei A din premiu', 0, 12, 6, 0),
+      slider('slots', 'Locuri disponibile', 1, 3, 1, 1),
+      slider('alreadyAdvanced', 'Echipa C a avansat deja (0/1)', 0, 1, 1, 0)],
+    'A pornește cu 46 de puncte, B cu 52, C cu 74. Adaugă 6 puncte de premiu pentru A. Încearcă apoi două locuri sau setează la 1 opțiunea pentru echipa C deja calificată.',
+    'La egalitate între A și B, în acest exemplu A are mai multe puncte din premiu și trece în fața lui B. C poate rămâne prima după total, dar este sărită la alocare dacă a avansat deja.',
+    'Exemplu sintetic inspirat din DECODE TU32. Punctele din calificări și selecție sunt date. Modelul aplică doar prima departajare, suficientă pentru toate pozițiile selectabile. Presupune că A și B sunt eligibile și că echipele care nu apar în grafic sunt mai jos.',
+    ['Dacă A și B au 52 de puncte și C nu a avansat încă, cine primește singurul loc?', 'Prin ce două schimbări poate ajunge A să primească un loc fără să își mărească totalul?'], [999030, 999588],
+    ({ awardPoints, slots, alreadyAdvanced }) => {
+      const teams = [
+        { name: 'A', position: 1, total: 46 + awardPoints, award: awardPoints, eligible: true },
+        { name: 'B', position: 2, total: 52, award: 0, eligible: true },
+        { name: 'C', position: 3, total: 74, award: 0, eligible: !alreadyAdvanced }
+      ]
+      const ranked = teams.filter(team => team.eligible).sort((a, b) => b.total - a.total || b.award - a.award)
+      const advance = new Set(ranked.slice(0, slots).map(team => team.name))
+      const marker = (team, value) => ({ ...trace('Echipa ' + team.name, [[team.position, value]]), dots: true })
+      const x = 'Echipă (1 · A, 2 · B, 3 · C)'
+      return { x, y: 'Total puncte de avansare', xDomain: [0, 4], traces: teams.map(team => marker(team, team.total)),
+        summary: 'Total echipa A', value: teams[0].total,
+        secondary: { x, y: 'Loc primit (0/1)', xDomain: [0, 4],
+          traces: teams.map(team => marker(team, Number(advance.has(team.name)))),
+          summary: 'Echipa A primește un loc (0/1)', value: Number(advance.has('A')) } }
+    }),
   lab('control-hub-link-isolation', 'Fizică și hardware', 'Ce legătură lipsește între Driver Station și Expansion Hub?',
     'Compară legătura Driver Station cu Robot Controller, alimentarea Expansion Hub-ului și răspunsul între module.',
     String.raw`\mathrm{Expansion\ disponibil}=\mathrm{alimentare}\land\mathrm{RS485}`,

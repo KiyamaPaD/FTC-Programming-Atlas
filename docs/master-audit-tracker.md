@@ -793,3 +793,12 @@ Migrare `20261205004000_atlas_master_audit_control_hub_link_isolation.sql`. Lec�
 - 999586 · FTC Control System. Trierea după conexiunea Driver Station, alimentarea modulului, detectare și configurație.
 
 Laboratorul `control-hub-link-isolation` compară trei pierderi de alimentare sau comunicație cu efecte diferite asupra observațiilor. Au trecut **114/114 teste**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Lecțiile trimit una la alta în text și în laborator. Perechea nu avea pași în roadmap în niciunul dintre cele două spații la momentul verificării. Proba cu un Control Hub și un Expansion Hub pe banc rămâne deschisă.
+
+## Lot E6 · Clasament, premii și locuri de avansare
+
+Migrare `20261205005000_atlas_master_audit_ftc_advancement_slots.sql`. Lecțiile 999030 și 999588 au fost aprofundate în Global și InfotronX. Progres cumulativ **140/149 lecții modificate**, **9 fără rework** (3 în E6 și 6 în E3), **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999030 · Introducere în FIRST. Cele trei tipuri de rezultate la primul eveniment și pagina oficială unde poți căuta avansarea.
+- 999588 · Events & competiții FTC. Calcul fictiv cu date furnizate, total de avansare, departajarea prin premiu și distribuirea locurilor.
+
+Laboratorul `ftc-advancement-slots` compară alocarea locurilor în exemplul istoric DECODE TU32. Au trecut **115/115 teste**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Lecțiile trimit una la alta în text și în laborator. Poziția lecției Introducere în FIRST a fost verificată în parcursul introductiv Global și InfotronX. Verificarea integrală a exemplelor pentru sezonul și evenimentul activ rămâne deschisă.

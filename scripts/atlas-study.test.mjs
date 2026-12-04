@@ -978,3 +978,13 @@ test('Control System diagnostics separate driver connection from expansion power
   assert.deepEqual(states({ stationLink: 0 }), [0, 1, 1])
   assert.deepEqual(states({ stationLink: 0, moduleLink: 0, expansionPower: 0 }), [0, 0, 0])
 })
+
+test('DECODE advancement example applies the award tiebreaker and skips teams that already advanced', () => {
+  const id = 'ftc-advancement-slots'
+  const allocation = options => run(id, options).secondary.traces.map(item => item.points[0][1])
+  assert.deepEqual(allocation({}), [0, 0, 1])
+  assert.deepEqual(allocation({ slots: 2 }), [0, 1, 1])
+  assert.deepEqual(allocation({ awardPoints: 6, slots: 2 }), [1, 0, 1])
+  assert.deepEqual(allocation({ awardPoints: 6, alreadyAdvanced: 1 }), [1, 0, 0])
+  assert.deepEqual(allocation({ awardPoints: 12, slots: 3, alreadyAdvanced: 1 }), [1, 1, 0])
+})
