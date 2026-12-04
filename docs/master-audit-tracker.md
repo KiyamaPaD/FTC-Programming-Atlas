@@ -739,3 +739,12 @@ Migrare `20261204235000_atlas_master_audit_driver_hub_update_matrix.sql`. Lecți
 - 999493 · REV Hardware Client. Inventarul versiunilor și matricea de comparație pentru actualizarea OS și a aplicației Driver Station.
 
 Laboratorul `driver-hub-update-matrix` compară o actualizare simultană cu probe separate. Au trecut **108/108 teste**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Lecțiile trimit una la alta în text și în laborator. Pozițiile din parcursuri au fost verificate în ambele spații. Proba pe Driver Hub fizic cu versiuni suportate rămâne deschisă.
+
+## Lot E6 · Momentele de citire în diagnosticul de putere
+
+Migrare `20261204235500_atlas_master_audit_power_sample_skew.sql`. Lecțiile 999490 și 999529 au fost aprofundate în Global și InfotronX. Progres cumulativ **128/149 lecții modificate**, **21 fără rework** (15 în E6 și 6 în E3), **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999490 · Power Diagnostics. Exemplu numeric în care căderea de tensiune este captată, iar curentul este citit după sfârșitul sarcinii.
+- 999529 · LynxModule Deep Dive. Diferența dintre durata măsurată a unui apel, timpul probei din cache și citirile pe hub-uri diferite.
+
+Laboratorul `power-sample-skew` arată efectul decalajului dintre citirile de tensiune și curent. Au trecut **109/109 teste**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Pozițiile din parcursuri au fost verificate în ambele spații. Proba cu loggerul pe un Hub fizic rămâne deschisă.

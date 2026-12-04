@@ -317,6 +317,34 @@ export const experiments = [
         summary: 'Rotiri manuale raportate sub numele opus (din 2)',
         value: reportedNames.filter((name, wheel) => name !== wheel).length } }
     }),
+  lab('power-sample-skew', 'Fizică și hardware', 'Tensiunea și curentul au fost citite în aceeași fază?',
+    'Compară două citiri succesive când sarcina se termină între ele.',
+    String.raw`V_{\mathrm{repaus}}-V_{\text{sarcină}}=R\,(I_{\text{sarcină}}-I_{\mathrm{repaus}})`,
+    [slider('gapMs', 'Decalaj între citiri (ms)', 0, 120, 10, 0),
+      slider('durationMs', 'Durata sarcinii (ms)', 40, 160, 10, 100),
+      slider('extraAmps', 'Curent suplimentar (A)', 4, 12, 1, 8)],
+    'Sarcina începe la 100 ms. Tensiunea se citește la 120 ms, iar curentul la 120 ms plus decalajul setat. Încearcă întâi 0 ms, apoi 100 ms.',
+    'La setările inițiale, 11,84 V și 10 A descriu faza sub sarcină. Cu decalajul de 100 ms, aceeași tensiune este alăturată citirii de 2 A de după sarcină. O pereche din faze diferite nu poate fi folosită pentru a deduce rezistența din această probă.',
+    'Model idealizat: 12,8 V și 2 A la repaus, rezistență echivalentă constantă de 0,12 Ω, curent total cunoscut și sarcină dreptunghiulară. Timpii din model sunt momentele probelor. Pe Hub poți măsura durata apelului, iar momentul intern al achiziției poate fi necunoscut.',
+    ['La ce decalaj începe citirea de curent să cadă după sarcină?', 'De ce nu poți calcula rezistența folosind curentul unui singur motor dacă și alte mecanisme își schimbă sarcina?'], [999490, 999529],
+    ({ gapMs, durationMs, extraAmps }) => {
+      const start = 100
+      const end = start + durationMs
+      const voltageTime = 120
+      const currentTime = voltageTime + gapMs
+      const voltageDrop = 0.12 * extraAmps
+      const voltage = 12.8 - voltageDrop
+      const current = currentTime < end ? 2 + extraAmps : 2
+      const pulse = (rest, loaded) => [[0, rest], [start, rest], [start, loaded], [end, loaded], [end, rest], [300, rest]]
+      return { x: 'Timp (ms)', y: 'Tensiune (V)', xDomain: [0, 300],
+        traces: [trace('Tensiunea din model', pulse(12.8, voltage)),
+          { ...trace('Citirea de tensiune', [[voltageTime, voltage]]), dots: true }],
+        summary: 'Tensiunea citită (V)', value: voltage,
+        secondary: { x: 'Timp (ms)', y: 'Curent (A)', xDomain: [0, 300],
+          traces: [trace('Curentul din model', pulse(2, 2 + extraAmps)),
+            { ...trace('Citirea de curent', [[currentTime, current]]), dots: true }],
+          summary: 'Curentul citit (A)', value: current } }
+    }),
   lab('driver-hub-update-matrix', 'Programare FTC', 'Ce a schimbat rezultatul după update?',
     'Compară un update simultan cu probe în care schimbi separat sistemul și aplicația Driver Station.',
     String.raw`r=r(\mathrm{OS},\mathrm{DS})`,

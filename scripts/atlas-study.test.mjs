@@ -915,3 +915,16 @@ test('combined Driver Hub updates hide which version change was sufficient', () 
   assert.deepEqual(points({ scenario: 2, protocol: 2 }), [[1, 0], [3, 1], [4, 1]])
   assert.deepEqual(points({ scenario: 3, protocol: 3 }), [[1, 0], [2, 0], [3, 0], [4, 1]])
 })
+
+test('power sampling pairs the same load phase only before the pulse ends', () => {
+  const id = 'power-sample-skew'
+  const nominal = run(id)
+  const late = run(id, { gapMs: 100 })
+  assert.ok(Math.abs(nominal.value - 11.84) < 1e-10)
+  assert.equal(late.value, nominal.value)
+  assert.deepEqual(nominal.secondary.traces[1].points, [[120, 10]])
+  assert.deepEqual(late.secondary.traces[1].points, [[220, 2]])
+  assert.equal(run(id, { gapMs: 70 }).secondary.value, 10)
+  assert.equal(run(id, { gapMs: 80 }).secondary.value, 2)
+  assert.equal(run(id, { gapMs: 100, durationMs: 160 }).secondary.value, 10)
+})
