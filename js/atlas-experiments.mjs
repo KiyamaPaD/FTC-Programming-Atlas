@@ -317,6 +317,27 @@ export const experiments = [
         summary: 'Rotiri manuale raportate sub numele opus (din 2)',
         value: reportedNames.filter((name, wheel) => name !== wheel).length } }
     }),
+  lab('decode-scoring-checkpoints', 'Competiție FTC', 'Când se evaluează un rezultat din AUTO?',
+    'Compară sfârșitul AUTO, momentul îndeplinirii criteriului pentru o piesă și evaluarea AUTO PATTERN în arhiva DECODE.',
+    String.raw`t_{\mathrm{pattern}}=\min(t_{\mathrm{repaus}},t_{\mathrm{TELEOP}})`,
+    [slider('eligibleTime', 'Momentul în care piesa îndeplinește criteriul (s)', 0, 16, 1, 4),
+      slider('settleDelay', 'Secunde de la criteriu până la repaus', 0, 12, 1, 1),
+      slider('championship', 'Tranziție DECODE Championship (0/1)', 0, 1, 1, 0)],
+    'Timpul 0 este finalul AUTO, nu începutul meciului. Mărește timpul de la criteriu până la repaus de la 1 la 6 s și observă unde rămâne evaluarea AUTO PATTERN. Schimbă apoi durata tranziției la cea documentată pentru FIRST Championship.',
+    'În exemplul DECODE, evaluarea AUTO PATTERN este la primul dintre repausul tuturor pieselor și începutul TELEOP. Pentru piesa urmărită, marcajul arată dacă îndeplinește criteriul CLASSIFIED sau OVERFLOW strict înainte de TELEOP și poate fi atribuită perioadei AUTO.',
+    'Interpretează timpii dintr-un scenariu istoric DECODE. Piesa din exemplu îndeplinește criteriile fizice la momentul indicat. Simulatorul nu urmărește penalizări, puncte, comenzi ale robotului sau rezultatul oficial al meciului.',
+    ['Dacă piesele se opresc după 10 s, ce se schimbă între tranzițiile de 8 s și 15 s?', 'Ce eveniment limitează atribuirea unei piese la AUTO în acest exemplu?'], [999584, 999587],
+    ({ eligibleTime, settleDelay, championship }) => {
+      const restTime = eligibleTime + settleDelay
+      const teleop = championship ? 15 : 8
+      const pattern = Math.min(restTime, teleop)
+      const event = (label, time, row) => ({ ...trace(label, [[time, row]]), dots: true })
+      const eligibleLabel = eligibleTime < teleop ? 'Criteriu îndeplinit înainte de TELEOP' : 'Criteriu îndeplinit la/după TELEOP'
+      return { x: 'Timp după finalul AUTO (s)', y: 'Eveniment (1 · piesă, 2 · repaus, 3 · evaluare, 4 · TELEOP)', xDomain: [0, 28],
+        traces: [event(eligibleLabel, eligibleTime, 1), event('Piesele în repaus', restTime, 2),
+          event('Evaluare AUTO PATTERN', pattern, 3), event('Început TELEOP', teleop, 4)],
+        summary: 'Evaluare AUTO PATTERN după finalul AUTO (s)', value: pattern }
+    }),
   lab('architecture-update-cadence', 'Programare FTC', 'Cine face update în fiecare iterație?',
     'Compară timpul estimat din numărul apelurilor cu timpul măsurat de la pornire.',
     String.raw`t_{\mathrm{estimate}}=N_{\mathrm{update}}\,\Delta t_{\mathrm{nominal}}`,

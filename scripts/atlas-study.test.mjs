@@ -957,3 +957,14 @@ test('architecture cadence exposes duplicate updates and drift from a nominal pe
   assert.equal(run(id, { callsPerFrame: 0 }).value, -1)
   assert.deepEqual(run(id, { callsPerFrame: 2 }).traces[1].points.slice(1, 4), [[20, 40], [40, 80], [60, 120]])
 })
+
+test('archived DECODE scoring uses the first assessment event and a strict pre-TELEOP cutoff', () => {
+  const id = 'decode-scoring-checkpoints'
+  assert.equal(run(id).value, 5)
+  assert.equal(run(id, { settleDelay: 6 }).value, 8)
+  const championship = run(id, { settleDelay: 2, eligibleTime: 8, championship: 1 })
+  assert.equal(championship.value, 10)
+  assert.equal(championship.traces[0].label, 'Criteriu îndeplinit înainte de TELEOP')
+  assert.equal(run(id, { eligibleTime: 8 }).traces[0].label, 'Criteriu îndeplinit la/după TELEOP')
+  assert.equal(run(id, { settleDelay: 12, championship: 1 }).value, 15)
+})

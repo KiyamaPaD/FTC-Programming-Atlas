@@ -775,3 +775,12 @@ Migrare `20261205002000_atlas_master_audit_architecture_update_cadence.sql`. Lec
 - 999540 · FSM vs Ivy vs NextFTC vs FTCLib. Aceeași probă de expirare pentru arhitecturi diferite și diferența dintre timpul din contor și timpul măsurat.
 
 Laboratorul `architecture-update-cadence` compară numărul de apeluri, perioada iterației și momentul de expirare. Au trecut **112/112 teste**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Pozițiile din parcursuri au fost verificate în ambele spații. Proba cu un OpMode instrumentat pe Hub rămâne deschisă.
+
+## Lot E6 · Când se evaluează un rezultat din AUTO
+
+Migrare `20261205003000_atlas_master_audit_decode_scoring_checkpoints.sql`. Lecțiile 999584 și 999587 au fost aprofundate în Global și InfotronX. Progres cumulativ **136/149 lecții modificate**, **13 fără rework** (7 în E6 și 6 în E3), **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999584 · Competition Manual. Un exemplu de citare a sezonului, reviziei, secțiunii și excepției aplicabile tipului de eveniment.
+- 999587 · Cum funcționează un meci FTC. Cronologie pentru finalul AUTO, momentul când o piesă îndeplinește criteriul și momentul de evaluare AUTO PATTERN.
+
+Laboratorul `decode-scoring-checkpoints` folosește exemplul istoric DECODE TU32 și compară tranziția standard cu cea de la FIRST Championship. Au trecut **113/113 teste**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Lecțiile trimit una la alta în text și în laborator. Perechea nu avea pași în roadmap în niciunul dintre cele două spații la momentul verificării. Revizia completă a exemplelor pentru sezonul activ rămâne deschisă.

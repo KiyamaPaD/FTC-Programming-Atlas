@@ -167,6 +167,14 @@ export const lessonCatalog = {
     "title": "Arhitectura codului FTC — hardware classes și subsystems",
     "team": 24
   },
+  "999584": {
+    "title": "Competition Manual / Game Manual",
+    "team": 5
+  },
+  "999587": {
+    "title": "Cum funcționează un meci FTC",
+    "team": 8
+  },
   "999535": {
     "title": "FTC Library Map — SDK, Pedro, Road Runner, Ivy, NextFTC, FTCLib",
     "team": 81
