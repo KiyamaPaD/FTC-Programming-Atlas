@@ -317,6 +317,26 @@ export const experiments = [
         summary: 'Rotiri manuale raportate sub numele opus (din 2)',
         value: reportedNames.filter((name, wheel) => name !== wheel).length } }
     }),
+  lab('ftc-deploy-checkpoint', 'Programare FTC', 'Ce versiune rulează pe robot?',
+    'Urmărește o modificare din TeamCode până la mesajul văzut după INIT pe Driver Station.',
+    String.raw`\mathrm{TeamCode}\to\mathrm{APK}\to\mathrm{Hub}\to\mathrm{INIT}`,
+    [slider('buildOk', 'Build reușit (0/1)', 0, 1, 1, 1),
+      slider('targetHub', 'Țintă de instalare (0 · niciuna, 1 · A, 2 · B)', 0, 2, 1, 1),
+      slider('opModeEnabled', 'OpMode activ în versiunea nouă (0/1)', 0, 1, 1, 1)],
+    'Driver Station este conectat la Hub A. Ambele Hub-uri pornesc cu versiunea 1. Selectează ținta B, apoi repetă cu ținta A și OpMode-ul dezactivat.',
+    'Un build reușit produce versiunea 2. Ea înlocuiește versiunea instalată numai pe ținta aleasă. Driver Station arată mesajul din OpMode-ul de pe Hub A dacă acesta este disponibil.',
+    'Modelul presupune instalare reușită ori de câte ori build-ul trece și alegi un Hub. Pe robot, verifică separat rezultatul instalării și identitatea dispozitivului.',
+    ['De ce poate apărea versiunea 1 după un build verde?', 'Ce verifici dacă știi că A are versiunea 2, dar OpMode-ul lipsește?'], [999032, 999469],
+    ({ buildOk, targetHub, opModeEnabled }) => {
+      const apk = buildOk ? 2 : 0
+      const hubA = apk && targetHub === 1 ? 2 : 1
+      const hubB = apk && targetHub === 2 ? 2 : 1
+      const observed = hubA === 2 && !opModeEnabled ? 0 : hubA
+      return { x: 'Etapă (1 · build, 2 · Hub A, 3 · Hub B, 4 · INIT pe A)', y: 'Versiune (0 · fără rezultat)',
+        xDomain: [0.5, 4.5], traces: [
+          { ...trace('Rezultatul fiecărei etape', [[1, apk], [2, hubA], [3, hubB], [4, observed]]), dots: true }
+        ], summary: 'Versiune văzută după INIT (0 · fără mesaj)', value: observed }
+    }),
   lab('servo-command-ownership', 'Programare FTC', 'Cine a scris ultima comandă pentru servo?',
     'Urmărește țintele celor două servo-uri și comanda rămasă pe fiecare canal după un ciclu.',
     String.raw`u_c=u_{k^*},\quad k^*=\max\{k:c_k=c\}`,

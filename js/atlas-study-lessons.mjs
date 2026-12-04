@@ -135,6 +135,14 @@ export const lessonCatalog = {
     "title": "FTC SDK Advanced Hardware APIs — VoltageSensor și DcMotorEx",
     "team": 72
   },
+  "999032": {
+    "title": "Introducere în programarea FTC",
+    "team": 11
+  },
+  "999469": {
+    "title": "Android Studio în FTC — interfață și workflow",
+    "team": 12
+  },
   "999470": {
     "title": "Bazele Java pentru FTC",
     "team": 13

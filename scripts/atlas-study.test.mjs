@@ -882,3 +882,12 @@ test('servo command trace distinguishes a shared channel from an extra writer', 
   assert.deepEqual(positions(run(id, { sharedChannel: 1, extraWriter: 1 })), [[0.5, 0.4, 0.65, 0.5], [0.5, 0.5, 0.5, 0.5]])
   assert.equal(run(id, { sharedChannel: 1, rightTarget: 1 }).value, 1)
 })
+
+test('deploy checkpoint separates the built version, installed Hub and OpMode registration', () => {
+  const values = options => run('ftc-deploy-checkpoint', options).traces[0].points.map(([, value]) => value)
+  assert.deepEqual(values({}), [2, 2, 1, 2])
+  assert.deepEqual(values({ targetHub: 0 }), [2, 1, 1, 1])
+  assert.deepEqual(values({ targetHub: 2, opModeEnabled: 0 }), [2, 1, 2, 1])
+  assert.deepEqual(values({ buildOk: 0, opModeEnabled: 0 }), [0, 1, 1, 1])
+  assert.deepEqual(values({ opModeEnabled: 0 }), [2, 2, 1, 0])
+})

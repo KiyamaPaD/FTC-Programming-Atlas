@@ -689,3 +689,22 @@ Migrare `20261204230000_atlas_master_audit_servo_command_ownership.sql`. Lecții
 Laboratorul `servo-command-ownership` compară comenzile dintr-un ciclu pe cele două canale. Au trecut **105/105 teste**, verificarea formulei KaTeX, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Exemplul `HoodPair` a trecut șase verificări cu un stub Java pentru servo. Proba cu un Hub și două servo-uri calibrate rămâne deschisă.
 
 Muchia dintre lecții și pozițiile din parcursuri au fost verificate în ambele spații. Lecțiile trimit una la alta în text și în laborator.
+
+## Lot E6 · De la TeamCode la OpMode-ul de pe Hub
+
+Migrare `20261204233000_atlas_master_audit_deploy_checkpoint.sql`. Lecțiile 999032 și 999469 au fost aprofundate în Global și InfotronX. Progres cumulativ **122/149 lecții modificate**, **27 fără rework** (21 în E6 și 6 în E3), **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999032 · Introducere în programarea FTC. Exemplul Deploy Check arată în telemetrie ce versiune a OpMode-ului rulează după INIT.
+- 999469 · Android Studio. Diagnostic pe etape pentru un build eșuat, o instalare pe alt Hub și un OpMode care lipsește din listă.
+
+Laboratorul `ftc-deploy-checkpoint` separă APK-ul construit, versiunea instalată pe fiecare Hub și versiunea observată după INIT. Au trecut **106/106 teste**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Exemplul Java a fost verificat cu stub-uri pentru ordinea apelurilor și adnotare. Proba completă cu Android Studio, Hub și Driver Station rămâne deschisă.
+
+Muchia dintre lecții și ordinea lor în parcursurile comune au fost verificate în ambele spații. Lecțiile trimit una la alta în text și în laborator.
+
+## Audit ulterior · Cum se citesc formulele de matematică
+
+Feedback de la testeri. Cititorii întâlnesc simboluri pe care nu le pot interpreta și nu știu mereu ce reprezintă operația înainte de a vedea formula. Lotul se deschide după loturile curente. Prioritate inițială pentru lecțiile 999592 (integrala ca acumulare), 999619 (lungime de arc) și 999686 (integrală de contur), în Global, InfotronX și fișele din biblioteca de formule asociate.
+
+- Integrală reală. Pornește de la o acumulare în bucăți mici și arată în desen ce delimitează `a` și `b`, ce reprezintă `f(x)` și ce rol are `dx`. Include un exemplu numeric cu unități, apoi arată ce se schimbă la inversarea capetelor. Separă aria cu semn de aria geometrică.
+- Integrală complexă. Definește `i` prin `i² = −1` și `z = x + iy` ca punct în plan. Introdu apoi curba orientată, parametrul ei și relația dintre `dz` și deplasarea pe curbă. Citește formula cu voce tare în cuvinte înainte de exemplul `2πi`. Arată de ce schimbarea sensului schimbă semnul și cum se citesc capetele intervalului parametrului pentru o curbă închisă.
+- Criteriu de verificare cu testeri. Un începător poate numi fiecare simbol la prima apariție, preciza ce se acumulează, arăta intervalul sau traseul și explica ce se schimbă când inversezi sensul. Verifică aceeași explicație pe mobil, în lecție și în fișa de formulă.
