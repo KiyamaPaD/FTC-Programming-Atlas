@@ -968,3 +968,13 @@ test('archived DECODE scoring uses the first assessment event and a strict pre-T
   assert.equal(run(id, { eligibleTime: 8 }).traces[0].label, 'Criteriu îndeplinit la/după TELEOP')
   assert.equal(run(id, { settleDelay: 12, championship: 1 }).value, 15)
 })
+
+test('Control System diagnostics separate driver connection from expansion power and data', () => {
+  const id = 'control-hub-link-isolation'
+  const states = options => run(id, options).traces.map(item => item.points[0][1])
+  assert.deepEqual(states({}), [1, 1, 1])
+  assert.deepEqual(states({ moduleLink: 0 }), [1, 1, 0])
+  assert.deepEqual(states({ expansionPower: 0 }), [1, 0, 0])
+  assert.deepEqual(states({ stationLink: 0 }), [0, 1, 1])
+  assert.deepEqual(states({ stationLink: 0, moduleLink: 0, expansionPower: 0 }), [0, 0, 0])
+})

@@ -171,6 +171,14 @@ export const lessonCatalog = {
     "title": "Competition Manual / Game Manual",
     "team": 5
   },
+  "999585": {
+    "title": "Robotul FTC",
+    "team": 6
+  },
+  "999586": {
+    "title": "FTC Control System",
+    "team": 7
+  },
   "999587": {
     "title": "Cum funcționează un meci FTC",
     "team": 8

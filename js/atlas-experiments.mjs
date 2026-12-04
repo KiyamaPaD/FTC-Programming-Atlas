@@ -317,6 +317,25 @@ export const experiments = [
         summary: 'Rotiri manuale raportate sub numele opus (din 2)',
         value: reportedNames.filter((name, wheel) => name !== wheel).length } }
     }),
+  lab('control-hub-link-isolation', 'Fizică și hardware', 'Ce legătură lipsește între Driver Station și Expansion Hub?',
+    'Compară legătura Driver Station cu Robot Controller, alimentarea Expansion Hub-ului și răspunsul între module.',
+    String.raw`\mathrm{Expansion\ disponibil}=\mathrm{alimentare}\land\mathrm{RS485}`,
+    [slider('stationLink', 'Legătură Driver Station–Robot Controller (0/1)', 0, 1, 1, 1),
+      slider('expansionPower', 'Alimentare Expansion Hub (0/1)', 0, 1, 1, 1),
+      slider('moduleLink', 'Legătură RS-485 între hub-uri (0/1)', 0, 1, 1, 1)],
+    'Control Hub rămâne alimentat în toate variantele. Oprește întâi legătura RS-485, apoi restabilește-o și oprește alimentarea Expansion Hub-ului. Compară observațiile 1 — legătura DS–RC, 2 — alimentarea Expansion Hub, 3 — răspunsul local al modulului.',
+    'Un Expansion Hub poate fi alimentat fără să răspundă către Control Hub. Dacă lipsește doar legătura de la Driver Station, o observație independentă de pe robot poate confirma în continuare legătura dintre module.',
+    'Model idealizat pentru trierea pe straturi. Presupune Control Hub funcțional și configurație corectă. Un răspuns local din model nu indică faptul că un OpMode rămâne activ sau că un actuator este comandat.',
+    ['Ce două defecte pot lăsa aceeași observație de lipsă a răspunsului?', 'Ce observație le separă înainte să schimbi TeamCode?'], [999585, 999586],
+    ({ stationLink, expansionPower, moduleLink }) => {
+      const expansionReply = Number(Boolean(expansionPower && moduleLink))
+      const marker = (name, check, status) => ({ ...trace(name, [[check, status]]), dots: true })
+      return { x: 'Verificare (1–3)', y: 'Stare (0 · absentă, 1 · prezentă)', xDomain: [0, 4], traces: [
+        marker('Conexiune DS–RC', 1, stationLink),
+        marker('Alimentare Expansion Hub', 2, expansionPower),
+        marker('Răspuns local pe RS-485', 3, expansionReply)
+      ], summary: 'Răspuns local Expansion Hub (0/1)', value: expansionReply }
+    }),
   lab('decode-scoring-checkpoints', 'Competiție FTC', 'Când se evaluează un rezultat din AUTO?',
     'Compară sfârșitul AUTO, momentul îndeplinirii criteriului pentru o piesă și evaluarea AUTO PATTERN în arhiva DECODE.',
     String.raw`t_{\mathrm{pattern}}=\min(t_{\mathrm{repaus}},t_{\mathrm{TELEOP}})`,

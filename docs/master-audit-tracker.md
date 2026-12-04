@@ -784,3 +784,12 @@ Migrare `20261205003000_atlas_master_audit_decode_scoring_checkpoints.sql`. Lec�
 - 999587 · Cum funcționează un meci FTC. Cronologie pentru finalul AUTO, momentul când o piesă îndeplinește criteriul și momentul de evaluare AUTO PATTERN.
 
 Laboratorul `decode-scoring-checkpoints` folosește exemplul istoric DECODE TU32 și compară tranziția standard cu cea de la FIRST Championship. Au trecut **113/113 teste**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Lecțiile trimit una la alta în text și în laborator. Perechea nu avea pași în roadmap în niciunul dintre cele două spații la momentul verificării. Revizia completă a exemplelor pentru sezonul activ rămâne deschisă.
+
+## Lot E6 · Alimentarea și legăturile sistemului de control
+
+Migrare `20261205004000_atlas_master_audit_control_hub_link_isolation.sql`. Lecțiile 999585 și 999586 au fost aprofundate în Global și InfotronX. Progres cumulativ **138/149 lecții modificate**, **11 fără rework** (5 în E6 și 6 în E3), **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999585 · Robotul FTC. Separarea cablului de alimentare XT30, a legăturii RS-485 și a porturilor de actuator pe fiecare hub.
+- 999586 · FTC Control System. Trierea după conexiunea Driver Station, alimentarea modulului, detectare și configurație.
+
+Laboratorul `control-hub-link-isolation` compară trei pierderi de alimentare sau comunicație cu efecte diferite asupra observațiilor. Au trecut **114/114 teste**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Lecțiile trimit una la alta în text și în laborator. Perechea nu avea pași în roadmap în niciunul dintre cele două spații la momentul verificării. Proba cu un Control Hub și un Expansion Hub pe banc rămâne deschisă.
