@@ -948,3 +948,12 @@ test('Ivy priorities resolve a declared conflict and allow distinct requirements
   assert.deepEqual(active({ sharedRequirement: 0, incomingPriority: -1 }), [[1, 1, 1], [0, 1, 0]])
   assert.equal(run(id, { sharedRequirement: 0 }).value, 2)
 })
+
+test('architecture cadence exposes duplicate updates and drift from a nominal period', () => {
+  const id = 'architecture-update-cadence'
+  assert.equal(run(id).value, 100)
+  assert.equal(run(id, { callsPerFrame: 2 }).value, 60)
+  assert.equal(run(id, { frameMs: 40 }).value, 200)
+  assert.equal(run(id, { callsPerFrame: 0 }).value, -1)
+  assert.deepEqual(run(id, { callsPerFrame: 2 }).traces[1].points.slice(1, 4), [[20, 40], [40, 80], [60, 120]])
+})

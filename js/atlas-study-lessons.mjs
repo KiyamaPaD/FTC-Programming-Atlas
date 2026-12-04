@@ -167,6 +167,14 @@ export const lessonCatalog = {
     "title": "Arhitectura codului FTC — hardware classes și subsystems",
     "team": 24
   },
+  "999535": {
+    "title": "FTC Library Map — SDK, Pedro, Road Runner, Ivy, NextFTC, FTCLib",
+    "team": 81
+  },
+  "999540": {
+    "title": "FSM vs Ivy vs NextFTC vs FTCLib — cum alegi arhitectura",
+    "team": 86
+  },
   "999537": {
     "title": "Ivy — commands, priorities, requirements și Pedro integration",
     "team": 83

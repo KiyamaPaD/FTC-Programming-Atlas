@@ -766,3 +766,12 @@ Migrare `20261205001000_atlas_master_audit_ivy_mechanism_requirement_identity.sq
 - 999538 · NextFTC. Succesiunea de la instanța Mechanism înregistrată până la comenzile legate de gamepad, cu o probă fără actuatoare.
 
 Laboratorul `ivy-mechanism-requirement-identity` compară o cheie comună cu două chei pentru același canal fizic. Au trecut **111/111 teste**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Cinci cazuri de lifecycle au trecut separat cu Ivy core 1.1.1 în Java. Muchia și ordinea din parcursurile comune au fost verificate în ambele spații. Integrarea NextFTC pe un Hub fizic rămâne deschisă.
+
+## Lot E6 · Cine actualizează componentele și cum se măsoară expirarea
+
+Migrare `20261205002000_atlas_master_audit_architecture_update_cadence.sql`. Lecțiile 999535 și 999540 au fost aprofundate în Global și InfotronX. Progres cumulativ **134/149 lecții modificate**, **15 fără rework** (9 în E6 și 6 în E3), **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999535 · FTC Library Map. Harta apelurilor de actualizare pentru FSM, Ivy, NextFTC și Pedro, cu verificarea apelurilor duplicate.
+- 999540 · FSM vs Ivy vs NextFTC vs FTCLib. Aceeași probă de expirare pentru arhitecturi diferite și diferența dintre timpul din contor și timpul măsurat.
+
+Laboratorul `architecture-update-cadence` compară numărul de apeluri, perioada iterației și momentul de expirare. Au trecut **112/112 teste**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Pozițiile din parcursuri au fost verificate în ambele spații. Proba cu un OpMode instrumentat pe Hub rămâne deschisă.

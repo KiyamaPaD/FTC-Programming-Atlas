@@ -317,6 +317,25 @@ export const experiments = [
         summary: 'Rotiri manuale raportate sub numele opus (din 2)',
         value: reportedNames.filter((name, wheel) => name !== wheel).length } }
     }),
+  lab('architecture-update-cadence', 'Programare FTC', 'Cine face update în fiecare iterație?',
+    'Compară timpul estimat din numărul apelurilor cu timpul măsurat de la pornire.',
+    String.raw`t_{\mathrm{estimate}}=N_{\mathrm{update}}\,\Delta t_{\mathrm{nominal}}`,
+    [slider('callsPerFrame', 'Apeluri update în fiecare iterație', 0, 2, 1, 1),
+      slider('frameMs', 'Perioada reală a iterației (ms)', 10, 40, 10, 20)],
+    'În model, fiecare apel adaugă 20 ms la contor. Timeout-ul este 100 ms. Încearcă întâi două apeluri pe iterație, apoi un apel cu o perioadă reală de 40 ms.',
+    'Două apeluri la fiecare 20 ms umflă timpul estimat. Cu o perioadă reală de 40 ms și un singur apel, contorul rămâne în urmă. Graficul folosește puncte doar la granițele iterațiilor.',
+    'Model didactic cu iterații echidistante și cost neglijabil al fiecărui apel. Comparația cu timpul măsurat este evaluată de bucla exterioară. Pe robot, un timeout din aceeași buclă se poate observa numai când codul revine la verificare.',
+    ['La ce timp observi prima dată 100 ms în contor când sunt două apeluri pe iterație?', 'De ce un deadline verificat în buclă nu întrerupe un apel care a blocat acea buclă?'], [999535, 999540],
+    ({ callsPerFrame, frameMs }) => {
+      const elapsed = series(6 * frameMs, 6, time => time)
+      const estimated = elapsed.map(([time], frame) => [time, frame * callsPerFrame * 20])
+      const countTrips = estimated.find(([, estimate]) => estimate >= 100)
+      return { x: 'Timp măsurat (ms)', y: 'Timp folosit de verificare (ms)', traces: [
+        { ...trace('Timp măsurat', elapsed), dots: true },
+        { ...trace('Timp calculat din apeluri', estimated), dots: true },
+        trace('Prag timeout', [[0, 100], [6 * frameMs, 100]])
+      ], summary: 'Timpul real la declanșarea contorului (ms, −1 · absent)', value: countTrips?.[0] ?? -1 }
+    }),
   lab('ivy-mechanism-requirement-identity', 'Programare FTC', 'Două comenzi pot primi același motor?',
     'Testează când schedulerul vede conflictul dintre două comenzi care ar scrie pe același motor.',
     String.raw`\mathrm{requirements}(A)\cap\mathrm{requirements}(B)`,
