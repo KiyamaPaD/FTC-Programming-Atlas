@@ -678,3 +678,14 @@ Migrare `20261204220000_atlas_master_audit_gradle_classpath_providers.sql`. Lec�
 Laboratorul `gradle-classpath-providers` compară selecția versiunii și numărul furnizorilor aceleiași clase. Au trecut **104/104 teste**, verificarea formulei KaTeX, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Cinci scenarii au fost confirmate separat cu Gradle 8.14.3 pe un depozit Maven local sintetic, cu configurații explicite și JAR-uri inspectate pentru clasa duplicată. Verificarea într-un build Android FTC rămâne deschisă.
 
 Muchia dintre lecții, relațiile vecine și pozițiile din parcursuri au fost verificate în ambele spații. Lecțiile trimit una la alta în text și în laborator.
+
+## Lot E6 · Referințe Java și scrierea comenzilor pe servo
+
+Migrare `20261204230000_atlas_master_audit_servo_command_ownership.sql`. Lecțiile 999470 și 999480 au fost aprofundate în Global și InfotronX. Progres cumulativ **120/149 lecții modificate**, **29 fără rework** (23 în E6 și 6 în E3), **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999470 · Bazele Java pentru FTC. Identitatea referințelor, identificarea canalului prin controler și port, plus un exemplu cu două servo-uri.
+- 999480 · Arhitectura codului FTC. Dashboard și gamepad ca surse de ținte, validarea perechii înainte de scriere și comanda rămasă în cazul unei scrieri suplimentare.
+
+Laboratorul `servo-command-ownership` compară comenzile dintr-un ciclu pe cele două canale. Au trecut **105/105 teste**, verificarea formulei KaTeX, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Exemplul `HoodPair` a trecut șase verificări cu un stub Java pentru servo. Proba cu un Hub și două servo-uri calibrate rămâne deschisă.
+
+Muchia dintre lecții și pozițiile din parcursuri au fost verificate în ambele spații. Lecțiile trimit una la alta în text și în laborator.

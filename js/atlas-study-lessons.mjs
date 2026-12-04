@@ -135,6 +135,14 @@ export const lessonCatalog = {
     "title": "FTC SDK Advanced Hardware APIs — VoltageSensor și DcMotorEx",
     "team": 72
   },
+  "999470": {
+    "title": "Bazele Java pentru FTC",
+    "team": 13
+  },
+  "999480": {
+    "title": "Arhitectura codului FTC — hardware classes și subsystems",
+    "team": 24
+  },
   "999531": {
     "title": "Gradle & Maven în FTC — group, artifact, version și transitive dependencies",
     "team": 77

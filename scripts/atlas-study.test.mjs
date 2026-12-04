@@ -872,3 +872,13 @@ test('field-to-robot changes the point with position, leaves the command invaria
   closePair(unrotatedCommand, [0, 1])
   assert.ok(Math.abs(run(id, { heading: 35, robotY: 0 }).secondary.value - Math.SQRT2) < 1e-10)
 })
+
+test('servo command trace distinguishes a shared channel from an extra writer', () => {
+  const id = 'servo-command-ownership'
+  const positions = result => result.traces.map(item => item.points.map(([, position]) => position))
+  assert.deepEqual(positions(run(id)), [[0.5, 0.4, 0.4, 0.4], [0.5, 0.5, 0.65, 0.65]])
+  assert.deepEqual(positions(run(id, { sharedChannel: 1 })), [[0.5, 0.4, 0.65, 0.65], [0.5, 0.5, 0.5, 0.5]])
+  assert.deepEqual(positions(run(id, { extraWriter: 1 })), [[0.5, 0.4, 0.4, 0.5], [0.5, 0.5, 0.65, 0.65]])
+  assert.deepEqual(positions(run(id, { sharedChannel: 1, extraWriter: 1 })), [[0.5, 0.4, 0.65, 0.5], [0.5, 0.5, 0.5, 0.5]])
+  assert.equal(run(id, { sharedChannel: 1, rightTarget: 1 }).value, 1)
+})

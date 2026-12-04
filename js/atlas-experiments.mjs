@@ -317,6 +317,28 @@ export const experiments = [
         summary: 'Rotiri manuale raportate sub numele opus (din 2)',
         value: reportedNames.filter((name, wheel) => name !== wheel).length } }
     }),
+  lab('servo-command-ownership', 'Programare FTC', 'Cine a scris ultima comandă pentru servo?',
+    'Urmărește țintele celor două servo-uri și comanda rămasă pe fiecare canal după un ciclu.',
+    String.raw`u_c=u_{k^*},\quad k^*=\max\{k:c_k=c\}`,
+    [slider('leftTarget', 'Țintă stânga', 0, 1, 0.05, 0.4),
+      slider('rightTarget', 'Țintă dreapta', 0, 1, 0.05, 0.65),
+      slider('sharedChannel', 'Ambele referințe duc la A (0/1)', 0, 1, 1, 0),
+      slider('extraWriter', 'Scriere suplimentară de 0,50 pe A (0/1)', 0, 1, 1, 0)],
+    'Canalele A și B pornesc de la 0,50. Urmărește scrierea țintei stânga, a țintei dreapta și apoi a unei valori din OpMode, dacă este activată. Activează pe rând cele două opțiuni.',
+    'Dacă ambele referințe ajung pe A, ținta din dreapta schimbă comanda lui A, iar B păstrează valoarea inițială. Dacă OpMode-ul mai scrie pe A după subsystem, valoarea din OpMode rămâne ultima în acel ciclu, chiar și cu două canale distincte.',
+    'Modelul arată comenzile în ordinea apelurilor într-un singur ciclu. Valorile sunt poziții normalizate ilustrative. Graficul nu măsoară unghiul sau timpul de răspuns al unui servo real.',
+    ['Cum deosebești canalele mapate greșit de o scriere suplimentară?', 'Ce valoare păstrează B dacă activezi ambele opțiuni?'], [999470, 999480],
+    ({ leftTarget, rightTarget, sharedChannel, extraWriter }) => {
+      const afterRight = sharedChannel ? [rightTarget, 0.5] : [leftTarget, rightTarget]
+      const afterLoop = [extraWriter ? 0.5 : afterRight[0], afterRight[1]]
+      const stages = [[0.5, 0.5], [leftTarget, 0.5], afterRight, afterLoop]
+      const channelTrace = (label, channel) =>
+        ({ ...trace(label, stages.map((commands, phase) => [phase, commands[channel]])), dots: true })
+      return { x: 'Pas (0 · inițial, 1 · stânga, 2 · dreapta, 3 · final)', y: 'Comandă normalizată',
+        xDomain: [-0.25, 3.25],
+        traces: [channelTrace('Canal A', 0), channelTrace('Canal B', 1)],
+        summary: 'Comanda finală pe A', value: afterLoop[0] }
+    }),
   lab('gradle-classpath-providers', 'Programare FTC', 'Când rămâne clasa duplicată după un exclude?',
     'Urmărește ce versiune se rezolvă și câte module furnizează aceeași clasă.',
     String.raw`n_{\mathrm{providers}}=\left|\{m:\mathrm{TelemetryBridge}\in m\}\right|`,
