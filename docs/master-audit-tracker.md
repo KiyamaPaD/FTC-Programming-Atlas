@@ -757,3 +757,12 @@ Migrare `20261205000000_atlas_master_audit_sloth_reload_provenance.sql`. Lecții
 - 999534 · Slothboard, FTC Dashboard și Panels. Separarea marcajului de cod, a valorii primite din browser și a rezultatului calculat în OpMode.
 
 Laboratorul `sloth-reload-provenance` compară o schimbare eligibilă, o clasă pinned și o dependență. Au trecut **110/110 teste**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Muchia dintre lecții și ordinea în parcursurile comune au fost verificate în ambele spații. Proba Sloth și Slothboard pe un Hub fizic rămâne deschisă.
+
+## Lot E6 · Cerințele Ivy și instanța Mechanism în NextFTC
+
+Migrare `20261205001000_atlas_master_audit_ivy_mechanism_requirement_identity.sql`. Lecțiile 999537 și 999538 au fost aprofundate în Global și InfotronX. Progres cumulativ **132/149 lecții modificate**, **17 fără rework** (11 în E6 și 6 în E3), **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999537 · Ivy. Conflict declarat printr-un requirement partajat, politică la egalitate și comportament la prioritate diferită.
+- 999538 · NextFTC. Succesiunea de la instanța Mechanism înregistrată până la comenzile legate de gamepad, cu o probă fără actuatoare.
+
+Laboratorul `ivy-mechanism-requirement-identity` compară o cheie comună cu două chei pentru același canal fizic. Au trecut **111/111 teste**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Cinci cazuri de lifecycle au trecut separat cu Ivy core 1.1.1 în Java. Muchia și ordinea din parcursurile comune au fost verificate în ambele spații. Integrarea NextFTC pe un Hub fizic rămâne deschisă.

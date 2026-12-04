@@ -937,3 +937,14 @@ test('Sloth reload model keeps the APK revision separate from the active compone
   assert.deepEqual(revisions({ scope: 3 }), revisions({ scope: 2 }))
   assert.deepEqual(revisions({ scope: 3, cleanInstall: 1 }), [[1, 1, 1, 1, 2], [1, 1, 1, 1, 2]])
 })
+
+test('Ivy priorities resolve a declared conflict and allow distinct requirements concurrently', () => {
+  const id = 'ivy-mechanism-requirement-identity'
+  const active = options => run(id, options).traces.map(item => item.points.map(([, value]) => value))
+  assert.deepEqual(active({}), [[1, 0, 0], [0, 1, 0]])
+  assert.deepEqual(active({ incomingPriority: -1 }), [[1, 1, 1], [0, 0, 0]])
+  assert.deepEqual(active({ equalOverride: 0 }), active({ incomingPriority: -1 }))
+  assert.deepEqual(active({ incomingPriority: 1, equalOverride: 0 }), active({}))
+  assert.deepEqual(active({ sharedRequirement: 0, incomingPriority: -1 }), [[1, 1, 1], [0, 1, 0]])
+  assert.equal(run(id, { sharedRequirement: 0 }).value, 2)
+})

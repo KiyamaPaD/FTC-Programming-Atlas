@@ -317,6 +317,24 @@ export const experiments = [
         summary: 'Rotiri manuale raportate sub numele opus (din 2)',
         value: reportedNames.filter((name, wheel) => name !== wheel).length } }
     }),
+  lab('ivy-mechanism-requirement-identity', 'Programare FTC', 'Două comenzi pot primi același motor?',
+    'Testează când schedulerul vede conflictul dintre două comenzi care ar scrie pe același motor.',
+    String.raw`\mathrm{requirements}(A)\cap\mathrm{requirements}(B)`,
+    [slider('sharedRequirement', 'Requirement comun (0/1)', 0, 1, 1, 1),
+      slider('incomingPriority', 'Prioritatea B (A are 0)', -1, 1, 1, 0),
+      slider('equalOverride', 'La egalitate, B înlocuiește A (0/1)', 0, 1, 1, 1)],
+    'A rulează deja. Încearcă B cu prioritatea −1, apoi cu 0. Dezactivează requirement-ul comun și repetă. Ambele comenzi reprezintă intenții de a scrie pe același motor.',
+    'Un requirement comun face ca schedulerul să aplice politica de conflict. Când mecanismele au chei distincte, ambele comenzi pot rula chiar dacă referă același motor fizic. Prioritatea nu rezolvă o resursă declarată sub două chei.',
+    'Model cu două comenzi, END pentru comanda întreruptă și CANCEL pentru cererea cu prioritate mai mică. Fără coadă sau reluare. Graficul arată dreptul de execuție în model, fără a simula apeluri SDK sau puterea finală.',
+    ['De ce B poate rula cu prioritate −1 când cele două chei diferă?', 'În cazul de egalitate cu OVERRIDE, A mai rulează după terminarea lui B?'], [999537, 999538],
+    ({ sharedRequirement, incomingPriority, equalOverride }) => {
+      const startsB = !sharedRequirement || incomingPriority > 0 || (incomingPriority === 0 && equalOverride)
+      const keepsA = !sharedRequirement || !startsB
+      return { x: 'Etapă (0 · înainte, 1 · conflict, 2 · după B)', y: 'Comandă activă (0/1)', xDomain: [0, 2],
+        traces: [trace('Comanda A', [[0, 1], [1, Number(keepsA)], [2, Number(keepsA)]]),
+          trace('Comanda B', [[0, 0], [1, Number(startsB)], [2, 0]])],
+        summary: 'Comenzi active când se cere B', value: Number(keepsA) + Number(startsB) }
+    }),
   lab('sloth-reload-provenance', 'Programare FTC', 'Ce versiune rulează după hot reload?',
     'Urmărește separat codul încărcat dinamic și versiunea instalată în APK.',
     String.raw`\mathrm{APK}\quad\text{și}\quad\text{cod activ}`,

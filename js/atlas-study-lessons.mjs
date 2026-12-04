@@ -167,6 +167,14 @@ export const lessonCatalog = {
     "title": "Arhitectura codului FTC — hardware classes și subsystems",
     "team": 24
   },
+  "999537": {
+    "title": "Ivy — commands, priorities, requirements și Pedro integration",
+    "team": 83
+  },
+  "999538": {
+    "title": "NextFTC v2 — Mechanism, Commands, Hardware și Control",
+    "team": 84
+  },
   "999533": {
     "title": "Sloth — hot reload, @Pinned și full install",
     "team": 79
