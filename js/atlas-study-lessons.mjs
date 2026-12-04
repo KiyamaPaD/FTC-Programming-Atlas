@@ -135,6 +135,14 @@ export const lessonCatalog = {
     "title": "FTC SDK Advanced Hardware APIs — VoltageSensor și DcMotorEx",
     "team": 72
   },
+  "999484": {
+    "title": "FTC Dashboard",
+    "team": 28
+  },
+  "999515": {
+    "title": "FTC Research Methodology — provenance, evidence și reproducible claims",
+    "team": 61
+  },
   "999530": {
     "title": "RobotLog & Match Diagnostics — logs care chiar salvează un meci",
     "team": 76

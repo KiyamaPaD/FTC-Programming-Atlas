@@ -705,6 +705,19 @@ test('late iterations shorten or miss fixed windows while preserving relative du
   assert.deepEqual(run(id).secondary.traces[0].points.filter(([time]) => time === 260), [[260, 1], [260, 0]])
 })
 
+test('telemetry window maxima preserve a measured peak missed by sparse reporting', () => {
+  const id = 'telemetry-peak-window'
+  const sparse = run(id)
+  assert.equal(sparse.value, 50)
+  assert.equal(sparse.secondary.value, 150)
+  assert.deepEqual(sparse.secondary.traces[1].points.filter(([time]) => time >= 100 && time <= 200),
+    [[100, 100], [150, 150], [200, 100]])
+  const aligned = run(id, { reportMs: 25 })
+  assert.equal(aligned.value, 0)
+  assert.deepEqual(aligned.secondary.traces[1].points.find(([time]) => time === 125), [125, 150])
+  assert.equal(run(id, { reportMs: 25, peakMs: 130 }).value, 25)
+})
+
 test('replay preserves cancellation order when display timestamps collide', () => {
   const id = 'replay-event-order'
   const lossy = run(id)

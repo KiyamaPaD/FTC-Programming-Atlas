@@ -317,6 +317,38 @@ export const experiments = [
         summary: 'Rotiri manuale raportate sub numele opus (din 2)',
         value: reportedNames.filter((name, wheel) => name !== wheel).length } }
     }),
+  lab('telemetry-peak-window', 'Programare FTC', 'Vârful dintre două puncte din Dashboard',
+    'Compară ultima probă transmisă cu maximul măsurat în același interval.',
+    String.raw`m_j=\max\{y_k:t_{j-1}<t_k\le t_j\}`,
+    [slider('peakMs', 'Momentul vârfului (ms)', 100, 145, 5, 125),
+      slider('reportMs', 'Intervalul de raportare (ms)', 10, 100, 5, 50),
+      slider('halfWidthMs', 'Jumătate din durata vârfului (ms)', 5, 40, 5, 10)],
+    'Cu raportare la 50 ms, compară punctele de la 100 și 150 ms cu vârful de la 125 ms. Setează apoi raportarea la 25 ms și mută momentul vârfului cu 5 ms.',
+    'Ultima valoare spune ce era disponibil la finalul intervalului. Maximul rezumă probele din întreaga fereastră, inclusiv cele pe care graficul valorilor instantanee le omite. Timpul raportării maximului diferă de timpul la care a avut loc vârful.',
+    'Date sintetice: un impuls triunghiular de la 100 la 150 TPS și înapoi, probe de control din 5 în 5 ms și ferestre fără suprapunere. Simulăm o strategie de raportare aleasă în aplicație, fără latență de transport. Maximul este calculat din probe de control și poate rata un vârf mai scurt decât pasul lor.',
+    ['Cum poți avea un grafic plat și totuși un vârf în datele de control?', 'Ce trebuie să salvezi dacă ai nevoie și de durata vârfului?'], [999484, 999515],
+    ({ peakMs, reportMs, halfWidthMs }) => {
+      const sampleMs = 5
+      const duration = Math.floor(300 / reportMs) * reportMs
+      const signal = time => 100 + 50 * Math.max(0, 1 - Math.abs(time - peakMs) / halfWidthMs)
+      const samples = series(duration, duration / sampleMs, signal)
+      const reports = []
+      const maxima = []
+      for (let end = reportMs; end <= duration; end += reportMs) {
+        const window = samples.slice((end - reportMs) / sampleMs + 1, end / sampleMs + 1)
+        reports.push([end, window.at(-1)[1]])
+        maxima.push([end, Math.max(...window.map(([, speed]) => speed))])
+      }
+      const maximum = points => Math.max(...points.map(([, speed]) => speed))
+      return { x: 'Timp (ms)', y: 'Viteză (TPS)', traces: [
+        trace('Probe de control', samples),
+        { ...trace('Ultima probă transmisă', reports), dots: true }
+      ], summary: 'Vârf ratat de ultima probă (TPS)', value: maximum(samples) - maximum(reports),
+      secondary: { x: 'Sfârșitul ferestrei (ms)', y: 'Viteză raportată (TPS)', traces: [
+        { ...trace('Ultima probă', reports), dots: true },
+        { ...trace('Maximul pe fereastră', maxima), dots: true }
+      ], summary: 'Cel mai mare maxim raportat (TPS)', value: maximum(maxima) } }
+    }),
   lab('replay-event-order', 'Programare FTC', 'Ce se pierde când două evenimente au același timp în log?',
     'Reia o anulare și un semnal READY, apoi compară ordinea înregistrată cu o sortare pe timpul afișat.',
     String.raw`t_{\mathrm{afisat}}=q\left\lfloor\frac{t_{\mathrm{real}}}{q}\right\rfloor`,

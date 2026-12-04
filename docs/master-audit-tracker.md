@@ -656,3 +656,14 @@ Migrare `20261204200000_atlas_master_audit_replay_event_order.sql`. Lecțiile 99
 Laboratorul `replay-event-order` compară ordinea înregistrată cu o reconstrucție greșită când evenimentele au același timp afișat. Au trecut **102/102 teste**, **4 expresii KaTeX în cele două copii ale completării cu formule**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Proba cu un log real pe Hub și revizia integrală a fragmentelor Java rămân deschise.
 
 Relațiile vecine și pozițiile din parcursuri au fost verificate în ambele spații. Lecțiile trimit una la alta în text și în laborator.
+
+## Lot E6 · Vârfuri de telemetrie și dovezi măsurabile
+
+Migrare `20261204210000_atlas_master_audit_telemetry_peak_window.sql`. Lecțiile 999484 și 999515 au fost aprofundate în Global și InfotronX. Progres cumulativ **116/149 lecții modificate**, **33 fără rework** (27 în E6 și 6 în E3), **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999484 · FTC Dashboard. Diferența dintre ultima probă raportată, maximul pe fereastră și momentul măsurării maximului.
+- 999515 · FTC Research Methodology. Comparație între două serii de afișare obținute dintr-o singură captură și delimitarea concluziilor despre mecanism.
+
+Laboratorul `telemetry-peak-window` compară ultima probă cu maximul pe fereastră, folosind aceeași serie de control. Au trecut **103/103 teste**, **10 expresii KaTeX în cele două copii ale completării cu formule**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Proba de achiziție și export pe Hub și revizia integrală a fragmentelor Java rămân deschise.
+
+Relațiile vecine și pozițiile din parcursuri au fost verificate în ambele spații. Lecțiile trimit una la alta în text și în laborator.
