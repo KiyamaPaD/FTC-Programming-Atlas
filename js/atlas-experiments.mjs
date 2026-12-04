@@ -325,7 +325,7 @@ export const experiments = [
     'În model, fiecare apel adaugă 20 ms la contor. Timeout-ul este 100 ms. Încearcă întâi două apeluri pe iterație, apoi un apel cu o perioadă reală de 40 ms.',
     'Două apeluri la fiecare 20 ms umflă timpul estimat. Cu o perioadă reală de 40 ms și un singur apel, contorul rămâne în urmă. Graficul folosește puncte doar la granițele iterațiilor.',
     'Model didactic cu iterații echidistante și cost neglijabil al fiecărui apel. Comparația cu timpul măsurat este evaluată de bucla exterioară. Pe robot, un timeout din aceeași buclă se poate observa numai când codul revine la verificare.',
-    ['La ce timp observi prima dată 100 ms în contor când sunt două apeluri pe iterație?', 'De ce un deadline verificat în buclă nu întrerupe un apel care a blocat acea buclă?'], [999535, 999540],
+    ['La ce timp atinge sau depășește contorul pragul de 100 ms când sunt două apeluri pe iterație?', 'De ce un deadline verificat în buclă nu întrerupe un apel care a blocat acea buclă?'], [999535, 999540],
     ({ callsPerFrame, frameMs }) => {
       const elapsed = series(6 * frameMs, 6, time => time)
       const estimated = elapsed.map(([time], frame) => [time, frame * callsPerFrame * 20])
