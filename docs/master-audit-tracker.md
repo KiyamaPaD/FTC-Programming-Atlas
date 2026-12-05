@@ -918,3 +918,22 @@ Categoria **Geometrie de bază** primește opt fișe. Ceva și Menelaus dezvolt�
 - [Laboratorul puterii punctului](https://ftcprogrammingatlas.com/study-library.html?view=labs&entry=circle-point-power) arată intersecțiile, distanțele cu semn și puterea punctului la schimbarea direcției secantei.
 
 Au trecut **128/128 teste**, inclusiv verificarea formulelor cu KaTeX strict, verificarea release-ului și generarea bundle-ului web mobil.
+
+## CAD & Mechanical · Extinderea primelor zece lecții
+
+Migrare `20261205160000_atlas_cad_mechanical_course.sql`. Lecțiile create în migrarea anterioară primesc conținut extins în Global și InfotronX, pe aceleași noduri și în cele două roadmap-uri existente. Numărul de cuvinte include textul vizibil al introducerii și capitolelor, fără URL-uri, atribuiri sau etichete HTML.
+
+| Global | InfotronX | Lecție | Cuvinte |
+| --- | --- | --- | ---: |
+| 999707 | 252 | Atelier, scule și siguranță | 2.079 |
+| 999708 | 253 | Șubler, măsurare și toleranțe | 2.026 |
+| 999709 | 254 | Șuruburi, piulițe, șaibe și strângere | 2.002 |
+| 999710 | 255 | Materiale, imprimare 3D și fabricație | 2.000 |
+| 999711 | 256 | goBILDA, REV DUO și alte kituri | 2.031 |
+| 999712 | 257 | CAD parametric și prima piesă | 2.010 |
+| 999713 | 258 | Axe, rulmenți și transmisii | 2.019 |
+| 999714 | 259 | Ansambluri CAD și interferențe | 2.014 |
+| 999715 | 260 | Șasiu, braț, lift și intake | 2.008 |
+| 999716 | 261 | Desen, BOM și prima piesă | 2.044 |
+
+Media per spațiu cuprinde 24 de imagini tehnice și 7 clipuri. Fiecare imagine are atribuire, sursă și licență. Traseul CAD are cinci ședințe cu modelare, export și verificare, plus cursuri și playlisturi externe. Pachetul de atelier include șablonul la scară și fișele CSV. Pozele și exemplele descriu situații didactice, iar probele fizice pe robot și instruirea de atelier rămân de făcut de echipă.

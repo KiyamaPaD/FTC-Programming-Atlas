@@ -1,0 +1,3 @@
+Piesa,Revizie,Caracteristica,Unitate,Nominal,Limita inferioara,Limita superioara,Reper,Instrument,Citire 1,Citire 2,Citire 3,Verdict,Observatii
+Suport de proba,A,Distanta intre centre,mm,32.00,31.85,32.15,B si C,Subler,,,,,Exemplu didactic
+Suport de proba,A,Grosime,mm,4.00,3.90,4.10,A,Micrometru,,,,,Exemplu didactic
