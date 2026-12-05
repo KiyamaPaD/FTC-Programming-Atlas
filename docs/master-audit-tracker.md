@@ -811,3 +811,12 @@ Migrare `20261205010000_atlas_master_audit_pr_sensor_replay_regression.sql`. Lec
 - 999575 · ESD în FTC. Diferența dintre repetarea valorii și repetarea probei, plus ce arată replay-ul despre reacția software.
 
 Laboratorul `pr-sensor-replay-regression` compară o probă nouă, un duplicat și o valoare NaN. Au trecut **116/116 teste**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Într-un repository de probă, `git revert` a refăcut rezultatul de bază și a păstrat un commit ulterior fără legătură. Pozițiile din parcursuri au fost verificate în ambele spații. Verificarea cu un log fizic și build identificat rămâne deschisă.
+
+## Lot E3 · Pulsul barierei optice și deadline-ul transferului
+
+Migrare `20261205011000_atlas_master_audit_beam_polling_deadline.sql`. Lecțiile 999510 și 999571 au fost aprofundate în Global și InfotronX. Progres cumulativ **144/149 lecții modificate**, **5 fără rework** (1 în E6 și 4 în E3), **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999510 · Shooter și Transfer Timing. Timp candidat, momentul confirmării, expirarea cererii și ce înseamnă o confirmare întârziată.
+- 999571 · Beam-break. Citiri discrete și timp de stabilitate, cu cazuri de puls ratat, filtrat și confirmat târziu.
+
+Laboratorul `beam-polling-deadline` compară semnalul, citirile, confirmarea și deadline-ul. Au trecut **117/117 teste**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Pozițiile în parcursuri au fost verificate în ambele spații. Proba de eșantionare și asociere cu cererile de transfer pe robot rămâne deschisă.

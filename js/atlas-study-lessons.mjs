@@ -175,6 +175,14 @@ export const lessonCatalog = {
     "title": "Introducere în FIRST",
     "team": 4
   },
+  "999510": {
+    "title": "Shooter → Transfer Timing — non-blocking shot cadence",
+    "team": 56
+  },
+  "999571": {
+    "title": "Beam-break Projectile Detection — timing fără ghicit",
+    "team": 117
+  },
   "999513": {
     "title": "GitHub PR Workflow — branches, review, merge și rollback",
     "team": 59

@@ -998,3 +998,15 @@ test('sensor replay reveals the exact validation regression and the revert resto
   assert.deepEqual(decisions({ sampleKind: 2, removedCheck: 2 }), [0, 1, 0])
   assert.deepEqual(decisions({ sampleKind: 1, removedCheck: 2 }), [0, 0, 0])
 })
+
+test('beam polling distinguishes missed, filtered and late confirmations', () => {
+  const id = 'beam-polling-deadline'
+  const nominal = run(id)
+  assert.deepEqual(nominal.traces.at(-1).points, [[80, 3]])
+  assert.equal(nominal.value, 2)
+  assert.equal(run(id, { debounce: 0 }).value, 1)
+  assert.equal(run(id, { width: 5, debounce: 0 }).value, 0)
+  assert.equal(run(id, { width: 15 }).value, 0)
+  assert.equal(run(id, { period: 10 }).value, 1)
+  assert.equal(run(id, { period: 10, onset: 21, width: 35 }).value, 1)
+})

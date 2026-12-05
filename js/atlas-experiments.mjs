@@ -317,6 +317,36 @@ export const experiments = [
         summary: 'Rotiri manuale raportate sub numele opus (din 2)',
         value: reportedNames.filter((name, wheel) => name !== wheel).length } }
     }),
+  lab('beam-polling-deadline', 'Programare FTC', 'Când vede software-ul trecerea unei piese?',
+    'Compară bariera optică, citirile periodice și confirmarea pe care o poate folosi transferul.',
+    String.raw`t_{\mathrm{confirmare}}=t_{\mathrm{prima\ citire}}+T\,\left\lceil D/T\right\rceil`,
+    [slider('period', 'Interval între citiri T (ms)', 5, 35, 5, 20),
+      slider('onset', 'Începutul pulsului (ms)', 1, 26, 5, 6),
+      slider('width', 'Durata pulsului (ms)', 5, 45, 5, 40),
+      slider('debounce', 'Durată minimă de stabilitate D (ms)', 0, 30, 5, 10)],
+    'Cererea expiră la 70 ms. Încearcă întâi setările inițiale, apoi D = 0. Un punct pe rândul 3 marchează momentul când detectorul confirmă ieșirea.',
+    'Detectorul confirmă o trecere după un blocaj stabil urmat de o eliberare stabilă. Transferul folosește doar confirmarea care ajunge până la 70 ms. Un puls care cade integral între citiri poate rămâne invizibil.',
+    'Citiri strict periodice, o singură piesă, senzor inițial liber și prag fix ales pentru exemplu. La egalitate, confirmarea are prioritate în model. Un robot real are jitter și poate alege o altă politică la limită.',
+    ['Pentru setările inițiale, când se eliberează fizic bariera și când se confirmă ieșirea?', 'Ce deosebește un puls ratat de o trecere confirmată prea târziu?'], [999510, 999571],
+    ({ period, onset, width, debounce }) => {
+      const end = onset + width
+      const deadline = 70
+      const nextRead = time => Math.ceil(time / period) * period
+      const stability = nextRead(debounce)
+      const blockConfirmed = nextRead(onset) + stability < end
+      const confirmation = nextRead(end) + stability
+      const samples = Array.from({ length: Math.floor(150 / period) + 1 }, (_, index) => {
+        const time = index * period
+        return [time, Number(time >= onset && time < end)]
+      })
+      const traces = [trace('Barieră blocată', [[0, 0], [onset, 0], [onset, 1], [end, 1], [end, 0], [150, 0]]),
+        { ...trace('Citiri (1 · liber, 2 · blocat)', samples.map(([time, blocked]) => [time, blocked + 1])), dots: true },
+        trace('Deadline transfer', [[deadline, 0], [deadline, 3]])]
+      if (blockConfirmed) traces.push({ ...trace('Confirmare de trecere', [[confirmation, 3]]), dots: true })
+      const result = blockConfirmed ? (confirmation <= deadline ? 1 : 2) : 0
+      return { x: 'Timp după cerere (ms)', y: 'Nivel sau observație', xDomain: [0, 150], traces,
+        summary: 'Rezultat (0 · fără confirmare, 1 · în termen, 2 · târziu)', value: result }
+    }),
   lab('pr-sensor-replay-regression', 'Programare FTC', 'Ce arată replay-ul înainte și după revert?',
     'Trimite aceeași probă de orientare către versiunea de bază, PR și versiunea cu revert.',
     String.raw`\mathrm{acceptare}=\mathrm{valoare\ finita}\land\mathrm{secventa\ noua}`,
