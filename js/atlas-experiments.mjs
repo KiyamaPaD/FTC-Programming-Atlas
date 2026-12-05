@@ -317,6 +317,28 @@ export const experiments = [
         summary: 'Rotiri manuale raportate sub numele opus (din 2)',
         value: reportedNames.filter((name, wheel) => name !== wheel).length } }
     }),
+  lab('shooter-calibration-blocks', 'Control FTC', 'De ce se inversează clasamentul la calibrare?',
+    'Compară două configurații A și B la baterie mai încărcată și mai puțin încărcată, apoi urmărește ce se întâmplă când însumezi probele.',
+    String.raw`r=100\cdot\frac{h_{\mathrm{plus}}+h_{\mathrm{minus}}}{n_{\mathrm{plus}}+n_{\mathrm{minus}}}\,\%`,
+    [slider('aHigh', 'Probe A cu bateria mai încărcată', 10, 90, 10, 20),
+      slider('bHigh', 'Probe B cu bateria mai încărcată', 10, 90, 10, 80)],
+    'Pornește de la A cu 20 de probe și B cu 80 de probe la bateria mai încărcată. Apoi setează ambele la 50. În formulă, h numără reușitele, n numără încercările, iar indicii plus și minus indică cele două condiții ale bateriei.',
+    'În condiția mai încărcată ratele sunt 90% la A și 80% la B. În condiția mai puțin încărcată sunt 60% la A și 50% la B. Liniile arată cum se schimbă rata totală cu alocarea probelor. Punctele marchează alocările selectate.',
+    'Datele sunt fictive. Fiecare configurație are 100 de încercări, iar glisoarele mută încercările între condiții. Ratele din fiecare condiție sunt fixate pentru a ilustra efectul ponderilor.',
+    ['Cum ajunge B să conducă în total când A conduce în ambele condiții?', 'Ce se întâmplă dacă alegi aceeași alocare pentru A și B, chiar dacă nu este 50/50?'], [999520, 999525],
+    ({ aHigh, bHigh }) => {
+      const rateA = high => (9 * high + 6 * (100 - high)) / 10
+      const rateB = high => (8 * high + 5 * (100 - high)) / 10
+      const counts = Array.from({ length: 9 }, (_, index) => 10 * (index + 1))
+      const aTotal = rateA(aHigh)
+      const bTotal = rateB(bHigh)
+      return { x: 'Încercări cu bateria mai încărcată (din 100)', y: 'Rată totală de reușită (%)', traces: [
+        trace('Configurația A', counts.map(count => [count, rateA(count)])),
+        trace('Configurația B', counts.map(count => [count, rateB(count)])),
+        { ...trace(`Rezultat A: ${aTotal}%`, [[aHigh, aTotal]]), dots: true },
+        { ...trace(`Rezultat B: ${bTotal}%`, [[bHigh, bTotal]]), dots: true }
+      ], summary: 'Diferență A − B (puncte procentuale)', value: aTotal - bTotal }
+    }),
   lab('beam-polling-deadline', 'Programare FTC', 'Când vede software-ul trecerea unei piese?',
     'Compară bariera optică, citirile periodice și confirmarea pe care o poate folosi transferul.',
     String.raw`t_{\mathrm{confirmare}}=t_{\mathrm{prima\ citire}}+T\,\left\lceil D/T\right\rceil`,

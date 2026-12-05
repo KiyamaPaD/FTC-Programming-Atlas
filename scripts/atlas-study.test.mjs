@@ -1010,3 +1010,15 @@ test('beam polling distinguishes missed, filtered and late confirmations', () =>
   assert.equal(run(id, { period: 10 }).value, 1)
   assert.equal(run(id, { period: 10, onset: 21, width: 35 }).value, 1)
 })
+
+test('shooter calibration totals can reverse under different battery allocations', () => {
+  const id = 'shooter-calibration-blocks'
+  const uneven = run(id)
+  assert.deepEqual(uneven.traces.slice(2).map(({ points }) => points[0]), [[20, 66], [80, 74]])
+  assert.equal(uneven.value, -8)
+  const equal = run(id, { aHigh: 50, bHigh: 50 })
+  assert.deepEqual(equal.traces.slice(2).map(({ points }) => points[0]), [[50, 75], [50, 65]])
+  for (const count of [10, 50, 90]) {
+    assert.equal(run(id, { aHigh: count, bHigh: count }).value, 10)
+  }
+})

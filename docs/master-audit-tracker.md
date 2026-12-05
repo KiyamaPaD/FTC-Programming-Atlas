@@ -820,3 +820,12 @@ Migrare `20261205011000_atlas_master_audit_beam_polling_deadline.sql`. Lecțiile
 - 999571 · Beam-break. Citiri discrete și timp de stabilitate, cu cazuri de puls ratat, filtrat și confirmat târziu.
 
 Laboratorul `beam-polling-deadline` compară semnalul, citirile, confirmarea și deadline-ul. Au trecut **117/117 teste**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Pozițiile în parcursuri au fost verificate în ambele spații. Proba de eșantionare și asociere cu cererile de transfer pe robot rămâne deschisă.
+
+## Lot E3 · Compararea configurațiilor la calibrarea shooterului
+
+Migrare `20261205012000_atlas_master_audit_shooter_calibration_blocks.sql`. Lecțiile 999520 și 999525 au fost aprofundate în Global și InfotronX. Progres cumulativ **146/149 lecții modificate**, **3 fără rework** (1 în E6 și 2 în E3), **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999520 · Shooter Mechanics. Comparație A/B în intervale comune de tensiune, cu ordine alternată și observații separate pentru intrarea piesei și rezultatul la țintă.
+- 999525 · Shooter Calibration Lab. Un exemplu de paradox al lui Simpson cu numărători, procente pe condiții și o alocare egală a probelor.
+
+Laboratorul `shooter-calibration-blocks` arată cum se schimbă clasamentul total când muți probe între două condiții ale bateriei. Au trecut **118/118 teste**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Fiecare lecție apare în trei parcursuri în fiecare spațiu. Proba cu serii A/B pe robot rămâne deschisă.

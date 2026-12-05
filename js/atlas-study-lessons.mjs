@@ -115,6 +115,10 @@ export const lessonCatalog = {
     "title": "Motion Profiles — trapezoid, constraints și reference tracking",
     "team": 65
   },
+  "999520": {
+    "title": "Shooter Mechanics — compresie, hood și intrare repetabilă",
+    "team": 66
+  },
   "999521": {
     "title": "Flywheel Physics — inerție, energie și forța asupra bilei",
     "team": 67
