@@ -2762,7 +2762,7 @@ export const experiments = [
         ? samples.map(([fraction, angle]) => [fraction,
           angle + Math.atan2(-center * Math.sin(angle), radius + center * Math.cos(angle))])
         : principal
-      const imaginaryIntegral = center > radius && Number.isInteger(signedTurns) ? 0 : continuous.at(-1)[1]
+      const imaginaryIntegral = center > radius && Number.isInteger(2 * signedTurns) ? 0 : continuous.at(-1)[1]
       const initialRadius = center + radius
       const logDistance = path.map(([x, y], i) => [samples[i][0], Math.log(Math.hypot(x, y) / initialRadius)])
       return { ...plot, summary: 'Partea imaginară a integralei (rad)', value: imaginaryIntegral,
