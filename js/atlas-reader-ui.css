@@ -41,7 +41,6 @@
   }
 }
 
-
 .detail-panel .detail-top {
   position: relative;
   z-index: 1;
@@ -49,6 +48,13 @@
   padding: 8px 20px;
   background: #100d14;
   backdrop-filter: none;
+}
+
+.detail-panel .detail-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto;
+  overscroll-behavior: contain;
 }
 
 .detail-panel .detail-toolbar {

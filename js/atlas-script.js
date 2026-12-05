@@ -10,7 +10,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.112.3'
 
 import { createNodeReadStore } from './atlas-node-reads.js?v=122'
 
-console.log('ATLAS SCRIPT LOADED v150 · TEAM WORKSPACE')
+console.log('ATLAS SCRIPT LOADED v151 · TEAM WORKSPACE')
 
 // Project configuration and application limits
 const SUPABASE_URL = 'https://sznohntrlyynbhdigdgb.supabase.co'
@@ -818,11 +818,7 @@ const teamNodeContentLoads = new Map()
 const nodePlainTextCache = new WeakMap()
 
 const VIEWPORT_CULL_MARGIN = 1600
-const VIEWPORT_RENDER_DISTANCE = 260
-const VIEWPORT_RENDER_SCALE_DELTA = 0.06
-const VIEWPORT_RENDER_DEBOUNCE_MS = 90
-let viewportGraphTimer = null
-let lastViewportGraphState = null
+let renderedWorldViewport = null
 let searchRenderTimer = null
 
 let edgeClickState = { key: null, time: 0 }
@@ -8242,60 +8238,28 @@ function getRenderableNodes() {
   })
 }
 
-function getRenderableNodeIdSet() {
-  return new Set(getRenderableNodes().map((node) => Number(node.id)))
-}
-
-function graphViewportState() {
-  const scale = Math.max(view.scale, 0.001)
-
-  return {
-    centerX: (window.innerWidth / 2 - view.x) / scale,
-    centerY: (window.innerHeight / 2 - view.y) / scale,
-    scale,
-    height: window.innerHeight
-  }
-}
-
 function rememberViewportGraphState() {
-  lastViewportGraphState = graphViewportState()
+  renderedWorldViewport = currentWorldViewport(0)
 }
 
-function renderViewportGraph() {
-  renderLinks()
-  renderNodes()
+function renderViewportGraph({ refreshEdges = false } = {}) {
+  const renderable = getRenderableNodes()
+  renderLinks(renderable, { reuse: !refreshEdges })
+  renderNodes(renderable, { reuse: true })
   rememberViewportGraphState()
 }
 
-function scheduleViewportGraphRender({ force = false } = {}) {
+function updateViewportGraph() {
   if (editorMode && layoutEditMode) return
 
-  const next = graphViewportState()
-  const previous = lastViewportGraphState
+  const viewport = currentWorldViewport(0)
+  // Refill before reaching the edge of the previously rendered padding.
+  const refillDistance = VIEWPORT_CULL_MARGIN / 2
+  if (renderedWorldViewport && ['left', 'top', 'right', 'bottom'].every(
+    (side) => Math.abs(viewport[side] - renderedWorldViewport[side]) < refillDistance
+  )) return
 
-  if (!force && previous) {
-    const distance = Math.hypot(
-      next.centerX - previous.centerX,
-      next.centerY - previous.centerY
-    )
-    const scaleDelta = Math.abs(next.scale - previous.scale)
-
-    if (
-      distance < VIEWPORT_RENDER_DISTANCE &&
-      scaleDelta < VIEWPORT_RENDER_SCALE_DELTA
-    ) {
-      return
-    }
-  }
-
-  if (viewportGraphTimer != null) {
-    clearTimeout(viewportGraphTimer)
-  }
-
-  viewportGraphTimer = window.setTimeout(() => {
-    viewportGraphTimer = null
-    renderViewportGraph()
-  }, force ? 0 : VIEWPORT_RENDER_DEBOUNCE_MS)
+  renderViewportGraph()
 }
 
 function hasActiveFilters() {
@@ -11335,12 +11299,15 @@ function applyView({ persist = true } = {}) {
   if (viewApplyFrame == null) {
     viewApplyFrame = requestAnimationFrame(() => {
       viewApplyFrame = null
-      world.style.transform = `translate3d(${view.x}px, ${view.y}px, 0) scale(${view.scale})`
+      const translation = isTouchLayout()
+        ? `translate(${view.x}px, ${view.y}px)`
+        : `translate3d(${view.x}px, ${view.y}px, 0)`
+      world.style.transform = `${translation} scale(${view.scale})`
+      updateViewportGraph()
     })
   }
 
   if (persist) saveView()
-  scheduleViewportGraphRender()
 }
 
 function setScale(nextScale, clientX = window.innerWidth / 2, clientY = window.innerHeight / 2) {
@@ -13925,18 +13892,27 @@ async function resetEdgeControl(sourceId, targetId) {
 
 
 // Atlas rendering
-function renderLinks() {
-  linkLayer.setAttribute('viewBox', `0 0 ${WORLD_WIDTH} ${WORLD_HEIGHT}`)
-  linkLayer.setAttribute('width', WORLD_WIDTH)
-  linkLayer.setAttribute('height', WORLD_HEIGHT)
+function renderLinks(renderable = getRenderableNodes(), { reuse = false } = {}) {
+  const viewBox = `0 0 ${WORLD_WIDTH} ${WORLD_HEIGHT}`
+  if (linkLayer.getAttribute('viewBox') !== viewBox) {
+    linkLayer.setAttribute('viewBox', viewBox)
+    linkLayer.setAttribute('width', WORLD_WIDTH)
+    linkLayer.setAttribute('height', WORLD_HEIGHT)
+  }
+
+  const mounted = reuse && linkLayer.childElementCount ? new Map(
+    Array.from(linkLayer.querySelectorAll('.edge-group'), (edge) => [
+      `${edge.dataset.edgeSource}:${edge.dataset.edgeTarget}`, edge
+    ])
+  ) : null
 
   const parts = []
   const lowMotion = prefersReducedMotion() || isTouchLayout()
-  const visibleIds = getRenderableNodeIdSet()
+  const visibleIds = new Set(renderable.map((node) => Number(node.id)))
   const controlRadius = isTouchLayout() ? 14 : 10
   const controlCoreRadius = isTouchLayout() ? 5 : 4
 
-  parts.push(`
+  if (!mounted) parts.push(`
     <defs>
       <marker id="edgeArrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
         <path d="M0,0 L0,12 L10,6 z" fill="rgba(216,180,255,0.96)"></path>
@@ -13950,12 +13926,11 @@ function renderLinks() {
     </defs>
   `)
 
-  nodes.forEach((source) => {
-    if (!visibleIds.has(Number(source.id))) return
-
+  renderable.forEach((source) => {
     source.links.forEach((link) => {
       const target = findNode(link.targetId)
       if (!target || !visibleIds.has(Number(target.id))) return
+      if (mounted?.delete(`${source.id}:${target.id}`)) return
 
       const edgeSelected = isEdgeSelected(source.id, target.id)
       const edgeRead = isTeamNodeRead(source) && isTeamNodeRead(target)
@@ -14091,36 +14066,26 @@ function renderLinks() {
     })
   })
 
-  linkLayer.innerHTML = parts.join('')
-
-  linkLayer.querySelectorAll('.edge-hit, .edge-label-hit').forEach((hit) => {
-    hit.addEventListener('click', (event) => {
-      event.stopPropagation()
-      const sourceId = Number(hit.dataset.source)
-      const targetId = Number(hit.dataset.target)
-      handleEdgePick(sourceId, targetId)
-    })
-  })
-
-  linkLayer.querySelectorAll('[data-edge-control-source]').forEach((handle) => {
-    handle.addEventListener('pointerdown', (event) => {
-      startEdgeControlDrag(
-        event,
-        Number(handle.dataset.edgeControlSource),
-        Number(handle.dataset.edgeControlTarget),
-        Number(handle.dataset.edgePointIndex)
-      )
-    })
-  })
+  if (mounted) {
+    mounted.forEach((edge) => edge.remove())
+    if (parts.length) linkLayer.insertAdjacentHTML('beforeend', parts.join(''))
+  } else {
+    linkLayer.innerHTML = parts.join('')
+  }
 }
 
-function renderNodes() {
-  nodeLayer.innerHTML = ''
-  const orderedNodes = getRenderableNodes().sort((a, b) =>
+function renderNodes(renderable = getRenderableNodes(), { reuse = false } = {}) {
+  const orderedNodes = [...renderable].sort((a, b) =>
     a.id === selectedId ? 1 : b.id === selectedId ? -1 : 0
   )
+  const mounted = reuse ? new Map(
+    Array.from(nodeLayer.children, (element) => [Number(element.dataset.nodeId), element])
+  ) : null
+  const selectedElement = mounted?.get(Number(selectedId))
+  const additions = document.createDocumentFragment()
 
   orderedNodes.forEach((node) => {
+    if (mounted?.delete(Number(node.id))) return
     const { width: nodeWidthValue, height: nodeHeightValue } = nodeSize(node)
     const el = document.createElement('a')
     el.href = nodeRoutePath(node)
@@ -14488,8 +14453,18 @@ function renderNodes() {
       })
     })
 
-    nodeLayer.appendChild(el)
+    additions.appendChild(el)
   })
+
+  if (reuse) {
+    mounted.forEach((element) => element.remove())
+    if (additions.childElementCount) {
+      const insertBefore = selectedElement?.parentNode === nodeLayer ? selectedElement : null
+      nodeLayer.insertBefore(additions, insertBefore)
+    }
+  } else {
+    nodeLayer.replaceChildren(additions)
+  }
 }
 
 function renderSelectedStrip() {
@@ -19122,6 +19097,26 @@ function beginPinchGesture() {
   mapSurface.classList.add('panning')
 }
 
+linkLayer.addEventListener('click', (event) => {
+  const hit = event.target.closest('.edge-hit, .edge-label-hit')
+  if (!hit) return
+
+  event.stopPropagation()
+  handleEdgePick(Number(hit.dataset.source), Number(hit.dataset.target))
+})
+
+linkLayer.addEventListener('pointerdown', (event) => {
+  const handle = event.target.closest('[data-edge-control-source]')
+  if (!handle) return
+
+  startEdgeControlDrag(
+    event,
+    Number(handle.dataset.edgeControlSource),
+    Number(handle.dataset.edgeControlTarget),
+    Number(handle.dataset.edgePointIndex)
+  )
+})
+
 mapSurface.addEventListener('pointerdown', (event) => {
   if (personalLayoutDrag || shouldIgnoreSurfaceGesture(event)) return
 
@@ -21061,8 +21056,9 @@ window.addEventListener('resize', () => {
   updateAtlasViewportHeight()
 
   const touchLayout = isTouchLayout()
+  const layoutChanged = touchLayout !== lastTouchLayout
 
-  if (touchLayout !== lastTouchLayout) {
+  if (layoutChanged) {
     mobileNavigationOpen = false
     togglePanel(true, { persist: false })
     lastTouchLayout = touchLayout
@@ -21070,14 +21066,10 @@ window.addEventListener('resize', () => {
     syncMobileChrome()
   }
 
-  const widthChanged = cameraViewport.width !== window.innerWidth
   const camera = captureAtlasCamera(view, cameraViewport.width, cameraViewport.height)
   cameraViewport = { width: window.innerWidth, height: window.innerHeight }
   view = restoreAtlasCamera(camera, cameraViewport.width, cameraViewport.height) || view
-  const renderedHeight = lastViewportGraphState?.height ?? cameraViewport.height
-  if (widthChanged || Math.abs(cameraViewport.height - renderedHeight) >= 100) {
-    scheduleViewportGraphRender({ force: true })
-  }
+  if (layoutChanged) renderViewportGraph({ refreshEdges: true })
   applyView()
 })
 
@@ -21090,8 +21082,6 @@ if (window.visualViewport) {
       keepFocusedEditorFieldVisible(activeElement)
     }
   })
-
-  window.visualViewport.addEventListener('scroll', updateAtlasViewportHeight)
 }
 
 // Session synchronization

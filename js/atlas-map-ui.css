@@ -4,3 +4,34 @@
 @media (pointer: coarse), (max-width: 620px) {
   .node .node-title { font-size: max(16px, 1rem); }
 }
+
+
+@media (min-width: 921px) and (pointer: fine) {
+  .world { will-change: transform; }
+}
+
+@media (max-width: 920px), (pointer: coarse) {
+  .map-surface {
+    background-color: #000;
+    background-image:
+      linear-gradient(rgba(177, 76, 255, .035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 77, 109, .035) 1px, transparent 1px);
+    background-size: 42px 42px;
+  }
+
+  .world-grid { display: none; }
+
+  .map-surface .node {
+    backdrop-filter: none;
+    background: linear-gradient(180deg, #100c17, #08080b);
+    box-shadow: none;
+    transition: none;
+  }
+
+  .map-surface .node.active { background: linear-gradient(180deg, #190d17, #0b080d); }
+  .map-surface .node.is-read { background: linear-gradient(135deg, #10261e, #101117); }
+
+  .app :is(.topbar, .atlas-navigation, .tools-shell, .public-hub-panel) {
+    backdrop-filter: none;
+  }
+}
