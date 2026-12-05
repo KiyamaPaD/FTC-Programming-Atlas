@@ -151,6 +151,7 @@ function mountLab() {
   const slider = get('progress')
   const height = get('control-height')
   const type = get('curve-type')
+  const segments = get('arc-segments')
   const slopeInput = get('slope')
   const interceptInput = get('intercept')
   // Use the same scale for X and Y so tangents and curvature remain visually meaningful.
@@ -198,7 +199,11 @@ function mountLab() {
         plotLabel(curveChart, point[0] + 10, point[1] + 15, 'P' + i, 'point-label')
       })
     }
-    plotPolyline(curveChart, measured.samples.map(curvePoint), 'shape')
+    const chordPoints = measured.samples.map(curvePoint)
+    plotPolyline(curveChart, chordPoints, 'shape')
+    if (chordPoints.length <= 33) {
+      chordPoints.forEach(point => plotPoint(curveChart, point, 3, 'construction-point'))
+    }
     if (norm > 0) {
       const offsetX = 34 * dx / norm
       const offsetY = -34 * dy / norm
@@ -211,7 +216,7 @@ function mountLab() {
 
   function changeCurve() {
     curve = makeCurve(type.value, Number(height.value))
-    measured = measureCurve(curve)
+    measured = measureCurve(curve, Number(segments.value))
     get('control-label').hidden = type.value !== 'bezier'
     refreshCurve()
   }
@@ -250,6 +255,7 @@ function mountLab() {
 
   slider.addEventListener('input', refreshCurve)
   type.addEventListener('change', changeCurve)
+  segments.addEventListener('change', changeCurve)
   height.addEventListener('input', changeCurve)
   slopeInput.addEventListener('input', drawFit)
   interceptInput.addEventListener('input', drawFit)

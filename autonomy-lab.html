@@ -51,7 +51,7 @@
       .layout { grid-template-columns: minmax(0, 1fr); }
     }
   </style>
-  <script type="module" src="/js/atlas-autonomy-lab.mjs?v=165"></script>
+  <script type="module" src="/js/atlas-autonomy-lab.mjs?v=217"></script>
 </head>
 <body>
 <main>
@@ -60,7 +60,7 @@
   <p class="intro">Mișcă un punct pe traseu și vezi cât drum a parcurs. Apoi potrivește o dreaptă pe datele de viteză și tensiune.</p>
   <section class="panel" aria-labelledby="curbe">
     <h2 id="curbe">Parametrul și lungimea de arc</h2>
-    <p class="section-notes">Alege segmentul neuniform și pune cursorul la 50%. Cele două marcaje arată jumătatea parametrului și jumătatea drumului.</p>
+    <p class="section-notes">Alege segmentul neuniform și pune cursorul la 50%. Cele două marcaje arată jumătatea parametrului și jumătatea drumului. Pentru Bézier, încearcă 1, 4 și 8 coarde. Urmărește ce porțiuni de curbă scurtează fiecare segment.</p>
     <div class="layout">
       <figure>
         <svg id="curve-chart" viewBox="0 0 520 440" role="img" aria-label="Curba, construcția Bézier, tangenta și pozițiile după parametru și distanță"></svg>
@@ -83,6 +83,15 @@
         </label>
         <label for="control-height" id="control-label">Înălțimea punctului de control <output id="height-value">8 in</output>
           <input type="range" id="control-height" min="-8" max="8" step="0.5" value="8">
+        </label>
+        <label for="arc-segments">Număr de coarde
+          <select id="arc-segments">
+            <option value="1">1</option>
+            <option value="4">4</option>
+            <option value="8">8</option>
+            <option value="32">32</option>
+            <option value="512" selected>512</option>
+          </select>
         </label>
         <dl>
           <dt>Lungime aproximativă</dt><dd id="total-arc"></dd>

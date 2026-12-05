@@ -718,8 +718,8 @@ Feedbackul testerilor din 5 decembrie 2026 indică două blocaje. Unele notații
 | Prioritate | Temă | Experiment și explicație |
 | --- | --- | --- |
 | Prima rundă | Integrala definită · 999592 | Publicat. Mută capetele și schimbă numărul de dreptunghiuri. Explică `a`, `b`, `f(x)`, `dx`, `Δx` și diferența dintre acumulare cu semn și arie geometrică. |
-| Prima rundă | Lungime de arc · 999619 | Extinde `autonomy` cu un exemplu de segmente scurte. Dedu lungimea fiecărui segment cu Pitagora, apoi treci la integrala vitezei de parcurgere. Compară aceeași curbă în ambele sensuri și explică de ce lungimea geometrică rămâne egală. |
-| Prima rundă | Numere complexe și contur · 999686 | Extinde `contour`. Arată mai întâi punctul `z = x + iy`, cu `i² = −1`. Dedu `dz = z′(t)dt` din deplasarea parametrizată și arată pasul în care se simplifică raza pe cerc înainte de `2πi`. Marchează sensul, capetele parametrului și faptul că acestea pot corespunde aceluiași punct. |
+| Prima rundă | Lungime de arc · 999619 | Publicat. Explicația existentă pornește de la Pitagora. Completarea deduce rolul modulului în pasul parametrului la întoarcere. În `autonomy` poți compara aproximările cu un număr diferit de coarde. |
+| Prima rundă | Numere complexe și contur · 999686 | Publicat. Explică punctul `z = x + iy`, rotația prin `i` și deduce `dz = z′(t)dt`. Laboratorul `contour` arată și partea reală, care poate fi nenulă când arcul este deschis. |
 | Următoarea rundă | Derivată, Jacobian și Hessian · 999684 | Mută secanta către tangentă. Schimbă fiecare intrare a unei funcții și vezi coloana Jacobianului. Construiește apoi o derivată de ordinul doi din două pante apropiate. |
 | Următoarea rundă | Vectori, matrice, Bézier și Hermite | Pornește cu proiectarea pe o axă, rotația unui vector și interpolarea punctelor. Extinde laboratoarele de autonomie cu deducerea relațiilor de pantă, a condițiilor la capete și a coeficienților. |
 | Următoarea rundă | Ecuații diferențiale și probabilități | Dedu pasul Euler din aproximația locală a derivatei și compară cu soluția exactă. Într-un laborator separat, schimbă distribuția și varianța unui senzor și compară efectul unui bias cu zgomotul de medie zero. |
@@ -747,6 +747,10 @@ Feedbackul testerilor din 5 decembrie 2026 indică două blocaje. Unele notații
 ### Primul lot didactic · Integrala definită
 
 Migrare `20261205014000_atlas_didactic_integral_notation.sql`. Lecția 999592 primește citirea formulei simbol cu simbol, trecerea de la dreptunghiuri la acumulare și un exemplu cu capetele inversate. Lecția trimite la fișa `definite-integral` și laboratorul `definite-integral-rectangles`. Au trecut **120/120 teste** și proba SQL cu rollback pentru Global și InfotronX. Validarea cu testeri a explicațiilor, următoarele loturi de matematică și laboratoarele de fizică rămân deschise.
+
+### Al doilea lot didactic · Lungime și deplasare pe o curbă
+
+Migrare `20261205015000_atlas_didactic_arc_contour.sql`, lecțiile 999619 și 999686. Deducerea lui `2πi` trece acum explicit prin sinus, cosinus și regula `i² = −1`. Deducțiile existente despre Simpson și numărul de înfășurări rămân în lecțiile lor. Au fost extinse două laboratoare existente. Cel de arc variază numărul de coarde, iar cel de contur explică schimbarea distanței față de origine în plus față de schimbarea direcției. Au trecut **120/120 teste** cu verificări noi în cazurile existente și proba SQL cu rollback pentru Global și InfotronX. Verificarea cu voluntarii rămâne deschisă.
 
 ## Lot E6 · Probe lipsă pe Driver Station
 

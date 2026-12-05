@@ -12,6 +12,9 @@ test('the quadratic Bézier matches the construction, arc, and curvature in the 
   assert.deepEqual(curve.point(0.5), [6, 4])
   isClose(curveCurvature(curve, 0.5), -2 / 9)
   const measurement = measureCurve(curve)
+  isClose(measureCurve(curve, 1).total, 12)
+  isClose(measureCurve(curve, 4).total, 2 * (Math.sqrt(18) + Math.sqrt(10)))
+  assert.ok(measureCurve(curve, 8).total > measureCurve(curve, 4).total)
   const exact = (320 + 144 * Math.log(3)) / 32
   isClose(measurement.total, exact, 0.0001)
   isClose(measurement.distanceAt(0.5), measurement.total / 2)

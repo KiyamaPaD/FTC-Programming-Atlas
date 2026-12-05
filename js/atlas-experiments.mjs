@@ -1,4 +1,4 @@
-import { curveCurvature, fitLine, makeCurve, makeHermiteShift, makeQuadraticBezier } from './atlas-autonomy-lab.mjs?v=165'
+import { curveCurvature, fitLine, makeCurve, makeHermiteShift, makeQuadraticBezier } from './atlas-autonomy-lab.mjs?v=217'
 
 const slider = (key, label, min, max, step, initial) => ({ key, label, min, max, step, initial })
 const trace = (label, points) => ({ label, points })
@@ -2734,12 +2734,12 @@ export const experiments = [
       ], summary: 'Suma dreptunghiurilor cu semn', value: estimate }
     }),
   lab('contour', 'Matematică', 'Integrala lui 1/z pe cerc',
-    'Mută cercul față de origine și compară unghiul afișat cu rotația acumulată.',
-    String.raw`z(t)=c+\rho e^{it},\qquad \Im\!\int_0^T\frac{z'(t)}{z(t)}\,dt=\theta(T)-\theta(0)`,
+    'Urmărește separat rotația privirii și schimbarea distanței față de origine pe un arc.',
+    String.raw`z(t)=c+\rho e^{it},\qquad \int_{\gamma}\frac{dz}{z}=\ln\!\frac{|z(T)|}{|z(0)|}+i[\theta(T)-\theta(0)]`,
     [slider('radius', 'Raza ρ', 0.5, 2, 0.1, 1), slider('signedTurns', 'Fracțiune orientată dintr-o tură', -1, 1, 0.05, 1),
       slider('center', 'Centrul pe axa reală c', 0, 3, 0.1, 0)],
-    'Cu raza 1 și o tură completă, încearcă c = 0,5, c = 1 și c = 1,5. Compară graficele, apoi schimbă sensul de parcurgere.',
-    'Pentru o tură, partea imaginară este ±2π dacă originea e în interior și zero dacă e în exterior. Dacă arcul atinge originea, integrala obișnuită nu este definită.',
+    'Pe orizontală vezi partea reală a punctului z, pe verticală partea imaginară. ρ este raza, c mută centrul, iar T este unghiul total parcurs pe cerc, cu semn. Încearcă c = 2, ρ = 1 și o jumătate de tură. Pleci la distanța 3 de origine și ajungi la distanța 1.',
+    'Jumătatea de cerc cu c = 2 și ρ = 1 are partea imaginară zero și partea reală ln(1/3). La o tură completă revii la distanța inițială, deci partea reală este zero. Dacă arcul atinge originea, integrala obișnuită nu este definită.',
     'Model geometric ideal, cu raza strict pozitivă. Graficul compară argumentul principal cu valoarea continuă. Pentru o fracțiune de tură, rezultatul aparține unui arc deschis.',
     ['Când poate un cerc care trece prin origine să aibă totuși un arc fără singularitate?', 'De ce pot coincide unghiurile afișate la capete chiar dacă ai acumulat o tură?'],
     [999619, 999592, 999686, 999478],
@@ -2751,6 +2751,7 @@ export const experiments = [
       const hitsOrigin = center === radius && Math.abs(signedTurns) >= 0.5
       const plot = { x: 'Re(z)', y: 'Im(z)', equalAxes: true,
         traces: [trace('Cerc de referință', series(2 * Math.PI, 200, t => t).map(([, t]) => point(t))), trace('Arc parcurs', path),
+          { ...trace('Punctul de plecare', [path[0]]), dots: true },
           { ...trace('Capătul arcului', [path.at(-1)]), dots: true },
           { ...trace(hitsOrigin ? 'Singularitate pe arc · integrală nedefinită' : 'Origine', [[0, 0]]), dots: true }] }
       if (hitsOrigin) return plot
@@ -2762,11 +2763,16 @@ export const experiments = [
           angle + Math.atan2(-center * Math.sin(angle), radius + center * Math.cos(angle))])
         : principal
       const imaginaryIntegral = center > radius && Number.isInteger(signedTurns) ? 0 : continuous.at(-1)[1]
+      const initialRadius = center + radius
+      const logDistance = path.map(([x, y], i) => [samples[i][0], Math.log(Math.hypot(x, y) / initialRadius)])
       return { ...plot, summary: 'Partea imaginară a integralei (rad)', value: imaginaryIntegral,
         secondary: { x: 'Fracțiune parcursă din arcul ales', y: 'Unghi (rad)', traces: [
           { ...trace('Argument principal (probe)', principal), dots: true },
           trace('Argument continuu', continuous)
-        ] } }
+        ] },
+        extraCharts: [{ x: 'Fracțiune parcursă din arcul ales', y: 'Logaritmul raportului distanțelor',
+          traces: [trace('ln(distanța curentă / distanța inițială)', logDistance)],
+          summary: 'Partea reală a integralei', value: logDistance.at(-1)[1] }] }
     }),
   lab('lyapunov', 'Control modern', 'Funcția Lyapunov pentru o dinamică scalară',
     'Compară starea cu o mărime pozitivă care scade sau crește pe măsură ce sistemul evoluează.',

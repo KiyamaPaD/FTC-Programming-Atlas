@@ -624,12 +624,17 @@ test('contour separates principal angle, winding, and an undefined integral on t
   close(enclosed.secondary.traces[1].points.at(-1)[1], 2 * Math.PI)
   close(run('contour', { center: 0.5, signedTurns: -1 }).value, -2 * Math.PI)
   close(run('contour', { center: 1.5 }).value, 0)
+  close(enclosed.extraCharts[0].value, 0)
+  const openArc = run('contour', { center: 2, signedTurns: 0.5 })
+  close(openArc.value, 0)
+  close(openArc.extraCharts[0].value, Math.log(1 / 3))
   close(run('contour', { center: 0, signedTurns: -0.5 }).value, -Math.PI)
 
   for (const signedTurns of [0.5, -0.5, 1, -1]) {
     const singular = run('contour', { center: 1, signedTurns })
     assert.equal(singular.value, undefined)
     assert.equal(singular.secondary, undefined)
+    assert.equal(singular.extraCharts, undefined)
     assert.match(singular.traces.at(-1).label, /integrală nedefinită/)
   }
   close(run('contour', { center: 1, signedTurns: 0.25 }).value, Math.PI / 4)
