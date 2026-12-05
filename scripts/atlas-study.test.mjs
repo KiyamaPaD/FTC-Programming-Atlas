@@ -1054,3 +1054,40 @@ test('definite integral rectangles show convergence and oriented bounds', () => 
   assert.match(reversed.traces[1].label, /exactă: -0.5/)
   assert.equal(run(id, { start: 1, end: 1 }).value, 0)
 })
+
+test('physics labs distinguish averages, projections, inertia and work', () => {
+  const pwm = run('pwm-resistor-heating')
+  assert.deepEqual(pwm.traces.map(({ points }) => points.at(-1)[1]), [12, 6])
+  assert.equal(pwm.value, 2)
+  assert.equal(run('pwm-resistor-heating', { duty: 100 }).value, 1)
+
+  const torque = angle => run('lever-force-projection', { angle }).value
+  assert.equal(torque(180), 0)
+  assert.equal(torque(90), 1)
+  assert.equal(torque(-90), -1)
+
+  const energy = radius => run('rotor-mass-radius', { radius }).value
+  assert.equal(energy(8), 4 * energy(4))
+
+  const fast = run('lift-work-vs-power', { duration: 1 })
+  const slow = run('lift-work-vs-power', { duration: 2 })
+  assert.equal(fast.value, 2 * slow.value)
+  assert.deepEqual(slow.traces.map(({ points }) => points.at(-1)[1]), [9.81, 9.81])
+})
+
+test('math labs expose finite-difference error, the mixed term and base rates', () => {
+  assert.equal(run('derivative-secant-limit', { step: 0.25 }).value, 0.25)
+  assert.equal(run('derivative-secant-limit', { step: 0.05 }).value, 0.05)
+
+  assert.ok(run('jacobian-arm-local-error', { turn: 30 }).value > 1)
+  assert.ok(run('jacobian-arm-local-error', { turn: 0 }).value < 1e-12)
+
+  assert.equal(run('hessian-mixed-area').value, 6)
+  assert.equal(run('hessian-mixed-area', { heightChange: -3 }).value, -6)
+  assert.equal(run('hessian-mixed-area', { widthChange: 0 }).value, 0)
+
+  const alerts = run('sensor-base-rate')
+  assert.deepEqual(alerts.traces.slice(2).map(({ points }) => points[0]), [[5, 450], [5, 950]])
+  assert.equal(alerts.value, 100 * 450 / 1400)
+  assert.ok(run('sensor-base-rate', { prevalence: 25 }).value > alerts.value)
+})

@@ -180,6 +180,77 @@ function motorIdentification({ sampleMs, validationTau }) {
 }
 
 export const experiments = [
+  lab('pwm-resistor-heating', 'Fizică și hardware', 'Aceeași tensiune medie, altă încălzire',
+    'Compară un rezistor alimentat în impulsuri cu același rezistor la tensiunea medie constantă.',
+    String.raw`+\overline P_{\mathrm{PWM}}=D\,\frac{V^2}{R},\qquad P_{\mathrm{constant}}=\frac{(DV)^2}{R}`,
+    [slider('duty', 'Fracțiune ON D (%)', 10, 100, 5, 50),
+      slider('voltage', 'Tensiunea impulsului V (V)', 4, 14, 1, 12),
+      slider('resistance', 'Rezistența R (Ω)', 2, 20, 1, 6)],
+    'D este partea din perioadă în care impulsul e pornit. P este puterea termică, în wați. Pornește de la D = 50%. Ambele alimentări au media de 6 V. Prezice care încălzește mai mult.',
+    'Într-un rezistor, din U = RI și P = UI rezultă P = U²/R. Aplică pătratul înainte de mediere. La valorile inițiale, impulsurile disipă în medie 12 W, iar tensiunea constantă de 6 V disipează 6 W.',
+    'Rezistor ideal, R constantă și impulsuri între 0 V și V. Graficul cumulează energia dintr-un interval de o secundă pentru fiecare duty cycle. Temperatura și curentul dintr-un motor inductiv cer alte modele.',
+    ['La ce duty cycle se întâlnesc curbele în domeniul afișat?', 'La D = 25%, de câte ori diferă cele două puteri?'], [999681, 999680],
+    ({ duty, voltage, resistance }) => {
+      const fraction = duty / 100
+      const onPower = voltage ** 2 / resistance
+      const pwmPower = onPower * fraction
+      const constantPower = onPower * fraction ** 2
+      return { x: 'Timp (s)', y: 'Energie termică (J)', traces: [
+        trace('Alimentare PWM · medie pe perioade', [[0, 0], [1, pwmPower]]),
+        trace('Alimentare constantă la tensiunea medie', [[0, 0], [1, constantPower]])
+      ], summary: 'Putere medie PWM / putere constantă', value: pwmPower / constantPower }
+    }),
+  lab('lever-force-projection', 'Fizică și hardware', 'Aceeași forță pe braț, alt cuplu',
+    'Află de ce o forță îndreptată spre ax poate avea cuplu zero chiar când este mare.',
+    String.raw`+\tau=rF\sin\varphi`,
+    [slider('arm', 'Distanța de la ax r (cm)', 2, 20, 1, 10),
+      slider('force', 'Mărimea forței F (N)', 2, 20, 1, 10),
+      slider('angle', 'Unghiul orientat φ (°)', -180, 180, 15, 30)],
+    'Imaginează-ți brațul orizontal spre dreapta. Unghiul φ se măsoară de la braț către forță. Testează 0°, 90°, 180° și −90°. τ este momentul forței în jurul axului, în N·m.',
+    'Descompune forța într-o componentă paralelă și una perpendiculară. Componenta paralelă trece prin ax. Cea perpendiculară are mărimea cu semn F sin φ. La 10 cm și 10 N, o forță perpendiculară dă 1 N·m, iar una la 30° dă 0,5 N·m.',
+    'Model la un singur instant, cu forța în plan și ax perpendicular pe plan. Semnul pozitiv indică sensul antiorar. Formula folosește r în metri.',
+    ['Aceeași forță la 30° și 150° produce același moment?', 'Unde s-ar afla punctul de aplicare pentru jumătate din cuplu la același unghi?'], [999521, 999473, 999680],
+    ({ arm, force, angle }) => {
+      const moment = degrees => (Math.abs(degrees) % 180 === 0 ? 0 : arm / 100 * force * Math.sin(degrees * Math.PI / 180))
+      return { x: 'Unghi orientat (°)', y: 'Cuplu (N·m)', traces: [
+        trace('Cuplu în funcție de unghi', series(360, 48, degrees => moment(degrees - 180)).map(([x, y]) => [x - 180, y])),
+        { ...trace('Unghi selectat', [[angle, moment(angle)]]), dots: true }
+      ], summary: 'Cuplul la unghiul selectat (N·m)', value: moment(angle) }
+    }),
+  lab('rotor-mass-radius', 'Fizică și hardware', 'Aceeași masă, altă inerție',
+    'Mută aceeași masă radial și compară energia stocată la o viteză unghiulară fixă.',
+    String.raw`+J=mr^2,\qquad E=\frac12 m(r\omega)^2=\frac12 J\omega^2`,
+    [slider('mass', 'Masă totală m (g)', 50, 500, 50, 200),
+      slider('radius', 'Distanță față de ax r (cm)', 2, 12, 1, 8),
+      slider('speed', 'Viteză unghiulară ω (rad/s)', 10, 100, 10, 50)],
+    'Compară 4 cm cu 8 cm la aceeași masă și aceeași viteză unghiulară. J este inerția față de ax, în kg·m², iar E este energia de rotație, în jouli.',
+    'La aceeași viteză unghiulară, o masă de două ori mai departe de ax are viteză liniară dublă. Energia este proporțională cu pătratul vitezei. De aceea la 8 cm obții de patru ori cât la 4 cm.',
+    'Masa este împărțită în două puncte identice la aceeași rază, pe părți opuse ale axului. Suportul nu are masă în model. Un disc real distribuie masa pe mai multe raze.',
+    ['Ce se schimbă dacă dublezi masa la rază și viteză fixă?', 'Cum schimbi ω ca să păstrezi E când dublezi r?'], [999521],
+    ({ mass, radius, speed }) => {
+      const energy = cm => 0.5 * (mass / 1000) * (cm / 100 * speed) ** 2
+      return { x: 'Rază (cm)', y: 'Energie de rotație (J)', traces: [
+        trace('Energie pentru masa aleasă', series(12, 48, energy)),
+        { ...trace('Raza selectată', [[radius, energy(radius)]]), dots: true }
+      ], summary: 'Energie la raza selectată (J)', value: energy(radius) }
+    }),
+  lab('lift-work-vs-power', 'Fizică și hardware', 'Aceeași ridicare, altă putere',
+    'Compară două ridicări ideale ale aceleiași sarcini, pe aceeași înălțime, în durate diferite.',
+    String.raw`+W=mgh,\qquad \overline P=\frac{W}{T}`,
+    [slider('mass', 'Sarcina m (kg)', 0.5, 4, 0.5, 2),
+      slider('height', 'Înălțime h (m)', 0.1, 0.8, 0.1, 0.5),
+      slider('duration', 'Durata ridicării rapide T (s)', 0.5, 3, 0.5, 1)],
+    'W este lucrul mecanic în jouli, m masa, g accelerația gravitațională, iar h urcarea verticală. P medie, măsurată în wați, arată aceeași energie împărțită la durata ridicării. Compară cu o ridicare în 2T.',
+    'Greutatea este mg, iar deplasarea verticală este h. Produsul dă lucrul mecanic împotriva greutății. Dacă înjumătățești timpul, aceeași energie se transferă de două ori mai repede, în medie.',
+    'Model idealizat cu g = 9,81 m/s². Graficul arată un ritm constant al transferului de energie. Puterea electrică la borne depinde de pierderi și de evoluția mișcării.',
+    ['Care curbă ajunge prima la aceeași energie totală?', 'Ce se întâmplă cu puterea medie dacă dublezi atât înălțimea, cât și durata?'], [999681, 999507],
+    ({ mass, height, duration }) => {
+      const work = mass * 9.81 * height
+      return { x: 'Timp (s)', y: 'Lucru mecanic acumulat (J)', traces: [
+        trace('Ridicare în T', [[0, 0], [duration, work], [2 * duration, work]]),
+        trace('Ridicare în 2T', [[0, 0], [2 * duration, work]])
+      ], summary: 'Puterea mecanică medie la ridicarea în T (W)', value: work / duration }
+    }),
   lab('pwm', 'Fizică și hardware', 'PWM și duty cycle',
     'Separă nivelul impulsului de valoarea sa medie.',
     String.raw`U(t)\in\{0,V\},\qquad \bar U=DV`,
@@ -2705,6 +2776,88 @@ export const experiments = [
     'Două rulări sintetice, cu g = 200 TPS/V. Calibrarea folosește T = 0,40 s și pragul de 63,2% interpolat liniar. Platourile sunt considerate cunoscute exact. Modelul exclude zgomotul, întârzierile și saturația.',
     ['Ce efect are o constantă de validare mai mare decât estimarea?', 'Când poate fereastra RMSE să ascundă o abatere din tranzient?'],
     [999560, 999507, 999627], motorIdentification),
+  lab('derivative-secant-limit', 'Matematică', 'Cum apare tangenta din două puncte?',
+    'Apropie două puncte de pe un grafic și urmărește cum panta secantei se apropie de derivată.',
+    String.raw`+\frac{f(a+h)-f(a)}{h}=\frac{(a+h)^2-a^2}{h}=2a+h,\qquad f'(a)=2a`,
+    [slider('position', 'Primul punct a', -1, 1, 0.25, 0.5),
+      slider('step', 'Pasul spre al doilea punct h', 0.05, 1, 0.05, 0.5)],
+    'Funcția f(x) = x² pune fiecărui x în corespondență o înălțime. a fixează primul punct, a + h pe al doilea. Panta secantei este diferența de înălțime împărțită la diferența pe orizontală.',
+    'Dezvoltă pătratul: (a + h)² − a² = 2ah + h². Pentru h nenul, simplifici h și rămâne 2a + h. Când h se apropie de zero, panta se apropie de 2a. Asta explică de unde vine formula derivatei în exemplu.',
+    'Exemplu exact pentru o parabolă. Glisorul păstrează h pozitiv, deci afișează apropierea din dreapta. Aceeași expresie 2a + h se obține și pentru h negativ.',
+    ['Unde tangenta este orizontală?', 'Dacă secanta are panta 1,5 și h = 0,5, ce pantă are tangenta?'], [999592, 999684],
+    ({ position, step }) => {
+      const tangent = 2 * position
+      const secant = tangent + step
+      const fromAnchor = slope => x => position ** 2 + slope * (x - position)
+      const left = position - 0.5
+      const right = position + 1
+      return { x: 'x', y: 'Înălțime', traces: [
+        trace('Parabolă', series(4, 80, x => (x - 2) ** 2).map(([x, y]) => [x - 2, y])),
+        trace('Secantă', [[left, fromAnchor(secant)(left)], [right, fromAnchor(secant)(right)]]),
+        trace('Tangentă', [[left, fromAnchor(tangent)(left)], [right, fromAnchor(tangent)(right)]]),
+        { ...trace('Puncte de măsură', [[position, position ** 2], [position + step, (position + step) ** 2]]), dots: true }
+      ], summary: 'Diferența dintre pante', value: step }
+    }),
+  lab('jacobian-arm-local-error', 'Matematică', 'Când încetează Jacobianul să aproximeze bine?',
+    'Compară deplasarea exactă a vârfului unui braț cu aproximația liniară de lângă poziția inițială.',
+    String.raw`+y(r,\theta)=r\sin\theta,\qquad \Delta y_{\mathrm{lin}}=\sin\theta\,\Delta r+r\cos\theta\,\Delta\theta`,
+    [slider('stretch', 'Schimbarea razei Δr (cm)', -10, 10, 1, 3),
+      slider('turn', 'Rotirea cerută Δθ (°)', -70, 70, 5, 30)],
+    'Brațul pornește la r = 30 cm și θ = 30°. y este înălțimea vârfului. Δr schimbă lungimea, iar Δθ unghiul. Pentru calculul derivatei, convertim Δθ în radiani.',
+    'Ține întâi θ fix și derivează după r, apoi ține r fix și derivează după θ. Obții cele două valori din rândul Jacobianului pentru înălțime. Înmulțește fiecare cu schimbarea intrării corespunzătoare și adună. Graficul compară această predicție cu geometria exactă.',
+    'Graficul pornește din aceeași poziție și aplică treptat ambele schimbări. Derivatele se evaluează o singură dată în poziția inițială. Modelul descrie geometria, fără sarcini sau întârzieri.',
+    ['Ce se întâmplă cu eroarea când faci schimbări foarte mici?', 'De ce cu Δθ = 0 aproximația înălțimii este exactă?'], [999684, 999685],
+    ({ stretch, turn }) => {
+      const r = 30
+      const theta = Math.PI / 6
+      const deltaTheta = turn * Math.PI / 180
+      const initialY = r * Math.sin(theta)
+      const exact = fraction => (r + fraction * stretch) * Math.sin(theta + fraction * deltaTheta) - initialY
+      const prediction = Math.sin(theta) * stretch + r * Math.cos(theta) * deltaTheta
+      return { x: 'Fracțiune din schimbarea aleasă', y: 'Deplasare verticală (cm)', traces: [
+        trace('Geometrie exactă', series(1, 40, exact)),
+        trace('Predicție locală din Jacobian', [[0, 0], [1, prediction]])
+      ], summary: 'Eroare absolută la capăt (cm)', value: Math.abs(exact(1) - prediction) }
+    }),
+  lab('hessian-mixed-area', 'Matematică', 'Ce măsoară un termen mixt din Hessian?',
+    'Schimbă lățimea și înălțimea unui dreptunghi și izolează contribuția produsă când se schimbă amândouă.',
+    String.raw`+A(x+\Delta x,y+\Delta y)-A(x,y)=y\,\Delta x+x\,\Delta y+\Delta x\,\Delta y,\qquad
+\frac{\partial^2 A}{\partial y\,\partial x}=1`,
+    [slider('widthChange', 'Schimbare lățime Δx (cm)', -4, 4, 1, 2),
+      slider('heightChange', 'Schimbare înălțime Δy (cm)', -4, 4, 1, 3)],
+    'A(x,y) = xy este aria, x = 6 cm este lățimea inițială, iar y = 5 cm este înălțimea inițială. Modifică numai lățimea, numai înălțimea, apoi ambele.',
+    'Dezvoltă (x + Δx)(y + Δy). După ce scazi aria inițială xy, rămân cele două benzi și produsul ΔxΔy. Derivând A după x obții y. Dacă derivezi apoi după y, obții 1. Acesta e termenul mixt din Hessian.',
+    'Exemplu biliniar exact. Pentru alte funcții, Hessianul descrie local termenii de ordinul doi. Δx și Δy pot avea semne diferite, caz în care contribuția mixtă este negativă.',
+    ['De ce termenul mixt dispare dacă modifici o singură dimensiune?', 'Ce semn are produsul dacă micșorezi doar una dintre cele două dimensiuni și o mărești pe cealaltă?'], [999684],
+    ({ widthChange, heightChange }) => {
+      const linear = 5 * widthChange + 6 * heightChange
+      const mixed = widthChange * heightChange
+      return { x: 'Fracțiune aplicată din ambele schimbări', y: 'Variație a ariei (cm²)', traces: [
+        trace('Variația exactă a ariei', series(1, 40, f => linear * f + mixed * f ** 2)),
+        trace('Suma contribuțiilor liniare', [[0, 0], [1, linear]])
+      ], summary: 'Contribuția mixtă la capăt (cm²)', value: mixed }
+    }),
+  lab('sensor-base-rate', 'Matematică', 'Cât valorează o alarmă când evenimentul e rar?',
+    'Vezi cum se schimbă probabilitatea ca o detecție să fie corectă când apar mai puține obiecte căutate.',
+    String.raw`+P(\text{obiect}\mid\text{alarmă})=\frac{sp}{sp+q(1-p)}`,
+    [slider('prevalence', 'Obiect căutat în lot p (%)', 1, 50, 1, 5),
+      slider('sensitivity', 'Detectări când obiectul e prezent s (%)', 50, 100, 1, 90),
+      slider('falseRate', 'Alarme în absența obiectului q (%)', 1, 30, 1, 10)],
+    'p este proporția obiectelor căutate, s este probabilitatea de alarmă când obiectul este prezent, iar q probabilitatea de alarmă când obiectul lipsește. Bara verticală din P(obiect | alarmă) înseamnă „dacă știm că a apărut o alarmă”.',
+    'Imaginează-ți 10.000 de observații cu procentele inițiale. Din 500 cu obiect, 450 alertează corect. Din 9.500 fără obiect, 950 alertează greșit. Dintre toate cele 1.400 de alarme, 450 sunt corecte, adică aproximativ 32%.',
+    'Numere așteptate într-un model cu rate fixe. Glisoarele descriu un senzor ipotetic. Un sistem real se verifică prin măsurători la iluminare și poziții diferite.',
+    ['De ce valoarea de 90% nu răspunde la întrebarea despre alarmele primite?', 'Ce schimbare ajută mai mult aici: reducerea ratei alarmelor false sau creșterea sensibilității?'], [999594, 999552],
+    ({ prevalence, sensitivity, falseRate }) => {
+      const trueAlerts = percent => percent * sensitivity
+      const falseAlerts = percent => (100 - percent) * falseRate
+      return { x: 'Observații cu obiectul căutat (%)', y: 'Număr așteptat de alarme la 10.000 observații', traces: [
+        trace('Alarme corecte', series(50, 50, trueAlerts)),
+        trace('Alarme false', series(50, 50, falseAlerts)),
+        { ...trace('Alarme corecte la proporția aleasă', [[prevalence, trueAlerts(prevalence)]]), dots: true },
+        { ...trace('Alarme false la proporția aleasă', [[prevalence, falseAlerts(prevalence)]]), dots: true }
+      ], summary: 'Alarme corecte dintre toate alarmele (%)',
+      value: 100 * trueAlerts(prevalence) / (trueAlerts(prevalence) + falseAlerts(prevalence)) }
+    }),
   lab('definite-integral-rectangles', 'Matematică', 'Integrala definită · Ce adună dreptunghiurile?',
     'Alege unde începi și unde termini, apoi vezi cum o sumă de dreptunghiuri aproximează acumularea cu semn.',
     String.raw`\int_a^b f(x)\,dx=\lim_{n\to\infty}\sum_{k=0}^{n-1}f(a+k\Delta x)\,\Delta x,\qquad \Delta x=\frac{b-a}{n}`,

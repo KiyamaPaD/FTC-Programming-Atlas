@@ -527,6 +527,10 @@ export const lessonCatalog = {
     "title": "Inductanță și Back EMF — de ce scade curentul când motorul accelerează",
     "team": 228
   },
+  "999684": {
+    "title": "Funcții de mai multe variabile — de la pantă la Jacobian și Hessian",
+    "team": 229
+  },
   "999685": {
     "title": "Transformări liniare — coloane, determinant și direcții proprii",
     "team": 230

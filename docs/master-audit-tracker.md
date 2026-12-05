@@ -869,3 +869,20 @@ Migrare `20261205013000_atlas_master_audit_final_flywheel_biobuzz.sql`. Lecțiil
 - 999589 · BIOBUZZ. Actualizare din TU02 la TU12 (3 decembrie 2026), preload obligatoriu de patru POLLEN, pragurile RP regionale, G409/G411 și exercițiul la 61 s și 60 s pentru G410 și G426/G427.
 
 Laboratorul `flywheel-axis-coupling` compară o perturbare pe axe independente cu aceeași perturbare pe ax comun. Au trecut **119/119 teste**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Fiecare lecție de shooter are câte patru poziții în parcursuri în fiecare spațiu. BIOBUZZ nu are poziții în parcursuri în niciunul dintre cele două spații. Proba fizică pe cele două topologii și verificarea ediției manualului pentru fiecare eveniment rămân deschise.
+
+## Al treilea lot didactic · Opt laboratoare de matematică și fizică
+
+Laboratoarele sunt grupate în Matematică și Fizică și hardware în biblioteca de studiu. Fiecare explică simbolurile, deduce relația folosită și oferă o întrebare pentru un al doilea set de date. Am păstrat modelele idealizate și legăturile către lecțiile existente.
+
+| Domeniu | Laborator | Verificare cheie |
+| --- | --- | --- |
+| Matematică | [Secantă și tangentă](https://ftcprogrammingatlas.com/study-library.html?view=labs&entry=derivative-secant-limit) | La parabolă, diferența dintre pantele secantei și tangentei este chiar pasul h. |
+| Matematică | [Aproximația cu Jacobianul](https://ftcprogrammingatlas.com/study-library.html?view=labs&entry=jacobian-arm-local-error) | Pentru brațul la unghi fix, schimbarea lungimii este aproximată exact. O schimbare mare a unghiului introduce eroare. |
+| Matematică | [Termenul mixt din Hessian](https://ftcprogrammingatlas.com/study-library.html?view=labs&entry=hessian-mixed-area) | Contribuția mixtă a ariei este ΔxΔy și dispare dacă una dintre schimbări este zero. |
+| Matematică | [Alarme false și evenimente rare](https://ftcprogrammingatlas.com/study-library.html?view=labs&entry=sensor-base-rate) | Un senzor ipotetic cu sensibilitate de 90% dă aproximativ 32% alarme corecte în scenariul inițial. |
+| Fizică | [PWM și încălzirea rezistorului](https://ftcprogrammingatlas.com/study-library.html?view=labs&entry=pwm-resistor-heating) | La aceeași tensiune medie, modelul inițial dă 12 W pentru PWM și 6 W pentru tensiunea constantă. |
+| Fizică | [Unghiul forței și cuplul](https://ftcprogrammingatlas.com/study-library.html?view=labs&entry=lever-force-projection) | La 90° și −90° cuplurile au aceeași mărime și semne opuse. La 180° cuplul este zero. |
+| Fizică | [Distribuția masei și inerția](https://ftcprogrammingatlas.com/study-library.html?view=labs&entry=rotor-mass-radius) | Dublarea razei la masă și viteză unghiulară fixe multiplică energia cu patru în modelul maselor punctiforme. |
+| Fizică | [Lucru mecanic și putere](https://ftcprogrammingatlas.com/study-library.html?view=labs&entry=lift-work-vs-power) | Două ridicări ideale au același lucru total. Cea de două ori mai rapidă cere de două ori puterea medie. |
+
+Au trecut **122/122 teste**, inclusiv verificările de mai sus, KaTeX strict, verificarea release-ului și generarea bundle-ului web mobil. Verificarea cu voluntarii și laboratoarele rămase din plan rămân deschise.
