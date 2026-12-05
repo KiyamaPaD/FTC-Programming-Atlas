@@ -964,3 +964,19 @@ Migrare `20261205180000_atlas_mechanism_workshops_and_field.sql`. Zece lecții �
 | 999716, 999584 | Ghiduri oficiale BIOBUZZ, toleranțe pe caracteristici și testarea autonomiei |
 
 Valorile exacte din CSV sunt scrise în inch și urmează Field Acceptance Checklist 26–27.3. Nominalul, extremele de test și mobilitatea elementelor sunt documentate distinct. Probele fizice de teren și mecanism rămân activități de atelier.
+
+## CAD & Mechanical · Ateliere ca lecții separate
+
+Migrare `20261205190000_atlas_standalone_mechanical_workshops.sql`. Capitole din opt lecții existente au fost mutate în nouă noduri accesibile din hartă și din lecțiile de bază. Traseul **Ateliere aplicate de mecanică și CAD** le grupează în Global și InfotronX. Textul mutat păstrează media, atribuirea și documentația. Lecțiile noi adaugă probe, exemple și criterii de predare.
+
+| Atelier | Probă adăugată |
+| --- | --- |
+| Bride, adezivi și căruciorul robotului | Rutare în patru zone și calcul orientativ al sarcinii pe roți |
+| Atelier de cabluri | Fișă de cablu, verificare pin cu pin și probă de traseu |
+| Materiale industriale | Test comparativ pentru perete lateral și controlul primei piese |
+| Angrenaje, profile de curea și PTO | Fișă de interfață, joc la inversare și matrice de cuplare |
+| Glisiere FTC | Calcul cinematic pentru cascadă, verificare în ambele sensuri și calibrare |
+| Șasiu custom | Transfer de sarcină, verificare după remontare și probe de vibrație |
+| Clești, intake activ și sortare | Matrice cu nouă poziții de intrare și calibrarea cleștelui |
+| Flywheel, hood și turelă | Calibrare de unghi, joc, gap și limite de cursă |
+| Teren BIOBUZZ | Teste nominal–minim–maxim și predarea datelor pentru autonomie |
