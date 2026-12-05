@@ -1080,7 +1080,7 @@ test('math labs expose finite-difference error, the mixed term and base rates', 
   assert.equal(run('derivative-secant-limit', { step: 0.05 }).value, 0.05)
 
   assert.ok(run('jacobian-arm-local-error', { turn: 30 }).value > 1)
-  assert.ok(run('jacobian-arm-local-error', { turn: 0 }).value < 1e-12)
+  assert.equal(run('jacobian-arm-local-error', { turn: 0 }).value, 0)
 
   assert.equal(run('hessian-mixed-area').value, 6)
   assert.equal(run('hessian-mixed-area', { heightChange: -3 }).value, -6)

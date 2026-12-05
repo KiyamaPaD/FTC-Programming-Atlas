@@ -2811,8 +2811,10 @@ export const experiments = [
       const r = 30
       const theta = Math.PI / 6
       const deltaTheta = turn * Math.PI / 180
-      const initialY = r * Math.sin(theta)
-      const exact = fraction => (r + fraction * stretch) * Math.sin(theta + fraction * deltaTheta) - initialY
+      const exact = fraction => {
+        if (turn === 0) return fraction * stretch * Math.sin(theta)
+        return (r + fraction * stretch) * Math.sin(theta + fraction * deltaTheta) - r * Math.sin(theta)
+      }
       const prediction = Math.sin(theta) * stretch + r * Math.cos(theta) * deltaTheta
       return { x: 'Fracțiune din schimbarea aleasă', y: 'Deplasare verticală (cm)', traces: [
         trace('Geometrie exactă', series(1, 40, exact)),
