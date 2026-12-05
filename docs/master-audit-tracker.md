@@ -937,3 +937,17 @@ Migrare `20261205160000_atlas_cad_mechanical_course.sql`. Lecțiile create în m
 | 999716 | 261 | Desen, BOM și prima piesă | 2.044 |
 
 Media per spațiu cuprinde 24 de imagini tehnice și 7 clipuri. Fiecare imagine are atribuire, sursă și licență. Traseul CAD are cinci ședințe cu modelare, export și verificare, plus cursuri și playlisturi externe. Pachetul de atelier include șablonul la scară și fișele CSV. Pozele și exemplele descriu situații didactice, iar probele fizice pe robot și instruirea de atelier rămân de făcut de echipă.
+
+## Componente FTC · Atelier, mecanică și cablare
+
+Migrare `20261205170000_atlas_ftc_components_field_guide.sql`. Zece lecții sunt completate în Global și InfotronX. Opt lecții de mecanică, scule și fizică primesc cataloage de piese și exemple lucrate, iar nodurile de senzori și cablare primesc fișe REV și regulile de interfațare. Sunt asociate nouă fotografii și scheme cu atribuire.
+
+| Noduri Global | Conținut adăugat |
+| --- | --- |
+| 999707, 999709 | Imbus metric/SAE, amprente, clichete, chei, scule de atelier și catalog de prinderi |
+| 999710, 999713 | Filamente, curele TPU și comerciale, calcul de raport și lungime, fante de reglaj și roți conice |
+| 999711, 999714 | Profile, butuci, distanțiere, actuatoare, mounts de servo, Hub-uri și baterie |
+| 999715, 999521 | Cinematică mecanum, centru de masă, intake activ/pasiv și fizica flywheel-ului |
+| 999477, 999483 | Catalog de senzori, pinout, adaptoare, logic level converter și exemplu DIO |
+
+Găurile de montaj ale Color Sensor V3 sunt documentate de REV. Amprenta și mărimea șuruburilor inferioare ale carcasei rămân neconfirmate. Probele pe robot și selecția exactă a hardware-ului pentru fiecare SKU se fac conform fișelor și procedurilor atelierului.
