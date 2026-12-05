@@ -1,7 +1,7 @@
-const ATLAS_RELEASE = 149
+const ATLAS_RELEASE = 150
 const LEGACY_I18N_RELEASE = 56
 const I18N_SCRIPT = `/js/atlas-i18n.js?v=${ATLAS_RELEASE}`
-const I18N_COVERAGE_SCRIPT = `/js/atlas-i18n-v${LEGACY_I18N_RELEASE}.js?v=${LEGACY_I18N_RELEASE}`
+const I18N_COVERAGE_SCRIPT = `/js/atlas-i18n-v${LEGACY_I18N_RELEASE}.js?v=${ATLAS_RELEASE}`
 const MARKER = `data-atlas-i18n="v${ATLAS_RELEASE}"`
 
 const HOME_TITLE =

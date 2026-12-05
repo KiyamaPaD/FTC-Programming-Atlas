@@ -40,3 +40,41 @@
     line-height: 1.55;
   }
 }
+
+
+.detail-panel .detail-top {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  padding: 8px 20px;
+  background: #100d14;
+  backdrop-filter: none;
+}
+
+.detail-panel .detail-toolbar {
+  justify-content: flex-end;
+  margin: 0;
+}
+
+.detail-heading {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.detail-heading .node-badges {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 920px), (pointer: coarse) {
+  .detail-panel .detail-top {
+    padding: max(6px, env(safe-area-inset-top)) 10px 6px;
+  }
+
+  .detail-panel #detailCloseBtn {
+    position: static;
+  }
+
+  .detail-heading .detail-title {
+    font-size: clamp(1.25rem, 5vw, 1.65rem);
+  }
+}

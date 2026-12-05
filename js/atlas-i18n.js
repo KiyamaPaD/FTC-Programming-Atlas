@@ -1,5 +1,5 @@
 // FTC Programming Atlas
-// v149 · Team workspace
+// v150 · Stable interface rendering
 //
 // Source language: Romanian
 // Secondary language: English
@@ -2129,6 +2129,9 @@ function translateTextNode(node) {
   const parent = node.parentElement
   if (!parent) return
 
+  const entity = parent.closest(DYNAMIC_ENTITY_SELECTOR)
+  if (entity && translationLoadFinished && dynamicEntityTranslation(entity)?.value) return
+
   const raw = node.nodeValue || ''
   const normalized = normalizeUiText(raw)
 
@@ -2735,33 +2738,35 @@ const DYNAMIC_TRANSLATION_CONFIG = {
   }
 }
 
-function applyDynamicEntityTranslations() {
+const DYNAMIC_ENTITY_SELECTOR = '[data-atlas-i18n-entity][data-atlas-i18n-id][data-atlas-i18n-field]'
+
+function dynamicEntityTranslation(element) {
+  return getTranslation(
+    element.dataset.atlasI18nEntity,
+    Number(element.dataset.atlasI18nId),
+    element.dataset.atlasI18nField
+  )
+}
+
+function translateDynamicEntity(element) {
+  if (!translationLoadFinished) return
+
+  const translation = dynamicEntityTranslation(element)
+  if (!translation?.value || hasMathTranslation(element, translation)) return
+
+  if (element.textContent !== translation.value) {
+    element.textContent = translation.value
+  }
+  refreshTranslatedMath(element, translation)
+}
+
+function applyDynamicEntityTranslations(root = document) {
   if (language !== 'en' || !translationLoadFinished) return
 
-  document
-    .querySelectorAll(
-      '[data-atlas-i18n-entity][data-atlas-i18n-id][data-atlas-i18n-field]'
-    )
-    .forEach((element) => {
-      const entityType = element.dataset.atlasI18nEntity
-      const entityId = Number(element.dataset.atlasI18nId)
-      const fieldName = element.dataset.atlasI18nField
-
-      if (!entityType || !Number.isFinite(entityId) || !fieldName) return
-
-      const translation = getTranslation(
-        entityType,
-        entityId,
-        fieldName
-      )
-
-      if (!translation?.value || hasMathTranslation(element, translation)) return
-
-      if (element.textContent !== translation.value) {
-        element.textContent = translation.value
-      }
-      refreshTranslatedMath(element, translation)
-    })
+  if (root instanceof Element && root.matches(DYNAMIC_ENTITY_SELECTOR)) {
+    translateDynamicEntity(root)
+  }
+  root.querySelectorAll(DYNAMIC_ENTITY_SELECTOR).forEach(translateDynamicEntity)
 }
 
 function dynamicTranslationHeaders({ write = false } = {}) {
@@ -4605,8 +4610,42 @@ function escapeHtmlAttribute(value) {
 }
 
 function startObserver() {
-  const observer = new MutationObserver(() => {
-    scheduleApply()
+  if (language !== 'en') return
+
+  const observer = new MutationObserver((records) => {
+    const addedNodes = new Set()
+    const changedEntities = new Set()
+
+    for (const record of records) {
+      if (!record.target.isConnected) continue
+
+      if (record.type === 'attributes') {
+        translateAttributes(record.target)
+      } else if (record.type === 'characterData') {
+        translateTextNode(record.target)
+      } else {
+        for (const node of record.addedNodes) {
+          if (node.isConnected) addedNodes.add(node)
+        }
+      }
+
+      if (record.type !== 'attributes') {
+        const element = record.target instanceof Element ? record.target : record.target.parentElement
+        const entity = element?.closest(DYNAMIC_ENTITY_SELECTOR)
+        if (entity) changedEntities.add(entity)
+      }
+    }
+
+    for (const node of addedNodes) {
+      if (node instanceof Text) {
+        translateTextNode(node)
+      } else if (node instanceof Element) {
+        translateStaticTree(node)
+        applyDynamicEntityTranslations(node)
+      }
+    }
+
+    for (const entity of changedEntities) translateDynamicEntity(entity)
   })
 
   observer.observe(document.documentElement, {
@@ -4614,11 +4653,7 @@ function startObserver() {
     subtree: true,
     characterData: true,
     attributes: true,
-    attributeFilter: [
-      'placeholder',
-      'aria-label',
-      'data-placeholder'
-    ]
+    attributeFilter: ['placeholder', 'aria-label', 'data-placeholder', 'title']
   })
 }
 

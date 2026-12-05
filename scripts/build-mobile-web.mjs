@@ -62,7 +62,7 @@ function injectMobileRuntime(html) {
   const mobileScripts = [
     atlasScript,
     `<script type="module" src="${atlasVersionedPath('/js/atlas-i18n.js')}"></script>`,
-    `<script type="module" src="${atlasVersionedPath(`/js/atlas-i18n-v${LEGACY_I18N_RELEASE}.js`, LEGACY_I18N_RELEASE)}" ${MOBILE_MARKER}></script>`
+    `<script type="module" src="${atlasVersionedPath(`/js/atlas-i18n-v${LEGACY_I18N_RELEASE}.js`)}" ${MOBILE_MARKER}></script>`
   ].join('\n  ')
 
   html = html.replace(

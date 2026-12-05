@@ -10,7 +10,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.112.3'
 
 import { createNodeReadStore } from './atlas-node-reads.js?v=122'
 
-console.log('ATLAS SCRIPT LOADED v149 · TEAM WORKSPACE')
+console.log('ATLAS SCRIPT LOADED v150 · TEAM WORKSPACE')
 
 // Project configuration and application limits
 const SUPABASE_URL = 'https://sznohntrlyynbhdigdgb.supabase.co'
@@ -214,13 +214,13 @@ function updateAtlasViewportHeight() {
   // layout stable while zoomed; at scale 1 still accommodate the keyboard.
   if (window.visualViewport && Math.abs(window.visualViewport.scale - 1) > 0.01) return
   const viewportHeight = window.visualViewport?.height || window.innerHeight
-
   if (!Number.isFinite(viewportHeight)) return
 
-  document.documentElement.style.setProperty(
-    '--atlas-viewport-height',
-    `${Math.round(viewportHeight)}px`
-  )
+  const height = `${Math.round(viewportHeight)}px`
+  const style = document.documentElement.style
+  if (style.getPropertyValue('--atlas-viewport-height') !== height) {
+    style.setProperty('--atlas-viewport-height', height)
+  }
 }
 
 function keepFocusedEditorFieldVisible(target) {
@@ -599,6 +599,9 @@ let rememberCamera = false
 let cameraViewport = { width: window.innerWidth, height: window.innerHeight }
 let readerSaveTimer = null
 let pendingReaderScroll = null
+let renderedLessonMarkup = null
+let renderedLessonCanEdit = false
+let renderedLessonQuery = ''
 
 function currentCameraKey() {
   const team = activePublicSection === 'team' && currentUser && currentTeamRecord()
@@ -8249,7 +8252,8 @@ function graphViewportState() {
   return {
     centerX: (window.innerWidth / 2 - view.x) / scale,
     centerY: (window.innerHeight / 2 - view.y) / scale,
-    scale
+    scale,
+    height: window.innerHeight
   }
 }
 
@@ -11006,12 +11010,13 @@ async function loadAtlasWithUi() {
     showAtlasLoading()
 
     try {
-      await fetchAllData()
+      await fetchAllData({ render: false })
       await loadRoadmapProgress()
 
       const resumedLesson = ['node', 'team-node'].includes(window.history.state?.atlasRoute)
       const routedNode = await applyRouteFromLocation({ canonicalize: true })
       renderAll()
+      renderDocumentationFinder()
 
       if (activePublicSection === 'team' && nodes.length === 0) {
         showEmptyAtlasState()
@@ -11577,7 +11582,7 @@ async function redo() {
 }
 
 // Load the shared public index; node documents and assets hydrate on demand.
-async function fetchAllData() {
+async function fetchAllData({ render = true } = {}) {
   console.log('fetchAllData START · team-first shell')
 
   const [departmentsResult, announcementsResult] =
@@ -11645,8 +11650,10 @@ async function fetchAllData() {
   syncActiveNodeCollection()
   normalizeDepartmentState()
   saveShellSnapshot()
-  renderAll()
-  renderDocumentationFinder()
+  if (render) {
+    renderAll()
+    renderDocumentationFinder()
+  }
   await refreshHistoryButtons()
 
   console.log('fetchAllData END · team-first shell', {
@@ -17224,7 +17231,7 @@ function documentConnections(node, candidates) {
   }
 }
 
-function renderDocumentConnections(node, { connectionsOpen = false } = {}) {
+function renderDocumentConnections(node) {
   const candidates = lessonConnectionNodes(node)
   const { direct, related } = documentConnections(node, candidates)
   const state = window.history.state
@@ -17261,7 +17268,7 @@ function renderDocumentConnections(node, { connectionsOpen = false } = {}) {
     ${previous ? `<button class="lesson-connection-back" type="button" id="lessonConnectionBack">
       <span aria-hidden="true">←</span><span>${finderText('Înapoi la', 'Back to')} ${escapeHtmlText(previous.title)}</span>
     </button>` : ''}
-    ${direct.length || related.length ? `<details id="lessonConnections" ${connectionsOpen ? 'open' : ''}>
+    ${direct.length || related.length ? `<details id="lessonConnections">
       <summary>
         <span>${finderText('Lecții conectate', 'Connected lessons')}</span>
         ${direct.length ? `<span class="document-disclosure-count">${direct.length}</span>` : ''}
@@ -17959,6 +17966,8 @@ function renderDetailPanel() {
   if (!node || !detailOpen || !matchesTaxonomyFilters(node) || !matchesSearch(node)) {
     detailPanel.classList.remove('open')
     delete detailPanel.dataset.lessonPath
+    renderedLessonMarkup = null
+    renderedLessonQuery = ''
     highlightLesson('')
     emptyPanel.style.display = 'none'
     editBtn.disabled = !node || !canEditNode(node) || !editorMode
@@ -18002,50 +18011,42 @@ function renderDetailPanel() {
 
   const lessonPath = nodeRoutePath(node)
   const sameLesson = detailPanel.dataset.lessonPath === lessonPath
-  const previousConnections = detailPanel.querySelector('#lessonConnections')
-  const connectionsOpen = sameLesson && previousConnections?.open
-  const restoreConnectionsFocus = sameLesson && previousConnections?.contains(document.activeElement)
-  const contentScrollTop = sameLesson ? detailPanel.querySelector('.detail-content')?.scrollTop : 0
-  detailPanel.dataset.lessonPath = lessonPath
-
-  detailPanel.innerHTML = `
+  const query = lessonFindMatch?.query || ''
+  const markup = `
     <div class="detail-top">
-      <div class="detail-meta">
-        <div>
+      <div class="detail-toolbar">
+        <button
+          class="icon-btn"
+          id="detailBookmarkBtn"
+          aria-label="${isNodeBookmarked(node) ? 'Remove from saved' : 'Save document'}"
+          title="${isNodeBookmarked(node) ? 'Remove from saved' : 'Save document'}"
+        >${isNodeBookmarked(node) ? '★' : '☆'}</button>
+
+        <button class="icon-btn" id="detailEditBtn" aria-label="Edit" title="Edit">✎</button>
+
+        <details class="detail-action-menu" id="detailMoreMenu">
+          <summary aria-label="Mai mult" title="Mai mult">•••</summary>
+          <div class="detail-action-menu-list">
+            <button class="btn" id="detailHistoryBtn" type="button">Istoric versiuni</button>
+            <button class="btn" id="detailCopyTeamLinkBtn" type="button">Copiază link-ul privat</button>
+            <button class="btn danger" id="detailDeleteBtn" type="button">Șterge nodul</button>
+          </div>
+        </details>
+
+        <button class="icon-btn" id="detailCloseBtn" aria-label="Close">✕</button>
+      </div>
+    </div>
+
+    <div class="detail-content">
+      <div class="detail-main-column">
+        <header class="detail-heading">
           <div class="node-badges">
             <span class="pill category-pill">${escapeHtml(categoryName)}</span>
             <span class="pill difficulty-pill">${escapeHtml(difficultyName)}</span>
           </div>
           <h2 class="detail-title" tabindex="-1">${escapeHtml(node.title)}</h2>
-        </div>
-
-        <div class="detail-toolbar">
-          <button
-            class="icon-btn"
-            id="detailBookmarkBtn"
-            aria-label="${isNodeBookmarked(node) ? 'Remove from saved' : 'Save document'}"
-            title="${isNodeBookmarked(node) ? 'Remove from saved' : 'Save document'}"
-          >${isNodeBookmarked(node) ? '★' : '☆'}</button>
-
-          <button class="icon-btn" id="detailEditBtn" aria-label="Edit" title="Edit">✎</button>
-
-          <details class="detail-action-menu" id="detailMoreMenu">
-            <summary aria-label="Mai mult" title="Mai mult">•••</summary>
-            <div class="detail-action-menu-list">
-              <button class="btn" id="detailHistoryBtn" type="button">Istoric versiuni</button>
-              <button class="btn" id="detailCopyTeamLinkBtn" type="button">Copiază link-ul privat</button>
-              <button class="btn danger" id="detailDeleteBtn" type="button">Șterge nodul</button>
-            </div>
-          </details>
-
-          <button class="icon-btn" id="detailCloseBtn" aria-label="Close">✕</button>
-        </div>
-      </div>
-      ${renderDocumentConnections(node, { connectionsOpen })}
-    </div>
-
-    <div class="detail-content">
-      <div class="detail-main-column">
+        </header>
+        ${renderDocumentConnections(node)}
         <details class="document-disclosure lesson-outline" id="detailOutlineCard" hidden>
           <summary><span>Cuprins</span></summary>
           <nav class="detail-outline-list" id="detailOutlineList" aria-label="Cuprins"></nav>
@@ -18110,6 +18111,39 @@ function renderDetailPanel() {
     </div>
   `
 
+  emptyPanel.style.display = 'none'
+  editBtn.disabled = !nodeEditorActions
+  deleteBtn.disabled = !nodeEditorActions
+
+  if (sameLesson && renderedLessonMarkup === markup && renderedLessonCanEdit === nodeEditorActions) {
+    if (renderedLessonQuery !== query) {
+      renderedLessonQuery = query
+      highlightLesson(query)
+    }
+    const content = detailPanel.querySelector('.detail-content')
+    if (pendingReaderScroll?.path === lessonPath) {
+      resumeReaderScroll(node, content, content.scrollTop)
+    }
+    return
+  }
+
+  const disclosureSelectors = ['#lessonConnections', '#detailOutlineCard', '[data-document-section="details"]']
+  const openDisclosures = sameLesson
+    ? disclosureSelectors.filter((selector) => detailPanel.querySelector(selector)?.open)
+    : []
+  const restoreConnectionsFocus = sameLesson &&
+    detailPanel.querySelector('#lessonConnections')?.contains(document.activeElement)
+  const contentScrollTop = sameLesson ? detailPanel.querySelector('.detail-content')?.scrollTop : 0
+
+  renderedLessonMarkup = markup
+  renderedLessonCanEdit = nodeEditorActions
+  renderedLessonQuery = query
+  detailPanel.dataset.lessonPath = lessonPath
+  detailPanel.innerHTML = markup
+  for (const selector of openDisclosures) {
+    const disclosure = detailPanel.querySelector(selector)
+    if (disclosure) disclosure.open = true
+  }
   detailPanel.classList.add('open')
   const content = detailPanel.querySelector('.detail-content')
   const mathReady = hydrateAtlasMath(detailPanel, copyTextToClipboard)
@@ -18135,11 +18169,7 @@ function renderDetailPanel() {
   if (restoreConnectionsFocus) {
     detailPanel.querySelector('#lessonConnections > summary')?.focus({ preventScroll: true })
   }
-  highlightLesson(lessonFindMatch?.query || '')
-  emptyPanel.style.display = 'none'
-
-  editBtn.disabled = !nodeEditorActions
-  deleteBtn.disabled = !nodeEditorActions
+  highlightLesson(query)
 
   const detailBookmarkBtn = document.getElementById('detailBookmarkBtn')
   const detailHistoryBtn = document.getElementById('detailHistoryBtn')
@@ -21040,10 +21070,14 @@ window.addEventListener('resize', () => {
     syncMobileChrome()
   }
 
+  const widthChanged = cameraViewport.width !== window.innerWidth
   const camera = captureAtlasCamera(view, cameraViewport.width, cameraViewport.height)
   cameraViewport = { width: window.innerWidth, height: window.innerHeight }
   view = restoreAtlasCamera(camera, cameraViewport.width, cameraViewport.height) || view
-  scheduleViewportGraphRender({ force: true })
+  const renderedHeight = lastViewportGraphState?.height ?? cameraViewport.height
+  if (widthChanged || Math.abs(cameraViewport.height - renderedHeight) >= 100) {
+    scheduleViewportGraphRender({ force: true })
+  }
   applyView()
 })
 
@@ -21074,6 +21108,8 @@ supabase.auth.onAuthStateChange((event, session) => {
   currentUser = nextUser
 
   if (sameUser) {
+    if (event === 'TOKEN_REFRESHED' || event === 'SIGNED_IN') return
+
     updateAuthUI()
     Promise.all([
       loadRoadmapProgress(),
@@ -21227,8 +21263,6 @@ setNodeContentEditorVisible(true)
 hydrateShellSnapshot()
 ensureNodePositions()
 applyView()
-renderAll()
-
 showAtlasLoading()
 
 await refreshSession()

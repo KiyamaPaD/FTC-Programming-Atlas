@@ -35,7 +35,7 @@
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preconnect" href="https://sznohntrlyynbhdigdgb.supabase.co" crossorigin />
   <link rel="preconnect" href="https://esm.sh" crossorigin />
-  <link rel="modulepreload" href="/js/atlas-script.js?v=149" />
+  <link rel="modulepreload" href="/js/atlas-script.js?v=150" />
   <style>
     :root {
       --bg: #000000;
@@ -457,13 +457,6 @@
       padding: 28px 34px 18px;
       border-bottom: 1px solid rgba(255,255,255,0.05);
       background: linear-gradient(180deg, rgba(18, 10, 20, 0.72), rgba(0, 0, 0, 0.88));
-    }
-
-    .detail-meta {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 14px;
     }
 
     ::highlight(atlas-quick-find) {
@@ -5898,15 +5891,6 @@
         14px;
     }
 
-    .detail-meta {
-      display: block;
-      min-width: 0;
-    }
-
-    .detail-meta > div:first-child {
-      min-width: 0;
-    }
-
     .detail-title {
       max-width: 100%;
       margin-top: 10px;
@@ -7050,12 +7034,8 @@
   .admin-modal .roadmap-editor-actions,
   .admin-modal .team-manager-actions,
   .admin-modal .team-setup-actions {
-    position: sticky;
-    bottom: 0;
-    z-index: 2;
     margin-top: 10px;
     padding: 10px 0 0;
-    background: linear-gradient(180deg, rgba(6,6,8,0), rgba(6,6,8,0.98) 28%);
   }
 
   .admin-modal .editor-tools-note {
@@ -7090,10 +7070,6 @@
      ======================================================================= */
   .detail-top {
     padding: 18px 22px 14px;
-  }
-
-  .detail-meta {
-    align-items: center;
   }
 
   .detail-title {
@@ -7389,7 +7365,6 @@
     .detail-top { padding: 12px 13px 10px; }
     .detail-content { padding: 12px 10px 32px; }
     .detail-title { font-size: 1.3rem; }
-    .detail-meta { gap: 8px; }
     .detail-toolbar { gap: 5px; }
     .detail-toolbar .icon-btn,
     .detail-action-menu > summary { width: 34px; height: 34px; }
@@ -7397,7 +7372,7 @@
     .detail-overview-grid .detail-outline-card,
     .detail-overview-grid .relation-card { grid-column: auto; }
     .detail-document-card { padding: 16px 13px; }
-    .rich-editor-toolbar { overflow-x: auto; overflow-y: visible; }
+    .rich-editor-toolbar { position: static; overflow-x: auto; overflow-y: visible; }
     .rich-editor-toolbar select { flex: 0 0 68px; }
     .rich-editor-more { flex: 0 0 auto; }
   }
@@ -7829,11 +7804,7 @@
     }
 
     .quick-search {
-      position: sticky;
-      top: 0;
-      z-index: 6;
       margin-top: 4px;
-      background: rgba(10,9,13,.98);
     }
 
     /* Quick Panel is also reachable from public/global pages on mobile and
@@ -9251,7 +9222,7 @@
   <link rel="stylesheet" href="/js/atlas-code-library.css?v=148" />
   <link rel="stylesheet" href="/js/atlas-math.css?v=149" />
   <link rel="stylesheet" href="/js/atlas-map-ui.css?v=140" />
-  <link rel="stylesheet" href="/js/atlas-reader-ui.css?v=146" />
+  <link rel="stylesheet" href="/js/atlas-reader-ui.css?v=150" />
   <link rel="stylesheet" href="/js/atlas-search-ui.css?v=140" />
   <link rel="stylesheet" href="/js/atlas-roadmap-ui.css?v=141" />
   <link rel="stylesheet" href="/js/atlas-shell-ui.css?v=149" />
@@ -11068,6 +11039,6 @@
     </div>
   </div>
 
-  <script type="module" src="/js/atlas-script.js?v=149"></script>
+  <script type="module" src="/js/atlas-script.js?v=150"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 // FTC Programming Atlas
 // v56 · Dynamic count English cleanup
 //
-// Runs after atlas-i18n.js v53. This layer fixes remaining viewer-facing
+// Runs after atlas-i18n.js. This layer fixes remaining viewer-facing
 // Romanian strings in English mode and keeps public UI clean.
 
 const LANGUAGE_STORAGE_KEY = 'ftc_atlas_language_v1'
@@ -268,7 +268,7 @@ function translateExtraAttributes(element) {
     if (!element.hasAttribute(attribute)) continue
     const value = normalize(element.getAttribute(attribute))
     const translated = EXTRA_ATTRIBUTE_EN.get(value)
-    if (translated) {
+    if (translated && element.getAttribute(attribute) !== translated) {
       element.setAttribute(attribute, translated)
     }
   }
@@ -296,22 +296,22 @@ function toggleViewerHidden(element, hidden) {
   element.classList.toggle('atlas-viewer-hidden', hidden)
 }
 
+function replaceText(element, text) {
+  if (element && element.textContent !== text) element.textContent = text
+}
+
 function setViewerToolsNote(viewerMode) {
   const note = document.querySelector('.tools-note')
   if (!note) return
 
-  if (!note.dataset.atlasV55EditorCopy) {
+  if (note.dataset.atlasV55EditorCopy === undefined) {
     note.dataset.atlasV55EditorCopy = note.textContent || ''
   }
 
-  if (!viewerMode) {
-    note.textContent = note.dataset.atlasV55EditorCopy
-    return
-  }
-
-  note.textContent = isEnglish()
+  const viewerCopy = isEnglish()
     ? 'Click or tap a node to open its documentation. Use scroll or pinch to zoom and drag the background to pan. Search and filter the Atlas by category, difficulty, or tags.'
     : 'Click sau tap pe un nod pentru documentație. Folosește scroll sau pinch pentru zoom și drag pe fundal pentru pan. Caută și filtrează Atlasul după categorie, dificultate sau etichete.'
+  replaceText(note, viewerMode ? viewerCopy : note.dataset.atlasV55EditorCopy)
 }
 
 function cleanupViewerUi() {
@@ -357,26 +357,27 @@ function applyTutorialView() {
 
   if (!textarea) return
 
-  if (!textarea.dataset.atlasV55SourceTutorial) {
+  if (textarea.dataset.atlasV55SourceTutorial === undefined) {
     textarea.dataset.atlasV55SourceTutorial = textarea.value || ''
   }
 
   const editorActive = editorModeActive()
 
   if (!editorActive) {
-    textarea.value = isEnglish() ? VIEWER_TUTORIAL_EN : VIEWER_TUTORIAL_RO
+    const viewerTutorial = isEnglish() ? VIEWER_TUTORIAL_EN : VIEWER_TUTORIAL_RO
+    if (textarea.value !== viewerTutorial) textarea.value = viewerTutorial
     textarea.readOnly = true
     textarea.setAttribute('aria-readonly', 'true')
     toggleViewerHidden(footer, true)
 
     if (titleNode) {
-      titleNode.textContent = isEnglish() ? 'Tutorial — read only' : 'Tutorial — doar citire'
+      replaceText(titleNode, isEnglish() ? 'Tutorial — read only' : 'Tutorial — doar citire')
     }
 
     if (subtitle) {
-      subtitle.textContent = isEnglish()
+      replaceText(subtitle, isEnglish()
         ? 'A short guide for exploring the public Atlas.'
-        : 'Un ghid scurt pentru explorarea Atlasului public.'
+        : 'Un ghid scurt pentru explorarea Atlasului public.')
     }
     return
   }
@@ -384,24 +385,26 @@ function applyTutorialView() {
   toggleViewerHidden(footer, false)
 
   if (titleNode) {
-    titleNode.textContent = isEnglish() ? 'Complete usage tutorial' : 'Tutorial complet de folosire'
+    replaceText(titleNode, isEnglish() ? 'Complete usage tutorial' : 'Tutorial complet de folosire')
   }
 
   if (isEnglish()) {
-    textarea.value = EDITOR_TUTORIAL_EN
+    if (textarea.value !== EDITOR_TUTORIAL_EN) textarea.value = EDITOR_TUTORIAL_EN
     textarea.readOnly = true
     textarea.setAttribute('aria-readonly', 'true')
 
     if (saveButton) {
       saveButton.disabled = true
-      saveButton.title = 'Switch to RO to edit and save the source tutorial.'
+      const title = 'Switch to RO to edit and save the source tutorial.'
+      if (saveButton.title !== title) saveButton.title = title
     }
 
     if (subtitle) {
-      subtitle.textContent = 'Editor guide in English. Switch to RO to modify and save the source tutorial.'
+      replaceText(subtitle, 'Editor guide in English. Switch to RO to modify and save the source tutorial.')
     }
   } else {
-    textarea.value = textarea.dataset.atlasV55SourceTutorial || textarea.value
+    const source = textarea.dataset.atlasV55SourceTutorial
+    if (textarea.value !== source) textarea.value = source
     textarea.readOnly = false
     textarea.setAttribute('aria-readonly', 'false')
 

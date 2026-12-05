@@ -216,10 +216,18 @@ test('pinch zoom does not resize the document; keyboard at scale 1 still does', 
   const heights = []
   const sandbox = {
     window: { innerHeight: 800, visualViewport: { scale: 1, height: 800 } },
-    document: { documentElement: { style: { setProperty: (key, value) => heights.push(value) } } }
+    document: {
+      documentElement: {
+        style: {
+          getPropertyValue: () => heights.at(-1) || '',
+          setProperty: (key, value) => heights.push(value)
+        }
+      }
+    }
   }
   vm.createContext(sandbox)
   vm.runInContext(appFunctions('function updateAtlasViewportHeight()', 'function keepFocusedEditorFieldVisible('), sandbox)
+  sandbox.updateAtlasViewportHeight()
   sandbox.updateAtlasViewportHeight()
   sandbox.window.visualViewport = { scale: 2, height: 400 }
   sandbox.updateAtlasViewportHeight()
