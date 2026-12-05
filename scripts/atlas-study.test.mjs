@@ -1159,3 +1159,23 @@ test('area tests classify polygon interiors, true boundaries and exterior points
   verdict(at(3, 3, 5), 'Pe contur')
   verdict(at(3, 6, 5), 'În exterior')
 })
+
+test('Ceva laboratory draws convergence precisely when the product is one', () => {
+  const skew = run('ceva-three-lines')
+  assert.equal(skew.value, 2)
+  assert.match(skew.traces.at(-1).label, /doar AD și BE/)
+  const concurrent = run('ceva-three-lines', { f: 2 })
+  assert.equal(concurrent.value, 1)
+  assert.equal(concurrent.traces.at(-1).label, 'P: drepte concurente')
+  assert.deepEqual(run('ceva-three-lines', { d: 2 }).traces.at(-1).points, [[7 / 3, 5 / 3]])
+})
+
+test('power of a point keeps its value as a secant rotates or misses the circle', () => {
+  const radial = run('circle-point-power')
+  assert.equal(radial.value, 16)
+  assert.deepEqual(radial.traces.slice(-2).map(({ points }) => points[0]), [[-3, 0], [3, 0]])
+  assert.equal(run('circle-point-power', { angle: 90 }).value, 16)
+  assert.match(run('circle-point-power', { angle: 90 }).traces.at(-1).label, /ratează/)
+  assert.equal(run('circle-point-power', { distance: 2 }).value, -5)
+  assert.equal(run('circle-point-power', { distance: 3, angle: 90 }).value, 0)
+})

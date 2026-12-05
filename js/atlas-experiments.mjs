@@ -2821,7 +2821,74 @@ export const experiments = [
     'Două rulări sintetice, cu g = 200 TPS/V. Calibrarea folosește T = 0,40 s și pragul de 63,2% interpolat liniar. Platourile sunt considerate cunoscute exact. Modelul exclude zgomotul, întârzierile și saturația.',
     ['Ce efect are o constantă de validare mai mare decât estimarea?', 'Când poate fereastra RMSE să ascundă o abatere din tranzient?'],
     [999560, 999507, 999627], motorIdentification),
-lab('field-right-triangle', 'Geometrie de bază', 'Diagonala pe teren și înălțimea pe ipotenuză',
+  lab('ceva-three-lines', 'Geometrie de bază', 'Ceva · aliniază trei segmente într-un singur punct',
+    'Alege pozițiile a trei puncte pe laturi. Verifică dacă dreptele din vârfuri se întâlnesc.',
+    String.raw`r_D=\frac{BD}{DC},\qquad r_E=\frac{CE}{EA},\qquad
+r_F=\frac{AF}{FB},\qquad r_Dr_Er_F=1`,
+    [slider('d', 'Punctul D (1 aproape de B, 3 aproape de C)', 1, 3, 1, 3),
+      slider('e', 'Punctul E (1 aproape de C, 3 aproape de A)', 1, 3, 1, 2),
+      slider('f', 'Punctul F (1 aproape de A, 5 aproape de B)', 1, 5, 1, 3)],
+    'D se află pe BC, E pe CA, F pe AB. Legenda arată rapoartele alese. Caută poziția lui F pentru care dreapta CF trece prin P, intersecția dintre AD și BE.',
+    'Fiecare raport de laturi se poate scrie ca un raport de arii de triunghiuri cu înălțime comună. Când dreptele trec prin același P, pe produs apare fiecare arie o dată sus și o dată jos, deci rămâne 1.',
+    'Punctele sunt strict pe segmentele laturilor. Pentru D și E rapoartele disponibile sunt 1/2, 1 și 2. Pentru F, raportul ia valorile 1/4, 1/2, 1, 2 și 4, astfel încât există exact o poziție concurentă pentru orice combinație a celorlalte două.',
+    ['Dacă rapoartele lui D și E sunt 2 și 1, ce raport alegi pentru F?', 'Unde cad cele trei puncte când toate rapoartele sunt 1?'], [999685],
+    ({ d, e, f }) => {
+      const A = [0, 0]
+      const B = [6, 0]
+      const C = [1, 5]
+      const rD = 2 ** (d - 2)
+      const rE = 2 ** (e - 2)
+      const rF = 2 ** (f - 3)
+      const divide = (start, end, ratio) => start.map((value, i) => (value + ratio * end[i]) / (1 + ratio))
+      const [D, E, F] = [divide(B, C, rD), divide(C, A, rE), divide(A, B, rF)]
+      const weightA = rD * rE
+      const weightC = rD
+      const P = B.map((value, i) => (weightA * A[i] + value + weightC * C[i]) / (weightA + 1 + weightC))
+      const product = rD * rE * rF
+      return { x: 'X', y: 'Y', equalAxes: true, traces: [
+        trace('Triunghiul ABC', [A, B, C, A]),
+        trace('AD · BD/DC = ' + rD, [A, D]),
+        trace('BE · CE/EA = ' + rE, [B, E]),
+        trace('CF · AF/FB = ' + rF, [C, F]),
+        { ...trace(product === 1 ? 'P: drepte concurente' : 'P: doar AD și BE se întâlnesc aici', [P]), dots: true }
+      ], summary: 'Produsul celor trei rapoarte', value: product }
+    }),
+  lab('circle-point-power', 'Geometrie de bază', 'Puterea punctului · rotește secanta și verifică produsul',
+    'Mută punctul prin interior, pe cerc sau în exterior. Apoi rotește secanta și urmărește ce rămâne constant.',
+    String.raw`t_{\pm}=-d\cos\theta\pm\sqrt{R^2-d^2\sin^2\theta},\qquad t_-t_+=d^2-R^2`,
+    [slider('distance', 'Distanța OP = d', 0, 7, 0.5, 5),
+      slider('angle', 'Direcția dreptei prin P (°)', 0, 90, 5, 0)],
+    'Cercul are raza R = 3. P se află la distanța d de centru. θ măsoară direcția dreptei din P față de axa X. t₋ și t₊ sunt deplasările orientate până la intersecții: valorile negative merg în sensul opus direcției alese.',
+    'Pune P=(d,0). Un punct de pe dreaptă are coordonatele (d+t cos θ,t sin θ). Pune suma pătratelor egală cu R² și rezultă t²+2d cos θ·t+d²−R²=0. Din relațiile lui Viète, produsul rădăcinilor este termenul liber d²−R².',
+    'Dacă expresia din radical este negativă, dreapta ratează cercul și nu are două distanțe reale de înmulțit. Puterea punctului rămâne definită prin d²−R². Tangenta apare când cele două rădăcini coincid.',
+    ['Pentru P în interior, de ce au deplasările semne opuse?', 'Cât este puterea punctului pentru d = 5, chiar dacă rotești dreapta până ratează cercul?'], [999685, 999619],
+    ({ distance, angle }) => {
+      const radius = 3
+      const theta = angle * Math.PI / 180
+      const cos = Math.cos(theta)
+      const sin = Math.sin(theta)
+      const onLine = t => [distance + t * cos, sin === 0 ? 0 : t * sin]
+      const discriminant = radius ** 2 - (distance * sin) ** 2
+      const intersects = discriminant >= -1e-10
+      const traces = [
+        trace('Cercul de rază 3', series(2 * Math.PI, 100, a => radius * Math.sin(a))
+          .map(([a, y]) => [radius * Math.cos(a), y])),
+        trace('Dreapta prin P', [onLine(-11), onLine(4)]),
+        { ...trace(intersects ? 'Punctul P' : 'Punctul P · dreapta ratează cercul', [[distance, 0]]), dots: true }
+      ]
+      if (intersects) {
+        const offset = Math.sqrt(Math.max(0, discriminant))
+        const roots = [-distance * cos - offset, -distance * cos + offset]
+        const signedDistance = value => value.toLocaleString('ro-RO', { maximumFractionDigits: 3 })
+        traces.push({ ...trace('A · t = ' + signedDistance(roots[0]), [onLine(roots[0])]), dots: true })
+        if (offset > 0) {
+          traces.push({ ...trace('B · t = ' + signedDistance(roots[1]), [onLine(roots[1])]), dots: true })
+        }
+      }
+      return { x: 'X', y: 'Y', equalAxes: true, traces,
+        summary: 'Puterea punctului (unități pătrate)', value: distance ** 2 - radius ** 2 }
+    }),
+  lab('field-right-triangle', 'Geometrie de bază', 'Diagonala pe teren și înălțimea pe ipotenuză',
     'Reconstruiește diagonala dintre două poziții și vezi cum înălțimea împarte triunghiul dreptunghic în două triunghiuri asemenea.',
     String.raw`c=\sqrt{a^2+b^2},\qquad h=\frac{ab}{c},\qquad p=\frac{a^2}{c},\quad q=\frac{b^2}{c}`,
     [slider('horizontal', 'Cateta orizontală a (cm)', 30, 240, 10, 90),

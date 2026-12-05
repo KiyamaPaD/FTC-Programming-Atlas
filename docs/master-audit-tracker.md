@@ -909,3 +909,12 @@ Categoria **Geometrie de bază** include 18 fișe și trei laboratoare. Fișele 
 | [Apartenența prin arii](https://ftcprogrammingatlas.com/study-library.html?view=labs&entry=point-in-polygon-areas) | În dreptunghi, punctele de interior și contur păstrează suma ariilor, dar o muchie confirmă conturul. Forma în L folosește triunghiurile unei partiții. O diagonală de partiționare poate trece prin interior. |
 
 Au trecut **126/126 teste**, inclusiv cazurile de frontieră, KaTeX strict, verificarea release-ului și generarea bundle-ului web mobil.
+
+## Al șaselea lot didactic · Teoreme de triunghi, cerc și patrulater
+
+Categoria **Geometrie de bază** primește opt fișe. Ceva și Menelaus dezvoltă concurența și coliniaritatea. Mediatoarea și dreapta lui Euler explică locuri geometrice și relații între centre. Puterea punctului, criteriul de inscriptibilitate, Ptolemeu și Varignon leagă cercurile și patrulaterele de măsurători.
+
+- [Laboratorul lui Ceva](https://ftcprogrammingatlas.com/study-library.html?view=labs&entry=ceva-three-lines) arată când produsul rapoartelor este 1 și cele trei drepte se întâlnesc.
+- [Laboratorul puterii punctului](https://ftcprogrammingatlas.com/study-library.html?view=labs&entry=circle-point-power) arată intersecțiile, distanțele cu semn și puterea punctului la schimbarea direcției secantei.
+
+Au trecut **128/128 teste**, inclusiv verificarea formulelor cu KaTeX strict, verificarea release-ului și generarea bundle-ului web mobil.
