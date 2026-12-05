@@ -951,3 +951,16 @@ Migrare `20261205170000_atlas_ftc_components_field_guide.sql`. Zece lecții sunt
 | 999477, 999483 | Catalog de senzori, pinout, adaptoare, logic level converter și exemplu DIO |
 
 Găurile de montaj ale Color Sensor V3 sunt documentate de REV. Amprenta și mărimea șuruburilor inferioare ale carcasei rămân neconfirmate. Probele pe robot și selecția exactă a hardware-ului pentru fiecare SKU se fac conform fișelor și procedurilor atelierului.
+
+## Ateliere FTC · Mecanisme, service și teren BIOBUZZ
+
+Migrare `20261205180000_atlas_mechanism_workshops_and_field.sql`. Zece lecții în Global și InfotronX sunt completate cu nouă fotografii și scheme, un tutorial video de montaj și o fișă CSV de măsurare a terenului.
+
+| Noduri Global | Subiecte |
+| --- | --- |
+| 999714, 999713 | Glisiere MiSUMI, REV și Viper, rutări continue și în cascadă, tensionatoare, tipuri de angrenaje și curele, PTO |
+| 999715, 999521 | Geometria cleștilor, intake activ și sortare, șasiu în H și vibrații, cele patru configurații de flywheel, hood și turelă |
+| 999707, 999710, 999711, 999483 | Consumabile, cărucior, materiale industriale, roți, RPM și TPS, operații și reguli de cablare |
+| 999716, 999584 | Ghiduri oficiale BIOBUZZ, toleranțe pe caracteristici și testarea autonomiei |
+
+Valorile exacte din CSV sunt scrise în inch și urmează Field Acceptance Checklist 26–27.3. Nominalul, extremele de test și mobilitatea elementelor sunt documentate distinct. Probele fizice de teren și mecanism rămân activități de atelier.
