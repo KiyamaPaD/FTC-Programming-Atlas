@@ -1036,3 +1036,16 @@ test('flywheel load affects one independent axis or the shared inertia', () => {
   assert.equal(unloaded.value, 100)
   assert.equal(unloaded.secondary.value, 100)
 })
+
+test('definite integral rectangles show convergence and oriented bounds', () => {
+  const id = 'definite-integral-rectangles'
+  assert.equal(run(id).value, -0.5)
+  assert.equal(run(id, { count: 16 }).value, -0.125)
+  const forward = run(id, { start: 1, end: 2 })
+  const reversed = run(id, { start: 2, end: 1 })
+  assert.equal(forward.value, 0.375)
+  assert.equal(reversed.value, -0.625)
+  assert.match(forward.traces[1].label, /exactă: 0.5/)
+  assert.match(reversed.traces[1].label, /exactă: -0.5/)
+  assert.equal(run(id, { start: 1, end: 1 }).value, 0)
+})

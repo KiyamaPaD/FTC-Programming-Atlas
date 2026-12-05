@@ -53,7 +53,7 @@ Continuarea E2 rămâne la electricitate, motor, inductanță și modelare. Prob
 | E3 · Control, filtre, shooter | IN_PROGRESS |
 | E4 · Autonomie și geometrie | IN_PROGRESS |
 | E5 · Estimare, vision și control avansat | IN_PROGRESS |
-| E6 · Restul inventarului și deduplicare | TODO |
+| E6 · Restul inventarului și deduplicare | Prima revizie publicată. Deduplicarea și verificările integrale rămân deschise. |
 | E7 · Hartă, categorii și Roadmap | TODO |
 | E8 · Gate final | TODO |
 
@@ -701,26 +701,52 @@ Laboratorul `ftc-deploy-checkpoint` separă APK-ul construit, versiunea instalat
 
 Muchia dintre lecții și ordinea lor în parcursurile comune au fost verificate în ambele spații. Lecțiile trimit una la alta în text și în laborator.
 
-## Audit ulterior · Cum se citesc formulele de matematică
+## Audit didactic · Cum se citesc și se reconstruiesc formulele
 
-Feedback de la testeri. Cititorii întâlnesc simboluri pe care nu le pot interpreta și nu știu mereu ce reprezintă operația înainte de a vedea formula. Lotul se deschide după loturile curente. Prioritate inițială pentru lecțiile 999592 (integrala ca acumulare), 999619 (lungime de arc) și 999686 (integrală de contur), în Global, InfotronX și fișele din biblioteca de formule asociate.
+Feedbackul testerilor din 5 decembrie 2026 indică două blocaje. Unele notații rămân neclare la prima apariție, iar unele formule sunt date fără pașii de care cititorul are nevoie ca să le poată reconstrui. Verificarea acoperă matematica și fizica, inclusiv formulele folosite în control, autonomie, localizare și senzori.
 
-- Integrală reală. Pornește de la o acumulare în bucăți mici și arată în desen ce delimitează `a` și `b`, ce reprezintă `f(x)` și ce rol are `dx`. Include un exemplu numeric cu unități, apoi arată ce se schimbă la inversarea capetelor. Separă aria cu semn de aria geometrică.
-- Integrală complexă. Definește `i` prin `i² = −1` și `z = x + iy` ca punct în plan. Introdu apoi curba orientată, parametrul ei și relația dintre `dz` și deplasarea pe curbă. Citește formula cu voce tare în cuvinte înainte de exemplul `2πi`. Arată de ce schimbarea sensului schimbă semnul și cum se citesc capetele intervalului parametrului pentru o curbă închisă.
-- Criteriu de verificare cu testeri. Un începător poate numi fiecare simbol la prima apariție, preciza ce se acumulează, arăta intervalul sau traseul și explica ce se schimbă când inversezi sensul. Verifică aceeași explicație pe mobil, în lecție și în fișa de formulă.
+### Criterii de revizie
 
-### Laboratoare pentru auditul ulterior de matematică
+1. Pornește de la întrebarea concretă. Arată ce se măsoară sau se calculează și ce schimbare ar trebui să observe cititorul.
+2. La prima apariție, citește formula în cuvinte. Definește simbolurile, indicii, reperele, semnul și unitățile, inclusiv când aceeași literă are alt sens în altă lecție. De exemplu, `i` este un index într-o sumă, iar în `z = x + iy` este unitatea imaginară. Alege notații diferite când apar împreună.
+3. Dedu fiecare formulă folosită în exerciții din definiția sau legea de la care pornește. Arată pașii dintre expresii, ipotezele și locul unde intervine aproximația. Pentru definiții și legi empirice, precizează ce reprezintă, când se aplică și verifică printr-un exemplu. Când demonstrația depinde de materie avansată, dă întâi ideea și leagă demonstrația completă ca aprofundare.
+4. Adaugă un exemplu numeric cu unități și o întrebare de transfer în care schimbi o singură condiție. Dacă un tester poate reproduce formula, dar se blochează când schimbi datele, notează pasul lipsă și completează-l în lecție.
+5. Leagă lecția, fișa de formule și laboratorul. Un tester trebuie să poată explica ce controlează, să anticipeze ce se va întâmpla și să justifice rezultatul. Verifică Global, InfotronX, KaTeX și utilizarea pe mobil.
 
-Fiecare laborator pornește de la o întrebare la care utilizatorul poate răspunde schimbând un parametru. Leagă lecția, fișa de formulă și laboratorul. Definește simbolurile lângă diagramă și arată care valoare se schimbă în formula citită. Folosește exemple exacte pentru verificare numerică și o probă pe mobil.
+### Laboratoare de matematică
 
-| Temă | Experiment interactiv |
+| Prioritate | Temă | Experiment și explicație |
+| --- | --- | --- |
+| Prima rundă | Integrala definită · 999592 | Publicat. Mută capetele și schimbă numărul de dreptunghiuri. Explică `a`, `b`, `f(x)`, `dx`, `Δx` și diferența dintre acumulare cu semn și arie geometrică. |
+| Prima rundă | Lungime de arc · 999619 | Extinde `autonomy` cu un exemplu de segmente scurte. Dedu lungimea fiecărui segment cu Pitagora, apoi treci la integrala vitezei de parcurgere. Compară aceeași curbă în ambele sensuri și explică de ce lungimea geometrică rămâne egală. |
+| Prima rundă | Numere complexe și contur · 999686 | Extinde `contour`. Arată mai întâi punctul `z = x + iy`, cu `i² = −1`. Dedu `dz = z′(t)dt` din deplasarea parametrizată și arată pasul în care se simplifică raza pe cerc înainte de `2πi`. Marchează sensul, capetele parametrului și faptul că acestea pot corespunde aceluiași punct. |
+| Următoarea rundă | Derivată, Jacobian și Hessian · 999684 | Mută secanta către tangentă. Schimbă fiecare intrare a unei funcții și vezi coloana Jacobianului. Construiește apoi o derivată de ordinul doi din două pante apropiate. |
+| Următoarea rundă | Vectori, matrice, Bézier și Hermite | Pornește cu proiectarea pe o axă, rotația unui vector și interpolarea punctelor. Extinde laboratoarele de autonomie cu deducerea relațiilor de pantă, a condițiilor la capete și a coeficienților. |
+| Următoarea rundă | Ecuații diferențiale și probabilități | Dedu pasul Euler din aproximația locală a derivatei și compară cu soluția exactă. Într-un laborator separat, schimbă distribuția și varianța unui senzor și compară efectul unui bias cu zgomotul de medie zero. |
+
+### Laboratoare de fizică și electronică
+
+| Temă | Experiment și explicație |
 | --- | --- |
-| Integrala definită | Mută capetele pe axă, schimbă numărul de dreptunghiuri și compară suma Riemann cu acumularea exactă. Încearcă și o zonă sub axă. |
-| Lungime de arc | Schimbă intervalul parametrului și numărul punctelor. Compară suma segmentelor cu integrala vitezei de parcurgere și explică de ce lungimea rămâne aceeași la inversarea traseului. |
-| Numere complexe și integrale de contur | Arată întâi punctul `z = x + iy` și deplasarea pe curba orientată. Extinde laboratorul existent `contour` cu citirea simbolurilor și cu schimbarea sensului înainte de calcul. |
-| Derivate și Jacobian | Deplasează un punct și compară panta secantei cu tangenta. Schimbă separat fiecare intrare a unei transformări a robotului și urmărește coloana corespunzătoare a Jacobianului. |
-| Bézier și Hermite | Pornește de la laboratoarele Bézier existente. Leagă punctele de control, tangentele și parametrul de curbă de ce vede robotul pe traseu. Compară cu o curbă Hermite cu aceleași capete. |
-| Ecuații diferențiale și control | Schimbă pasul lui Euler și compară cu o soluție exactă. Urmărește apoi unde se vede eroarea de discretizare într-un răspuns simplu de motor. |
+| Tensiune, curent, energie și PWM | Extinde `pwm` și `rl`. Pentru un rezistor, compară tensiunea medie, curentul RMS și puterea medie. Dedu încălzirea medie pornind de la puterea instantanee și marchează ce ipoteze se schimbă la motor. |
+| Motor DC, inductanță și Back EMF | Extinde `back-emf` și `rl`. Dedu bilanțul de tensiuni și urmărește separat curentul, viteza și căderile de tensiune. Schimbă câte o mărime și arată ce se întâmplă imediat și în regim staționar. |
+| Baterie și putere | Extinde `sag` și `power-sample-skew`. Compară tensiunea la borne cu tensiunea în gol și măsoară efectul sincronizării citirilor pentru produsul dintre tensiune și curent. |
+| Rotație, inerție și transmisii | Extinde `flywheel` cu distribuția aceleiași mase la raze diferite. Dedu dependența de rază la pătrat din energia maselor în rotație. Definește raportul transmisiei înainte de a raporta inerția la celălalt arbore. |
+| Măsurare și calibrare | Extinde `adc` și `analog-calibration-validation`. Compară cuantizarea, zgomotul, decalajul de zero și eroarea de calibrare. Cere utilizatorului să identifice care dintre ele se schimbă când crește rezoluția. |
+
+### Alte audituri și verificări deschise
+
+| Audit | Lucrări de continuat |
+| --- | --- |
+| Structură, harta conceptelor și editorial | Continuă A04–A11 după registrul de probleme. Verifică taxonomia, sensul relațiilor, lecțiile introductive absente din roadmap, referințele, ilustrațiile, paritatea și redundanța. Confirmă perechile de fragmente duplicate înainte de consolidare. |
+| Cod și release | Continuă A02, A12 și A13. Identifică exemplele executabile, versiunile FTC SDK și dependențele. Compilează acolo unde există context complet și verifică contractele API. Clasificarea fișierului JKS rămâne la responsabilul de release, în KEY-01. |
+| Validare pe robot | Colectează loguri pentru mecanisme, control, estimare și autonomie. Documentează condițiile, unitățile, versiunea codului și comparația cu modelul. Înregistrează separat verificarea offline și proba fizică. |
+| Parcursuri mai avansate | Revizuiește golurile în Laplace, transformata Z, Fourier, eșantionare, Bode și Nyquist, probabilități și geometria reperelor SO/SE. Leagă fiecare aprofundare de o problemă din Atlas și de prerechizitele ei. |
+| Impact și portofoliu FTC | Documentează feedbackul testerilor, rezultatele exercițiilor de transfer și studiile de caz cu date de pe robot. Verifică ediția manualului înainte de folosirea portofoliului la un eveniment. |
+
+### Primul lot didactic · Integrala definită
+
+Migrare `20261205014000_atlas_didactic_integral_notation.sql`. Lecția 999592 primește citirea formulei simbol cu simbol, trecerea de la dreptunghiuri la acumulare și un exemplu cu capetele inversate. Lecția trimite la fișa `definite-integral` și laboratorul `definite-integral-rectangles`. Au trecut **120/120 teste** și proba SQL cu rollback pentru Global și InfotronX. Validarea cu testeri a explicațiilor, următoarele loturi de matematică și laboratoarele de fizică rămân deschise.
 
 ## Lot E6 · Probe lipsă pe Driver Station
 

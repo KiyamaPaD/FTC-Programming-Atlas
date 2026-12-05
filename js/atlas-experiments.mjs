@@ -2705,6 +2705,34 @@ export const experiments = [
     'Două rulări sintetice, cu g = 200 TPS/V. Calibrarea folosește T = 0,40 s și pragul de 63,2% interpolat liniar. Platourile sunt considerate cunoscute exact. Modelul exclude zgomotul, întârzierile și saturația.',
     ['Ce efect are o constantă de validare mai mare decât estimarea?', 'Când poate fereastra RMSE să ascundă o abatere din tranzient?'],
     [999560, 999507, 999627], motorIdentification),
+  lab('definite-integral-rectangles', 'Matematică', 'Integrala definită · Ce adună dreptunghiurile?',
+    'Alege unde începi și unde termini, apoi vezi cum o sumă de dreptunghiuri aproximează acumularea cu semn.',
+    String.raw`\int_a^b f(x)\,dx=\lim_{n\to\infty}\sum_{k=0}^{n-1}f(a+k\Delta x)\,\Delta x,\qquad \Delta x=\frac{b-a}{n}`,
+    [slider('start', 'Capăt de plecare a', 0, 2, 0.25, 0),
+      slider('end', 'Capăt final b', 0, 2, 0.25, 2),
+      slider('count', 'Număr de dreptunghiuri n', 1, 25, 1, 4)],
+    'În figură, x este poziția pe axa orizontală. a este locul de plecare, b locul unde te oprești, n numărul de bucăți egale și k indexul bucății, de la 0 în sus. Δx este pasul cu semn, iar dx arată variabila după care adunăm. În fiecare bucată, f(x) dă înălțimea cu semn la capătul de unde pornești.',
+    'Pentru f(x) = x − 1 între 0 și 2, acumularea exactă este zero. Triunghiul de sub axă contribuie cu −0,5, iar cel de deasupra cu +0,5. Încearcă și intervalele 1 → 2 și 2 → 1. Inversarea capetelor schimbă semnul rezultatului exact. Verifică diferența dintre cele două aproximări, care pot folosi înălțimi diferite.',
+    'Pentru acest grafic liniar, rezultatul exact este media valorilor din capete înmulțită cu pasul total b − a. Suma de dreptunghiuri converge pentru funcția afișată. Când a = b, lățimile și ambele rezultate sunt zero.',
+    ['De ce poate fi integrala zero când graficul mărginește două regiuni?', 'De ce suma de dreptunghiuri se poate îndepărta de rezultat dacă scazi n?'], [999592],
+    ({ start, end, count }) => {
+      const rate = x => x - 1
+      const step = (end - start) / count
+      const rectangles = []
+      let estimate = 0
+      for (let k = 0; k < count; k++) {
+        const from = start + step * k
+        const to = k === count - 1 ? end : start + step * (k + 1)
+        const height = rate(from)
+        estimate += height * step
+        rectangles.push([from, 0], [from, height], [to, height], [to, 0])
+      }
+      const exact = (end - start) * (rate(start) + rate(end)) / 2
+      return { x: 'Poziția x', y: 'Înălțime cu semn', xDomain: [0, 2], traces: [
+        trace('Funcția f(x) = x − 1', [[0, -1], [2, 1]]),
+        trace(`Dreptunghiuri (integrala exactă: ${exact})`, rectangles)
+      ], summary: 'Suma dreptunghiurilor cu semn', value: estimate }
+    }),
   lab('contour', 'Matematică', 'Integrala lui 1/z pe cerc',
     'Mută cercul față de origine și compară unghiul afișat cu rotația acumulată.',
     String.raw`z(t)=c+\rho e^{it},\qquad \Im\!\int_0^T\frac{z'(t)}{z(t)}\,dt=\theta(T)-\theta(0)`,

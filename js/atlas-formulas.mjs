@@ -2,6 +2,12 @@ const formula = (id, category, title, tex, meaning, variables, assumptions, deri
   ({ id, category, title, tex, meaning, variables, assumptions, derivation, example, nodes, lab })
 
 export const formulas = [
+  formula('definite-integral', 'Matematică', 'Integrala definită ca acumulare', String.raw`\int_a^b f(x)\,dx=\lim_{n\to\infty}\sum_{k=0}^{n-1}f(a+k\Delta x)\,\Delta x,\qquad \Delta x=\frac{b-a}{n}`,
+    'Adună contribuțiile unei funcții între două poziții sau momente. Semnul păstrează orientarea intervalului și semnul fiecărei contribuții.',
+    'a este capătul de plecare, b capătul final, x variabila, iar f(x) este valoarea la poziția x. dx indică variabila după care integrăm. În sumă, Δx este pasul cu semn, n numărul de bucăți și k indexul lor de la 0.',
+    'Formula cu dreptunghiuri se aplică unei funcții continue între capete. Dacă a și b coincid, integrala este zero.',
+    'Taie intervalul în bucăți egale. Pe fiecare bucată înlocuiești funcția cu valoarea de la începutul ei, o înmulțești cu pasul și aduni contribuțiile. Trecerea la limită când bucățile devin tot mai mici dă integrala.',
+    'Pentru f(x) = x − 1, de la 0 la 2 ai două triunghiuri, unul cu contribuție −0,5, altul cu +0,5. Acumularea totală este zero.', [999592], 'definite-integral-rectangles'),
   formula('current', 'Electricitate', 'Curent electric', String.raw`I=\frac{dQ}{dt}`,
     'Curentul măsoară câtă sarcină traversează o secțiune pe unitatea de timp.',
     'Q este sarcina netă în coulombi (C), t timpul în secunde, I curentul în amperi (A).',
