@@ -897,3 +897,15 @@ Au trecut **122/122 teste**, inclusiv verificările de mai sus, KaTeX strict, ve
 | Fizică | [Încărcarea unui divizor de tensiune](https://ftcprogrammingatlas.com/study-library.html?view=labs&entry=voltage-divider-loading) | Două rezistențe de 10 kΩ dau 2,5 V fără sarcină la o sursă de 5 V. O intrare de 10 kΩ conectată la ieșire reduce tensiunea la aproximativ 1,67 V. |
 
 Au trecut **124/124 teste**, inclusiv verificările de mai sus, KaTeX strict, verificarea release-ului și generarea bundle-ului web mobil. Evaluarea didactică cu voluntarii rămâne deschisă.
+
+## Al cincilea lot didactic · Geometrie de bază pe teren
+
+Categoria **Geometrie de bază** include 18 fișe și trei laboratoare. Fișele pornesc de la Pitagora și măsurarea diagonalei și continuă cu triunghiuri dreptunghice, asemănare, teoremele sinusurilor și cosinusului, arie, mediane, bisectoare, cercuri și teste de apartenență.
+
+| Laborator | Verificare cheie |
+| --- | --- |
+| [Diagonala pe teren](https://ftcprogrammingatlas.com/study-library.html?view=labs&entry=field-right-triangle) | Catetele 90 și 120 cm dau o diagonală de 150 cm și o înălțime de 72 cm pe ipotenuză. |
+| [Triunghi din două distanțe și un unghi](https://ftcprogrammingatlas.com/study-library.html?view=labs&entry=field-triangle-cosines) | La unghi de 90°, teorema cosinusului dă aceeași distanță ca Pitagora. |
+| [Apartenența prin arii](https://ftcprogrammingatlas.com/study-library.html?view=labs&entry=point-in-polygon-areas) | În dreptunghi, punctele de interior și contur păstrează suma ariilor, dar o muchie confirmă conturul. Forma în L folosește triunghiurile unei partiții. O diagonală de partiționare poate trece prin interior. |
+
+Au trecut **126/126 teste**, inclusiv cazurile de frontieră, KaTeX strict, verificarea release-ului și generarea bundle-ului web mobil.

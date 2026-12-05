@@ -2821,6 +2821,100 @@ export const experiments = [
     'Două rulări sintetice, cu g = 200 TPS/V. Calibrarea folosește T = 0,40 s și pragul de 63,2% interpolat liniar. Platourile sunt considerate cunoscute exact. Modelul exclude zgomotul, întârzierile și saturația.',
     ['Ce efect are o constantă de validare mai mare decât estimarea?', 'Când poate fereastra RMSE să ascundă o abatere din tranzient?'],
     [999560, 999507, 999627], motorIdentification),
+lab('field-right-triangle', 'Geometrie de bază', 'Diagonala pe teren și înălțimea pe ipotenuză',
+    'Reconstruiește diagonala dintre două poziții și vezi cum înălțimea împarte triunghiul dreptunghic în două triunghiuri asemenea.',
+    String.raw`c=\sqrt{a^2+b^2},\qquad h=\frac{ab}{c},\qquad p=\frac{a^2}{c},\quad q=\frac{b^2}{c}`,
+    [slider('horizontal', 'Cateta orizontală a (cm)', 30, 240, 10, 90),
+      slider('vertical', 'Cateta verticală b (cm)', 30, 240, 10, 120)],
+    'A este colțul drept. B se află la a cm spre dreapta, C la b cm în sus. Segmentul BC este ipotenuza c. H este piciorul perpendicularei din A pe BC. Sectoarele BH și HC au lungimile p și q.',
+    'Pitagora dă lungimea lui BC. Compară aria ab/2 cu aceeași arie scrisă folosind baza BC și înălțimea AH: ch/2. Obții h = ab/c. Triunghiurile ABH și ABC sunt asemenea, deci p/a = a/c. În același fel, q/b = b/c.',
+    'Distanța este segmentul direct într-un plan, în centimetri. Dacă traseul are obstacole sau urmează o curbă, distanța efectiv parcursă poate fi mai mare.',
+    ['Dacă te deplasezi 90 cm pe X și 120 cm pe Y, care este distanța directă și câți centimetri parcurgi dacă mergi pe cele două catete?', 'De ce p + q trebuie să dea c?'], [999619, 999479],
+    ({ horizontal: a, vertical: b }) => {
+      const c = Math.hypot(a, b)
+      const foot = [a * (b / c) ** 2, b * (a / c) ** 2]
+      return { x: 'X (cm)', y: 'Y (cm)', equalAxes: true, traces: [
+        trace('Catetele', [[a, 0], [0, 0], [0, b]]),
+        trace('Ipotenuza BC', [[a, 0], [0, b]]),
+        trace('Înălțimea AH', [[0, 0], foot]),
+        { ...trace('Piciorul înălțimii H', [foot]), dots: true }
+      ], summary: 'Diagonala BC (cm)', value: c,
+      secondary: { x: 'Distanță de la B pe BC (cm)', y: 'Poziția față de axa BC', traces: [
+        trace('BH', [[0, 0], [a * a / c, 0]]),
+        trace('HC', [[a * a / c, 0], [c, 0]]),
+        { ...trace('H', [[a * a / c, 0]]), dots: true }
+      ], summary: 'Înălțimea AH (cm)', value: a * b / c } }
+    }),
+  lab('field-triangle-cosines', 'Geometrie de bază', 'Când unghiul se schimbă, cum se schimbă distanța?',
+    'Compară teorema cosinusului cu Pitagora pe un triunghi cu două laturi și unghiul dintre ele cunoscute.',
+    String.raw`a^2=b^2+c^2-2bc\cos A,\qquad K=\frac12 bc\sin A`,
+    [slider('sideAB', 'Latura AB = c (cm)', 30, 240, 10, 100),
+      slider('sideAC', 'Latura AC = b (cm)', 30, 240, 10, 100),
+      slider('angle', 'Unghiul A (°)', 15, 165, 15, 60)],
+    'Din reperul A măsori distanțele până la B și C și unghiul dintre direcții. a este distanța BC, iar K este aria. Mută unghiul la 90°, apoi încearcă 120°.',
+    'Pune B la (c,0) și C la (b cos A,b sin A). Aplică Pitagora diferențelor de coordonate. Dezvoltând pătratele și folosind sin² A + cos² A = 1 obții teorema cosinusului. Pentru arie, baza este c, iar înălțimea față de dreapta AB este b sin A.',
+    'Unghiul este cel dintre cele două laturi cunoscute. Pentru A obtuz, proiecția lui C cade pe prelungirea bazei. Coordonatele și aria se calculează în cm, respectiv cm².',
+    ['De ce devine BC mai mare la 120° decât la 90°?', 'Ce unghi dă aria maximă când b și c rămân fixe?'], [999619, 999685],
+    ({ sideAB: c, sideAC: b, angle }) => {
+      const turn = angle * Math.PI / 180
+      const x = angle === 90 ? 0 : b * Math.cos(turn)
+      const y = b * Math.sin(turn)
+      return { x: 'X (cm)', y: 'Y (cm)', equalAxes: true, traces: [
+        trace('Triunghiul ABC', [[0, 0], [c, 0], [x, y], [0, 0]]),
+        trace('Proiecția pe dreapta AB', [[x, y], [x, 0], [0, 0]])
+      ], summary: 'Distanța BC (cm)', value: Math.hypot(c - x, y),
+      secondary: { x: 'Unghiul A (°)', y: 'Aria (cm²)', traces: [
+        trace('Aria când se schimbă unghiul', series(180, 36, value => c * b * Math.sin(value * Math.PI / 180) / 2)),
+        { ...trace('Aria la unghiul ales', [[angle, c * y / 2]]), dots: true }
+      ], summary: 'Aria triunghiului (cm²)', value: c * y / 2 } }
+    }),
+  lab('point-in-polygon-areas', 'Geometrie de bază', 'Punct în interior, pe margine sau în exterior?',
+    'Mută punctul P și compară ariile triunghiurilor formate cu muchiile. La un poligon concav aplică testul pe triunghiurile unei partiții.',
+    String.raw`2K(A,B,P)=\left|\det(B-A,P-A)\right|,\qquad
+\Delta=\sum_i K(V_i,V_{i+1},P)-K_{\mathrm{poligon}}\quad\text{(poligon convex)}`,
+    [slider('shape', 'Formă (1 triunghi, 2 dreptunghi, 3 poligon în L)', 1, 3, 1, 2),
+      slider('pointX', 'Coordonata x a punctului P (m)', -1, 9, 0.5, 4),
+      slider('pointY', 'Coordonata y a punctului P (m)', -1, 8, 0.5, 3)],
+    'Vᵢ sunt vârfurile citite în ordine pe contur. K înseamnă aria fără semn, în m². Aria de referință se calculează cu formula șiretului. În dreptunghiul de 8 × 6 m, încearcă P = (4,3), (4,0) și (4,7). Urmărește verdictul lângă grafic și diferența de arie.',
+    'La un poligon convex, ariile cu P și fiecare muchie acoperă exact poligonul dacă P este în interior sau pe contur. Pe contur, o arie este zero și P se află între capetele muchiei. În exterior suma depășește aria poligonului. În L, verifică întâi muchiile exterioare, apoi caută un triunghi din partiție pentru care suma celor trei arii mici este egală cu aria lui.',
+    'Aici coordonatele sunt pe o grilă de 0,5 m, astfel că egalitățile sunt exacte numeric. Cu poziții măsurate folosește o toleranță de distanță pentru margine. Pentru un poligon concav general ai nevoie de o triangulare validă sau de un test cu o rază. O diagonală a triangulării aflată în interior nu face parte din contur.',
+    ['În poligonul în L, de ce (6,5) este în exterior, deși intră în dreptunghiul care încadrează forma?', 'Ce verdict primești pentru (1,1), care se află pe o diagonală interioară, și pentru (3,5), care se află pe contur?'], [999685, 999619],
+    ({ shape, pointX, pointY }) => {
+      const vertices = [
+        [[0, 0], [8, 0], [0, 6]],
+        [[0, 0], [8, 0], [8, 6], [0, 6]],
+        [[0, 0], [8, 0], [8, 3], [3, 3], [3, 7], [0, 7]]
+      ][shape - 1]
+      const point = [pointX, pointY]
+      const edgesOf = polygon => polygon.map((a, i) => [a, polygon[(i + 1) % polygon.length]])
+      const area = ([ax, ay], [bx, by], [px, py]) => Math.abs((bx - ax) * (py - ay) - (by - ay) * (px - ax)) / 2
+      const edges = edgesOf(vertices)
+      const boundary = edges.some(([a, b]) => area(a, b, point) === 0 &&
+        point.every((coordinate, i) => coordinate >= Math.min(a[i], b[i]) && coordinate <= Math.max(a[i], b[i])))
+      const triangles = vertices.slice(1, -1).map((vertex, i) => [vertices[0], vertex, vertices[i + 2]])
+      const areaTotal = Math.abs(edges.reduce((sum, [[ax, ay], [bx, by]]) => sum + ax * by - ay * bx, 0)) / 2
+      const edgeAreas = edges.map(([a, b]) => area(a, b, point))
+      const excess = edgeAreas.reduce((sum, value) => sum + value, 0) - areaTotal
+      const triangleGaps = triangles.map(triangle =>
+        edgesOf(triangle).reduce((sum, [a, b]) => sum + area(a, b, point), 0) - area(...triangle))
+      const concave = shape === 3
+      const inside = concave ? triangleGaps.includes(0) : excess === 0
+      const verdict = boundary ? 'Pe contur' : inside ? 'În interior' : 'În exterior'
+      const partitions = concave
+        ? triangles.map((triangle, i) => trace('Triunghiul ' + (i + 1), [...triangle, triangle[0]]))
+        : edges.map(([a, b], i) => trace('Triunghi cu muchia ' + (i + 1), [a, b, point, a]))
+      const measure = concave ? triangleGaps : edgeAreas
+      return { x: 'X (m)', y: 'Y (m)', equalAxes: true, traces: [
+        ...partitions, trace('Conturul poligonului', [...vertices, vertices[0]]),
+        { ...trace('P: ' + verdict, [point]), dots: true }
+      ], summary: 'Aria poligonului (m²)', value: areaTotal,
+      secondary: { x: concave ? 'Triunghi din partiție' : 'Muchie',
+        y: concave ? 'Diferență de arie (m²)' : 'Aria triunghiului cu P (m²)', traces: [
+          { ...trace(concave ? 'Sumă minus aria triunghiului' : 'Aria la fiecare muchie',
+            measure.map((value, i) => [i + 1, value])), dots: true }
+        ], summary: concave ? 'Cea mai mică diferență din partiție (m²)' : 'Suma ariilor minus aria poligonului (m²)',
+        value: concave ? Math.min(...triangleGaps) : excess } }
+    }),
   lab('euler-decay-step', 'Matematică', 'Când face pasul Euler o soluție stabilă să crească?',
     'Compară răspunsul exact cu o simulare pas cu pas, pe aceleași șase secunde.',
     String.raw`y'=-ky,\qquad y_{n+1}=y_n+h(-ky_n)=(1-hk)y_n,\qquad y(t)=e^{-kt}`,
