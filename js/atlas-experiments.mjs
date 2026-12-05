@@ -180,6 +180,51 @@ function motorIdentification({ sampleMs, validationTau }) {
 }
 
 export const experiments = [
+  lab('gear-ratio-power', 'Fizică și hardware', 'Ce câștigă și ce pierde un reductor ideal?',
+    'Schimbă raportul și urmărește simultan viteza, cuplul și puterea la ieșire.',
+    String.raw`g=\frac{N_{\mathrm{out}}}{N_{\mathrm{in}}},\qquad \omega_{\mathrm{out}}=\frac{\omega_{\mathrm{in}}}{g},\qquad \tau_{\mathrm{out}}=g\tau_{\mathrm{in}}`,
+    [slider('ratio', 'Raport g', 0.5, 5, 0.25, 3),
+      slider('speed', 'Viteză la intrare (rad/s)', 20, 120, 10, 90),
+      slider('torque', 'Cuplu la intrare (N·m)', 0.1, 1, 0.1, 0.3)],
+    'N este numărul de dinți. Indicii in și out desemnează intrarea și ieșirea. Pentru o pereche de roți cu 20 și 60 de dinți, g = 3. Simbolul ω este modulul vitezei unghiulare, iar τ este modulul cuplului. Urmărește marcajele pentru raportul ales.',
+    'Într-un interval dat trece același număr de dinți prin punctul de contact. O ieșire cu de trei ori mai mulți dinți face astfel o treime din rotații. În modelul fără pierderi, puterea mecanică P = τω rămâne egală la intrare și ieșire, deci cuplul se multiplică de trei ori.',
+    'O singură pereche ideală de roți dințate, în regim staționar. Pentru roți dințate exterioare, sensurile de rotație sunt opuse. Graficele arată modulele și presupun aceeași viteză și același cuplu la intrare când schimbi raportul.',
+    ['Ce se întâmplă cu ieșirea la g = 0,5?', 'Dacă viteza la ieșire se înjumătățește datorită raportului, ce se întâmplă cu cuplul?'], [999521, 999485],
+    ({ ratio, speed, torque }) => {
+      const curve = fn => series(4.5, 36, x => fn(x + 0.5)).map(([x, y]) => [x + 0.5, y])
+      const speedAt = g => speed / g
+      const torqueAt = g => torque * g
+      return { x: 'Raport g', y: 'Viteză la ieșire (rad/s)', traces: [
+        trace('Viteza pentru fiecare raport', curve(speedAt)),
+        { ...trace('Viteza la raportul selectat', [[ratio, speedAt(ratio)]]), dots: true }
+      ], summary: 'Viteză la raportul selectat (rad/s)', value: speedAt(ratio),
+      secondary: { x: 'Raport g', y: 'Cuplu la ieșire (N·m)', traces: [
+        trace('Cuplul pentru fiecare raport', curve(torqueAt)),
+        { ...trace('Cuplul la raportul selectat', [[ratio, torqueAt(ratio)]]), dots: true }
+      ], summary: 'Cuplu la raportul selectat (N·m)', value: torqueAt(ratio) } }
+    }),
+  lab('voltage-divider-loading', 'Fizică și hardware', 'Când aparatul de măsură schimbă tensiunea?',
+    'Compară tensiunea unui divizor fără sarcină cu tensiunea citită de o intrare cu rezistență finită.',
+    String.raw`R_{\mathrm{jos}}=\frac{R_2R_{\mathrm{in}}}{R_2+R_{\mathrm{in}}},\qquad V_{\mathrm{out}}=V_s\frac{R_{\mathrm{jos}}}{R_1+R_{\mathrm{jos}}}`,
+    [slider('upper', 'Rezistența de sus R₁ (kΩ)', 1, 30, 1, 10),
+      slider('lower', 'Rezistența de jos R₂ (kΩ)', 1, 30, 1, 10),
+      slider('input', 'Rezistența intrării Rᵢₙ (kΩ)', 1, 100, 1, 10)],
+    'R₁ leagă sursa de punctul de măsură. R₂ și intrarea Rᵢₙ leagă acel punct la masă. Vₛ = 5 V este o sursă ipotetică. Vout este tensiunea punctului față de masă.',
+    'Curentul se poate împărți între R₂ și intrare, pentru că au aceeași tensiune între borne. Din I = V/R, curenții se adună, deci 1/Rjos = 1/R₂ + 1/Rᵢₙ. Acum R₁ și Rjos sunt în serie, iar legea lui Ohm dă raportul tensiunilor.',
+    'Model continuu cu sursă ideală și intrare rezistivă. O intrare reală poate avea și efecte dinamice, de exemplu la eșantionare. Valorile sunt pentru simulare.',
+    ['De ce divizorul inițial arată 2,5 V fără sarcină și circa 1,67 V cu o intrare de 10 kΩ?', 'Ce valoare urmărește graficul când Rᵢₙ crește mult?'], [999681, 999526],
+    ({ upper, lower, input }) => {
+      const unloaded = 5 * lower / (upper + lower)
+      const loaded = resistance => {
+        const parallel = lower * resistance / (lower + resistance)
+        return 5 * parallel / (upper + parallel)
+      }
+      return { x: 'Rezistența de intrare (kΩ)', y: 'Tensiune la ieșire (V)', traces: [
+        trace('Fără sarcină', [[1, unloaded], [100, unloaded]]),
+        trace('Cu intrarea conectată', series(99, 99, x => loaded(x + 1)).map(([x, y]) => [x + 1, y])),
+        { ...trace('Intrarea selectată', [[input, loaded(input)]]), dots: true }
+      ], summary: 'Tensiune cu intrarea selectată (V)', value: loaded(input) }
+    }),
   lab('pwm-resistor-heating', 'Fizică și hardware', 'Aceeași tensiune medie, altă încălzire',
     'Compară un rezistor alimentat în impulsuri cu același rezistor la tensiunea medie constantă.',
     String.raw`+\overline P_{\mathrm{PWM}}=D\,\frac{V^2}{R},\qquad P_{\mathrm{constant}}=\frac{(DV)^2}{R}`,
@@ -2399,7 +2444,7 @@ export const experiments = [
     }),
   lab('state-entry-vs-schedule', 'Control clasic', 'Timpul programat și timpul petrecut într-o stare',
     'Compară o fereastră fixă de semnalizare cu o durată minimă măsurată de la intrarea efectivă în stare.',
-    String.raw`t_{\mathrm{final}}^{\mathrm{fix}}=t_0+200\,\mathrm{ms},\qquad t_{\mathrm{final}}^{\mathrm{rel}}=t_{\mathrm{intrare}}+100\,\mathrm{ms}`,
+    String.raw`t_{\mathrm{final}}^{\mathrm{fix}}=t_0+200\,\mathrm{ms},\qquad t_{\mathrm{final}}^{\mathrm{rel}}=t_{\mathrm{in}}+100\,\mathrm{ms}`,
     [slider('resumeMs', 'Prima iterație după pauză (ms)', 100, 260, 20, 160)],
     'La 160 ms, compară ieșirile la 200 și 260 ms. Mută revenirea la 220 ms ca să vezi ce se întâmplă dacă întreaga fereastră fixă a trecut.',
     'Varianta absolută respectă reperul global, chiar dacă semnalul se scurtează. Varianta relativă păstrează durata minimă și mută în timp sfârșitul.',
@@ -2776,6 +2821,49 @@ export const experiments = [
     'Două rulări sintetice, cu g = 200 TPS/V. Calibrarea folosește T = 0,40 s și pragul de 63,2% interpolat liniar. Platourile sunt considerate cunoscute exact. Modelul exclude zgomotul, întârzierile și saturația.',
     ['Ce efect are o constantă de validare mai mare decât estimarea?', 'Când poate fereastra RMSE să ascundă o abatere din tranzient?'],
     [999560, 999507, 999627], motorIdentification),
+  lab('euler-decay-step', 'Matematică', 'Când face pasul Euler o soluție stabilă să crească?',
+    'Compară răspunsul exact cu o simulare pas cu pas, pe aceleași șase secunde.',
+    String.raw`y'=-ky,\qquad y_{n+1}=y_n+h(-ky_n)=(1-hk)y_n,\qquad y(t)=e^{-kt}`,
+    [slider('decay', 'Rata de scădere k (1/s)', 0.5, 2, 0.25, 1.5),
+      slider('steps', 'Număr de pași în 6 s', 3, 30, 1, 6)],
+    'y începe de la 1. k arată cât de repede scade soluția exactă. n este indexul pasului și h = 6 împărțit la numărul de pași, în secunde. Încearcă 6 pași, apoi 4.',
+    'Derivata este panta instantanee. Într-un pas Euler îngheți panta la valoarea −kyₙ și o înmulțești cu durata h. Obții factorul 1 − hk. Când este negativ, rezultatul schimbă semnul la fiecare pas. Modulul sub 1 înseamnă că oscilația se stinge, modulul 1 îi păstrează amplitudinea, iar peste 1 o face să crească.',
+    'Ecuația continuă are soluția exactă descrescătoare pentru k > 0. Alternarea semnelor din grafic aparține aproximării numerice Euler explicite.',
+    ['Pentru k = 1,5, de ce rezultatul estimat crește în amplitudine cu patru pași?', 'Cum alegi h ca să obții o scădere fără alternarea semnului?'], [999687, 999592],
+    ({ decay, steps }) => {
+      const h = 6 / steps
+      const multiplier = 1 - h * decay
+      const estimate = Array.from({ length: steps + 1 }, (_, step) => [step * h, multiplier ** step])
+      return { x: 'Timp (s)', y: 'Starea y', traces: [
+        trace('Soluție exactă', series(6, 120, t => Math.exp(-decay * t))),
+        trace('Pași Euler', estimate),
+        { ...trace('Valori calculate', estimate), dots: true }
+      ], summary: 'Factorul dintre doi pași Euler', value: multiplier }
+    }),
+  lab('point-segment-projection', 'Matematică', 'Cel mai apropiat punct de segment poate fi un capăt',
+    'Proiectează un punct pe dreapta traseului, apoi verifică dacă proiecția se află pe segmentul parcurs.',
+    String.raw`t=\frac{(P-A)\cdot(B-A)}{(B-A)\cdot(B-A)},\qquad Q_{\mathrm{segment}}=A+\min(1,\max(0,t))(B-A)`,
+    [slider('pointX', 'Coordonata x a punctului P', -3, 10, 0.5, 4),
+      slider('pointY', 'Coordonata y a punctului P', -3, 7, 0.5, 0)],
+    'Traseul pornește din A = (0,0) și se termină în B = (6,3). P este poziția urmărită. t măsoară progresul de la A către B, cu t = 0 la A și t = 1 la B.',
+    'Punctul Q = A + t(B − A) este proiecția pe dreaptă dacă deplasarea P − Q este perpendiculară pe B − A. Produsul lor scalar este atunci zero. Înlocuiești Q, desfaci paranteza și izolezi t. Dacă t iese din intervalul [0,1], punctul cel mai apropiat de segment este capătul din acea direcție.',
+    'Distanțe euclidiene în plan și un segment cu lungime nenulă. Graficul punctează proiecția pe dreaptă și indică punctul cel mai apropiat din traseul finit.',
+    ['Unde ajunge punctul cel mai apropiat pentru P = (9,3)?', 'De ce distanțele pe dreaptă și pe segment coincid pentru t între 0 și 1?'], [999685, 999619],
+    ({ pointX, pointY }) => {
+      const t = (6 * pointX + 3 * pointY) / 45
+      const segmentT = Math.max(0, Math.min(1, t))
+      const point = [pointX, pointY]
+      const projection = [6 * t, 3 * t]
+      const closest = [6 * segmentT, 3 * segmentT]
+      return { x: 'Coordonata x', y: 'Coordonata y', equalAxes: true, traces: [
+        trace('Segmentul A–B', [[0, 0], [6, 3]]),
+        trace('Perpendiculară pe dreaptă', [point, projection]),
+        trace('Distanța până la segment', [point, closest]),
+        { ...trace('Poziția P', [point]), dots: true },
+        { ...trace('Proiecția pe dreaptă', [projection]), dots: true },
+        { ...trace('Punctul cel mai apropiat de pe segment', [closest]), dots: true }
+      ], summary: 'Distanța până la segment', value: Math.hypot(pointX - closest[0], pointY - closest[1]) }
+    }),
   lab('derivative-secant-limit', 'Matematică', 'Cum apare tangenta din două puncte?',
     'Apropie două puncte de pe un grafic și urmărește cum panta secantei se apropie de derivată.',
     String.raw`+\frac{f(a+h)-f(a)}{h}=\frac{(a+h)^2-a^2}{h}=2a+h,\qquad f'(a)=2a`,

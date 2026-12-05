@@ -1091,3 +1091,36 @@ test('math labs expose finite-difference error, the mixed term and base rates', 
   assert.equal(alerts.value, 100 * 450 / 1400)
   assert.ok(run('sensor-base-rate', { prevalence: 25 }).value > alerts.value)
 })
+
+test('gear and voltage divider labs separate ideal conversion from sensor loading', () => {
+  const geared = run('gear-ratio-power')
+  const overdrive = run('gear-ratio-power', { ratio: 0.5 })
+  assert.equal(geared.value, 30)
+  assert.equal(overdrive.value, 180)
+  for (const result of [geared, overdrive]) {
+    assert.ok(Math.abs(result.value * result.secondary.value - 27) < 1e-10)
+  }
+
+  const loaded = run('voltage-divider-loading')
+  const highImpedance = run('voltage-divider-loading', { input: 100 })
+  assert.equal(loaded.traces[0].points[0][1], 2.5)
+  assert.equal(loaded.value, 5 / 3)
+  assert.ok(highImpedance.value > loaded.value && highImpedance.value < 2.5)
+})
+
+test('Euler and projection labs cover instability and segment boundaries', () => {
+  const stable = run('euler-decay-step')
+  const unstable = run('euler-decay-step', { steps: 4 })
+  assert.equal(stable.value, -0.5)
+  assert.equal(unstable.value, -1.25)
+  assert.ok(unstable.traces[1].points.at(-1)[1] > 1)
+  assert.ok(unstable.traces[0].points.at(-1)[1] < 1)
+
+  const interior = run('point-segment-projection', { pointX: 2, pointY: 1 })
+  const pastEnd = run('point-segment-projection', { pointX: 9, pointY: 3 })
+  const beforeStart = run('point-segment-projection', { pointX: -2, pointY: -1 })
+  assert.equal(interior.value, 0)
+  assert.equal(pastEnd.value, 3)
+  assert.deepEqual(pastEnd.traces.at(-1).points, [[6, 3]])
+  assert.deepEqual(beforeStart.traces.at(-1).points, [[0, 0]])
+})

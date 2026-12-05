@@ -886,3 +886,14 @@ Laboratoarele sunt grupate în Matematică și Fizică și hardware în bibliote
 | Fizică | [Lucru mecanic și putere](https://ftcprogrammingatlas.com/study-library.html?view=labs&entry=lift-work-vs-power) | Două ridicări ideale au același lucru total. Cea de două ori mai rapidă cere de două ori puterea medie. |
 
 Au trecut **122/122 teste**, inclusiv verificările de mai sus, KaTeX strict, verificarea release-ului și generarea bundle-ului web mobil. Verificarea cu voluntarii și laboratoarele rămase din plan rămân deschise.
+
+## Al patrulea lot didactic · Pasul Euler, proiecția pe segment și două aplicații de fizică
+
+| Domeniu | Laborator | Verificare cheie |
+| --- | --- | --- |
+| Matematică | [Pasul Euler și stabilitatea](https://ftcprogrammingatlas.com/study-library.html?view=labs&entry=euler-decay-step) | La k = 1,5, cu patru pași pe șase secunde, factorul Euler este −1,25. Soluția exactă scade, iar aproximația oscilează cu amplitudine crescătoare. |
+| Matematică | [Proiecția pe un segment](https://ftcprogrammingatlas.com/study-library.html?view=labs&entry=point-segment-projection) | Produsul scalar dă proiecția pe dreaptă. Pentru proiecția în afara traseului, capătul relevant este punctul cel mai apropiat de pe segment. |
+| Fizică | [Raport, viteză și cuplu](https://ftcprogrammingatlas.com/study-library.html?view=labs&entry=gear-ratio-power) | La raport 3, 90 rad/s și 0,3 N·m la intrare devin 30 rad/s și 0,9 N·m la ieșire în modelul ideal. |
+| Fizică | [Încărcarea unui divizor de tensiune](https://ftcprogrammingatlas.com/study-library.html?view=labs&entry=voltage-divider-loading) | Două rezistențe de 10 kΩ dau 2,5 V fără sarcină la o sursă de 5 V. O intrare de 10 kΩ conectată la ieșire reduce tensiunea la aproximativ 1,67 V. |
+
+Au trecut **124/124 teste**, inclusiv verificările de mai sus, KaTeX strict, verificarea release-ului și generarea bundle-ului web mobil. Evaluarea didactică cu voluntarii rămâne deschisă.
