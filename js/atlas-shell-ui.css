@@ -137,3 +137,362 @@
   .quick-map-search input { font-size: 16px; }
   #toolPanel .taxonomy-chip { min-height: 44px; }
 }
+
+/* Account and team workspace */
+.profile-drawer, .team-drawer {
+  background: #100e16;
+  border-color: #3b2d49;
+}
+
+.profile-drawer .shell-drawer-head, .team-drawer .shell-drawer-head {
+  min-height: 64px;
+  padding-inline: 16px;
+  background: #191323;
+}
+
+.profile-drawer .shell-drawer-head strong, .team-drawer .shell-drawer-head strong {
+  font-size: 1.06rem;
+}
+
+.profile-drawer .shell-drawer-body, .team-drawer .shell-drawer-body {
+  padding: 14px;
+}
+
+.profile-drawer .account-panel {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  gap: 12px;
+}
+
+.auth-guest-fields, .auth-form {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.auth-guest-fields, .account-session-card, .team-drawer .team-overview-card {
+  padding: 16px;
+  border: 1px solid #44334f;
+  border-radius: 15px;
+  background: #20162b;
+}
+
+.account-session-card {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.account-session-email {
+  display: grid;
+  flex: 1 1 140px;
+  gap: 5px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.account-session-email span, .team-role-hint {
+  color: #c6b6d2;
+  font-size: .79rem;
+  line-height: 1.45;
+}
+
+.account-mode-badge, .team-member-role[data-member-role], .team-access-inactive {
+  width: fit-content;
+  max-width: 100%;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #352345;
+  color: #f0d7ff !important;
+  font-size: .72rem;
+  font-weight: 650;
+  white-space: normal;
+}
+
+.team-member-role[data-member-role="team_leader"] {
+  background: #4a2d23;
+  color: #ffddbc !important;
+}
+
+.team-member-role[data-member-role="mentor"] {
+  background: #193444;
+  color: #bee9ff !important;
+}
+
+.team-member-role[data-member-role="team_member"] {
+  background: #2b2634;
+  color: #ded3e8 !important;
+}
+
+.team-access-inactive {
+  background: #352a31;
+  color: #ffd1de !important;
+}
+
+.auth-form label {
+  color: #eee5f4;
+  font-size: .84rem;
+  font-weight: 650;
+}
+
+.profile-drawer .auth-form .search-input, .profile-drawer .btn,
+.team-drawer .btn, .team-members-modal .btn, .team-admin-modal .btn,
+.role-preview-modal .btn, .team-members-modal .taxonomy-mini-btn {
+  min-height: 44px;
+}
+
+.profile-drawer .auth-form .search-input, .team-members-modal .field input,
+.team-members-modal .field select {
+  font-size: max(.88rem, 16px);
+}
+
+.auth-code-disclosure {
+  padding-top: 9px;
+  border-top: 1px solid #44334f;
+}
+
+.auth-code-disclosure summary {
+  display: list-item;
+  padding: 9px 2px;
+  color: #e3c9f5;
+  font-size: .82rem;
+  cursor: pointer;
+}
+
+.auth-code-disclosure .auth-form {
+  padding-top: 7px;
+}
+
+.auth-session-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.auth-feedback {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #2c2240;
+  color: #f0e2ff;
+  font-size: .82rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.auth-feedback[data-tone="error"] { background: #44222d; color: #ffd3dd; }
+.auth-feedback[data-tone="success"] { background: #183728; color: #c8ffde; }
+.auth-feedback:empty, .auth-session-actions[hidden], .auth-guest-fields[hidden],
+.account-session-card[hidden], .team-members-modal [hidden] { display: none !important; }
+
+.team-drawer .team-overview-card h3 {
+  font-size: 1.24rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.team-drawer .team-overview-card p {
+  color: #c6b6d2;
+  font-size: .86rem;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.team-drawer .team-overview-card .team-drawer-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 6px;
+}
+
+.team-drawer-management {
+  display: grid;
+  gap: 7px;
+}
+
+.team-drawer-management h3 {
+  margin: 0 0 3px;
+  color: #ede3f2;
+  font-size: .86rem;
+}
+
+.team-drawer .team-drawer-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  border-color: #463654;
+  background: #1c1525;
+  text-align: left;
+}
+
+.team-drawer-link strong, .team-drawer-link small { display: block; }
+.team-drawer-link small { margin-top: 3px; color: #c5b4ce; font-size: .77rem; }
+
+.team-drawer-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 5px;
+}
+
+.team-drawer-section-head .btn { font-size: .74rem; }
+
+.team-members-modal .team-members-layout {
+  grid-template-columns: minmax(0, 1fr) minmax(270px, .75fr);
+  align-items: start;
+  gap: 14px;
+}
+
+.team-members-modal .team-members-column, .team-members-modal .team-member-editor {
+  padding: 12px;
+  border-color: #493652;
+  background: #17111e;
+}
+
+#teamMembersSummary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0 0 12px;
+  padding: 0;
+  background: transparent;
+}
+
+#teamMembersSummary > span {
+  padding: 7px 10px;
+  border: 1px solid #45344f;
+  border-radius: 8px;
+  background: #23192d;
+  font-size: .79rem;
+}
+
+.team-directory-switch, .team-directory-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.team-directory-fields { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+
+.team-directory-switch [aria-pressed="true"], .team-switcher [aria-pressed="true"],
+.team-member-manage-row button[aria-pressed="true"] {
+  background: #39254d;
+  border-color: #ae7acc;
+  color: #f7eaff;
+}
+
+.team-members-modal .team-member-manage-row, .team-members-modal .team-pending-invite-row {
+  border-color: #3c2d47;
+  background: #201729;
+}
+
+.team-members-modal .team-member-manage-row.disabled {
+  opacity: 1;
+  background: #1b1521;
+}
+
+.team-members-modal .team-person-copy { min-width: 0; }
+.team-members-modal .team-person-copy > strong, .team-members-modal .team-pending-invite-row strong {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: .88rem;
+}
+
+.team-members-modal .team-person-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.team-members-modal .team-person-copy > span, .team-members-modal .team-pending-invite-row span {
+  color: #c6b6d2;
+  font-size: .75rem;
+}
+
+.team-members-modal .team-member-editor-head strong { font-size: 1rem; }
+.team-members-modal .team-member-editor-head span { color: #c6b6d2; font-size: .8rem; }
+.team-role-hint { margin: 5px 0 0; }
+#teamMembersManagerStatus:empty, #teamAdminStatus:empty { display: none; }
+
+.team-admin-modal .team-admin-card {
+  border-color: #493652;
+  background: #1c1425;
+}
+
+.team-admin-modal .team-admin-card.active-atlas {
+  border-color: #a875c3;
+  background: #271a35;
+}
+
+.team-admin-modal .team-admin-title-row strong { font-size: .96rem; }
+.team-admin-modal .team-admin-meta, .team-admin-modal .team-admin-description { color: #c6b6d2; }
+.team-admin-modal .team-admin-actions .btn { font-size: .79rem; }
+
+:is(.profile-drawer, .team-drawer, .team-members-modal, .team-admin-modal, .role-preview-modal)
+  :is(button, input, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid #d6a5ff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 740px) {
+  .team-members-modal .team-members-layout { grid-template-columns: minmax(0, 1fr); }
+  .team-members-modal .team-directory-fields { grid-template-columns: minmax(0, 1fr); }
+  .team-members-modal .team-pending-invite-row { grid-template-columns: minmax(0, 1fr); }
+  .team-members-modal .team-invite-actions { justify-content: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-drawer, .team-drawer { transition: none; }
+}
+
+.team-setup-modal .team-setup-current, .team-setup-modal .team-setup-departments label {
+  border-color: #493652;
+  background: #22182d;
+  color: #e2d4eb;
+}
+
+.team-setup-modal .field :is(input, textarea), .team-setup-modal .btn {
+  min-height: 44px;
+}
+
+.team-setup-department-field {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+}
+
+.team-setup-department-field legend {
+  margin-bottom: 7px;
+  padding: 0;
+  color: #eee5f4;
+  font-size: .83rem;
+  font-weight: 650;
+}
+
+.team-setup-modal .team-setup-departments label {
+  min-height: 44px;
+}
+
+.team-setup-modal .team-setup-departments input {
+  min-height: auto;
+}
+
+#teamSetupStatus:empty { display: none; }
+
+.quick-library-actions #quickFinderBtn {
+  background: #281b36;
+  border-color: #72518a;
+  color: #f3e5ff;
+  font-weight: 700;
+}
+
+.auth-form-note {
+  margin: 0 0 2px;
+  color: #c6b6d2;
+  font-size: .82rem;
+  line-height: 1.5;
+}

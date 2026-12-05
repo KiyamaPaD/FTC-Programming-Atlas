@@ -35,7 +35,7 @@
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preconnect" href="https://sznohntrlyynbhdigdgb.supabase.co" crossorigin />
   <link rel="preconnect" href="https://esm.sh" crossorigin />
-  <link rel="modulepreload" href="/js/atlas-script.js?v=148" />
+  <link rel="modulepreload" href="/js/atlas-script.js?v=149" />
   <style>
     :root {
       --bg: #000000;
@@ -9254,7 +9254,7 @@
   <link rel="stylesheet" href="/js/atlas-reader-ui.css?v=146" />
   <link rel="stylesheet" href="/js/atlas-search-ui.css?v=140" />
   <link rel="stylesheet" href="/js/atlas-roadmap-ui.css?v=141" />
-  <link rel="stylesheet" href="/js/atlas-shell-ui.css?v=142" />
+  <link rel="stylesheet" href="/js/atlas-shell-ui.css?v=149" />
 </head>
 <body>
   <div class="noise"></div>
@@ -9317,8 +9317,7 @@
     <aside class="shell-drawer profile-drawer" id="profileDrawer" aria-label="Profil și autentificare">
       <div class="shell-drawer-head">
         <div>
-          <span>Account</span>
-          <strong>Profil</strong>
+          <strong id="profileDrawerTitle">Cont Atlas</strong>
         </div>
         <button class="shell-drawer-close" id="closeProfileDrawerBtn" type="button" aria-label="Închide profilul">✕</button>
       </div>
@@ -9350,7 +9349,6 @@
     <aside class="shell-drawer team-drawer" id="teamDrawer" aria-label="Echipa mea">
       <div class="shell-drawer-head">
         <div>
-          <span>Team Atlas</span>
           <strong>Echipa mea</strong>
         </div>
         <button class="shell-drawer-close" id="closeTeamDrawerBtn" type="button" aria-label="Închide echipa">✕</button>
@@ -9594,23 +9592,30 @@
 
         <div class="tools-body">
           <div class="account-panel" id="accountPanel" hidden>
-            <div class="count-strip" id="authStatusBox">Neautentificat.</div>
-            <input id="authEmailInput" class="search-input" placeholder="Email..." />
-            <div class="btn-row">
-              <button class="btn primary" id="loginBtn">Trimite cod / link</button>
-              <button class="btn" id="logoutBtn">Logout</button>
-            </div>
+            <div class="account-session-card" id="authStatusBox"></div>
+            <div id="authGuestFields" class="auth-guest-fields">
+              <form id="authEmailForm" class="auth-form">
+                <p class="auth-form-note">Te poți autentifica prin email. Folosește adresa pe care ai primit invitația la echipă.</p>
+                <label for="authEmailInput">Adresa de email</label>
+                <input id="authEmailInput" class="search-input" type="email" autocomplete="email"
+                  autocapitalize="off" spellcheck="false" maxlength="254" placeholder="nume@exemplu.ro" required />
+                <button class="btn primary" id="loginBtn" type="submit">Trimite linkul de autentificare</button>
+              </form>
 
-            <div class="auth-otp-row" id="authOtpRow" hidden>
-              <input
-                id="authOtpInput"
-                class="search-input"
-                inputmode="text"
-                autocomplete="one-time-code"
-                maxlength="512"
-                placeholder="Cod OTP / token..."
-              />
-              <button class="btn" id="verifyOtpBtn" type="button">Verifică</button>
+              <details class="auth-code-disclosure" id="authCodeDisclosure">
+                <summary>Am deja un cod sau un token</summary>
+                <form class="auth-form" id="authOtpRow">
+                  <label for="authOtpInput">Cod sau token din email</label>
+                  <input id="authOtpInput" class="search-input" type="text" autocomplete="one-time-code"
+                    autocapitalize="off" spellcheck="false" maxlength="512" required />
+                  <button class="btn" id="verifyOtpBtn" type="submit">Verifică și intră</button>
+                </form>
+              </details>
+            </div>
+            <div class="auth-feedback" id="authFeedback" role="status" aria-atomic="true"></div>
+            <div id="authSessionActions" class="auth-session-actions" hidden>
+              <button class="btn" id="authOpenTeamBtn" type="button">Echipa mea</button>
+              <button class="btn" id="logoutBtn" type="button">Deconectare</button>
             </div>
             <div class="team-invites-panel" id="teamInvitesPanel" hidden>
               <div class="team-invites-title">
@@ -9631,7 +9636,7 @@
           </div>
 
           <div class="quick-library-actions" role="group" aria-label="Bibliotecă">
-            <button class="btn" id="quickFinderBtn" type="button">Quick Find</button>
+            <button class="btn" id="quickFinderBtn" type="button">Caută în documentație</button>
             <button class="btn" id="quickCodeLibraryBtn" type="button" aria-haspopup="dialog">Biblioteci</button>
             <button class="btn" id="savedDocsBtn" type="button">Saved &amp; Recent</button>
           </div>
@@ -10175,13 +10180,13 @@
 
 
   <div class="modal-backdrop team-admin-backdrop" id="teamAdminBackdrop">
-    <div class="modal team-admin-modal compact-modal admin-modal">
+    <div class="modal team-admin-modal compact-modal admin-modal" role="dialog" aria-modal="true" aria-labelledby="teamAdminTitle">
       <div class="modal-head">
         <div>
-          <h3>Echipe și acces</h3>
+          <h3 id="teamAdminTitle">Echipe și acces</h3>
           <p id="teamAdminSubtitle">Administrează echipele, accesul și Atlasul activ.</p>
         </div>
-        <button class="icon-btn" id="closeTeamAdminBtn" aria-label="Close">✕</button>
+        <button class="icon-btn" id="closeTeamAdminBtn" type="button" aria-label="Închide administrarea echipelor">✕</button>
       </div>
 
       <div class="team-admin-body">
@@ -10197,19 +10202,19 @@
           <div class="team-request-queue-list" id="teamAdminRequestList"></div>
         </section>
         <div class="team-admin-list" id="teamAdminList"></div>
-        <div class="count-strip" id="teamAdminStatus"></div>
+        <div class="count-strip" id="teamAdminStatus" role="status"></div>
       </div>
     </div>
   </div>
 
   <div class="modal-backdrop role-preview-backdrop" id="rolePreviewBackdrop">
-    <div class="modal role-preview-modal compact-modal admin-modal">
+    <div class="modal role-preview-modal compact-modal admin-modal" role="dialog" aria-modal="true" aria-labelledby="rolePreviewTitle">
       <div class="modal-head">
         <div>
-          <h3>Vezi ca rol</h3>
+          <h3 id="rolePreviewTitle">Vezi ca rol</h3>
           <p>Simulează interfața și permisiunile pe Atlasul activ.</p>
         </div>
-        <button class="icon-btn" id="closeRolePreviewBtn" aria-label="Close">✕</button>
+        <button class="icon-btn" id="closeRolePreviewBtn" type="button" aria-label="Închide previzualizarea rolului">✕</button>
       </div>
       <div class="modal-body role-preview-body">
         <div class="role-preview-team" id="rolePreviewTeamLabel">Team Atlas</div>
@@ -10239,13 +10244,13 @@
 
 
   <div class="modal-backdrop team-members-backdrop" id="teamMembersBackdrop">
-    <div class="modal team-members-modal compact-modal admin-modal">
+    <div class="modal team-members-modal compact-modal admin-modal" role="dialog" aria-modal="true" aria-labelledby="teamMembersTitle">
       <div class="modal-head">
         <div>
-          <h3>Membri și acces</h3>
-          <p>Roluri, departamente și invitații.</p>
+          <h3 id="teamMembersTitle">Membri și acces</h3>
+          <p id="teamMembersTeamLabel"></p>
         </div>
-        <button class="icon-btn" id="closeTeamMembersBtn" aria-label="Close">✕</button>
+        <button class="icon-btn" id="closeTeamMembersBtn" type="button" aria-label="Închide membrii și accesul">✕</button>
       </div>
 
       <div class="team-members-body">
@@ -10253,29 +10258,39 @@
 
         <div class="team-members-layout">
           <div class="team-members-column">
-            <div class="team-members-section-title">
-              <div>
-                <strong>Membri</strong>
-                <span>Roluri active în Team Atlas</span>
+            <div class="team-directory-switch" id="teamDirectorySwitch" role="group" aria-label="Registrul echipei">
+              <button class="btn" type="button" data-team-directory="members" aria-pressed="true" aria-controls="teamDirectoryMembers">Membri</button>
+              <button class="btn" type="button" data-team-directory="invites" aria-pressed="false" aria-controls="teamDirectoryInvites">Invitații</button>
+            </div>
+            <div id="teamDirectoryMembers">
+              <div class="team-directory-fields">
+                <div class="field">
+                  <label for="teamMemberSearchInput">Caută membri</label>
+                  <input id="teamMemberSearchInput" type="search" placeholder="Nume, rol sau departament" />
+                </div>
+                <div class="field">
+                  <label for="teamMemberFilterRole">Filtrează după rol</label>
+                  <select id="teamMemberFilterRole">
+                    <option value="">Toate rolurile</option>
+                    <option value="team_member">Membru</option>
+                    <option value="department_coordinator">Coordonator departament</option>
+                    <option value="team_leader">Team Leader</option>
+                    <option value="mentor">Mentor</option>
+                  </select>
+                </div>
               </div>
+              <div class="team-members-list" id="teamMembersManagerList"></div>
+            </div>
+            <div id="teamDirectoryInvites" hidden>
+              <div class="team-members-list" id="teamPendingInvitesList"></div>
             </div>
 
-            <div class="team-members-list" id="teamMembersManagerList"></div>
-
-            <div class="team-members-section-title" style="margin-top:14px;">
-              <div>
-                <strong>Invitații pending</strong>
-                <span>Linkurile expiră automat</span>
-              </div>
-            </div>
-
-            <div class="team-members-list" id="teamPendingInvitesList"></div>
           </div>
 
           <div class="team-member-editor">
             <div class="team-member-editor-head">
               <div>
-                <strong id="teamMemberEditorTitle">Invită un membru</strong>
+                <strong id="teamMemberEditorTitle" tabindex="-1">Invită un membru</strong>
                 <span id="teamMemberEditorHint">Creează invitația și distribuie link-ul persoanei potrivite.</span>
               </div>
             </div>
@@ -10295,12 +10310,13 @@
 
               <div class="field">
                 <label for="teamInviteRoleInput">Rol</label>
-                <select id="teamInviteRoleInput">
+                <select id="teamInviteRoleInput" aria-describedby="teamInviteRoleInputHint">
                   <option value="team_member">Membru</option>
                   <option value="department_coordinator">Coordonator departament</option>
                   <option value="team_leader">Team Leader</option>
                   <option value="mentor">Mentor</option>
                 </select>
+                <p class="team-role-hint" id="teamInviteRoleInputHint"></p>
               </div>
 
               <div class="field">
@@ -10316,12 +10332,13 @@
 
               <div class="field">
                 <label for="teamMemberRoleInput">Rol</label>
-                <select id="teamMemberRoleInput">
+                <select id="teamMemberRoleInput" aria-describedby="teamMemberRoleInputHint">
                   <option value="team_member">Membru</option>
                   <option value="department_coordinator">Coordonator departament</option>
                   <option value="team_leader">Team Leader</option>
                   <option value="mentor">Mentor</option>
                 </select>
+                <p class="team-role-hint" id="teamMemberRoleInputHint"></p>
               </div>
 
               <div class="field">
@@ -10334,7 +10351,7 @@
               </div>
             </div>
 
-            <div class="count-strip" id="teamMembersManagerStatus"></div>
+            <div class="count-strip" id="teamMembersManagerStatus" role="status"></div>
 
             <div class="team-manager-actions">
               <button class="btn" id="resetTeamMemberEditorBtn" type="button">Invitație nouă</button>
@@ -10721,13 +10738,13 @@
   </div>
 
   <div class="modal-backdrop team-setup-backdrop" id="teamSetupBackdrop">
-    <div class="modal team-setup-modal compact-modal admin-modal">
+    <div class="modal team-setup-modal compact-modal admin-modal" role="dialog" aria-modal="true" aria-labelledby="teamSetupTitle">
       <div class="modal-head">
         <div>
           <h3 id="teamSetupTitle">Setări echipă</h3>
           <p id="teamSetupSubtitle">Nume, număr FTC, descriere și departamente.</p>
         </div>
-        <button class="icon-btn" id="closeTeamSetupBtn" aria-label="Close">✕</button>
+        <button class="icon-btn" id="closeTeamSetupBtn" type="button" aria-label="Închide setările echipei">✕</button>
       </div>
 
       <div class="team-setup-body">
@@ -10742,7 +10759,7 @@
           </div>
 
           <div class="field">
-            <label for="teamNumberInput">FTC Team Number</label>
+            <label for="teamNumberInput">Număr FTC</label>
             <input id="teamNumberInput" maxlength="20" placeholder="Ex: 19119" />
           </div>
         </div>
@@ -10767,12 +10784,12 @@
           </div>
         </details>
 
-        <div class="field" id="teamSetupDepartmentsField">
-          <label>Departamente active</label>
+        <fieldset class="field team-setup-department-field" id="teamSetupDepartmentsField">
+          <legend>Departamente active</legend>
           <div class="team-setup-departments" id="teamSetupDepartmentPicker"></div>
-        </div>
+        </fieldset>
 
-        <div class="count-strip" id="teamSetupStatus"></div>
+        <div class="count-strip" id="teamSetupStatus" role="status"></div>
 
         <div class="team-setup-actions">
           <button class="btn primary" id="saveTeamSetupBtn" type="button">Salvează</button>
@@ -11051,6 +11068,6 @@
     </div>
   </div>
 
-  <script type="module" src="/js/atlas-script.js?v=148"></script>
+  <script type="module" src="/js/atlas-script.js?v=149"></script>
 </body>
 </html>

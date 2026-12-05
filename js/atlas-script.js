@@ -10,7 +10,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.112.3'
 
 import { createNodeReadStore } from './atlas-node-reads.js?v=122'
 
-console.log('ATLAS SCRIPT LOADED v148 · STUDY LIBRARIES')
+console.log('ATLAS SCRIPT LOADED v149 · TEAM WORKSPACE')
 
 // Project configuration and application limits
 const SUPABASE_URL = 'https://sznohntrlyynbhdigdgb.supabase.co'
@@ -975,6 +975,12 @@ const teamInvitesPanel = document.getElementById('teamInvitesPanel')
 const teamInvitesCount = document.getElementById('teamInvitesCount')
 const teamInvitesList = document.getElementById('teamInvitesList')
 const authStatusBox = document.getElementById('authStatusBox')
+const authFeedback = document.getElementById('authFeedback')
+const authGuestFields = document.getElementById('authGuestFields')
+const authSessionActions = document.getElementById('authSessionActions')
+const authEmailForm = document.getElementById('authEmailForm')
+const authCodeDisclosure = document.getElementById('authCodeDisclosure')
+let authActionPending = false
 const authEmailInput = document.getElementById('authEmailInput')
 const authOtpRow = document.getElementById('authOtpRow')
 const authOtpInput = document.getElementById('authOtpInput')
@@ -1396,10 +1402,6 @@ mountStandaloneShellPanels()
 initializeUICollapsibles()
 initializeNavigationRailCollapse()
 
-if (authOtpRow) {
-  authOtpRow.hidden = false
-}
-
 const modalBackdrop = document.getElementById('modalBackdrop')
 const modalTitle = document.getElementById('modalTitle')
 const modalSubtitle = document.getElementById('modalSubtitle')
@@ -1661,6 +1663,10 @@ const teamMembersBackdrop = document.getElementById('teamMembersBackdrop')
 const closeTeamMembersBtn = document.getElementById('closeTeamMembersBtn')
 const closeTeamMembersFooterBtn = document.getElementById('closeTeamMembersFooterBtn')
 const teamMembersSummary = document.getElementById('teamMembersSummary')
+const teamMemberSearchInput = document.getElementById('teamMemberSearchInput')
+const teamMemberFilterRole = document.getElementById('teamMemberFilterRole')
+let teamMembersReturnFocus = null
+let teamMembersLoadSequence = 0
 const teamMembersManagerList = document.getElementById('teamMembersManagerList')
 const teamPendingInvitesList = document.getElementById('teamPendingInvitesList')
 const teamInviteEditorFields = document.getElementById('teamInviteEditorFields')
@@ -4906,8 +4912,8 @@ function renderTeamDrawer() {
         <strong>Nu ești într-o echipă activă.</strong>
         <span>${pendingInvites ? `${pendingInvites} invitații în așteptare.` : 'Poți accepta o invitație sau solicita o echipă.'}</span>
         <div class="team-drawer-actions">
-          <button class="btn primary" type="button" data-team-request>Solicită echipă</button>
-          ${pendingRequest ? '<span class="team-department-chip">Cerere în așteptare</span>' : ''}
+          ${pendingInvites ? '<button class="btn primary" type="button" data-team-action="invites">Vezi invitațiile</button>' : ''}
+          ${pendingRequest ? '<span class="team-department-chip">Cerere în așteptare</span>' : '<button class="btn" type="button" data-team-request>Solicită echipă</button>'}
         </div>
       </article>
     `
@@ -4949,8 +4955,9 @@ function renderTeamDrawer() {
 
             return `
               <button
-                class="btn ${Number(item.teamId) === Number(activeTeamId) ? 'primary' : ''}"
+                class="btn"
                 type="button"
+                aria-pressed="${Number(item.teamId) === Number(activeTeamId)}"
                 data-team-select="${Number(item.teamId)}"
               >${escapeHtmlText(label)}</button>
             `
@@ -4970,18 +4977,30 @@ function renderTeamDrawer() {
         ${ownDepartments.map((name) => `<span class="team-department-chip">${escapeHtmlText(name)}</span>`).join('')}
       </div>
       <div class="team-drawer-actions">
-        <button class="btn primary" type="button" data-team-action="explore">Explore</button>
-        <button class="btn" type="button" data-team-action="roadmaps">Roadmaps</button>
-        <button class="btn" type="button" data-team-action="refresh">Refresh</button>
-        ${canManageTeamMembers() ? '<button class="btn" type="button" data-team-action="members">Members & Invites</button>' : ''}
-        ${canManageCurrentTeam() ? '<button class="btn" type="button" data-team-action="settings">Team Settings</button>' : ''}
+        <button class="btn primary" type="button" data-team-action="explore">Harta echipei</button>
+        <button class="btn" type="button" data-team-action="roadmaps">Roadmap-uri</button>
       </div>
     </article>
 
     ${switcher}
 
+    ${canManageTeamMembers() || canManageCurrentTeam() ? `
+      <section class="team-drawer-management">
+        <h3>Administrare</h3>
+        ${canManageTeamMembers() ? `<button class="btn team-drawer-link" type="button" data-team-action="members" aria-haspopup="dialog">
+          <span><strong>Membri și invitații</strong><small>Roluri și acces la departamente</small></span><span aria-hidden="true">›</span>
+        </button>` : ''}
+        ${canManageCurrentTeam() ? `<button class="btn team-drawer-link" type="button" data-team-action="settings" aria-haspopup="dialog">
+          <span><strong>Setările echipei</strong><small>Datele echipei și departamentele active</small></span><span aria-hidden="true">›</span>
+        </button>` : ''}
+      </section>
+    ` : ''}
+
     <div>
-      <span class="team-drawer-kicker">Membri · ${members.length}</span>
+      <div class="team-drawer-section-head">
+        <span class="team-drawer-kicker">Membri · ${members.length}</span>
+        <button class="btn" type="button" data-team-action="refresh">Actualizează</button>
+      </div>
       <div class="team-member-list">
         ${members.map((member) => {
           const departmentsForMember = teamMemberDepartmentNames(member)
@@ -4997,7 +5016,7 @@ function renderTeamDrawer() {
                     : '<span class="team-department-chip">All / nespecificat</span>'}
                 </div>
               </div>
-              <span class="team-member-role">${escapeHtmlText(teamRoleLabel(member.role))}</span>
+              <span class="team-member-role" data-member-role="${escapeHtmlText(member.role)}">${escapeHtmlText(teamRoleLabel(member.role))}</span>
             </article>
           `
         }).join('')}
@@ -5835,6 +5854,49 @@ function setTeamMembersBusy(nextValue) {
   })
 }
 
+function updateTeamRoleHint(select) {
+  const hints = {
+    team_member: 'Poate consulta materialele din departamentele alocate.',
+    department_coordinator: 'Poate edita în departamentele alocate. Alege cel puțin unul.',
+    mentor: 'Poate edita în toate departamentele echipei.',
+    team_leader: 'Poate edita în toată echipa și administra membrii, invitațiile și setările.'
+  }
+  document.getElementById(select.id + 'Hint').textContent = hints[select.value] || ''
+}
+
+function showTeamDirectory(view) {
+  document.getElementById('teamDirectoryMembers').hidden = view !== 'members'
+  document.getElementById('teamDirectoryInvites').hidden = view !== 'invites'
+  document.querySelectorAll('[data-team-directory]').forEach((button) => {
+    button.setAttribute('aria-pressed', String(button.dataset.teamDirectory === view))
+  })
+}
+
+function filterTeamDirectory() {
+  const normalize = (value) => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+  const terms = normalize(teamMemberSearchInput.value.trim()).split(/\s+/)
+  const role = teamMemberFilterRole.value
+  const rows = teamMembersManagerList.querySelectorAll('.team-member-manage-row')
+  let visible = 0
+
+  rows.forEach((row) => {
+    const content = normalize(row.querySelector('.team-person-copy').textContent)
+    row.hidden = (role !== '' && row.dataset.memberRole !== role) ||
+      !terms.every((term) => content.includes(term))
+    if (!row.hidden) visible++
+  })
+
+  const empty = teamMembersManagerList.querySelector('[data-team-directory-empty]')
+  if (empty) empty.hidden = rows.length === 0 || visible > 0
+}
+
+function syncTeamMemberSelection() {
+  teamMembersManagerList.querySelectorAll('[data-manage-team-member]').forEach((button) => {
+    const selected = Number(button.dataset.manageTeamMember) === teamMemberEditingId
+    button.setAttribute('aria-pressed', String(selected))
+  })
+}
+
 function resetTeamMemberEditor() {
   teamMemberEditingId = null
 
@@ -5842,12 +5904,13 @@ function resetTeamMemberEditor() {
   teamMemberEditorFields.hidden = true
 
   teamMemberEditorTitle.textContent = 'Invită un membru'
-  teamMemberEditorHint.textContent =
-    'Creează invitația și distribuie link-ul persoanei potrivite.'
+  teamMemberEditorHint.textContent = 'Alege rolul și departamentele înainte să generezi linkul.'
 
   teamInviteEmailInput.value = ''
   teamInviteDisplayNameInput.value = ''
   teamInviteRoleInput.value = 'team_member'
+  updateTeamRoleHint(teamInviteRoleInput)
+  syncTeamMemberSelection()
   renderTeamManagerDepartmentPicker(teamInviteDepartmentPicker, [])
 
   saveTeamMemberBtn.textContent = 'Creează invitația'
@@ -5878,6 +5941,8 @@ function editTeamMember(membershipId) {
   `
 
   teamMemberRoleInput.value = member.role || 'team_member'
+  updateTeamRoleHint(teamMemberRoleInput)
+  syncTeamMemberSelection()
   teamMemberActiveInput.checked = member.status === 'active'
 
   renderTeamManagerDepartmentPicker(
@@ -5885,8 +5950,9 @@ function editTeamMember(membershipId) {
     membershipDepartmentIds(member.id)
   )
 
-  saveTeamMemberBtn.textContent = 'Salvează membrul'
+  saveTeamMemberBtn.textContent = 'Salvează modificările'
   teamMembersManagerStatus.textContent = ''
+  teamMemberEditorTitle.focus()
 }
 
 function inviteLink(token) {
@@ -5901,8 +5967,10 @@ async function copyInviteLink(token) {
   try {
     await navigator.clipboard.writeText(link)
     teamMembersManagerStatus.textContent = 'Link copiat.'
+    return true
   } catch {
     window.prompt('Copiază link-ul invitației:', link)
+    return false
   }
 }
 
@@ -5922,8 +5990,8 @@ function renderTeamMembersManager() {
     .sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0))
 
   teamMembersSummary.innerHTML = `
-    <strong>${members.filter((member) => member.status === 'active').length} membri activi</strong>
-    · ${pendingInvites.length} invitații în așteptare
+    <span><strong>${members.filter((member) => member.status === 'active').length}</strong> Membri activi</span>
+    <span><strong>${pendingInvites.length}</strong> Invitații în așteptare</span>
   `
 
   teamMembersManagerList.innerHTML =
@@ -5948,18 +6016,14 @@ function renderTeamMembersManager() {
             return `
               <article class="team-member-manage-row ${
                 member.status === 'active' ? '' : 'disabled'
-              }">
-                <div>
-                  <strong>${escapeHtmlText(name)}</strong>
-                  <span>
-                    ${escapeHtmlText(teamRoleLabel(member.role))}
-                    ${
-                      departments.length > 0
-                        ? ` · ${escapeHtmlText(departments.join(' · '))}`
-                        : ''
-                    }
-                    ${member.status !== 'active' ? ' · dezactivat' : ''}
-                  </span>
+              }" data-member-role="${escapeHtmlText(member.role)}">
+                <div class="team-person-copy">
+                  <strong>${escapeHtmlText(name)}${member.userId === currentUser?.id ? ' · tu' : ''}</strong>
+                  <div class="team-person-meta">
+                    <span class="team-member-role" data-member-role="${escapeHtmlText(member.role)}">${escapeHtmlText(teamRoleLabel(member.role))}</span>
+                    ${member.status !== 'active' ? '<span class="team-access-inactive">Dezactivat</span>' : ''}
+                  </div>
+                  ${departments.length ? `<span>${escapeHtmlText(departments.join(' · '))}</span>` : ''}
                 </div>
 
                 <button
@@ -5967,16 +6031,19 @@ function renderTeamMembersManager() {
                   type="button"
                   data-manage-team-member="${Number(member.id)}"
                 >
-                  Gestionează
+                  Editează
                 </button>
               </article>
             `
           })
-          .join('')
+          .join('') + '<div class="public-content-manager-empty" data-team-directory-empty hidden>Niciun membru nu corespunde filtrelor.</div>'
+
+  filterTeamDirectory()
+  syncTeamMemberSelection()
 
   teamPendingInvitesList.innerHTML =
     pendingInvites.length === 0
-      ? '<div class="public-content-manager-empty">Nu există invitații pending.</div>'
+      ? '<div class="public-content-manager-empty">Nu există invitații în așteptare.</div>'
       : pendingInvites
           .map((invite) => {
             const departments = (invite.departmentIds || [])
@@ -6014,7 +6081,7 @@ function renderTeamMembersManager() {
                     type="button"
                     data-copy-team-invite="${escapeHtmlText(invite.token)}"
                   >
-                    Copiază
+                    Copiază linkul
                   </button>
 
                   <button
@@ -6090,23 +6157,46 @@ async function loadTeamManagerInvites() {
 async function openTeamMembersManager() {
   if (!currentUser || !canManageTeamMembers()) return
 
+  const loadSequence = ++teamMembersLoadSequence
+  const layout = teamMembersBackdrop.querySelector('.team-members-layout')
+  layout.inert = true
+  teamMembersReturnFocus = document.activeElement
   teamMembersBackdrop.classList.add('open')
+  closeTeamMembersBtn.focus({ preventScroll: true })
+  document.getElementById('teamMembersTeamLabel').textContent = teamNameById(activeTeamId)
+  teamMemberSearchInput.value = ''
+  teamMemberFilterRole.value = ''
+  teamMembersManagerList.replaceChildren()
+  teamPendingInvitesList.replaceChildren()
+  showTeamDirectory('members')
+  saveTeamMemberBtn.disabled = true
+  teamMembersManagerStatus.textContent = ''
   teamMembersSummary.textContent = 'Se încarcă...'
 
   try {
     await loadTeamContext()
+    if (loadSequence !== teamMembersLoadSequence) return
     await loadTeamManagerInvites()
+    if (loadSequence !== teamMembersLoadSequence) return
     resetTeamMemberEditor()
     renderTeamMembersManager()
+    layout.inert = false
   } catch (error) {
+    if (loadSequence !== teamMembersLoadSequence) return
     console.error('Team members manager load failed:', error)
-    teamMembersManagerStatus.textContent =
-      error?.message || 'Members & Invites nu a putut fi încărcat.'
+    teamMembersSummary.textContent =
+      error?.message || 'Registrul echipei nu a putut fi încărcat.'
   }
 }
 
 function closeTeamMembersManager() {
+  const wasOpen = isTeamMembersManagerOpen()
+  teamMembersLoadSequence++
   teamMembersBackdrop.classList.remove('open')
+  if (wasOpen && teamMembersReturnFocus?.isConnected) {
+    teamMembersReturnFocus.focus({ preventScroll: true })
+  }
+  teamMembersReturnFocus = null
   teamMemberEditingId = null
   teamManagerInvites = []
   teamMembersMutationBusy = false
@@ -6150,12 +6240,12 @@ async function saveTeamMemberOrInvite() {
       const token = data?.token || ''
       resetTeamMemberEditor()
 
-      if (token) {
-        await copyInviteLink(token)
-      }
+      showTeamDirectory('invites')
+      const copied = token && await copyInviteLink(token)
 
-      teamMembersManagerStatus.textContent =
-        'Invitație creată. Link-ul a fost copiat.'
+      teamMembersManagerStatus.textContent = copied
+        ? 'Invitație creată. Linkul a fost copiat.'
+        : 'Invitație creată. Linkul este disponibil în lista de invitații.'
     } else {
       const role = teamMemberRoleInput.value
       const status = teamMemberActiveInput.checked ? 'active' : 'disabled'
@@ -6196,7 +6286,6 @@ async function saveTeamMemberOrInvite() {
     console.error('Team member/invite save failed:', error)
     teamMembersManagerStatus.textContent =
       error?.message || 'Operația nu a putut fi salvată.'
-    alert(error?.message || 'Operația nu a putut fi salvată.')
   } finally {
     setTeamMembersBusy(false)
   }
@@ -12899,9 +12988,9 @@ function updateAuthUI() {
 
   renderTeamDrawer()
 
-  if (authOtpRow) {
-    authOtpRow.hidden = Boolean(currentUser)
-  }
+  authGuestFields.hidden = Boolean(currentUser)
+  authSessionActions.hidden = !currentUser
+  document.getElementById('profileDrawerTitle').textContent = currentUser ? 'Profilul tău' : 'Cont Atlas'
 
   const currentAtlasEditable = canEditCurrentAtlas()
   const editorAvailable = canToggleEditorMode()
@@ -12922,31 +13011,22 @@ function updateAuthUI() {
     editorMode && currentUser && (hasPlatformAdminPrivileges() || canManageCurrentTeam())
   )
 
-  if (!currentUser) {
-    authStatusBox.innerHTML = 'Neautentificat. Atlasul este în Reader Mode.'
-  } else if (isTeamAtlasMode()) {
-    const team = currentTeamRecord()
-    const teamName = team?.teamNumber
-      ? `${team.name} #${team.teamNumber}`
-      : team?.name || 'Team Atlas'
-    const effectiveRole = effectiveCurrentTeamRole()
-    const role = effectiveRole === 'platform_admin'
-      ? 'Platform Admin'
-      : teamRoleLabel(effectiveRole)
-    const atlasContext = `${escapeHtml(teamName)} · ${escapeHtml(role)}`
+  authStatusBox.hidden = !currentUser
+  if (currentUser) {
+    const team = isTeamAtlasMode() ? currentTeamRecord() : null
+    const role = effectiveCurrentTeamRole()
+    const label = role === 'platform_admin' ? 'Platform Admin' : teamRoleLabel(role)
     const previewLabel = isAdminRolePreviewActive() ? ' · Preview' : ''
-
-    if (editorActive) {
-      authStatusBox.innerHTML = `<strong>Team Atlas · Editor Mode${previewLabel}</strong><br>${atlasContext}`
-    } else {
-      authStatusBox.innerHTML = `<strong>Team Atlas${previewLabel}</strong><br>${atlasContext}`
-    }
-  } else if (canEdit && editorMode) {
-    authStatusBox.innerHTML = `<strong>Editor Mode activ</strong><br>${escapeHtml(currentUser.email)}`
-  } else if (canEdit) {
-    authStatusBox.innerHTML = `<strong>Logat ca editor</strong><br>${escapeHtml(currentUser.email)}<br>Momentan ești în Reader Mode.`
+    const workspace = team ? `${teamNameById(team.id)} · ${label}${previewLabel}` : 'Atlas public'
+    authStatusBox.innerHTML = `
+      <div class="account-session-email">
+        <strong>${escapeHtmlText(currentUser.email || 'Cont Atlas')}</strong>
+        <span>${escapeHtmlText(workspace)}</span>
+      </div>
+      ${editorActive ? '<span class="account-mode-badge">Editor activ</span>' : ''}
+    `
   } else {
-    authStatusBox.innerHTML = `<strong>Logat doar pentru view:</strong><br>${escapeHtml(currentUser.email)}`
+    authStatusBox.replaceChildren()
   }
 
   if (!canUseEditorModeAnywhere() && editorMode) {
@@ -13167,7 +13247,7 @@ function updateAuthUI() {
   editEdgeBtn.disabled = editorBlocked || !selectedEdge
   deleteEdgeBtn.disabled = editorBlocked || !selectedEdge
 
-  logoutBtn.disabled = !currentUser
+  logoutBtn.disabled = authActionPending || !currentUser
   searchInput.disabled = isAtlasLoading
   categoryFilter.disabled = isAtlasLoading
   difficultyFilter.disabled = isAtlasLoading
@@ -13297,15 +13377,35 @@ async function refreshSession() {
 
 const CANONICAL_URL = 'https://ftcprogrammingatlas.com/'
 
-async function sendMagicLink() {
-  const email = authEmailInput.value.trim()
-  if (!email) {
-    alert('Scrie email-ul mai întâi.')
-    return
-  }
+function setAuthFeedback(message, tone = 'info') {
+  authFeedback.dataset.tone = tone
+  authFeedback.textContent = message
+}
 
+async function runAuthAction(action, pendingMessage, errorMessage) {
+  if (authActionPending) return
+
+  authActionPending = true
+  loginBtn.disabled = true
+  verifyOtpBtn.disabled = true
+  logoutBtn.disabled = true
+  setAuthFeedback(pendingMessage)
+
+  try {
+    await action()
+  } catch (error) {
+    setAuthFeedback(error?.message || errorMessage, 'error')
+  } finally {
+    authActionPending = false
+    loginBtn.disabled = false
+    verifyOtpBtn.disabled = false
+    logoutBtn.disabled = !currentUser
+  }
+}
+
+async function sendMagicLink() {
   const { error } = await supabase.auth.signInWithOtp({
-    email,
+    email: authEmailInput.value.trim(),
     options: {
       shouldCreateUser: true,
       emailRedirectTo: CANONICAL_URL
@@ -13314,9 +13414,9 @@ async function sendMagicLink() {
 
   if (error) throw error
 
-  if (authOtpRow) authOtpRow.hidden = false
-  authOtpInput?.focus()
-  alert('Email trimis. Deschide linkul primit sau introdu codul / tokenul în câmpul de verificare.')
+  authCodeDisclosure.open = true
+  authOtpInput.focus()
+  setAuthFeedback('Verifică emailul. Poți deschide linkul primit sau copia codul aici.', 'success')
 }
 
 function normalizeEmailAuthToken(rawValue) {
@@ -13345,8 +13445,7 @@ async function verifyEmailOtp() {
   const { token, tokenHash } = normalizeEmailAuthToken(rawToken)
 
   if (!email || (!token && !tokenHash)) {
-    alert('Introdu email-ul și codul / tokenul primit pe email.')
-    return
+    throw new Error('Introdu adresa de email și codul sau tokenul primit.')
   }
 
   const verifyParams = token
@@ -13363,7 +13462,8 @@ async function verifyEmailOtp() {
 
   authOtpInput.value = ''
   await refreshSession()
-  alert('Autentificare reușită.')
+  document.getElementById('authOpenTeamBtn').focus({ preventScroll: true })
+  setAuthFeedback('Te-ai autentificat.', 'success')
 }
 
 async function signOutUser() {
@@ -19981,7 +20081,18 @@ teamMembersBackdrop?.addEventListener('click', (event) => {
 resetTeamMemberEditorBtn?.addEventListener('click', () => {
   if (teamMembersMutationBusy) return
   resetTeamMemberEditor()
+  teamInviteEmailInput.focus()
 })
+
+document.getElementById('teamDirectorySwitch').addEventListener('click', (event) => {
+  const view = event.target.closest('[data-team-directory]')?.dataset.teamDirectory
+  if (view) showTeamDirectory(view)
+})
+teamMemberSearchInput.addEventListener('input', filterTeamDirectory)
+teamMemberFilterRole.addEventListener('change', filterTeamDirectory)
+for (const select of [teamInviteRoleInput, teamMemberRoleInput]) {
+  select.addEventListener('change', () => updateTeamRoleHint(select))
+}
 
 saveTeamMemberBtn?.addEventListener('click', () => {
   saveTeamMemberOrInvite()
@@ -20427,26 +20538,31 @@ document.addEventListener('click', (event) => {
   setAccountPanel(false)
 })
 
-loginBtn.addEventListener('click', () => {
-  sendMagicLink().catch((error) => alert(error.message || 'Eroare la login.'))
+authEmailForm.addEventListener('submit', (event) => {
+  event.preventDefault()
+  runAuthAction(sendMagicLink, 'Se trimite emailul…', 'Emailul de autentificare nu a putut fi trimis.')
 })
 
-verifyOtpBtn?.addEventListener('click', () => {
-  verifyEmailOtp().catch((error) =>
-    alert(error.message || 'Eroare la verificarea codului.')
-  )
+authOtpRow.addEventListener('submit', (event) => {
+  event.preventDefault()
+  if (!authEmailInput.reportValidity()) return
+  runAuthAction(verifyEmailOtp, 'Se verifică codul…', 'Codul nu a putut fi verificat.')
 })
 
-authOtpInput?.addEventListener('keydown', (event) => {
-  if (event.key !== 'Enter') return
-
-  verifyEmailOtp().catch((error) =>
-    alert(error.message || 'Eroare la verificarea codului.')
-  )
+document.getElementById('authOpenTeamBtn').addEventListener('click', () => {
+  if (!currentUser) return
+  setTeamDrawerOpen(true)
+  closeTeamDrawerBtn.focus({ preventScroll: true })
 })
 
 logoutBtn.addEventListener('click', () => {
-  signOutUser().catch((error) => alert(error.message || 'Eroare la logout.'))
+  runAuthAction(async () => {
+    await signOutUser()
+    authOtpInput.value = ''
+    authCodeDisclosure.open = false
+    setAuthFeedback('Te-ai deconectat.', 'success')
+    authEmailInput.focus({ preventScroll: true })
+  }, 'Se închide sesiunea…', 'Deconectarea a eșuat.')
 })
 
 searchInput.addEventListener('input', (event) => {
@@ -20578,7 +20694,10 @@ teamDrawerBody?.addEventListener('click', (event) => {
 
   const action = button.dataset.teamAction
 
-  if (action === 'explore') {
+  if (action === 'invites') {
+    setAccountPanel(true)
+    teamInvitesPanel?.querySelector('button')?.focus()
+  } else if (action === 'explore') {
     selectPublicSection('team')
     setTeamDrawerOpen(false)
   } else if (action === 'roadmaps') {
