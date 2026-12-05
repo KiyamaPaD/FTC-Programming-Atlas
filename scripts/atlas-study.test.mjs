@@ -1022,3 +1022,17 @@ test('shooter calibration totals can reverse under different battery allocations
     assert.equal(run(id, { aHigh: count, bHigh: count }).value, 10)
   }
 })
+
+test('flywheel load affects one independent axis or the shared inertia', () => {
+  const id = 'flywheel-axis-coupling'
+  const baseline = run(id)
+  assert.equal(baseline.value, 90)
+  assert.equal(baseline.traces[1].points.at(-1)[1], 100)
+  assert.equal(baseline.secondary.value, 95)
+  const heavierSecond = run(id, { inertia2: 3 })
+  assert.equal(heavierSecond.value, 90)
+  assert.equal(heavierSecond.secondary.value, 96)
+  const unloaded = run(id, { impulse: 0 })
+  assert.equal(unloaded.value, 100)
+  assert.equal(unloaded.secondary.value, 100)
+})

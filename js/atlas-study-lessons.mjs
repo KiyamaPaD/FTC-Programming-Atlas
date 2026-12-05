@@ -115,6 +115,10 @@ export const lessonCatalog = {
     "title": "Motion Profiles — trapezoid, constraints și reference tracking",
     "team": 65
   },
+  "999506": {
+    "title": "Dual Independent Shooter & Backspin",
+    "team": 51
+  },
   "999520": {
     "title": "Shooter Mechanics — compresie, hood și intrare repetabilă",
     "team": 66

@@ -317,6 +317,31 @@ export const experiments = [
         summary: 'Rotiri manuale raportate sub numele opus (din 2)',
         value: reportedNames.filter((name, wheel) => name !== wheel).length } }
     }),
+  lab('flywheel-axis-coupling', 'Fizică și hardware', 'Ce măsoară două encodere când sarcina apare pe o singură roată?',
+    'Aplică aceeași perturbare la două discuri cu axe independente și apoi la aceleași discuri montate rigid pe un ax comun.',
+    String.raw`\Delta\omega=-\frac{I_b}{J_{\mathrm{afectat}}}`,
+    [slider('inertia1', 'Inerția discului 1 (g·m²)', 1, 5, 1, 2),
+      slider('inertia2', 'Inerția discului 2 (g·m²)', 1, 5, 1, 2),
+      slider('impulse', 'Impulsul de frânare (mN·m·s)', 0, 40, 5, 20)],
+    'Pornește de la 100 rad/s pe fiecare disc. Perturbarea apare la 50 ms pe discul 1. Compară graficele înainte de a mări inerția discului 2.',
+    'În formulă, Δω este viteza de după impuls minus viteza de dinainte, I_b este mărimea pozitivă a impulsului de frânare, iar J_afectat este inerția care își schimbă viteza. Cu axe independente, J_afectat este inerția discului 1. Cu ax comun, aduni inerțiile celor două discuri.',
+    'Modelul folosește un impuls instantaneu și o transmisie rigidă cu raport 1:1. Motoarele, frecarea și revenirea controlată sunt omise pe durata afișată. Etichetele g·m² și mN·m·s folosesc același factor de conversie către unitățile SI, 0,001.',
+    ['Cum se schimbă fiecare grafic dacă dublezi inerția discului 2?', 'Ce informație dispare dacă faci media celor două citiri pe axe independente?'], [999506, 999521],
+    ({ inertia1, inertia2, impulse }) => {
+      const initialSpeed = 100
+      const afterIndependent = initialSpeed - impulse / inertia1
+      const afterShared = initialSpeed - impulse / (inertia1 + inertia2)
+      const speedAfter = speed => [[0, initialSpeed], [50, initialSpeed], [50, speed], [100, speed]]
+      const x = 'Timp (ms)'
+      const y = 'Viteză unghiulară (rad/s)'
+      return { x, y, traces: [
+        trace('Discul 1 pe ax independent', speedAfter(afterIndependent)),
+        trace('Discul 2 pe ax independent', speedAfter(initialSpeed))
+      ], summary: 'Discul 1 după impuls (rad/s)', value: afterIndependent,
+      secondary: { x, y, traces: [
+        trace('Cele două discuri pe ax comun', speedAfter(afterShared))
+      ], summary: 'Axul comun după impuls (rad/s)', value: afterShared } }
+    }),
   lab('shooter-calibration-blocks', 'Control FTC', 'De ce se inversează clasamentul la calibrare?',
     'Compară două configurații A și B la baterie mai încărcată și mai puțin încărcată, apoi urmărește ce se întâmplă când însumezi probele.',
     String.raw`r=100\cdot\frac{h_{\mathrm{plus}}+h_{\mathrm{minus}}}{n_{\mathrm{plus}}+n_{\mathrm{minus}}}\,\%`,

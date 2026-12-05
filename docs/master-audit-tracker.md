@@ -829,3 +829,13 @@ Migrare `20261205012000_atlas_master_audit_shooter_calibration_blocks.sql`. Lec�
 - 999525 · Shooter Calibration Lab. Un exemplu de paradox al lui Simpson cu numărători, procente pe condiții și o alocare egală a probelor.
 
 Laboratorul `shooter-calibration-blocks` arată cum se schimbă clasamentul total când muți probe între două condiții ale bateriei. Au trecut **118/118 teste**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Fiecare lecție apare în trei parcursuri în fiecare spațiu. Proba cu serii A/B pe robot rămâne deschisă.
+
+## Ultimul lot E3 și E6 · Axe de shooter, inerție și calendarul de reguli BIOBUZZ
+
+Migrare `20261205013000_atlas_master_audit_final_flywheel_biobuzz.sql`. Lecțiile 999506, 999521 și 999589 au fost revizuite în Global și InfotronX. Progres cumulativ **149/149 lecții modificate**, **0 fără rework**, **0/149 validate integral**, **2/13 probleme închise**. Acest lot închide lista de lecții care mai aveau nevoie de rework.
+
+- 999506 · Dual Independent Shooter & Backspin. Două viteze independente, două estimări ale unei viteze comune și ce ascunde media.
+- 999521 · Flywheel Physics. Răspuns la impuls, inerție echivalentă și deducerea pătratului raportului de transmisie din energia de rotație.
+- 999589 · BIOBUZZ. Actualizare din TU02 la TU12 (3 decembrie 2026), preload obligatoriu de patru POLLEN, pragurile RP regionale, G409/G411 și exercițiul la 61 s și 60 s pentru G410 și G426/G427.
+
+Laboratorul `flywheel-axis-coupling` compară o perturbare pe axe independente cu aceeași perturbare pe ax comun. Au trecut **119/119 teste**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Fiecare lecție de shooter are câte patru poziții în parcursuri în fiecare spațiu. BIOBUZZ nu are poziții în parcursuri în niciunul dintre cele două spații. Proba fizică pe cele două topologii și verificarea ediției manualului pentru fiecare eveniment rămân deschise.
