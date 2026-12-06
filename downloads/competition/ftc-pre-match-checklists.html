@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FTC · Checklisturi de concurs</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:24px;max-width:980px;font:16px/1.48 system-ui,sans-serif;color:#142235;background:#f4f6fa}
+header,section{background:white;border:1px solid #d5dce7;border-radius:12px;padding:20px;margin-bottom:16px}
+h1,h2,h3{line-height:1.15;margin:0 0 .65rem}
+p{margin:.5rem 0}
+ul{list-style:none;padding:0;margin:0 0 1rem}
+li{margin:.55rem 0}
+label{display:flex;align-items:flex-start;gap:.55rem}
+input[type=checkbox]{margin:.26rem 0 0;flex:none;width:1.1rem;height:1.1rem;accent-color:#084ca7}
+a{color:#084ca7}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.meta label{display:block}
+.meta input{display:block;width:100%;margin-top:5px;border:1px solid #aeb9ca;border-radius:4px;padding:.3rem;font:inherit;color:inherit}
+@media(min-width:780px){main{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
+@media(max-width:450px){body{padding:10px}.meta{grid-template-columns:1fr}}
+@page{size:A4;margin:11mm}
+@media print{
+ body{max-width:none;padding:0;background:white;font-size:9.1pt;color:#111}
+ header,section{padding:0;border:0;border-radius:0;margin:0 0 8px}
+ h1{font-size:17pt}h2{font-size:12pt}h3{font-size:10pt}
+ main{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+ li,label{break-inside:avoid}
+ .meta input{border:0;border-bottom:1px solid #999;border-radius:0}
+ .screen{display:none}
+}
+</style>
+</head>
+<body>
+<header>
+<h1>FTC · Checklisturi de concurs</h1>
+<p>În pit, mecanica și programarea lucrează în paralel. După o intervenție, reia verificările afectate.</p>
+<div class="meta"><label>Echipă <input type="text"></label><label>Meci <input type="text"></label><label>Verificat de <input type="text"></label></div>
+<p class="screen">Pentru hârtie, folosește comanda Imprimare a browserului.</p>
+</header>
+<main>
+<section>
+<h2>Asamblare și PIT</h2>
+<h3>Baterie și alimentare</h3>
+<ul>
+<li><label><input type="checkbox"> Măsoară bateria înainte de meci. Schimb-o dacă nu trece pragul stabilit de echipă sau dacă are deteriorări, semne de supraîncălzire ori conector slăbit.</label></li>
+<li><label><input type="checkbox"> Verifică vizual că siguranța prevăzută pentru bateria aprobată este la locul ei, intactă, cu valoarea corectă și accesibilă pentru inspecție. Confirmă că bateria se conectează ferm prin switch-ul principal și că acesta funcționează și rămâne accesibil.</label></li>
+<li><label><input type="checkbox"> Verifică retenția bateriei în toate direcțiile și pregătește o rezervă încărcată, în stare bună.</label></li>
+</ul>
+<h3>Structură și mecanisme</h3>
+<ul>
+<li><label><input type="checkbox"> Verifică prinderile de la roți, butuci, suportul bateriei și mecanismele care iau impact. Roțile și mecanismele fără alimentare pot fi controlate conform procedurii echipei.</label></li>
+<li><label><input type="checkbox"> Inspectează curelele, lanțurile, glisierele și opritoarele. Pune robotul în configurația de start corectă pentru verificarea gabaritului aplicabil.</label></li>
+<li><label><input type="checkbox"> Verifică marginile, piesele slăbite, capetele bridelor și orice element care poate atinge terenul sau alt mecanism.</label></li>
+</ul>
+<h3>Cabluri și Hub-uri</h3>
+<ul>
+<li><label><input type="checkbox"> Confirmă prinderile Control Hub și Expansion Hub dacă există, mufe complet introduse, encoderele conectate și buclele de service în limitele cursei.</label></li>
+<li><label><input type="checkbox"> Niciun cablu nu atinge roțile, curelele, lanțurile sau punctele de prindere. Dacă robotul folosește un grounding strap aprobat, confirmă montarea conform manualului sezonului.</label></li>
+</ul>
+</section>
+<section>
+<h2>Programare și pre-match</h2>
+<h3>Software și configurare</h3>
+<ul>
+<li><label><input type="checkbox"> Pornește robotul și confirmă revizia testată, configurația activă și că numele din Robot Configuration corespund codului. Deschide telemetria și verifică dacă apar erori.</label></li>
+<li><label><input type="checkbox"> Pregătește poziția de start și alege Autonomous pentru alianța și latura corecte. Confirmă TeleOp-ul pe care îl va selecta driverul.</label></li>
+<li><label><input type="checkbox"> Verifică INIT și starea de start a mecanismelor într-o zonă permisă. După Emergency Stop sau Restart Robot, verifică ce a declanșat problema și confirmă din nou conexiunea, configurația, telemetria și starea sigură de INIT.</label></li>
+</ul>
+<h3>Senzori și localizare</h3>
+<ul>
+<li><label><input type="checkbox"> Confirmă că senzorii montați au stare validă. Verifică poziția și orientarea, apoi sensul corect la o mișcare de probă permisă. Confirmă date actuale pentru camera și localizarea folosite de autonom.</label></li>
+<li><label><input type="checkbox"> Arată senzorului obiectul de probă și confirmă în telemetrie culoarea sau starea. Verifică LED-ul de iluminare numai dacă modul ales îl folosește.</label></li>
+</ul>
+<h3>Driver Station și gamepad</h3>
+<ul>
+<li><label><input type="checkbox"> Driver Hub sau dispozitivul Driver Station aprobat e conectat la robotul corect. Gamepad-urile sunt recunoscute și atribuite driverilor potriviți.</label></li>
+<li><label><input type="checkbox"> Probează o comandă scurtă și oprirea într-o zonă autorizată. Confirmă feedback-ul rumble dacă este folosit la pilotaj. Driverii confirmă ordinea Autonomous → TeleOp.</label></li>
+</ul>
+</section>
+</main>
+<footer><a href="https://ftc-resources.firstinspires.org/ftc/team">FIRST · fișa oficială de inspecție</a> · <a href="https://ftc-resources.firstinspires.org/ftc/game">FIRST · manualul sezonului</a></footer>
+</body>
+</html>
