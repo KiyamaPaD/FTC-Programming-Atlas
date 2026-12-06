@@ -1,0 +1,4 @@
+﻿Tip,Resursa sau dispozitiv,Model sau versiune,Nume in configuratie,Port sau locatie,Referinta sau repo,Stare,Responsabil,Data verificare,Urmatoarea actiune
+Exemplu hardware,Encoder stanga fata,De completat,leftFront,CH Motor 0 / Encoder 0,,De testat,,,Confirma sensul si tichetii
+Exemplu software,Build de concurs,Tag sau commit,,,URL commit,De verificat,,,Confirma acelasi build pe robot
+Exemplu backup,Configuratie Control Hub,Revizie si data,,Dosar privat al echipei,,De verificat,,,Testeaza restaurarea pe banc
