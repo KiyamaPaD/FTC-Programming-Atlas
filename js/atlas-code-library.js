@@ -1,5 +1,6 @@
 import { createAtlasResourceLibrary } from './atlas-resource-library.js?v=144'
 import { atlasSearchGroups } from './atlas-search.js?v=130'
+import { studyLibraryUrl } from './atlas-study-utils.mjs?v=224'
 
 const PAGE_SIZE = 24
 
@@ -173,9 +174,9 @@ export function createAtlasCodeLibrary({
   function open() {
     if (dialog.open || !canOpen()) return
     for (const item of dialog.querySelectorAll('[data-study-view]')) {
-      const query = new URLSearchParams({ view: item.dataset.studyView })
-      if (preferTeam() && teamContext()?.id === 1) query.set('team', '1')
-      item.href = '/study-library.html?' + query
+      item.href = studyLibraryUrl(item.dataset.studyView, {
+        team: preferTeam() ? teamContext()?.id : null
+      })
       item.textContent = item.dataset.studyView === 'labs'
         ? text('Laboratoare', 'Labs') : text('Formule', 'Formulas')
     }

@@ -62,3 +62,25 @@ export async function loadGlobalDetail(client, projectId, node) {
       relativePath: r.relative_path, mimeType: r.mime_type, fileSize: r.file_size}))
   }
 }
+
+export async function loadSourceComparison(client, projectId, teamId, teamNodeId, publicNodeId) {
+  const scoped = (table, columns) => client.from(table).select(columns).eq('project_id', projectId)
+  const codeFields = 'language,title,description,code,sort_order'
+  const results = await Promise.all([
+    scoped('atlas_team_nodes', 'content,content_format,source_snapshot')
+      .eq('team_id', teamId).eq('id', teamNodeId).single(),
+    scoped('atlas_nodes', 'content,content_format').eq('id', publicNodeId).single(),
+    scoped('atlas_team_node_code_snippets', codeFields).eq('team_id', teamId)
+      .eq('node_id', teamNodeId).order('sort_order').order('id'),
+    scoped('atlas_node_code_snippets', codeFields).eq('node_id', publicNodeId)
+      .order('sort_order').order('id')
+  ])
+  for (const result of results) if (result.error) throw result.error
+  const [team, global, teamCode, globalCode] = results.map(r => r.data)
+  if (!team || !global) throw new Error('Documentul nu este disponibil.')
+  return {
+    baseline: team.source_snapshot || {},
+    teamDocument: { content: team.content, contentFormat: team.content_format, codeSnippets: teamCode || [] },
+    publicDocument: { content: global.content, contentFormat: global.content_format, codeSnippets: globalCode || [] }
+  }
+}

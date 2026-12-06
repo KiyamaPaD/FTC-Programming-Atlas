@@ -1,5 +1,5 @@
 // FTC Programming Atlas
-// v151 · Stable map and reader rendering
+// v152 · Deferred source comparison
 //
 // Source language: Romanian
 // Secondary language: English

@@ -25,6 +25,7 @@ test('study catalog formulas render in strict KaTeX and resolve their related en
   assert.equal(new Set(experiments.map(({ id }) => id)).size, experiments.length)
   for (const entry of [...formulas, ...experiments]) {
     const tex = entry.tex || entry.model
+    if (entry.model) assert.doesNotMatch(entry.model.trimStart(), /^\+/, entry.id)
     if (tex) assert.doesNotThrow(() => renderToString(tex, { strict: 'error', throwOnError: true }), entry.id)
     for (const node of entry.nodes) assert.ok(lessonCatalog[node], `${entry.id} lesson ${node}`)
     if (entry.lab) assert.ok(byId(entry.lab), entry.id)
@@ -1178,4 +1179,19 @@ test('power of a point keeps its value as a secant rotates or misses the circle'
   assert.match(run('circle-point-power', { angle: 90 }).traces.at(-1).label, /ratează/)
   assert.equal(run('circle-point-power', { distance: 2 }).value, -5)
   assert.equal(run('circle-point-power', { distance: 3, angle: 90 }).value, 0)
+})
+
+test('CSV preserves point order and repeated x values for each plotted series', async () => {
+  const { studyTraceCsv } = await import('../js/atlas-study-utils.mjs')
+  assert.equal(studyTraceCsv([
+    { label: 'prima', points: [[1, 7], [0, 9]] },
+    { label: 'a "doua"', points: [[0, 2], [1, 3], [0, 4]] }
+  ]), 'x,serie,y\n1,"prima",7\n0,"prima",9\n0,"a ""doua""",2\n1,"a ""doua""",3\n0,"a ""doua""",4')
+})
+
+test('study navigation preserves a valid team context across views and links', async () => {
+  const { studyLibraryUrl, studyTeamId } = await import('../js/atlas-study-utils.mjs')
+  assert.equal(studyLibraryUrl('labs', { entry: 'pwm', team: 42 }), '/study-library.html?view=labs&entry=pwm&team=42')
+  assert.equal(studyLibraryUrl('formulas', { team: 'other' }), '/study-library.html?view=formulas')
+  assert.equal(studyTeamId('9007199254740992'), null)
 })

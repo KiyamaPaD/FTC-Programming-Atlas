@@ -10,7 +10,13 @@ permissions:
   contents: write
 
 jobs:
+  checks:
+    uses: ./.github/workflows/ci.yml
+    permissions:
+      contents: read
+
   windows:
+    needs: checks
     name: Windows x64 installer
     runs-on: windows-latest
     steps:
@@ -28,6 +34,7 @@ jobs:
           if-no-files-found: error
 
   android:
+    needs: checks
     name: Android signed APK
     runs-on: ubuntu-latest
     steps:

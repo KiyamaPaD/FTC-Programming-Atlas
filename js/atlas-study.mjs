@@ -1,10 +1,11 @@
 import { hydrateAtlasMath } from './atlas-math.js?v=148'
 import { formulas } from './atlas-formulas.mjs?v=223'
-import { experiments } from './atlas-experiments.mjs?v=223'
+import { experiments } from './atlas-experiments.mjs?v=224'
+import { studyLibraryUrl, studyTeamId, studyTraceCsv } from './atlas-study-utils.mjs?v=224'
 
 const params = new URLSearchParams(location.search)
 const isLab = params.get('view') === 'labs'
-const teamId = params.get('team') === '1' ? 1 : null
+const teamId = studyTeamId(params.get('team'))
 const entries = isLab ? experiments : formulas
 const results = document.querySelector('#studyResults')
 const status = document.querySelector('#studyStatus')
@@ -24,10 +25,7 @@ function element(tag, value) {
 }
 
 function studyURL(view, id) {
-  const query = new URLSearchParams({ view })
-  if (id) query.set('entry', id)
-  if (teamId) query.set('team', '1')
-  return '/study-library.html?' + query
+  return studyLibraryUrl(view, { entry: id, team: teamId })
 }
 
 function link(name, url) {
@@ -70,7 +68,7 @@ function lessonLinks(entry, catalog) {
   for (const id of entry.nodes) {
     const lesson = catalog[id]
     if (!lesson) continue
-    const address = teamId && lesson.team ? '/#team-1-node-' + lesson.team : '/node/' + id
+    const address = teamId === 1 && lesson.team ? '/#team-1-node-' + lesson.team : '/node/' + id
     const item = element('li')
     item.append(link(lesson.title, address))
     nav.append(item)
@@ -118,7 +116,6 @@ function drawChart(container, data) {
     chart.append(svg('text', { x: left - 7, y: y(yValue) + 5, 'text-anchor': 'end' }, ticks.format(yValue)))
     chart.append(svg('text', { x: x(xValue), y: bottom + 21, 'text-anchor': 'middle' }, ticks.format(xValue)))
   }
-  const lookup = new Map()
   data.traces.forEach(({ points, label, dots }, i) => {
     const color = colors[i % colors.length]
     if (dots) {
@@ -136,11 +133,7 @@ function drawChart(container, data) {
       : svg('line', { x1: 0, x2: 28, y1: 4, y2: 4, stroke: color, 'stroke-width': 3, 'stroke-dasharray': dashes[i % dashes.length] }))
     labelItem.prepend(swatch)
     legend.append(labelItem)
-    for (const [xValue, yValue] of points) {
-      const row = lookup.get(xValue) || []
-      row.push([label, yValue])
-      lookup.set(xValue, row)
-    }
+
   })
   const figure = element('figure')
   figure.append(chart, legend)
@@ -148,8 +141,7 @@ function drawChart(container, data) {
   const csv = element('button', 'Exportă punctele CSV')
   csv.type = 'button'
   csv.addEventListener('click', () => {
-    const lines = [['x', 'serie', 'y'], ...Array.from(lookup, ([x, row]) => row.map(([label, y]) => [x, '"' + label.replaceAll('"', '""') + '"', y])).flat()]
-    const url = URL.createObjectURL(new Blob([lines.map(line => line.join(',')).join('\n')], { type: 'text/csv;charset=utf-8' }))
+    const url = URL.createObjectURL(new Blob([studyTraceCsv(data.traces)], { type: 'text/csv;charset=utf-8' }))
     const download = link('', url)
     download.download = 'atlas-simulare.csv'
     download.click()
@@ -256,7 +248,7 @@ const catalog = (await import('./atlas-study-lessons.mjs?v=223')).lessonCatalog
 document.querySelector('#formulasNav').href = studyURL('formulas')
 document.querySelector('#labsNav').href = studyURL('labs')
 document.querySelector(isLab ? '#labsNav' : '#formulasNav').setAttribute('aria-current', 'page')
-if (teamId) document.querySelector('#atlasHome').href = '/#team-1'
+if (teamId) document.querySelector('#atlasHome').href = '/#team-' + teamId
 const pageName = isLab ? 'Laboratoare experimentale' : 'Biblioteca de formule'
 document.title = (target?.title || pageName) + ' · FTC Programming Atlas'
 document.querySelector('#studyTitle').textContent = target?.title || pageName

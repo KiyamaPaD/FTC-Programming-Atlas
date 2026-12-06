@@ -980,3 +980,51 @@ Migrare `20261205190000_atlas_standalone_mechanical_workshops.sql`. Capitole din
 | Clești, intake activ și sortare | Matrice cu nouă poziții de intrare și calibrarea cleștelui |
 | Flywheel, hood și turelă | Calibrare de unghi, joc, gap și limite de cursă |
 | Teren BIOBUZZ | Teste nominal–minim–maxim și predarea datelor pentru autonomie |
+
+## POST-MASTER AUDIT I · Lot 01
+
+Inventarul live înaintea modificărilor a fost recitit la arborele `b13bee0bb11a116f7d6276cb3d7033ffaa64651d`.
+
+| Indicator | Valoare înainte de lot |
+| --- | ---: |
+| Lecții Global / InfotronX | 168 / 168 |
+| Corpuri Global, cuvinte după eliminarea HTML și numărarea grupurilor de litere | 241.702 |
+| Fragmente / media / referințe Global | 443 / 137 / 584 |
+| Roadmap-uri / pași Global | 30 / 452 |
+| Relații / relații fără etichetă Global | 169 / 100 |
+| Lecții fără category_id / fără referință dedicată | 93 / 15 |
+| Octeți ai reprezentării text JSON a snapshot-urilor InfotronX | 2.810.735 |
+
+Cifra cuvintelor depinde de tokenizare. Dimensiunea JSON caracterizează datele stocate, iar traficul HTTP și timpii de încărcare necesită măsurare distinctă. Baseline-ul Master Audit I și registrul său de 149 de lecții rămân documente istorice. [Registrul suplimentar](master-audit/nodes-post-i.csv) adaugă 19 perechi de lecții CAD & Mechanical și păstrează reviziile tehnice și verificările pe hardware la TODO până la existența dovezilor.
+
+### Reconciliere cu registrul de probleme
+
+| Constatare | Registru și stare după Lotul 01 |
+| --- | --- |
+| POST-I-01 · 19 lecții noi | Registru suplimentar adăugat. Validarea individuală rămâne deschisă. |
+| POST-I-02, 04, 16 · taxonomie și prerechizite | A04 · 93 valori nule confirmate. Analiza taxonomiei rămâne deschisă. |
+| POST-I-03 · etichete și semantica muchiilor | A08 · 100 etichete goale confirmate. Remediere deschisă. |
+| POST-I-05 · Universal | A07 · migrarea FTC Rookie introduce șapte lecții în ambele spații. Sezonul este opțional. Acoperirea altor parcursuri se urmărește în A07. |
+| POST-I-06 · referințe | A05 · 15 lecții fără referință dedicată confirmate. Sursele rămân de revizuit. |
+| POST-I-07, 08 · cod duplicat și embed-uri | A06 și A12 · perechile și locurile propuse sunt păstrate ca verificări deschise, cu ID-urile din audit. |
+| POST-I-09 · semnul LaTeX în opt modele | A12 · eliminat semnul inițial din toate cele opt modele și adăugată verificarea de regresie. Asocierile formule–laboratoare rămân deschise. |
+| POST-I-10 · snapshot-uri | A13 · harta omite `source_snapshot`. Comparația îl cere pentru singurul nod Team selectat, împreună cu corpurile și codurile actuale. Aplicarea rămâne dezactivată dacă încărcarea eșuează. |
+| POST-I-11 · CI | A13 · workflow pentru push și PR. Joburile native așteaptă verificările web. Starea runnerului GitHub se urmărește separat de testele locale. |
+| POST-I-12 · semnare Android | KEY-01 · clasificare deschisă la responsabilul release-ului. Workflow-ul de release înlocuiește fișierul local cu secretul configurat. Aceasta confirmă fluxul de build, fără să identifice cheia din istoricul Git. |
+| POST-I-13 și 14 · validare | A12 și A13 · compilarea cu SDK, verificarea hardware și rezultatele experimentale rămân deschise conform registrului. |
+| POST-I-15 · proiecte CAD native | Backlog curricular · verifică fișierele existente înainte de definirea proiectelor și a criteriilor de acceptare. |
+
+Verificările din Post-Master Audit I au fost reconciliate cu ID-urile din registrul disponibil. Un registru separat, cu ID-uri proprii pentru Master Audit II, nu a fost identificat în repo sau în documentele disponibile căutării. Nu au fost create issue-uri duplicate.
+
+### Paritate și comportament verificat
+
+- `IDENTICAL` indică text normalizat echivalent. Au fost confirmate 167 de perechi.
+- `INTENTIONAL_TEAM_OVERRIDE` indică o diferență justificată. Lecția 999588 / Team 9 păstrează checklistul InfotronX cu pragul intern de 12,8 V, în timp ce Global permite pragul stabilit de fiecare echipă.
+- `PENDING_SYNC` se folosește când o actualizare comună este încă în curs într-unul dintre spații.
+- `UNEXPECTED_DIFFERENCE` se folosește când revizia găsește o abatere fără justificare documentată. Nicio diferență de text normalizat de acest tip în inventarul recitit.
+
+Ordinea punctelor din CSV era regrupată după valoarea x. Exportul păstrează acum ordinea fiecărei serii, inclusiv valorile x repetate. Biblioteca transmite contextul Team la navigare și revenire. Legăturile către noduri Team folosesc maparea existentă pentru InfotronX, iar celelalte echipe folosesc referințele Global când catalogul nu are o mapare proprie.
+
+**Teste.** 135 teste locale, verificare de release și build web mobil. Proba SQL pentru FTC Rookie a trecut cu rollback. Testele acoperă KaTeX, ordinea CSV, ruta Team, încărcarea unui singur baseline și eșecul controlat al comparației. Acest lot conține opt corecții de model LaTeX, un roadmap pe spațiu și zero schimbări de lecții, fragmente, muchii sau progres. Testarea pe robot, performanța HTTP pe sesiune reală și verificarea restaurării release-ului rămân deschise.
+
+**Următoarele verificări.** Taxonomie, sensul muchiilor, sursele, embed-urile și deduplicarea codului. Reverifică separat paginarea, căutarea în biblioteca de studiu, combinațiile de parametri, internaționalizarea și identitatea actuatorilor DualShooter. Pentru Supabase, analizează constatările de schemă și acces înaintea schimbărilor. Proiectele CAD native și dovezile de învățare rămân în planul curricular.

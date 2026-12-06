@@ -1,16 +1,16 @@
 import { cameraStorageKey, captureAtlasCamera, restoreAtlasCamera, matchesReaderEntry, readerScrollPosition } from './atlas-resume.js?v=135'
 import { createPersonalLayoutStore, createPersonalLayoutSync, personalLayoutKey, PERSONAL_LAYOUT_LIMIT } from './atlas-personal-layout.js?v=134'
-import { createAtlasCodeLibrary } from './atlas-code-library.js?v=148'
+import { createAtlasCodeLibrary } from './atlas-code-library.js?v=149'
 import { createLessonHighlighter } from './atlas-search-highlight.js?v=130'
 import { atlasSearchGroups, matchesAtlasTerms, rankAtlasResults } from './atlas-search.js?v=130'
 import { hydrateAtlasMath, isAtlasMathSnippet } from './atlas-math.js?v=127'
 import { installMathPanel } from './atlas-math-panel.js?v=127'
-import { loadGlobalIndex, loadGlobalDetail } from './atlas-global.js?v=123'
+import { loadGlobalIndex, loadGlobalDetail, loadSourceComparison } from './atlas-global.js?v=124'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.112.3'
 
 import { createNodeReadStore } from './atlas-node-reads.js?v=122'
 
-console.log('ATLAS SCRIPT LOADED v151 · TEAM WORKSPACE')
+console.log('ATLAS SCRIPT LOADED v152 · TEAM WORKSPACE')
 
 // Project configuration and application limits
 const SUPABASE_URL = 'https://sznohntrlyynbhdigdgb.supabase.co'
@@ -563,7 +563,7 @@ function hydrateCachedTeamSnapshot() {
   const cached = readJsonCache(teamSnapshotKey())
   if (!cached || !Array.isArray(cached.teamNodes)) return false
 
-  teamNodes = cached.teamNodes.map((node) => ({
+  teamNodes = cached.teamNodes.map(({ sourceSnapshot, ...node }) => ({
     ...node,
     links: Array.isArray(node.links) ? node.links : [],
     content: '',
@@ -753,6 +753,8 @@ let revisionHistoryBusy = false
 
 let sourceCompareNodeId = null
 let sourceCompareBusy = false
+let sourceCompareData = null
+let sourceCompareRequest = null
 
 const personalLayout = createPersonalLayoutStore(localStorage)
 const personalLayoutSync = createPersonalLayoutSync(
@@ -4300,7 +4302,7 @@ async function loadActiveTeamAtlasNodes({ forceReset = false } = {}) {
   ] = await Promise.all([
     supabase
       .from('atlas_team_nodes')
-      .select('id, team_id, department_id, title, tag, team_category_id, team_difficulty_id, team_tag_ids, x, y, width, height, content_format, created_at, updated_at, source_public_node_id, source_imported_at, source_snapshot, source_synced_at')
+      .select('id, team_id, department_id, title, tag, team_category_id, team_difficulty_id, team_tag_ids, x, y, width, height, content_format, created_at, updated_at, source_public_node_id, source_imported_at, source_synced_at')
       .eq('project_id', PROJECT_ID)
       .eq('team_id', Number(activeTeamId))
       .order('id', { ascending: true }),
@@ -4534,10 +4536,6 @@ async function loadActiveTeamAtlasNodes({ forceReset = false } = {}) {
           ? null
           : Number(row.source_public_node_id),
       sourceImportedAt: row.source_imported_at || null,
-      sourceSnapshot:
-        row.source_snapshot && typeof row.source_snapshot === 'object'
-          ? row.source_snapshot
-          : null,
       sourceSyncedAt: row.source_synced_at || null
     }))
 
@@ -16034,14 +16032,10 @@ function sourceFieldState(field, baseline, publicCurrent, teamCurrent) {
   }
 }
 
-function sourceComparisonState(teamNode) {
-  const publicNode = publicNodes.find(
-    (node) => Number(node.id) === Number(teamNode?.sourcePublicNodeId)
-  )
-
-  const baseline = sourceSnapshotModel(teamNode?.sourceSnapshot || {})
-  const publicCurrent = publicSourceCurrentModel(publicNode)
-  const teamCurrent = teamSourceCurrentModel(teamNode)
+function sourceComparisonState(teamNode, publicNode, data) {
+  const baseline = sourceSnapshotModel(data.baseline)
+  const publicCurrent = publicSourceCurrentModel({ ...publicNode, ...data.publicDocument })
+  const teamCurrent = teamSourceCurrentModel({ ...teamNode, ...data.teamDocument })
 
   const fields = {
     title: sourceFieldState('title', baseline, publicCurrent, teamCurrent),
@@ -16130,32 +16124,6 @@ function sourceCompareTotals(comparison) {
   }
 }
 
-function sourceSyncFact(node) {
-  if (!node?.isTeamNode || !node.sourcePublicNodeId) return ''
-
-  const comparison = sourceComparisonState(node)
-  const totals = sourceCompareTotals(comparison)
-
-  let copy = 'Source baseline current'
-
-  if (!comparison.publicNode) copy = 'Public source unavailable'
-  else if (totals.conflicts > 0) copy = `${totals.conflicts} source conflicts`
-  else if (totals.publicChanged > 0) copy = `${totals.publicChanged} public changes available`
-  else if (totals.teamChanged > 0) copy = 'Team copy customized'
-
-  return `
-    <div class="fact-box">
-      <strong>Public source</strong>
-      <span>${escapeHtmlText(copy)}</span>
-      ${
-        node.sourceSyncedAt
-          ? `<span>Baseline ${escapeHtmlText(formatPublicDate(node.sourceSyncedAt))}</span>`
-          : ''
-      }
-    </div>
-  `
-}
-
 function setSourceCompareBusy(nextValue, status = '') {
   sourceCompareBusy = Boolean(nextValue)
 
@@ -16166,7 +16134,8 @@ function setSourceCompareBusy(nextValue, status = '') {
     sourceCompareMarkBtn,
     sourceCompareSyncBtn
   ]) {
-    if (element) element.disabled = sourceCompareBusy
+    if (element) element.disabled = sourceCompareBusy ||
+      ([sourceCompareMarkBtn, sourceCompareSyncBtn].includes(element) && !sourceCompareData)
   }
 
   const editable = Boolean(
@@ -16198,18 +16167,21 @@ function renderSourceCompare() {
     return
   }
 
-  const comparison = sourceComparisonState(teamNode)
+  const publicNode = currentSourceComparePublicNode()
+  const comparison = sourceCompareData?.teamNode === teamNode && sourceCompareData?.publicNode === publicNode
+    ? sourceCompareData.comparison
+    : null
   sourceCompareTitle.textContent = `Compare source · ${teamNode.title}`
 
-  if (!comparison.publicNode) {
+  if (!publicNode || !comparison) {
     sourceCompareSummary.innerHTML = `
       <span class="source-compare-chip conflict">
-        Public source unavailable
+        ${publicNode ? 'Comparație indisponibilă' : 'Public source unavailable'}
       </span>
     `
     sourceCompareTable.innerHTML = `
       <div class="revision-history-empty">
-        Nodul public original nu mai este disponibil.
+        ${publicNode ? 'Redeschide fereastra pentru a reîncerca încărcarea.' : 'Nodul public original nu mai este disponibil.'}
       </div>
     `
     sourceCompareOpenPublicBtn.disabled = true
@@ -16290,17 +16262,57 @@ function openSourceCompare(nodeId = selectedId) {
 
   if (!node || !node.sourcePublicNodeId) return
 
+  if (sourceCompareBusy) return
   sourceCompareNodeId = Number(node.id)
-  sourceCompareBusy = false
   sourceCompareBackdrop.classList.add('open')
-  sourceCompareStatus.textContent = 'Pregătit.'
-  renderSourceCompare()
+  refreshSourceComparison()
+}
+
+async function refreshSourceComparison(successStatus = 'Pregătit.') {
+  const teamNode = currentSourceCompareNode()
+  const publicNode = currentSourceComparePublicNode()
+  const userId = currentUser?.id
+  const teamId = Number(activeTeamId)
+  const request = Symbol()
+  sourceCompareRequest = request
+  sourceCompareData = null
+  sourceCompareSummary.textContent = ''
+  sourceCompareTable.textContent = ''
+  sourceCompareTitle.textContent = teamNode ? `Compare source · ${teamNode.title}` : 'Compare public source'
+
+  if (!publicNode || !teamNode || !userId || teamId !== Number(teamNode.teamId)) {
+    setSourceCompareBusy(false, 'Sursa nu este disponibilă.')
+    renderSourceCompare()
+    return
+  }
+
+  setSourceCompareBusy(true, 'Se încarcă sursa și baseline-ul…')
+  const stillCurrent = () => isSourceCompareOpen() && currentUser?.id === userId &&
+    Number(activeTeamId) === teamId && currentSourceCompareNode() === teamNode &&
+    currentSourceComparePublicNode() === publicNode
+
+  try {
+    const data = await loadSourceComparison(supabase, PROJECT_ID, teamId, teamNode.id, publicNode.id)
+    if (!stillCurrent()) return
+    sourceCompareData = { teamNode, publicNode, comparison: sourceComparisonState(teamNode, publicNode, data) }
+    sourceCompareStatus.textContent = successStatus
+  } catch (error) {
+    if (stillCurrent()) sourceCompareStatus.textContent = error?.message || 'Comparația nu a putut fi încărcată.'
+  } finally {
+    if (sourceCompareRequest === request) {
+      setSourceCompareBusy(false)
+      if (stillCurrent()) renderSourceCompare()
+      else closeSourceCompare()
+    }
+  }
 }
 
 function closeSourceCompare() {
   if (sourceCompareBusy) return
   sourceCompareBackdrop?.classList.remove('open')
   sourceCompareNodeId = null
+  sourceCompareData = null
+  sourceCompareRequest = null
 }
 
 async function runSourceSync({ markOnly = false } = {}) {
@@ -16310,6 +16322,9 @@ async function runSourceSync({ markOnly = false } = {}) {
 
   if (!teamNode || !editorMode || !canEditNode(teamNode)) {
     throw new Error('Nu ai drept de sync pentru acest document.')
+  }
+  if (sourceCompareData?.teamNode !== teamNode) {
+    throw new Error('Comparația trebuie încărcată înainte de sincronizare.')
   }
 
   const selectedFields = new Set(
@@ -16355,11 +16370,8 @@ async function runSourceSync({ markOnly = false } = {}) {
     selectedId = Number(teamNode.id)
     detailOpen = true
 
-    sourceCompareStatus.textContent =
-      markOnly ? 'Baseline actualizat.' : 'Sync finalizat.'
-
     renderAll()
-    renderSourceCompare()
+    await refreshSourceComparison(markOnly ? 'Baseline actualizat.' : 'Sync finalizat.')
   } finally {
     setSourceCompareBusy(false)
   }
