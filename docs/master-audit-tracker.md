@@ -1030,3 +1030,18 @@ Ordinea punctelor din CSV era regrupată după valoarea x. Exportul păstrează 
 **Următoarele verificări.** Taxonomie, sensul muchiilor, sursele, embed-urile și deduplicarea codului. Reverifică separat paginarea, căutarea în biblioteca de studiu, combinațiile de parametri, internaționalizarea și identitatea actuatorilor DualShooter. Pentru Supabase, analizează constatările de schemă și acces înaintea schimbărilor. Proiectele CAD native și dovezile de învățare rămân în planul curricular.
 
 **Verificare după publicare.** [Commitul de implementare](https://github.com/KiyamaPaD/FTC-Programming-Atlas/commit/a39f101c15cacf0e8ac6fcfde77e69ecc3623e9a) a trecut [prima rulare Atlas checks](https://github.com/KiyamaPaD/FTC-Programming-Atlas/actions/runs/47630660751). Migrarea a fost aplicată, iar verificarea live a confirmat roadmap-ul Global 132 și roadmap-ul Team 44, cu șapte pași corespondenți și sezonul opțional. Inventarul Global a ajuns la 31 de roadmap-uri și 459 de pași. Verificarea HTTP a confirmat că pagina principală și biblioteca publică livrează versiunile actualizate ale scripturilor. Testarea interactivă în browser și pe hardware rămâne deschisă.
+
+## POST-MASTER AUDIT I — LOT 02 · Taxonomie și hartă
+
+Punct de plecare: `361551bbd861fa8d97da760dd14d10707e8dafb9`. Baseline verificat live în ambele spații.
+
+| ID existent | Verificare și intervenție |
+| --- | --- |
+| A04 / POST-I-02 | 93 de lecții Global aveau categoria necompletată. Alocarea fiecăreia folosește o categorie existentă. Clasificările Team deja populate sunt păstrate, inclusiv taxonomia specifică InfotronX. |
+| A04 / POST-I-04 și POST-I-16 | Cele 19 lecții CAD & Mechanical plecau din categoria Global FTC Fundamentals. Pentru grupul Mechanical sunt folosite cinci categorii noi și categoria existentă Competition Workflow pentru atelierul de teren. Global și InfotronX folosesc aceleași slugs pentru aceste 19 lecții. Revizuirea dificultății rămâne deschisă. |
+| A08 / POST-I-03 | 100 de legături Global și 100 Team erau fără etichetă. Sunt completate după conținutul destinației. Cele șapte etichete Mechanical care depășeau spațiul dintre carduri au fost scurtate. |
+| A08 / POST-I-16 | Au fost pregătite opt relații între departamente și o relație suplimentară de la transmisii la glisiere. Relațiile interdisciplinare sunt disponibile în conexiunile lecției, iar filtrul grafului afișează muchia când ambele capete sunt vizibile. |
+
+[Migrarea](../supabase/migrations/20261206121000_atlas_taxonomy_graph.sql) include verificări de baseline pentru categoriile și etichetele vizate, mapare pentru relațiile noi și verificări înainte de commit. Proba SQL cu rollback a trecut. Verificarea geometrică offline a folosit pozițiile live pentru cele 19 carduri Mechanical, dimensiunile etichetelor folosite de renderer și 8.241 de eșantioane pe traseele Bézier ale celor 20 de muchii interne. Nu a găsit intersecții între etichete, între etichete și carduri ori între trasee și carduri terțe. Verificarea privește geometria standard a departamentului. Layouturile personale pot avea alte poziții.
+
+**Teste.** 135 teste locale trecute. Lotul nu schimbă corpul lecțiilor, ID-urile sau coordonatele. Roadmap-urile, formulele, laboratoarele și fragmentele rămân la inventarul anterior. Checklistul InfotronX rămâne particularizat. Captura interactivă în browser, validarea lecțiilor și validarea hardware se urmăresc separat.
