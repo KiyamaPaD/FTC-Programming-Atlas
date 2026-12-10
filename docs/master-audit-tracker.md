@@ -1047,3 +1047,15 @@ Punct de plecare: `361551bbd861fa8d97da760dd14d10707e8dafb9`. Baseline verificat
 **Teste.** 135 teste locale trecute. Lotul nu schimbă corpul lecțiilor, ID-urile sau coordonatele. Roadmap-urile, formulele, laboratoarele și fragmentele rămân la inventarul anterior. Checklistul InfotronX rămâne particularizat. Captura interactivă în browser, validarea lecțiilor și validarea hardware se urmăresc separat.
 
 **Verificare după publicare.** Migrarea este live în Global și InfotronX. Fiecare spațiu are 168 de lecții și 178 de relații, cu zero categorii lipsă și zero etichete goale. Verificarea cap la cap confirmă paritatea celor 178 de relații, inclusiv etichetele. Hashurile corpurilor lecțiilor și ale geometriei cardurilor sunt identice cu baseline-ul. În browserul public, lecția Flywheel afișează categoria „Șasiuri și mecanisme”, iar secțiunea Details afișează legătura „calibrează lansarea” către Shooter Calibration Lab. InfotronX a fost verificat prin SQL. [GitHub Actions](https://github.com/KiyamaPaD/FTC-Programming-Atlas/actions/runs/47631879863) a trecut pentru commitul de implementare.
+
+## POST-MASTER AUDIT I — LOT 03 · Surse și fragmente de cod
+
+Punct de plecare: `105dc8285331979eb3a672b12400f875673923ad`. Verificarea live confirmă 15 lecții Global și 15 lecții InfotronX fără fișe de referință dedicate.
+
+| ID existent | Verificare și intervenție |
+| --- | --- |
+| A05 / POST-I-06 | 16 fișe de referință pe spațiu acoperă 15 lecții. Matematica pentru control are două fișe, pentru derivată și integrală. Validarea cuprinde accesibilitatea surselor și potrivirea lor cu secțiunea predată. |
+| A06 / POST-I-07 | Ambele perechi sunt echivalente după normalizarea spațiilor în Global și InfotronX. Lecția Dependency Conflicts afișează o singură dată exemplul Slothboard cu SDK exclus și trimite la lecția Slothboard pentru exemplul Road Runner. Verificarea a găsit opt revizii istorice care folosesc ID-urile unor copii. Fragmentele rămân în bibliotecă pentru rezolvarea referințelor istorice. Duplicarea a fost eliminată din corpul lecțiilor curente. |
+| A12 / POST-I-08 | TrackingIntegrator, LimitedIntegral, ConditionalIntegration și TimeBasedEma sunt afișate în corpul lecțiilor, lângă explicația formulei sau regula de actualizare. Fiecare embed indică ID-ul din spațiul propriu. |
+
+[Migrarea](../supabase/migrations/20261210190000_atlas_lesson_references_and_embeds.sql) verifică hashurile celor cinci lecții editate, corespondența Global–Team și unicitatea inserțiilor. Proba SQL cu rollback a trecut. Au trecut 135 de teste de proiect și un test Java offline care compilează și execută cele patru fragmente numerice cu valori de referință. Fragmentele Groovy au fost comparate textual și rămân exemple condiționate de graful de dependențe. Validarea Android Gradle, FTC SDK și hardware rămâne deschisă. Formulele, laboratoarele, roadmap-urile și relațiile au același inventar.
