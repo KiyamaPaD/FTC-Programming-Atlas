@@ -1133,3 +1133,13 @@ Punct de plecare: `143cd0ffdf0b1eedf557a06fd4a30214fa2ecd0c`. A12 urmărește va
 **Teste.** 152 teste locale, verificarea release-ului și buildul web mobil. Schimbarea se publică prin biblioteca web partajată Global–Team. Fără migrare SQL.
 
 **Verificare după publicare.** Biblioteca servește versiunea 227. În [laboratorul public](https://ftcprogrammingatlas.com/study-library.html?view=labs&entry=flywheel), am mutat ambele glisoare la maxim și am verificat valoarea de 400 J și legenda probei la 9 J. Verificarea punctului final de viteză zero este acoperită de testul numeric. [GitHub Actions](https://github.com/KiyamaPaD/FTC-Programming-Atlas/actions/runs/48631981841) a trecut pentru commitul de implementare.
+
+## POST-MASTER AUDIT I — LOT 09 · Global în engleză și copiere în Team Atlas
+
+Punct de plecare: `9bbdc113a17166a8a76ee5cb9c2e17f110333fc6`. Tabelul de traduceri Global era gol. Acțiunea de copiere din interfață era dezactivată, iar procedura veche copia HTML-ul cu identificatorii publici ai atașamentelor.
+
+- Global în modul EN afișează titlurile celor 168 de lecții și ale celor 31 de roadmap-uri. Sunt publicate opt rezumate introductive și două traduceri integrale, Cubic Hermite Splines și The Tangent to a Bézier Curve. Când o lecție are doar rezumat sau are numai textul românesc, cititorul indică explicit limba corpului. Descrierile roadmap-urilor, notele pașilor și restul corpurilor rămân de tradus. Identitatea, rutele canonice, codul și sursa română rămân separate de afișarea EN.
+- În meniul unei lecții Global, membrii cu drept de editare pot alege echipa, departamentul și între una și 24 de lecții. Copiile sunt editabile local. Se păstrează sursa română, referințele, media externă și relațiile dintre lecțiile copiate în aceeași operație. Fragmentele de cod sunt opționale. Embed-urile și linkurile interne primesc ID-urile noilor copii când au corespondent. Fișierele care rămân în Global sunt accesibile prin lecția sursă. Copierea nu importă roadmap-uri sau progres.
+- Migrarea verifică autorizarea în departamentul destinație și omite lecțiile deja copiate. InfotronX păstrează lecțiile, preferințele de limbă și particularizările actuale. Proba SQL cu rollback a verificat refuzul pentru utilizatorul fără drepturi, copierea codului, media, referințele, relația, opțiunea fără cod și păstrarea editărilor la repetarea operației.
+
+**Teste.** 154 teste locale, verificarea release-ului și buildul web mobil. Două migrări, pentru procedura de copiere și datele de traducere Global.

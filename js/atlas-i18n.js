@@ -1,5 +1,5 @@
 // FTC Programming Atlas
-// v154 · Paginated team directory
+// v155 · English Global and team copies
 //
 // Source language: Romanian
 // Secondary language: English
@@ -155,6 +155,14 @@ const UI_EN = new Map(Object.entries({
   'Caută exemple de cod': 'Search code examples',
   'Caută PIDF, setPower, PedroPathing…': 'Search PIDF, setPower, PedroPathing…',
   'Toate limbajele': 'All languages',
+  'Alege și alte lecții ·': 'Choose more lessons ·',
+  'Caută lecții': 'Search lessons',
+  'Folosește un nod public ca bază pentru documentația internă a echipei.': 'Use a public lesson as a starting point for your team’s documentation.',
+  'Titlu în Team Atlas': 'Title in Team Atlas',
+  'Copiază și code snippets': 'Include code examples',
+  'Exemplele de cod sunt duplicate și devin independente de nodul public.': 'Your team gets its own editable code examples.',
+  'Copiile folosesc lecțiile originale în română. Se preiau referințele, media externă și relațiile dintre lecțiile copiate în același lot. Fișierele rămân disponibile din sursa Global.': 'Copies use the Romanian source lessons. References, external media, and links between lessons in the same batch are included. Files remain accessible from the Global lesson.',
+
   'Limbaj': 'Language',
   'Mai mult': 'More',
   'Notă': 'Note',
@@ -2065,6 +2073,8 @@ let scanQueued = false
 let translationLoadFinished = false
 
 function detectLanguage() {
+  const override = new URLSearchParams(window.location.search).get('lang')
+  if (SUPPORTED_LANGUAGES.has(override)) return override
   const stored = localStorage.getItem(LANGUAGE_STORAGE_KEY)
 
   if (SUPPORTED_LANGUAGES.has(stored)) {
@@ -2119,7 +2129,13 @@ function setLanguage(nextLanguage) {
   if (nextLanguage === language) return
 
   localStorage.setItem(LANGUAGE_STORAGE_KEY, nextLanguage)
-  window.location.reload()
+  const url = new URL(window.location.href)
+  if (url.searchParams.has('lang')) {
+    url.searchParams.set('lang', nextLanguage)
+    window.location.replace(url)
+  } else {
+    window.location.reload()
+  }
 }
 
 function translateTextNode(node) {

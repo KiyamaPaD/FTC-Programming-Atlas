@@ -35,7 +35,7 @@
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preconnect" href="https://sznohntrlyynbhdigdgb.supabase.co" crossorigin />
   <link rel="preconnect" href="https://esm.sh" crossorigin />
-  <link rel="modulepreload" href="/js/atlas-script.js?v=154" />
+  <link rel="modulepreload" href="/js/atlas-script.js?v=155" />
   <style>
     :root {
       --bg: #000000;
@@ -10657,6 +10657,12 @@
       <div class="team-import-body">
         <div class="team-import-source" id="teamImportSource">Selectează un nod public.</div>
 
+        <details>
+          <summary>Alege și alte lecții · <span id="teamImportSelectionCount"></span></summary>
+          <label for="teamImportSearch">Caută lecții</label>
+          <input type="search" id="teamImportSearch" />
+          <div id="teamImportLessonList" style="max-height: 13rem; overflow: auto"></div>
+        </details>
         <div class="field-grid">
           <div class="field">
             <label for="teamImportTeamInput">Echipă</label>
@@ -10682,7 +10688,7 @@
         </label>
 
         <div class="team-import-note">
-          Documentația rich-text și taxonomia sunt adaptate automat la Team Atlas. Media și fișierele publice nu sunt duplicate în această fază.
+          Copiile folosesc lecțiile originale în română. Se preiau referințele, media externă și relațiile dintre lecțiile copiate în același lot. Fișierele rămân disponibile din sursa Global.
         </div>
 
         <div class="count-strip" id="teamImportStatus">
@@ -11028,6 +11034,6 @@
     </div>
   </div>
 
-  <script type="module" src="/js/atlas-script.js?v=154"></script>
+  <script type="module" src="/js/atlas-script.js?v=155"></script>
 </body>
 </html>

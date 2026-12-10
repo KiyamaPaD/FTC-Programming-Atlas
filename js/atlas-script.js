@@ -5,18 +5,26 @@ import { createLessonHighlighter } from './atlas-search-highlight.js?v=130'
 import { atlasSearchGroups, matchesAtlasTerms, rankAtlasResults } from './atlas-search.js?v=130'
 import { hydrateAtlasMath, isAtlasMathSnippet } from './atlas-math.js?v=127'
 import { installMathPanel } from './atlas-math-panel.js?v=127'
-import { loadGlobalIndex, loadGlobalDetail, loadSourceComparison } from './atlas-global.js?v=153'
+import { loadGlobalIndex, loadGlobalDetail, loadSourceComparison } from './atlas-global.js?v=155'
 import { readAtlasRows } from './atlas-paged-rows.mjs?v=153'
 import { loadDirectoryAccess, loadDirectoryRecords, loadDirectoryInvites, loadDirectoryCounts } from './atlas-team-directory.mjs?v=154'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.112.3'
 
 import { createNodeReadStore } from './atlas-node-reads.js?v=122'
 
-console.log('ATLAS SCRIPT LOADED v154 · TEAM WORKSPACE')
+console.log('ATLAS SCRIPT LOADED v155 · TEAM WORKSPACE')
 
 // Project configuration and application limits
 const SUPABASE_URL = 'https://sznohntrlyynbhdigdgb.supabase.co'
 const SUPABASE_KEY = 'sb_publishable_Qv7L9k8PD2zN1LKuXXHzMQ_FfGDR_e4'
+const atlasEnglish = (() => {
+  const choice = new URLSearchParams(window.location.search).get('lang')
+  if (choice === 'en' || choice === 'ro') return choice === 'en'
+  const saved = localStorage.getItem('ftc_atlas_language_v1')
+  if (saved === 'en' || saved === 'ro') return saved === 'en'
+  return !(navigator.languages || [navigator.language]).some(value => String(value || '').toLowerCase().startsWith('ro'))
+})()
+
 const PROJECT_ID = 'ftc-main'
 const SITE_ORIGIN = 'https://ftcprogrammingatlas.com'
 const HOME_PATH = '/'
@@ -780,6 +788,7 @@ let teamSetupMutationBusy = false
 let teamAdminNodeCounts = new Map()
 let teamAdminRoadmapCounts = new Map()
 let teamImportSourceNodeId = null
+const teamImportSelection = new Set()
 let teamImportMutationBusy = false
 let teamSetupCreateMode = false
 let teamSetupRequestMode = false
@@ -867,6 +876,9 @@ const teamImportTeamInput = document.getElementById('teamImportTeamInput')
 const teamImportDepartmentInput = document.getElementById('teamImportDepartmentInput')
 const teamImportTitleInput = document.getElementById('teamImportTitleInput')
 const teamImportCodeInput = document.getElementById('teamImportCodeInput')
+const teamImportLessonList = document.getElementById('teamImportLessonList')
+const teamImportSearch = document.getElementById('teamImportSearch')
+const teamImportSelectionCount = document.getElementById('teamImportSelectionCount')
 const teamImportStatus = document.getElementById('teamImportStatus')
 
 const mapSurface = document.getElementById('mapSurface')
@@ -1728,7 +1740,7 @@ function nodeRoutePath(node) {
     return `${HOME_PATH}#team-${Number(node.teamId)}-node-${Number(node.id)}`
   }
 
-  return `/node/${Number(node.id)}/${slugifyNodeTitle(node.title)}`
+  return `/node/${Number(node.id)}/${slugifyNodeTitle(node.sourceTitle || node.title)}`
 }
 
 function nodeCanonicalUrl(node) {
@@ -4637,7 +4649,7 @@ function queueTeamNodeDetailHydration(node) {
   if (!node.isTeamNode) {
     if (node.contentLoaded || node.globalLoadPending || node.contentLoadError) return
     node.globalLoadPending = true
-    loadGlobalDetail(supabase, PROJECT_ID, node)
+    loadGlobalDetail(supabase, PROJECT_ID, node, { english: atlasEnglish })
       .then(detail => Object.assign(node, detail))
       .catch(error => { node.contentLoadError = error?.message || 'Încărcarea a eșuat.' })
       .finally(() => {
@@ -5090,7 +5102,7 @@ function importableTeamRecords() {
 }
 
 function canImportPublicNodeToTeam() {
-  return false
+  return importableTeamRecords().length > 0
 }
 
 function currentTeamDepartmentIds() {
@@ -6266,7 +6278,9 @@ function setTeamImportBusy(nextValue, status = '') {
   teamImportDepartmentInput.disabled = teamImportMutationBusy
   teamImportTitleInput.disabled = teamImportMutationBusy
   teamImportCodeInput.disabled = teamImportMutationBusy
-  confirmTeamImportBtn.disabled = teamImportMutationBusy
+  teamImportSearch.disabled = teamImportMutationBusy
+  teamImportLessonList.inert = teamImportMutationBusy
+  updateTeamImportSelection()
   cancelTeamImportBtn.disabled = teamImportMutationBusy
   closeTeamImportBtn.disabled = teamImportMutationBusy
 
@@ -6304,8 +6318,7 @@ function renderTeamImportDepartmentOptions(preferredDepartmentId = null) {
     teamImportDepartmentInput.value = String(preferred)
   }
 
-  confirmTeamImportBtn.disabled =
-    teamImportMutationBusy || items.length === 0
+  updateTeamImportSelection()
 }
 
 function renderTeamImportTargetOptions(sourceNode) {
@@ -6336,6 +6349,28 @@ function renderTeamImportTargetOptions(sourceNode) {
   renderTeamImportDepartmentOptions(preferredDepartment)
 }
 
+function updateTeamImportSelection() {
+  const count = teamImportSelection.size
+  teamImportTitleInput.disabled = teamImportMutationBusy || count !== 1
+  teamImportSelectionCount.textContent = atlasEnglish
+    ? `${count} of 24 selected` : `${count} din 24 selectate`
+  confirmTeamImportBtn.disabled = teamImportMutationBusy || !teamImportDepartmentInput.value || count === 0
+}
+
+function renderTeamImportLessons() {
+  const query = teamImportSearch.value.trim().toLocaleLowerCase()
+  const source = publicNodes.find(node => node.id === teamImportSourceNodeId)
+  const sourceDepartments = new Set(source?.departmentIds || [])
+  const inSourceDepartment = node => node.departmentIds.some(id => sourceDepartments.has(id))
+  const candidates = [...publicNodes].sort((a, b) =>
+    Number(inSourceDepartment(b)) - Number(inSourceDepartment(a)) || a.title.localeCompare(b.title))
+  teamImportLessonList.innerHTML = candidates.filter(node =>
+    [node.title, node.sourceTitle].some(title => title?.toLocaleLowerCase().includes(query)))
+    .map(node => `<label class="team-import-toggle"><input type="checkbox" value="${node.id}"
+      ${teamImportSelection.has(node.id) ? 'checked' : ''} /> <span>${escapeHtmlText(node.title)}</span></label>`).join('')
+  updateTeamImportSelection()
+}
+
 function openTeamImport(sourceNodeId) {
   const sourceNode = publicNodes.find(
     (node) => Number(node.id) === Number(sourceNodeId)
@@ -6359,19 +6394,24 @@ function openTeamImport(sourceNodeId) {
   }
 
   teamImportSourceNodeId = Number(sourceNode.id)
-  teamImportTitleInput.value = sourceNode.title
+  teamImportSelection.clear()
+  teamImportSelection.add(teamImportSourceNodeId)
+  teamImportSearch.value = ''
+  teamImportTitleInput.value = sourceNode.sourceTitle || sourceNode.title
   teamImportCodeInput.checked = true
+  setTeamImportBusy(false)
 
   teamImportSource.innerHTML = `
     <strong>${escapeHtmlText(sourceNode.title)}</strong>
     ${escapeHtmlText(nodeCategoryName(sourceNode))} ·
-    ${escapeHtmlText(nodeDifficultyName(sourceNode))} ·
-    ${(sourceNode.codeSnippets || []).length} code snippets
+    ${escapeHtmlText(nodeDifficultyName(sourceNode))}
   `
 
   renderTeamImportTargetOptions(sourceNode)
-  teamImportStatus.textContent =
-    'Titlul și conținutul pot fi adaptate imediat după copiere.'
+  renderTeamImportLessons()
+  teamImportStatus.textContent = atlasEnglish
+    ? 'Edit each copy in the destination team. Existing lessons are skipped.'
+    : 'Editezi copiile în echipa aleasă. Lecțiile deja importate sunt omise.'
 
   teamImportBackdrop.classList.add('open')
 
@@ -6420,60 +6460,44 @@ async function openImportedTeamNode(teamId, nodeId) {
 async function importPublicNodeToTeam() {
   if (teamImportMutationBusy) return
 
-  const sourceNode = publicNodes.find(
-    (node) => Number(node.id) === Number(teamImportSourceNodeId)
-  )
-
-  if (!sourceNode) throw new Error('Nodul public nu mai există.')
-
+  const ids = [...teamImportSelection]
   const teamId = Number(teamImportTeamInput.value)
   const departmentId = Number(teamImportDepartmentInput.value)
   const title = teamImportTitleInput.value.trim()
-
-  if (!teamId || !departmentId) {
-    throw new Error('Alege echipa și departamentul.')
+  const userId = currentUser?.id
+  if (!userId || !importableTeamRecords().some(team => Number(team.id) === teamId) ||
+      !editableDepartmentIdsForTeam(teamId).includes(departmentId)) {
+    throw new Error(atlasEnglish ? 'Choose a department you can edit.' : 'Alege un departament pe care îl poți edita.')
   }
+  if (ids.length < 1 || ids.length > 24) return
 
-  if (!editableDepartmentIdsForTeam(teamId).includes(departmentId)) {
-    throw new Error('Nu ai drept de editare în departamentul ales.')
-  }
-
-  if (!title) throw new Error('Titlul nodului nu poate fi gol.')
-
-  setTeamImportBusy(true, 'Se copiază nodul în Team Atlas...')
-
+  setTeamImportBusy(true, atlasEnglish ? 'Copying lessons…' : 'Se copiază lecțiile…')
   try {
-    const { data, error } = await supabase.rpc(
-      'atlas_team_import_public_node',
-      {
-        p_project_id: PROJECT_ID,
-        p_team_id: teamId,
-        p_source_node_id: Number(sourceNode.id),
-        p_department_id: departmentId,
-        p_title: title,
-        p_copy_code: teamImportCodeInput.checked
-      }
-    )
-
+    const { data, error } = await supabase.rpc('atlas_copy_global_lessons', {
+      p_project_id: PROJECT_ID, p_team_id: teamId, p_department_id: departmentId,
+      p_source_node_ids: ids, p_title: title || null, p_copy_code: teamImportCodeInput.checked
+    })
+    if (currentUser?.id !== userId) return
     if (error) throw error
-    if (!data?.ok || !data?.node?.id) {
-      throw new Error('Importul nu a returnat un nod valid.')
-    }
-
-    const importedId = Number(data.node.id)
-    const codeCount = Number(data.code_count || 0)
-
-    teamImportStatus.textContent =
-      `Copiat cu succes · ${codeCount} code snippets.`
-
-    teamImportMutationBusy = false
-    teamImportBackdrop.classList.remove('open')
-    teamImportSourceNodeId = null
-
-    await openImportedTeamNode(teamId, importedId)
+    if (!data?.copied || typeof data.skipped !== 'number') throw new Error('Invalid copy response.')
+    const copied = ids.map(id => Number(data.copied[id])).filter(id => Number.isSafeInteger(id) && id > 0)
+    const status = atlasEnglish ? `Copied: ${copied.length}. Already present: ${data.skipped}.`
+      : `Copiate: ${copied.length}. Deja existente: ${data.skipped}.`
+    setTeamImportBusy(false, status)
+    if (!copied.length) return
+    // Keep the result and destination visible until the user chooses to open it.
+    teamImportStatus.append(document.createTextNode(' '))
+    const open = document.createElement('button')
+    open.type = 'button'
+    open.className = 'btn'
+    open.textContent = atlasEnglish ? 'Open first copy' : 'Deschide prima copie'
+    open.addEventListener('click', () => {
+      closeTeamImport()
+      openImportedTeamNode(teamId, copied[0]).catch(error => alert(error.message))
+    })
+    teamImportStatus.append(open)
   } catch (error) {
-    setTeamImportBusy(false, error?.message || 'Importul a eșuat.')
-    throw error
+    if (currentUser?.id === userId) setTeamImportBusy(false, error?.message || 'Importul a eșuat.')
   }
 }
 
@@ -8496,12 +8520,19 @@ function renderRichDocumentationWithEmbeds(node) {
 function renderNodeDocumentation(node) {
   if (!node) return '<div class="doc-text plain" data-atlas-math-content></div>'
 
-  if (node.contentFormat === 'html') {
-    const safeHtml = renderRichDocumentationWithEmbeds(node)
-    return `<div class="doc-text rich" data-atlas-math-content>${safeHtml || '<p>Fără documentație încă.</p>'}</div>`
+  const english = !node.isTeamNode && atlasEnglish
+  const documentNode = english && node.englishDocument ? { ...node, ...node.englishDocument } : node
+  const contentLanguage = !node.isTeamNode ? ` lang="${english && node.englishDocument ? 'en' : 'ro'}"` : ''
+  const fallback = english && !node.englishDocument
+    ? `<div lang="en">${node.englishOverview ? `<p><strong>English overview.</strong> ${escapeHtmlText(node.englishOverview)}</p>` : ''}
+      <p>The full lesson is currently available in Romanian.</p></div>`
+    : ''
+  if (documentNode.contentFormat === 'html') {
+    const safeHtml = renderRichDocumentationWithEmbeds(documentNode)
+    return fallback + `<div class="doc-text rich"${contentLanguage} data-atlas-math-content>${safeHtml || '<p>Fără documentație încă.</p>'}</div>`
   }
+  return fallback + `<div class="doc-text plain"${contentLanguage} data-atlas-math-content>${escapeHtmlText(documentNode.content || 'Fără documentație încă.')}</div>`
 
-  return `<div class="doc-text plain" data-atlas-math-content>${escapeHtml(node.content || 'Fără documentație încă.')}</div>`
 }
 
 function hydrateRichEditorEmbeds(node) {
@@ -11517,7 +11548,7 @@ async function fetchAllData({ render = true } = {}) {
 
   tutorialContent = DEFAULT_TUTORIAL_CONTENT
 
-  const globalIndex = await loadGlobalIndex(supabase, PROJECT_ID)
+  const globalIndex = await loadGlobalIndex(supabase, PROJECT_ID, { english: atlasEnglish })
   publicNodes = globalIndex.nodes
   publicIndexReady = true
   publicCategories = globalIndex.categories
@@ -15889,7 +15920,7 @@ function sourceSnapshotModel(snapshot = {}) {
 
 function publicSourceCurrentModel(node) {
   return {
-    title: String(node?.title || ''),
+    title: String(node?.sourceTitle || node?.title || ''),
     content: String(node?.content || ''),
     contentFormat: node?.contentFormat === 'plain' ? 'plain' : 'html',
     taxonomy: {
@@ -17882,6 +17913,7 @@ function renderDetailPanel() {
   const difficultyName = nodeDifficultyName(node)
   const tagNames = nodeTagNames(node)
   const nodeEditorActions = canEditNode(node) && editorMode
+  const copyToTeam = !node.isTeamNode && canImportPublicNodeToTeam()
 
   if (!node.contentLoaded || !node.attachmentsLoaded) {
     queueTeamNodeDetailHydration(node)
@@ -17930,6 +17962,7 @@ function renderDetailPanel() {
         <details class="detail-action-menu" id="detailMoreMenu">
           <summary aria-label="Mai mult" title="Mai mult">•••</summary>
           <div class="detail-action-menu-list">
+            ${copyToTeam ? `<button class="btn" id="detailImportTeamBtn" type="button">${atlasEnglish ? 'Copy to Team Atlas' : 'Copiază în Team Atlas'}</button>` : ''}
             <button class="btn" id="detailHistoryBtn" type="button">Istoric versiuni</button>
             <button class="btn" id="detailCopyTeamLinkBtn" type="button">Copiază link-ul privat</button>
             <button class="btn danger" id="detailDeleteBtn" type="button">Șterge nodul</button>
@@ -18076,7 +18109,7 @@ function renderDetailPanel() {
 
   const detailBookmarkBtn = document.getElementById('detailBookmarkBtn')
   const detailHistoryBtn = document.getElementById('detailHistoryBtn')
-  const detailImportTeamBtn = null
+  const detailImportTeamBtn = document.getElementById('detailImportTeamBtn')
   const detailCompareSourceBtn = null
   const detailPublicSourceBtn = null
   const detailCopyTeamLinkBtn = document.getElementById('detailCopyTeamLinkBtn')
@@ -18087,7 +18120,7 @@ function renderDetailPanel() {
   const detailMoreMenu = document.getElementById('detailMoreMenu')
 
   detailHistoryBtn.hidden = !nodeEditorActions
-  detailCopyTeamLinkBtn.disabled = !node.isTeamNode
+  detailCopyTeamLinkBtn.hidden = !node.isTeamNode
   detailAddRelationBtn.disabled = !nodeEditorActions
   detailEditBtn.disabled = !nodeEditorActions
   detailEditBtn.hidden = !nodeEditorActions
@@ -18098,9 +18131,13 @@ function renderDetailPanel() {
   const advancedActions = [
     detailHistoryBtn,
     detailCopyTeamLinkBtn,
-    detailDeleteBtn
+    detailDeleteBtn, detailImportTeamBtn
   ]
-  detailMoreMenu.hidden = !advancedActions.some((button) => !button.hidden)
+  detailMoreMenu.hidden = !advancedActions.some(button => button && !button.hidden)
+  detailImportTeamBtn?.addEventListener('click', () => {
+    detailMoreMenu.removeAttribute('open')
+    openTeamImport(node.id)
+  })
 
   document.getElementById('detailGlobalReadBtn')?.addEventListener('click', (event) => {
     toggleRoadmapProgress(Number(event.currentTarget.dataset.roadmapId), node.id)
@@ -19991,6 +20028,28 @@ teamImportTeamInput?.addEventListener('change', () => {
     allowed.includes(Number(id))
   )
   renderTeamImportDepartmentOptions(preferredDepartment)
+})
+
+teamImportDepartmentInput?.addEventListener('change', updateTeamImportSelection)
+teamImportSearch?.addEventListener('input', renderTeamImportLessons)
+teamImportLessonList?.addEventListener('change', event => {
+  const input = event.target
+  if (!(input instanceof HTMLInputElement)) return
+  const id = Number(input.value)
+  if (input.checked) {
+    if (teamImportSelection.size >= 24) {
+      input.checked = false
+      return
+    }
+    teamImportSelection.add(id)
+  } else {
+    teamImportSelection.delete(id)
+  }
+  if (teamImportSelection.size === 1) {
+    const selected = publicNodes.find(node => teamImportSelection.has(node.id))
+    teamImportTitleInput.value = selected?.sourceTitle || selected?.title || ''
+  }
+  updateTeamImportSelection()
 })
 
 closeTeamImportBtn?.addEventListener('click', closeTeamImport)
