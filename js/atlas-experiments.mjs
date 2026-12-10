@@ -1,4 +1,5 @@
 import { curveCurvature, fitLine, makeCurve, makeHermiteShift, makeQuadraticBezier } from './atlas-autonomy-lab.mjs?v=217'
+import { geometryExperiments } from './atlas-geometry-experiments.mjs?v=225'
 
 const slider = (key, label, min, max, step, initial) => ({ key, label, min, max, step, initial })
 const trace = (label, points) => ({ label, points })
@@ -180,6 +181,7 @@ function motorIdentification({ sampleMs, validationTau }) {
 }
 
 export const experiments = [
+  ...geometryExperiments,
   lab('gear-ratio-power', 'Fizică și hardware', 'Ce câștigă și ce pierde un reductor ideal?',
     'Schimbă raportul și urmărește simultan viteza, cuplul și puterea la ieșire.',
     String.raw`g=\frac{N_{\mathrm{out}}}{N_{\mathrm{in}}},\qquad \omega_{\mathrm{out}}=\frac{\omega_{\mathrm{in}}}{g},\qquad \tau_{\mathrm{out}}=g\tau_{\mathrm{in}}`,

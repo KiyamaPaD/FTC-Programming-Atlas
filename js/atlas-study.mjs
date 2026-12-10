@@ -1,6 +1,6 @@
 import { hydrateAtlasMath } from './atlas-math.js?v=148'
-import { formulas } from './atlas-formulas.mjs?v=223'
-import { experiments } from './atlas-experiments.mjs?v=224'
+import { formulas } from './atlas-formulas.mjs?v=225'
+import { experiments } from './atlas-experiments.mjs?v=225'
 import { studyLibraryUrl, studyTeamId, studyTraceCsv } from './atlas-study-utils.mjs?v=224'
 
 const params = new URLSearchParams(location.search)
@@ -100,7 +100,7 @@ function drawChart(container, data) {
   }
   const x = value => left + (value - minX) / (maxX - minX) * innerWidth
   const y = value => top + innerHeight - (value - minY) / (maxY - minY) * innerHeight
-  const caption = data.y + ' în funcție de ' + data.x.toLowerCase()
+  const caption = data.equalAxes ? 'Diagramă în plan: ' + data.x + ', ' + data.y : data.y + ' în funcție de ' + data.x.toLowerCase()
   const chart = svg('svg', { viewBox: `0 0 ${width} ${height}`, role: 'img', 'aria-label': caption })
   const bottom = top + innerHeight
   const right = left + innerWidth
@@ -135,9 +135,25 @@ function drawChart(container, data) {
     legend.append(labelItem)
 
   })
+  for (const [name, [px, py]] of Object.entries(data.labels ?? {})) {
+    const cx = x(px)
+    const cy = y(py)
+    const [dx, dy] = data.labelOffsets?.[name] ?? [cx > right - 38 ? -6 : 6, cy < top + 16 ? 16 : -5]
+    chart.append(svg('circle', { cx, cy, r: 3, fill: 'currentColor' }))
+    chart.append(svg('text', {
+      x: cx + dx, y: cy + dy, 'text-anchor': dx < 0 ? 'end' : 'start'
+    }, name))
+  }
   const figure = element('figure')
   figure.append(chart, legend)
   if (data.summary) figure.append(element('figcaption', data.summary + ' = ' + format.format(data.value)))
+  if (data.measurements?.length) {
+    const metrics = element('ul')
+    for (const [label, value] of data.measurements) {
+      metrics.append(element('li', label + ' = ' + (typeof value === 'number' ? format.format(value) : value)))
+    }
+    figure.append(metrics)
+  }
   const csv = element('button', 'Exportă punctele CSV')
   csv.type = 'button'
   csv.addEventListener('click', () => {

@@ -1061,3 +1061,20 @@ Punct de plecare: `105dc8285331979eb3a672b12400f875673923ad`. Verificarea live c
 [Migrarea](../supabase/migrations/20261210190000_atlas_lesson_references_and_embeds.sql) verifică hashurile celor cinci lecții editate, corespondența Global–Team și unicitatea inserțiilor. Proba SQL cu rollback a trecut. Au trecut 135 de teste de proiect și un test Java offline care compilează și execută cele patru fragmente numerice cu valori de referință. Fragmentele Groovy au fost comparate textual și rămân exemple condiționate de graful de dependențe. Validarea Android Gradle, FTC SDK și hardware rămâne deschisă. Formulele, laboratoarele, roadmap-urile și relațiile au același inventar.
 
 **Verificare după publicare.** Global și InfotronX au fiecare zero lecții fără referințe dedicate. Global a ajuns la 600 de fișe. Verificarea SQL a găsit opt embed-uri Java noi în cele două spații și zero embed-uri de cod fără fragment asociat dintre 882 inspectate. Pragul intern de 12,8 V din checklistul InfotronX este păstrat. În browserul public, lecția Back-calculation afișează clasa TrackingIntegrator și butonul de copiere în secțiunea Java. InfotronX a fost verificat prin SQL. [GitHub Actions](https://github.com/KiyamaPaD/FTC-Programming-Atlas/actions/runs/48623771203) a trecut pentru commitul de implementare.
+
+## POST-MASTER AUDIT I — LOT 04 · Fișe și laboratoare de geometrie
+
+Punct de plecare: `60ecfef534a93ec11b3ac94846cf7cc9e59463b5`. A12 / POST-I-09 urmărește separat corectarea artefactelor KaTeX și potrivirea fișelor cu laboratoarele. Cele opt artefacte din Lotul 01 sunt în continuare acoperite de test.
+
+| Fișă | Situație înainte de lot | Construcție publicată |
+| --- | --- | --- |
+| Leibniz | Diagrama teoremei cosinusului | Punct mobil P, centru de greutate G, calcul separat pentru suma distanțelor, minim și termenul 3PG². |
+| Stewart | Diagrama teoremei cosinusului | Ceviană AD, segmente BD și DC, coordonate pentru A și comparația lungimii măsurate cu formula. |
+| Ptolemeu | Diagonala unui triunghi dreptunghic | Patrulater pe un cerc cu vârful D reglabil radial. Compară produsul diagonalelor cu suma produselor laturilor opuse. |
+| Varignon | Laborator pentru apartenența la poligon | Mijloacele laturilor și diagonalele, perechi de lungimi și raportul ariilor. |
+| Menelaus | Fără laborator dedicat | Secantă prin D, E și F, cu F pe prelungire și produsul rapoartelor orientate afișat. |
+| Dreapta lui Euler | Fără laborator dedicat | O, G și H din construcțiile lor geometrice, caz dreptunghic și caz echilateral cu raport nedeterminat. |
+
+Fiecare fișă și laborator se leagă reciproc prin catalogul de studiu. Diagramele au axe la aceeași scară, etichete de puncte și valori numerice sub grafic. Coordonatele pot fi exportate prin fluxul CSV existent. Verificările includ puncte P din exterior, capetele segmentului BC, cazul neinscriptibil, ariile din coordonate, semnele pe prelungiri și configurația echilaterală. Surse de verificare pentru [Stewart](https://mathworld.wolfram.com/StewartsTheorem.html), [Ptolemeu](https://mathworld.wolfram.com/PtolemysTheorem.html), [Varignon](https://mathworld.wolfram.com/VarignonsTheorem.html), [Menelaus](https://mathworld.wolfram.com/MenelausTheorem.html) și [dreapta lui Euler](https://mathworld.wolfram.com/EulerLine.html).
+
+**Teste.** 139 teste locale, inclusiv verificări KaTeX stricte, legături fișă–laborator și cazuri numerice pentru toate cele șase modele. Acest lot adaugă șase laboratoare la catalogul static partajat. Fără migrare SQL. Niciun nod, fragment Java, roadmap sau relație din graful lecțiilor nu a fost editat.

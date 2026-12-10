@@ -1195,3 +1195,79 @@ test('study navigation preserves a valid team context across views and links', a
   assert.equal(studyLibraryUrl('formulas', { team: 'other' }), '/study-library.html?view=formulas')
   assert.equal(studyTeamId('9007199254740992'), null)
 })
+
+test('the six geometry formula cards open their matching constructions', () => {
+  const pairs = new Map([
+    ['triangle-leibniz', 'leibniz-centroid'], ['stewart-cevian', 'stewart-division'],
+    ['ptolemy-cyclic', 'ptolemy-circle'], ['varignon-midpoint-quadrilateral', 'varignon-midpoints'],
+    ['menelaus-collinearity', 'menelaus-signed-segments'], ['euler-line-triangle', 'euler-line-centers']
+  ])
+  for (const [formula, lab] of pairs) {
+    assert.equal(formulas.find(entry => entry.id === formula).lab, lab)
+    const experiment = byId(lab)
+    const corners = experiment.controls.reduce((inputs, { key, min, initial, max }) =>
+      inputs.flatMap(input => [min, initial, max].map(value => ({ ...input, [key]: value }))), [{}])
+    for (const input of corners) {
+      const plot = run(lab, input)
+      validPlot(plot)
+      assert.ok(plot.equalAxes)
+      assert.ok(Object.values(plot.labels).flat().every(Number.isFinite))
+      assert.ok(plot.measurements.every(([, value]) => typeof value === 'string' || Number.isFinite(value)))
+    }
+  }
+})
+
+test('Leibniz and Stewart produce the distances predicted by independent coordinate calculations', () => {
+  const leibniz = (offsetX, offsetY) => run('leibniz-centroid', { offsetX, offsetY })
+  const minimum = leibniz(0, 0)
+  assert.deepEqual(minimum.labels['P = G'], [7 / 3, 4 / 3])
+  for (const [dx, dy] of [[0, 0], [1, 0], [0, 1], [-6, 6]]) {
+    const m = new Map(leibniz(dx, dy).measurements)
+    assert.ok(Math.abs(m.get('Suma PA² + PB² + PC² (u²)') - (94 / 3 + 3 * (dx * dx + dy * dy))) < 1e-12)
+    assert.equal(m.get('Diferența absolută (u²)'), 0)
+  }
+  for (const [position, expected] of [[0, 5], [100 / 3, Math.sqrt(17)], [50, 4], [100, 5]]) {
+    const plot = run('stewart-division', { position })
+    const m = new Map(plot.measurements)
+    assert.ok(Math.abs(m.get('AD din Stewart (u)') - expected) < 1e-12)
+    assert.equal(m.get('BD (u)') + m.get('DC (u)'), 6)
+    assert.equal(m.get('Diferența absolută (u)'), 0)
+  }
+})
+
+test('Ptolemy equality and Varignon area ratio reflect their actual point configurations', () => {
+  const ptolemy = (angleB, angleC, radial) => new Map(run('ptolemy-circle', { angleB, angleC, radial }).measurements)
+  for (const angleB of [45, 80, 115]) {
+    for (const angleC of [165, 185, 220]) {
+      assert.equal(ptolemy(angleB, angleC, 100).get('Diferența laturi − diagonale (u²)'), 0)
+      for (const radial of [80, 120]) assert.ok(ptolemy(angleB, angleC, radial).get('Diferența laturi − diagonale (u²)') > 0)
+    }
+  }
+  const plot = run('varignon-midpoints', { cornerX: 9, cornerY: 2 })
+  assert.deepEqual(plot.labels.E, [4, 0])
+  assert.deepEqual(plot.labels.F, [8.5, 2])
+  assert.deepEqual(plot.labels.G, [5, 3])
+  assert.deepEqual(plot.labels.H, [0.5, 1])
+  const m = new Map(plot.measurements)
+  assert.equal(m.get('EF (u)'), m.get('AC / 2 (u)'))
+  assert.equal(m.get('FG (u)'), m.get('BD / 2 (u)'))
+  assert.equal(m.get('Aria EFGH / aria ABCD'), 0.5)
+})
+
+test('Menelaus uses signed extensions and Euler displays independently constructed centers', () => {
+  const plot = run('menelaus-signed-segments', { onBC: 2 / 3, onAB: -1 / 3 })
+  const m = new Map(plot.measurements)
+  assert.ok(m.get('AF orientat (u)') < 0 && m.get('FB orientat (u)') > 0)
+  assert.ok(Math.abs(m.get('Produsul celor trei rapoarte') + 1) < 1e-12)
+  const { D, E, F } = plot.labels
+  assert.ok(Math.abs((E[0] - D[0]) * (F[1] - D[1]) - (E[1] - D[1]) * (F[0] - D[0])) < 1e-12)
+
+  const right = run('euler-line-centers', { apexX: 0, heightScale: 1 })
+  assert.deepEqual(right.labels.H, right.labels.B)
+  assert.equal(right.labels.O[0], 4)
+  assert.ok(Math.abs(right.labels.O[1] - right.labels.A[1] / 2) < 1e-12)
+  assert.ok(Math.abs(new Map(right.measurements).get('GH / OG') - 2) < 1e-12)
+  const equilateral = run('euler-line-centers', { apexX: 4, heightScale: 1 })
+  assert.ok(equilateral.labels['O = G = H'])
+  assert.equal(new Map(equilateral.measurements).get('GH / OG'), 'Nedefinit pentru centre coincidente')
+})
