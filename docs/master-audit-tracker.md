@@ -1118,3 +1118,5 @@ Punct de plecare: `269b09dd2e63c638fcfd52635212c389f7c5457f`. A13 urmărește pa
 - Testele offline acoperă 205 ID-uri în grupuri de 100, peste 1.000 de membri și cereri, filtrele unui utilizator obișnuit, un contor cu eroare și oprirea citirii invitațiilor la schimbarea contextului.
 
 **Teste.** 150 teste locale. Verificarea release-ului și buildul web mobil au trecut. Cheile pentru ordinea de paginare au fost verificate read-only în schema live. Fără migrare SQL. Testele nu demonstrează comportamentul UI în sesiunea de administrator printr-o autentificare reală.
+
+**Verificare după publicare.** Site-ul servește runtime-ul v154 și modulul nou al registrului echipelor. Verificarea read-only a găsit o echipă activă și zero cereri în așteptare dincolo de vechea limită de 100. Cazul de trunchiere a fost reprodus în testele cu date simulate. Interfața administrativă autentificată rămâne de verificat într-o sesiune reală. [GitHub Actions](https://github.com/KiyamaPaD/FTC-Programming-Atlas/actions/runs/48630358540) a trecut pentru commitul de implementare.
