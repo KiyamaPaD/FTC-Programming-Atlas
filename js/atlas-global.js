@@ -1,30 +1,30 @@
+import { readAtlasRows } from './atlas-paged-rows.mjs?v=153'
+
 // Public reading uses public tables only. Team nodes and their read state stay isolated.
 export async function publicRows(client, projectId, table, columns = '*') {
-  const rows = []
-  for (let start = 0; ; start += 1000) {
-    const { data, error } = await client.from(table).select(columns)
-      .eq('project_id', projectId).order('id').range(start, start + 999)
-    if (error) throw error
-    rows.push(...(data || []))
-    if (!data || data.length < 1000) return rows
-  }
+  const { data, error } = await readAtlasRows(client, table, columns, query =>
+    query.eq('project_id', projectId).order('id'))
+  if (error) throw error
+  return data
 }
 
 export async function loadGlobalIndex(client, projectId) {
   const names = ['atlas_nodes', 'atlas_edges', 'atlas_roadmaps', 'atlas_roadmap_steps',
     'atlas_categories', 'atlas_difficulties']
-  const results = await Promise.all(names.map(name => publicRows(client, projectId, name,
-    name === 'atlas_nodes' ? 'id,title,tag,x,y,width,height,category_id,difficulty_id,content_format,created_at,updated_at' : '*')))
-  const { data: departments, error } = await client.from('atlas_node_departments')
-    .select('node_id,department_id').eq('project_id', projectId)
-  if (error) throw error
-  const [nodeRows, edges, roadmaps, steps, categories, difficulties] = results
+  const [nodeRows, edges, roadmaps, steps, categories, difficulties, departmentsResult] = await Promise.all([
+    ...names.map(name => publicRows(client, projectId, name,
+      name === 'atlas_nodes' ? 'id,title,tag,x,y,width,height,category_id,difficulty_id,content_format,created_at,updated_at' : '*')),
+    readAtlasRows(client, 'atlas_node_departments', 'node_id,department_id', query =>
+      query.eq('project_id', projectId).order('node_id').order('department_id'))
+  ])
+  if (departmentsResult.error) throw departmentsResult.error
+  const departments = departmentsResult.data
   return {
     categories, difficulties,
     nodes: nodeRows.map(row => ({
       id: Number(row.id), isTeamNode: false, title: row.title || '', legacyTag: row.tag || '',
       categoryId: row.category_id, difficultyId: row.difficulty_id, tagIds: [],
-      departmentIds: (departments || []).filter(d => d.node_id === row.id).map(d => Number(d.department_id)),
+      departmentIds: departments.filter(d => d.node_id === row.id).map(d => Number(d.department_id)),
       x: Number(row.x), y: Number(row.y), width: row.width, height: row.height,
       content: '', contentFormat: row.content_format || 'html', contentLoaded: false,
       attachmentsLoaded: false, contentLoadError: null, codeSnippets: [], media: [], files: [], references: [],
@@ -44,7 +44,8 @@ export async function loadGlobalIndex(client, projectId) {
 }
 
 export async function loadGlobalDetail(client, projectId, node) {
-  const query = table => client.from(table).select('*').eq('project_id', projectId).eq('node_id', node.id).order('sort_order').order('id')
+  const query = table => readAtlasRows(client, table, '*', scoped =>
+    scoped.eq('project_id', projectId).eq('node_id', node.id).order('sort_order').order('id'))
   const results = await Promise.all([
     client.from('atlas_nodes').select('content,content_format,updated_at').eq('project_id', projectId).eq('id', node.id).single(),
     query('atlas_node_code_snippets'), query('atlas_node_media'), query('atlas_node_files')
@@ -63,17 +64,19 @@ export async function loadGlobalDetail(client, projectId, node) {
   }
 }
 
-export async function loadSourceComparison(client, projectId, teamId, teamNodeId, publicNodeId) {
+export async function loadSourceComparison(client, projectId, teamId, teamNodeId, publicNodeId, options) {
   const scoped = (table, columns) => client.from(table).select(columns).eq('project_id', projectId)
   const codeFields = 'language,title,description,code,sort_order'
   const results = await Promise.all([
     scoped('atlas_team_nodes', 'content,content_format,source_snapshot')
       .eq('team_id', teamId).eq('id', teamNodeId).single(),
     scoped('atlas_nodes', 'content,content_format').eq('id', publicNodeId).single(),
-    scoped('atlas_team_node_code_snippets', codeFields).eq('team_id', teamId)
-      .eq('node_id', teamNodeId).order('sort_order').order('id'),
-    scoped('atlas_node_code_snippets', codeFields).eq('node_id', publicNodeId)
-      .order('sort_order').order('id')
+    readAtlasRows(client, 'atlas_team_node_code_snippets', codeFields, query =>
+      query.eq('project_id', projectId).eq('team_id', teamId).eq('node_id', teamNodeId)
+        .order('sort_order').order('id'), options),
+    readAtlasRows(client, 'atlas_node_code_snippets', codeFields, query =>
+      query.eq('project_id', projectId).eq('node_id', publicNodeId)
+        .order('sort_order').order('id'), options)
   ])
   for (const result of results) if (result.error) throw result.error
   const [team, global, teamCode, globalCode] = results.map(r => r.data)

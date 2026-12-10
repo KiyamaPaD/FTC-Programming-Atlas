@@ -5,12 +5,13 @@ import { createLessonHighlighter } from './atlas-search-highlight.js?v=130'
 import { atlasSearchGroups, matchesAtlasTerms, rankAtlasResults } from './atlas-search.js?v=130'
 import { hydrateAtlasMath, isAtlasMathSnippet } from './atlas-math.js?v=127'
 import { installMathPanel } from './atlas-math-panel.js?v=127'
-import { loadGlobalIndex, loadGlobalDetail, loadSourceComparison } from './atlas-global.js?v=124'
+import { loadGlobalIndex, loadGlobalDetail, loadSourceComparison } from './atlas-global.js?v=153'
+import { readAtlasRows } from './atlas-paged-rows.mjs?v=153'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.112.3'
 
 import { createNodeReadStore } from './atlas-node-reads.js?v=122'
 
-console.log('ATLAS SCRIPT LOADED v152 · TEAM WORKSPACE')
+console.log('ATLAS SCRIPT LOADED v153 · TEAM WORKSPACE')
 
 // Project configuration and application limits
 const SUPABASE_URL = 'https://sznohntrlyynbhdigdgb.supabase.co'
@@ -3166,9 +3167,10 @@ async function loadRoadmapProgress({ rerender = false } = {}) {
   const userId = currentUser?.id
   roadmapProgress = new Set()
   if (userId) {
-    const { data, error } = await supabase.from('atlas_roadmap_progress')
-      .select('roadmap_id,node_id').eq('project_id', PROJECT_ID).eq('user_id', userId)
-    if (generation !== globalProgressLoad || currentUser?.id !== userId) return
+    const isCurrent = () => generation === globalProgressLoad && currentUser?.id === userId
+    const { data, error } = await readAtlasRows(supabase, 'atlas_roadmap_progress', 'roadmap_id,node_id', query =>
+      query.eq('project_id', PROJECT_ID).eq('user_id', userId).order('roadmap_id').order('node_id'), { isCurrent })
+    if (!isCurrent()) return
     if (error) {
       console.warn('Global roadmap progress unavailable:', error)
       return
@@ -4288,6 +4290,11 @@ async function loadActiveTeamAtlasNodes({ forceReset = false } = {}) {
 
   if (!hydrateCachedTeamSnapshot()) nodeReads.reset({ userId: loadUserId, teamId: loadTeamId })
 
+  const isCurrent = () => loadSequence === teamAtlasLoadSequence &&
+    loadTeamId === activeTeamId && loadUserId === currentUser?.id
+  const teamRows = (table, columns, order) => readAtlasRows(supabase, table, columns, query =>
+    order(query.eq('project_id', PROJECT_ID).eq('team_id', Number(loadTeamId))), { isCurrent })
+
   const [
     nodesResult,
     edgesResult,
@@ -4300,83 +4307,68 @@ async function loadActiveTeamAtlasNodes({ forceReset = false } = {}) {
     teamReferencesResult,
     teamReviewStateResult
   ] = await Promise.all([
-    supabase
-      .from('atlas_team_nodes')
-      .select('id, team_id, department_id, title, tag, team_category_id, team_difficulty_id, team_tag_ids, x, y, width, height, content_format, created_at, updated_at, source_public_node_id, source_imported_at, source_synced_at')
-      .eq('project_id', PROJECT_ID)
-      .eq('team_id', Number(activeTeamId))
-      .order('id', { ascending: true }),
+    teamRows('atlas_team_nodes',
+      'id, team_id, department_id, title, tag, team_category_id, team_difficulty_id, team_tag_ids, x, y, width, height, content_format, created_at, updated_at, source_public_node_id, source_imported_at, source_synced_at',
+      query => query.order('id', { ascending: true })),
 
-    supabase
-      .from('atlas_team_edges')
-      .select('source_id, target_id, label, control_points, control_x, control_y')
-      .eq('project_id', PROJECT_ID)
-      .eq('team_id', Number(activeTeamId))
-      .order('source_id', { ascending: true })
-      .order('target_id', { ascending: true }),
+    teamRows('atlas_team_edges',
+      'source_id, target_id, label, control_points, control_x, control_y',
+      query => query.order('source_id', { ascending: true })
+        .order('target_id', { ascending: true })),
 
-    supabase
-      .from('atlas_team_categories')
-      .select('id, name, slug, description, sort_order, is_active')
-      .eq('project_id', PROJECT_ID)
-      .eq('team_id', Number(activeTeamId))
-      .order('sort_order', { ascending: true })
-      .order('name', { ascending: true }),
+    teamRows('atlas_team_categories',
+      'id, name, slug, description, sort_order, is_active',
+      query => query
+        .order('sort_order', { ascending: true })
+        .order('name', { ascending: true })
+        .order('id', { ascending: true })),
 
-    supabase
-      .from('atlas_team_difficulties')
-      .select('id, name, slug, description, rank, is_active')
-      .eq('project_id', PROJECT_ID)
-      .eq('team_id', Number(activeTeamId))
-      .order('rank', { ascending: true })
-      .order('name', { ascending: true }),
+    teamRows('atlas_team_difficulties',
+      'id, name, slug, description, rank, is_active',
+      query => query
+        .order('rank', { ascending: true })
+        .order('name', { ascending: true })
+        .order('id', { ascending: true })),
 
-    supabase
-      .from('atlas_team_tags')
-      .select('id, name, slug, description, sort_order, is_active')
-      .eq('project_id', PROJECT_ID)
-      .eq('team_id', Number(activeTeamId))
-      .order('sort_order', { ascending: true })
-      .order('name', { ascending: true }),
+    teamRows('atlas_team_tags',
+      'id, name, slug, description, sort_order, is_active',
+      query => query
+        .order('sort_order', { ascending: true })
+        .order('name', { ascending: true })
+        .order('id', { ascending: true })),
 
-    supabase
-      .from('atlas_team_roadmaps')
-      .select('id, team_id, title, description, department_id, is_active, sort_order, created_at, updated_at')
-      .eq('project_id', PROJECT_ID)
-      .eq('team_id', Number(activeTeamId))
-      .order('sort_order', { ascending: true })
-      .order('title', { ascending: true }),
+    teamRows('atlas_team_roadmaps',
+      'id, team_id, title, description, department_id, is_active, sort_order, created_at, updated_at',
+      query => query
+        .order('sort_order', { ascending: true })
+        .order('title', { ascending: true })
+        .order('id', { ascending: true })),
 
-    supabase
-      .from('atlas_team_roadmap_steps')
-      .select('id, roadmap_id, node_id, position, note, is_optional')
-      .eq('project_id', PROJECT_ID)
-      .eq('team_id', Number(activeTeamId))
-      .order('roadmap_id', { ascending: true })
-      .order('position', { ascending: true }),
+    teamRows('atlas_team_roadmap_steps',
+      'id, roadmap_id, node_id, position, note, is_optional',
+      query => query
+        .order('roadmap_id', { ascending: true })
+        .order('position', { ascending: true })
+        .order('id', { ascending: true })),
 
     nodeReads.load().then(() => ({ error: null })).catch((error) => ({ error })),
 
-    supabase
-      .from('atlas_document_references')
-      .select('id, team_id, team_node_id, title, url, source_type, note, is_primary, sort_order, created_at, updated_at')
-      .eq('project_id', PROJECT_ID)
-      .eq('node_scope', 'team')
-      .eq('team_id', Number(activeTeamId))
-      .order('team_node_id', { ascending: true })
-      .order('is_primary', { ascending: false })
-      .order('sort_order', { ascending: true })
-      .order('id', { ascending: true }),
+    teamRows('atlas_document_references',
+      'id, team_id, team_node_id, title, url, source_type, note, is_primary, sort_order, created_at, updated_at',
+      query => query
+        .eq('node_scope', 'team')
+        .order('team_node_id', { ascending: true })
+        .order('is_primary', { ascending: false })
+        .order('sort_order', { ascending: true })
+        .order('id', { ascending: true })),
 
-    supabase
-      .from('atlas_document_review_state')
-      .select('id, team_node_id, review_status, last_reviewed_at, review_note, updated_at')
-      .eq('project_id', PROJECT_ID)
-      .eq('node_scope', 'team')
-      .eq('team_id', Number(activeTeamId))
+    teamRows('atlas_document_review_state',
+      'id, team_node_id, review_status, last_reviewed_at, review_note, updated_at',
+      query => query.eq('node_scope', 'team')
+        .order('id', { ascending: true }))
   ])
 
-  if (loadSequence !== teamAtlasLoadSequence || loadTeamId !== activeTeamId || loadUserId !== currentUser?.id) return
+  if (!isCurrent()) return
   if (nodesResult.error) throw nodesResult.error
 
   const optionalTeamResults = [
@@ -4688,6 +4680,15 @@ async function loadTeamNodeAttachments(node, { force = false } = {}) {
   if (!Number.isFinite(teamId) || !Number.isFinite(nodeId)) return node
   if (node.attachmentsLoaded && !force) return node
 
+  const userId = currentUser?.id
+  const selectedTeamId = activeTeamId
+  const loadSequence = teamAtlasLoadSequence
+  const isCurrent = () => currentUser?.id === userId && activeTeamId === selectedTeamId &&
+    teamAtlasLoadSequence === loadSequence
+  const attachments = (table, columns) => readAtlasRows(supabase, table, columns, query =>
+    query.eq('project_id', PROJECT_ID).eq('team_id', teamId).eq('node_id', nodeId)
+      .order('sort_order').order('id'), { isCurrent })
+
   const cacheKey = `${teamId}:${nodeId}`
 
   if (!force && teamNodeAttachmentLoads.has(cacheKey)) {
@@ -4697,33 +4698,17 @@ async function loadTeamNodeAttachments(node, { force = false } = {}) {
   const task = (async () => {
     const perfStartedAt = atlasPerfNow()
     const [codeResult, mediaResult, filesResult] = await Promise.all([
-      supabase
-        .from('atlas_team_node_code_snippets')
-        .select('id, language, title, description, code, sort_order, created_at, updated_at')
-        .eq('project_id', PROJECT_ID)
-        .eq('team_id', teamId)
-        .eq('node_id', nodeId)
-        .order('sort_order', { ascending: true })
-        .order('id', { ascending: true }),
+      attachments('atlas_team_node_code_snippets',
+        'id, language, title, description, code, sort_order, created_at, updated_at'),
 
-      supabase
-        .from('atlas_team_node_media')
-        .select('id, media_type, storage_path, external_url, mime_type, file_size, title, caption, sort_order, created_at, updated_at')
-        .eq('project_id', PROJECT_ID)
-        .eq('team_id', teamId)
-        .eq('node_id', nodeId)
-        .order('sort_order', { ascending: true })
-        .order('id', { ascending: true }),
+      attachments('atlas_team_node_media',
+        'id, media_type, storage_path, external_url, mime_type, file_size, title, caption, sort_order, created_at, updated_at'),
 
-      supabase
-        .from('atlas_team_node_files')
-        .select('id, storage_path, original_name, relative_path, mime_type, file_size, title, description, sort_order, created_at, updated_at')
-        .eq('project_id', PROJECT_ID)
-        .eq('team_id', teamId)
-        .eq('node_id', nodeId)
-        .order('sort_order', { ascending: true })
-        .order('id', { ascending: true })
+      attachments('atlas_team_node_files',
+        'id, storage_path, original_name, relative_path, mime_type, file_size, title, description, sort_order, created_at, updated_at')
     ])
+
+    if (!isCurrent()) return node
 
     const resultEntries = [
       ['code', codeResult],
@@ -4808,6 +4793,7 @@ async function loadTeamNodeAttachments(node, { force = false } = {}) {
     }
 
     await Promise.all(signTasks)
+    if (!isCurrent()) return node
 
     node.codeSnippets = codeSnippets
     node.media = media
@@ -4829,7 +4815,7 @@ async function loadTeamNodeAttachments(node, { force = false } = {}) {
   try {
     return await task
   } finally {
-    teamNodeAttachmentLoads.delete(cacheKey)
+    if (teamNodeAttachmentLoads.get(cacheKey) === task) teamNodeAttachmentLoads.delete(cacheKey)
   }
 }
 
@@ -9299,15 +9285,13 @@ async function loadBookmarks() {
     return
   }
 
-  const { data, error } = await supabase
-    .from('atlas_user_bookmarks')
-    .select(
-      'id, node_scope, public_node_id, team_id, team_node_id, title_snapshot, created_at'
-    )
-    .eq('project_id', PROJECT_ID)
-    .eq('user_id', currentUser.id)
-    .eq('node_scope', 'team')
-    .order('created_at', { ascending: false })
+  const userId = currentUser.id
+  const isCurrent = () => currentUser?.id === userId
+  const { data, error } = await readAtlasRows(supabase, 'atlas_user_bookmarks',
+    'id, node_scope, public_node_id, team_id, team_node_id, title_snapshot, created_at',
+    query => query.eq('project_id', PROJECT_ID).eq('user_id', userId).eq('node_scope', 'team')
+      .order('created_at', { ascending: false }).order('id'), { isCurrent })
+  if (!isCurrent()) return
 
   if (error) {
     console.error('Bookmark load failed:', error)
@@ -16287,12 +16271,13 @@ async function refreshSourceComparison(successStatus = 'Pregătit.') {
   }
 
   setSourceCompareBusy(true, 'Se încarcă sursa și baseline-ul…')
-  const stillCurrent = () => isSourceCompareOpen() && currentUser?.id === userId &&
+  const stillCurrent = () => sourceCompareRequest === request && isSourceCompareOpen() && currentUser?.id === userId &&
     Number(activeTeamId) === teamId && currentSourceCompareNode() === teamNode &&
     currentSourceComparePublicNode() === publicNode
 
   try {
-    const data = await loadSourceComparison(supabase, PROJECT_ID, teamId, teamNode.id, publicNode.id)
+    const data = await loadSourceComparison(supabase, PROJECT_ID, teamId, teamNode.id, publicNode.id,
+      { isCurrent: stillCurrent })
     if (!stillCurrent()) return
     sourceCompareData = { teamNode, publicNode, comparison: sourceComparisonState(teamNode, publicNode, data) }
     sourceCompareStatus.textContent = successStatus

@@ -18,6 +18,7 @@ function fakeClient(overrides = {}) {
       select(columns) { call.columns = columns; return this },
       eq(key, value) { call.filters[key] = value; return this },
       order() { return this },
+      range() { return this },
       single() { return this },
       then(resolve) { return resolve(overrides[table] || { data: rows[table] }) }
     }

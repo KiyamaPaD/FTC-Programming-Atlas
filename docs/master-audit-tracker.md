@@ -1093,3 +1093,15 @@ Punct de plecare: `4996b91c427b10998d144c07decce991c19e9b7e`. A12 urmărește g�
 **Teste.** 142 teste locale, incluzând căutarea în câmpuri noi, prioritatea titlului, paginile fără omisiuni și serializarea contextului. Verificările de release și build web mobil au trecut. Cele 55 de fișe și 110 intrări de laborator folosesc același conținut. Fără migrare SQL.
 
 **Verificare după publicare.** Site-ul servește biblioteca v226. În browser, catalogul de laboratoare cu `team=1` a afișat 1–12 din 110, apoi 13–24 pe pagina 2. Deschiderea laboratorului PWM și revenirea prin „Înapoi la rezultate” au păstrat pagina 2 și contextul Team. Căutarea `raza relativ` a reluat pagina 1 și a găsit laboratorul Ptolemeu după eticheta controlului, cu textul căutat și echipa în URL. [GitHub Actions](https://github.com/KiyamaPaD/FTC-Programming-Atlas/actions/runs/48627208774) a trecut pentru commitul de implementare.
+
+## POST-MASTER AUDIT I — LOT 06 · Paginarea datelor Supabase
+
+Punct de plecare: `f2b8081320e9a44b439cf68abafacc1f5a7d9044`. A13 urmărește accesul complet la colecțiile Atlas și comportamentul la schimbarea echipei.
+
+- Citirea Global include acum și paginarea legăturilor nod–departament. Fișierele, codul și resursele media din documentele Global se citesc integral când sunt deschise.
+- Citirea inițială Team parcurge paginile pentru noduri, relații, categorii, dificultăți, taguri, roadmap-uri, pași, referințe și stări de revizuire. Fiecare interogare păstrează filtrul de proiect, ID-ul echipei capturat și o ordine deterministă. Comparația cu sursa Global, atașamentele Team, progresul roadmap și bookmark-urile folosesc aceeași citire paginată. Stările citit/necitit foloseau deja paginare.
+- Prima cerere obține totalul exact pentru a putea continua și dacă plafonul configurat în API este sub 1.000. Următoarea pagină pornește de la numărul de rânduri primite. La eșecul unei pagini, citirea nu oferă o listă parțială drept rezultat complet. Citirile asociate unei sesiuni depășite se opresc după răspunsul aflat în curs. Paginarea folosește offset și nu constituie o tranzacție cu snapshot între cereri.
+- Inventarul live verificat read-only include 168 legături Global nod–departament, respectiv 168 noduri, 178 relații, 459 pași de roadmap și 599 referințe în InfotronX. Nu s-a constatat o trunchiere provocată de depășirea limitei pentru aceste colecții la dimensiunea curentă. Testul peste limită folosește date simulate.
+- Listele administrative separate de bootstrap, inclusiv contextul de membri și numărătorile agregate de echipă, rămân de verificat în A13. Listele cu limită deliberată, precum istoricul de revizii, păstrează limita existentă.
+
+**Teste.** 146 teste locale trecute. Verificările simulează 1.253 de rânduri cu plafon API de 500, capăt de pagină exact, eșecul citirii, schimbarea echipei și legături Global nod–departament aflate pe pagini ulterioare. Verificarea de release și buildul web mobil au trecut. Fără migrare SQL.

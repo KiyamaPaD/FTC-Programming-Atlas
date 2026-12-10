@@ -1,5 +1,5 @@
 // FTC Programming Atlas
-// v152 · Deferred source comparison
+// v153 · Paginated Atlas data
 //
 // Source language: Romanian
 // Secondary language: English
