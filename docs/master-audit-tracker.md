@@ -1107,3 +1107,14 @@ Punct de plecare: `f2b8081320e9a44b439cf68abafacc1f5a7d9044`. A13 urmărește ac
 **Teste.** 146 teste locale trecute. Verificările simulează 1.253 de rânduri cu plafon API de 500, capăt de pagină exact, eșecul citirii, schimbarea echipei și legături Global nod–departament aflate pe pagini ulterioare. Verificarea de release și buildul web mobil au trecut. Fără migrare SQL.
 
 **Verificare după publicare.** Site-ul servește runtime-ul v153. API-ul public a răspuns cu HTTP 206 și intervalele `0–1/168` și `2–3/168` la două cereri ordonate pentru legăturile nod–departament. În browser, lecția Global Back-calculation și exemplul ei Java s-au încărcat. Traseul Team autentificat nu a fost testat în browser. Comportamentul cu mai multe pagini și o sesiune Team schimbată este acoperit de testele offline. [GitHub Actions](https://github.com/KiyamaPaD/FTC-Programming-Atlas/actions/runs/48629117571) a trecut pentru commitul de implementare.
+
+## POST-MASTER AUDIT I — LOT 07 · Registrul echipelor și administrare
+
+Punct de plecare: `269b09dd2e63c638fcfd52635212c389f7c5457f`. A13 urmărește paginarea listelor administrative rămase în Lotul 06.
+
+- Paginarea acoperă apartenențele, invitațiile proprii și ale echipei, lista echipelor și legăturile cu departamentele. Interogările pentru mai multe echipe grupează cel mult 100 de ID-uri într-un filtru REST. Fiecare grup este paginat separat, cu ordine stabilă. Filtrele și drepturile existente rămân aplicate. Răspunsurile unui cont sau registru depășit sunt ignorate.
+- Totalurile de noduri și roadmap-uri din administrare folosesc toate paginile. Un total de zero confirmat și un total indisponibil se afișează distinct.
+- Coada administratorilor cere direct toate cererile în așteptare, cu paginare. Anterior, selectarea ultimelor 100 de cereri înainte de filtrarea în așteptare putea ascunde cereri vechi. Contul citește separat până la 20 dintre cererile proprii recente. Când aceeași cerere este prezentă în ambele liste, se folosește un singur rând.
+- Testele offline acoperă 205 ID-uri în grupuri de 100, peste 1.000 de membri și cereri, filtrele unui utilizator obișnuit, un contor cu eroare și oprirea citirii invitațiilor la schimbarea contextului.
+
+**Teste.** 150 teste locale. Verificarea release-ului și buildul web mobil au trecut. Cheile pentru ordinea de paginare au fost verificate read-only în schema live. Fără migrare SQL. Testele nu demonstrează comportamentul UI în sesiunea de administrator printr-o autentificare reală.

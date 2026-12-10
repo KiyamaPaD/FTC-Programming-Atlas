@@ -7,11 +7,12 @@ import { hydrateAtlasMath, isAtlasMathSnippet } from './atlas-math.js?v=127'
 import { installMathPanel } from './atlas-math-panel.js?v=127'
 import { loadGlobalIndex, loadGlobalDetail, loadSourceComparison } from './atlas-global.js?v=153'
 import { readAtlasRows } from './atlas-paged-rows.mjs?v=153'
+import { loadDirectoryAccess, loadDirectoryRecords, loadDirectoryInvites, loadDirectoryCounts } from './atlas-team-directory.mjs?v=154'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.112.3'
 
 import { createNodeReadStore } from './atlas-node-reads.js?v=122'
 
-console.log('ATLAS SCRIPT LOADED v153 · TEAM WORKSPACE')
+console.log('ATLAS SCRIPT LOADED v154 · TEAM WORKSPACE')
 
 // Project configuration and application limits
 const SUPABASE_URL = 'https://sznohntrlyynbhdigdgb.supabase.co'
@@ -700,6 +701,9 @@ let teamEnabledDepartments = []
 let teamInvites = []
 let teamManagerInvites = []
 let teamRequests = []
+let teamPendingRequestsUnavailable = false
+let teamContextLoadSequence = 0
+let teamAdminCountSequence = 0
 let activeTeamId = null
 
 const PRIVATE_DEPARTMENT_KEYS = new Set(['politics'])
@@ -5166,6 +5170,12 @@ async function selectActiveTeam(teamId) {
 }
 
 async function loadTeamContext({ rerender = false } = {}) {
+  const sequence = ++teamContextLoadSequence
+  teamAtlasLoadSequence++
+  const userId = currentUser?.id
+  const canEditAtStart = canEdit
+  const isCurrent = () => sequence === teamContextLoadSequence &&
+    currentUser?.id === userId && canEdit === canEditAtStart
   teamMemberships = []
   teamRecords = []
   teamMembers = []
@@ -5173,6 +5183,7 @@ async function loadTeamContext({ rerender = false } = {}) {
   teamEnabledDepartments = []
   teamInvites = []
   teamRequests = []
+  teamPendingRequestsUnavailable = false
   teamNodes = []
   teamCategories = []
   teamDifficulties = []
@@ -5190,50 +5201,13 @@ async function loadTeamContext({ rerender = false } = {}) {
 
   const normalizedEmail = String(currentUser.email || '').trim().toLowerCase()
 
-  const [ownMembershipResult, ownInvitesResult, adminTeamsResult, teamRequestsResult] =
-    await Promise.all([
-      supabase
-        .from('atlas_team_memberships')
-        .select('team_id')
-        .eq('project_id', PROJECT_ID)
-        .eq('user_id', currentUser.id)
-        .eq('status', 'active'),
-
-      normalizedEmail
-        ? supabase
-            .from('atlas_team_invites')
-            .select('id, team_id, email, display_name, role, department_ids, token, status, expires_at, created_at')
-            .eq('project_id', PROJECT_ID)
-            .eq('email', normalizedEmail)
-            .eq('status', 'pending')
-            .gt('expires_at', new Date().toISOString())
-            .order('created_at', { ascending: false })
-        : Promise.resolve({ data: [], error: null }),
-
-      canEdit
-        ? supabase
-            .from('atlas_teams')
-            .select('id')
-            .eq('project_id', PROJECT_ID)
-            .eq('is_active', true)
-            .order('name', { ascending: true })
-        : Promise.resolve({ data: [], error: null }),
-
-      (canEdit
-        ? supabase
-            .from('atlas_team_requests')
-            .select('id, requester_user_id, requester_email, requester_display_name, team_name, team_number, description, status, admin_note, reviewed_by, reviewed_at, created_team_id, created_at, updated_at')
-            .eq('project_id', PROJECT_ID)
-            .order('created_at', { ascending: false })
-            .limit(100)
-        : supabase
-            .from('atlas_team_requests')
-            .select('id, requester_user_id, requester_email, requester_display_name, team_name, team_number, description, status, admin_note, reviewed_by, reviewed_at, created_team_id, created_at, updated_at')
-            .eq('project_id', PROJECT_ID)
-            .eq('requester_user_id', currentUser.id)
-            .order('created_at', { ascending: false })
-            .limit(20))
-    ])
+  const {
+    memberships: ownMembershipResult, invites: ownInvitesResult,
+    adminTeams: adminTeamsResult, requests: teamRequestsResult
+  } = await loadDirectoryAccess(supabase, PROJECT_ID, {
+    userId, email: normalizedEmail, canEdit: canEditAtStart, now: new Date().toISOString(), isCurrent
+  })
+  if (!isCurrent()) return
 
   if (ownMembershipResult.error) {
     console.error('Team membership load failed:', ownMembershipResult.error)
@@ -5251,6 +5225,7 @@ async function loadTeamContext({ rerender = false } = {}) {
     console.warn('Team requests unavailable:', teamRequestsResult.error)
   }
 
+  teamPendingRequestsUnavailable = Boolean(teamRequestsResult.pendingError)
   teamRequests = (teamRequestsResult.data || []).map((row) => ({
     id: Number(row.id),
     requesterUserId: row.requester_user_id,
@@ -5294,7 +5269,7 @@ async function loadTeamContext({ rerender = false } = {}) {
   }
 
   const membershipTeamIdsUnique = [
-    ...new Set(canEdit ? teamIds : membershipTeamIds)
+    ...new Set(canEditAtStart ? teamIds : membershipTeamIds)
   ].filter(Number.isFinite)
 
   const [
@@ -5302,38 +5277,8 @@ async function loadTeamContext({ rerender = false } = {}) {
     membershipsResult,
     memberDepartmentsResult,
     enabledDepartmentsResult
-  ] = await Promise.all([
-    supabase
-      .from('atlas_teams')
-      .select('id, name, team_number, slug, description, is_active, created_at, updated_at')
-      .eq('project_id', PROJECT_ID)
-      .in('id', teamIds)
-      .eq('is_active', true),
-
-    membershipTeamIdsUnique.length > 0
-      ? supabase
-          .from('atlas_team_memberships')
-          .select('id, team_id, user_id, display_name, role, status, onboarding_completed_at, joined_at, created_at')
-          .eq('project_id', PROJECT_ID)
-          .in('team_id', membershipTeamIdsUnique)
-      : Promise.resolve({ data: [], error: null }),
-
-    membershipTeamIdsUnique.length > 0
-      ? supabase
-          .from('atlas_team_member_departments')
-          .select('membership_id, department_id, team_id')
-          .eq('project_id', PROJECT_ID)
-          .in('team_id', membershipTeamIdsUnique)
-      : Promise.resolve({ data: [], error: null }),
-
-    membershipTeamIdsUnique.length > 0
-      ? supabase
-          .from('atlas_team_departments')
-          .select('team_id, department_id')
-          .eq('project_id', PROJECT_ID)
-          .in('team_id', membershipTeamIdsUnique)
-      : Promise.resolve({ data: [], error: null })
-  ])
+  ] = await loadDirectoryRecords(supabase, PROJECT_ID, teamIds, membershipTeamIdsUnique, isCurrent)
+  if (!isCurrent()) return
 
   const firstError = [
     teamsResult.error,
@@ -5410,6 +5355,7 @@ async function loadTeamContext({ rerender = false } = {}) {
     }
 
     await loadActiveTeamAtlasNodes()
+    if (!isCurrent()) return
   } else {
     if (!['global', 'global-roadmaps', 'announcements'].includes(activePublicSection)) activePublicSection = 'global'
   }
@@ -6112,12 +6058,13 @@ async function loadTeamManagerInvites() {
 
   if (!activeTeamId || !canManageTeamMembers()) return
 
-  const { data, error } = await supabase
-    .from('atlas_team_invites')
-    .select('id, team_id, email, display_name, role, department_ids, token, status, expires_at, created_at')
-    .eq('project_id', PROJECT_ID)
-    .eq('team_id', Number(activeTeamId))
-    .order('created_at', { ascending: false })
+  const userId = currentUser?.id
+  const teamId = activeTeamId
+  const sequence = teamMembersLoadSequence
+  const isCurrent = () => userId === currentUser?.id && teamId === activeTeamId &&
+    sequence === teamMembersLoadSequence && canManageTeamMembers()
+  const { data, error } = await loadDirectoryInvites(supabase, PROJECT_ID, Number(teamId), isCurrent)
+  if (!isCurrent()) return
 
   if (error) throw error
 
@@ -6599,6 +6546,11 @@ function renderTeamAdminRequests() {
   teamAdminRequests.hidden = !platformAdmin
   if (!platformAdmin) return
 
+  if (teamPendingRequestsUnavailable) {
+    teamAdminRequestCount.textContent = 'Indisponibil'
+    teamAdminRequestList.textContent = 'Cererile în așteptare nu au putut fi încărcate.'
+    return
+  }
   teamAdminRequestCount.textContent = `${requests.length} în așteptare`
 
   if (requests.length === 0) {
@@ -6704,42 +6656,19 @@ function teamAdminDepartmentCount(teamId) {
 }
 
 async function loadTeamAdminCounts(records) {
-  teamAdminNodeCounts = new Map()
-  teamAdminRoadmapCounts = new Map()
+  const sequence = ++teamAdminCountSequence
+  const userId = currentUser?.id
+  const teamId = activeTeamId
+  const isCurrent = () => sequence === teamAdminCountSequence &&
+    userId === currentUser?.id && teamId === activeTeamId && isTeamAdminOpen()
+  const teamIds = records.map(team => Number(team.id)).filter(Number.isFinite)
+  const [nodes, roadmaps] = await loadDirectoryCounts(supabase, PROJECT_ID, teamIds, isCurrent)
+  if (!isCurrent()) return
 
-  const teamIds = records.map((team) => Number(team.id)).filter(Number.isFinite)
-  if (teamIds.length === 0) return
-
-  const [nodesResult, roadmapsResult] = await Promise.all([
-    supabase
-      .from('atlas_team_nodes')
-      .select('team_id')
-      .eq('project_id', PROJECT_ID)
-      .in('team_id', teamIds),
-    supabase
-      .from('atlas_team_roadmaps')
-      .select('team_id')
-      .eq('project_id', PROJECT_ID)
-      .in('team_id', teamIds)
-  ])
-
-  if (nodesResult.error) {
-    console.warn('Team admin node counts unavailable:', nodesResult.error)
-  } else {
-    ;(nodesResult.data || []).forEach((row) => {
-      const id = Number(row.team_id)
-      teamAdminNodeCounts.set(id, (teamAdminNodeCounts.get(id) || 0) + 1)
-    })
-  }
-
-  if (roadmapsResult.error) {
-    console.warn('Team admin roadmap counts unavailable:', roadmapsResult.error)
-  } else {
-    ;(roadmapsResult.data || []).forEach((row) => {
-      const id = Number(row.team_id)
-      teamAdminRoadmapCounts.set(id, (teamAdminRoadmapCounts.get(id) || 0) + 1)
-    })
-  }
+  if (nodes.error) console.warn('Team admin node counts unavailable:', nodes.error)
+  if (roadmaps.error) console.warn('Team admin roadmap counts unavailable:', roadmaps.error)
+  teamAdminNodeCounts = nodes.counts || new Map()
+  teamAdminRoadmapCounts = roadmaps.counts || new Map()
 }
 
 function renderTeamAdminManager() {
@@ -6760,8 +6689,9 @@ function renderTeamAdminManager() {
 
   if (teamAdminSummary) {
     const pendingCount = platformAdmin ? pendingTeamRequests().length : 0
+    const requestsSummary = teamPendingRequestsUnavailable ? 'cereri indisponibile' : `${pendingCount} cereri în așteptare`
     teamAdminSummary.innerHTML = platformAdmin
-      ? `<strong>${records.length} echipe</strong> · ${pendingCount} cereri în așteptare`
+      ? `<strong>${records.length} echipe</strong> · ${requestsSummary}`
       : '<strong>Echipa ta</strong> · setări și acces'
   }
 
@@ -6786,8 +6716,8 @@ function renderTeamAdminManager() {
       const title = team.teamNumber
         ? `${team.name} #${team.teamNumber}`
         : team.name
-      const nodesCount = teamAdminNodeCounts.get(id) || 0
-      const roadmapsCount = teamAdminRoadmapCounts.get(id) || 0
+      const nodesCount = teamAdminNodeCounts.get(id) ?? '—'
+      const roadmapsCount = teamAdminRoadmapCounts.get(id) ?? '—'
       const membersCount = teamAdminMemberCount(id)
       const departmentsCount = teamAdminDepartmentCount(id)
 
@@ -6846,6 +6776,7 @@ async function openTeamAdminManager() {
 }
 
 function closeTeamAdminManager() {
+  teamAdminCountSequence++
   teamAdminBackdrop?.classList.remove('open')
   if (teamAdminStatus) teamAdminStatus.textContent = ''
 }
