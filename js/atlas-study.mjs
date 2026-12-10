@@ -1,6 +1,6 @@
 import { hydrateAtlasMath } from './atlas-math.js?v=148'
 import { formulas } from './atlas-formulas.mjs?v=225'
-import { experiments } from './atlas-experiments.mjs?v=225'
+import { experiments } from './atlas-experiments.mjs?v=227'
 import { buildStudySearchIndex, studyLibraryUrl, studyQueryText, studyResultPage, studyTeamId, studyTraceCsv }
   from './atlas-study-utils.mjs?v=226'
 

@@ -1120,3 +1120,14 @@ Punct de plecare: `269b09dd2e63c638fcfd52635212c389f7c5457f`. A13 urmărește pa
 **Teste.** 150 teste locale. Verificarea release-ului și buildul web mobil au trecut. Cheile pentru ordinea de paginare au fost verificate read-only în schema live. Fără migrare SQL. Testele nu demonstrează comportamentul UI în sesiunea de administrator printr-o autentificare reală.
 
 **Verificare după publicare.** Site-ul servește runtime-ul v154 și modulul nou al registrului echipelor. Verificarea read-only a găsit o echipă activă și zero cereri în așteptare dincolo de vechea limită de 100. Cazul de trunchiere a fost reprodus în testele cu date simulate. Interfața administrativă autentificată rămâne de verificat într-o sesiune reală. [GitHub Actions](https://github.com/KiyamaPaD/FTC-Programming-Atlas/actions/runs/48630358540) a trecut pentru commitul de implementare.
+
+## POST-MASTER AUDIT I — LOT 08 · Combinații de parametri în laboratoare
+
+Punct de plecare: `143cd0ffdf0b1eedf557a06fd4a30214fa2ecd0c`. A12 urmărește validarea combinațiilor din controalele modelelor interactive.
+
+- Verificarea generală trece de la o singură extremă modificată la produsul cartezian al valorilor minime, implicite și maxime. Completează cu combinații reproductibile pe grila glisoarelor și elimină combinațiile repetate. Rularea acoperă 9.850 de configurații distincte în 109 laboratoare integrate. Verifică și graficele secundare, graficele suplimentare, domeniile axelor, etichetele și valorile afișate.
+- Laboratorul de energie a flywheel-ului afișa doar primii 30 J chiar când energia inițială disponibilă era mai mare. Graficul ajunge acum la oprirea teoretică, arată energia inițială și marchează proba fixă de 9 J. Cu J = 0,02 kg·m² și viteza inițială de 200 rad/s, energia disponibilă este 400 J și viteza la capătul curbei este zero în model.
+- Verificările numerice țintite compară verdictul modelului de beam-break cu o simulare discretă independentă, inclusiv criteriul la deadline. Pentru traseu sunt testate simultan raze, accelerații laterale și rotații diferite, cu limitele de viteză, accelerație tangențială și viteză unghiulară. Compensarea PWM este verificată pentru tensiunea disponibilă mai mică decât ținta.
+- Catalogul rămâne la 110 intrări. Simulatorul de autonomie separat nu intră în grila testului generic. Acoperirea este numerică, cu date sintetice.
+
+**Teste.** 152 teste locale, verificarea release-ului și buildul web mobil. Schimbarea se publică prin biblioteca web partajată Global–Team. Fără migrare SQL.

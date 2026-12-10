@@ -16,7 +16,7 @@ function validPlot(plot) {
   assert.ok(plot.x && plot.y)
   for (const { points } of plot.traces) {
     assert.ok(points.length)
-    for (const point of points) assert.ok(point.every(Number.isFinite))
+    for (const point of points) assert.ok(point.length === 2 && point.every(Number.isFinite))
   }
 }
 
@@ -32,19 +32,61 @@ test('study catalog formulas render in strict KaTeX and resolve their related en
   }
 })
 
-test('all interactive models produce finite points at defaults and slider extremes', () => {
-  for (const experiment of experiments.filter(entry => entry.simulate)) {
-    const options = [defaults(experiment)]
-    for (const control of experiment.controls) {
-      options.push({ ...defaults(experiment), [control.key]: control.min })
-      options.push({ ...defaults(experiment), [control.key]: control.max })
+test('lab charts remain valid across combined slider settings', t => {
+  const models = experiments.filter(entry => entry.simulate)
+  let checked = 0
+  let seed = 0x92d68ca2
+  const random = () => {
+    seed = (Math.imul(1664525, seed) + 1013904223) >>> 0
+    return seed / 2 ** 32
+  }
+
+  for (const { id, controls, simulate } of models) {
+    const configurations = controls.reduce((partial, control) => partial.flatMap(values =>
+      [...new Set([control.min, control.initial, control.max])].map(value => [...values, value])), [[]])
+    for (let trial = 0; trial < 80; trial++) {
+      configurations.push(controls.map(({ min, max, step }) => {
+        const steps = Math.round((max - min) / step)
+        return Number((min + step * Math.floor(random() * (steps + 1))).toPrecision(12))
+      }))
     }
-    for (const values of options) {
-      const plot = experiment.simulate(values)
-      validPlot(plot)
-      if (plot.secondary) validPlot(plot.secondary)
+
+    const seen = new Set()
+    for (const configuration of configurations) {
+      const key = JSON.stringify(configuration)
+      if (seen.has(key)) continue
+      seen.add(key)
+      const settings = Object.fromEntries(controls.map((control, i) => [control.key, configuration[i]]))
+      const context = id + ' ' + JSON.stringify(settings)
+      assert.doesNotThrow(() => {
+        const plot = simulate(settings)
+        const charts = [plot, ...(plot.secondary ? [plot.secondary] : []), ...(plot.extraCharts || [])]
+        for (const chart of charts) {
+          validPlot(chart)
+          assert.ok(chart.traces.length)
+          if (chart.summary) assert.ok(Number.isFinite(chart.value))
+          if (chart.xDomain) {
+            const [min, max] = chart.xDomain
+            assert.ok(Number.isFinite(min) && Number.isFinite(max) && min < max)
+            for (const { points } of chart.traces) {
+              assert.ok(points.every(([x]) => x >= min - 1e-9 && x <= max + 1e-9))
+            }
+          }
+          for (const point of Object.values(chart.labels || {})) {
+            assert.equal(point.length, 2)
+            assert.ok(point.every(Number.isFinite))
+          }
+          for (const [label, value] of chart.measurements || []) {
+            assert.ok(label)
+            assert.ok(Number.isFinite(value) || (typeof value === 'string' && value.length > 0))
+          }
+        }
+      }, context)
+      checked++
     }
   }
+
+  t.diagnostic(`${checked} configurații distincte în ${models.length} laboratoare`)
 })
 
 test('PWM, RL and LQR display the values predicted by their declared models', () => {
@@ -1323,4 +1365,82 @@ test('the study detail and return URLs preserve Team, search, category and page'
     })
   }
   assert.equal(studyLibraryUrl(view, { query: ' ', page: '1' }), '/study-library.html?view=labs')
+})
+
+test('flywheel energy plot reaches the theoretical stop at both ends of the control ranges', () => {
+  for (const j of [0.002, 0.005, 0.02]) {
+    for (const speed of [100, 150, 200]) {
+      const plot = run('flywheel', { j, speed })
+      const energy = j * speed ** 2 / 2
+      const [curve, reference] = plot.traces
+      assert.equal(plot.value, energy)
+      assert.deepEqual(curve.points[0], [0, speed])
+      assert.deepEqual(curve.points.at(-1), [energy, 0])
+      assert.equal(reference.points[0][0], 9)
+      assert.ok(Math.abs(reference.points[0][1] ** 2 - (speed ** 2 - 18 / j)) < 1e-9)
+      for (let k = 1; k < curve.points.length; k++) {
+        assert.ok(curve.points[k][0] > curve.points[k - 1][0])
+        assert.ok(curve.points[k][1] < curve.points[k - 1][1])
+      }
+    }
+  }
+})
+
+test('combined limits preserve PWM saturation, sampling deadlines and path constraints', () => {
+  for (const desired of [1, 9, 15]) {
+    for (const ref of [8, 12, 15]) {
+      const { traces } = run('voltage-comp', { desired, ref })
+      for (const [battery, supplied] of traces[1].points) {
+        assert.ok(supplied <= battery && supplied <= desired)
+        assert.equal(supplied, Math.min(battery, desired))
+      }
+    }
+  }
+
+  const polling = byId('beam-polling-deadline')
+  const [p, onset, width, d] = polling.controls
+  for (const period of [p.min, p.initial, p.max]) {
+    for (const start of [onset.min, onset.initial, onset.max]) {
+      for (const duration of [width.min, width.initial, width.max]) {
+        for (const debounce of [d.min, d.initial, d.max]) {
+          const plot = run(polling.id, { period, onset: start, width: duration, debounce })
+          let stable = false
+          let firstSample = 0
+          let hadBlock = false
+          let outcome = 0
+          for (let time = 0; time <= 150; time += period) {
+            const active = time >= start && time < start + duration
+            if (active !== stable) {
+              firstSample = time
+              stable = active
+            }
+            if (time - firstSample < debounce) continue
+            if (stable) hadBlock = true
+            else if (hadBlock) {
+              outcome = time <= 70 ? 1 : 2
+              break
+            }
+          }
+          assert.equal(plot.value, outcome, JSON.stringify({ period, start, duration, debounce }))
+        }
+      }
+    }
+  }
+
+  for (const radius of [6, 12, 30]) {
+    for (const lateralLimit of [12, 48, 96]) {
+      for (const rotation of [0, 90, 180]) {
+        const profile = run('path-speed-budget', { radius, lateralLimit, rotation })
+        const [speed, ceiling] = profile.traces.map(trace => trace.points)
+        assert.ok(speed.every(([, v], i) => v <= ceiling[i][1] + 1e-10))
+        assert.ok(profile.secondary.traces[0].points.every(([, a]) => a <= lateralLimit + 1e-10))
+        assert.ok(profile.extraCharts[0].traces[0].points.every(([, omega]) => omega <= 1.5 + 1e-10))
+        for (let i = 1; i < speed.length; i++) {
+          const [s0, v0] = speed[i - 1]
+          const [s1, v1] = speed[i]
+          assert.ok(Math.abs(v1 ** 2 - v0 ** 2) <= 48 * (s1 - s0) + 1e-10)
+        }
+      }
+    }
+  }
 })

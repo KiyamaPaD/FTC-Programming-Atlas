@@ -354,7 +354,15 @@ export const experiments = [
     ['Ce se întâmplă dacă pierderea cerută depășește energia inițială?', 'De ce crește și timpul de accelerare sub același cuplu?'], [999521, 999508],
     ({ j, speed }) => {
       const energy = j * speed ** 2 / 2
-      return { x: 'Energie extrasă (J)', y: 'Viteză finală (rad/s)', traces: [trace('Viteză', series(Math.min(energy, 30), 120, loss => Math.sqrt(Math.max(0, speed ** 2 - 2 * loss / j))))] }
+      const speedAfterFraction = fraction => speed * Math.sqrt(1 - fraction)
+      return {
+        x: 'Energie extrasă (J)', y: 'Viteză finală (rad/s)',
+        traces: [
+          trace('Viteză', series(1, 120, speedAfterFraction).map(([fraction, value]) => [fraction * energy, value])),
+          { ...trace('Probă la o pierdere de 9 J', [[9, speedAfterFraction(9 / energy)]]), dots: true }
+        ],
+        summary: 'Energie inițială disponibilă (J)', value: energy
+      }
     }),
   lab('adc', 'Fizică și hardware', 'ADC și cuantizare',
     'Vezi când două tensiuni distincte intră în același interval de cuantizare.',
