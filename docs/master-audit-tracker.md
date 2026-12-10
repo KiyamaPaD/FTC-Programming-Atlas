@@ -1131,3 +1131,5 @@ Punct de plecare: `143cd0ffdf0b1eedf557a06fd4a30214fa2ecd0c`. A12 urmărește va
 - Catalogul rămâne la 110 intrări. Simulatorul de autonomie separat nu intră în grila testului generic. Acoperirea este numerică, cu date sintetice.
 
 **Teste.** 152 teste locale, verificarea release-ului și buildul web mobil. Schimbarea se publică prin biblioteca web partajată Global–Team. Fără migrare SQL.
+
+**Verificare după publicare.** Biblioteca servește versiunea 227. În [laboratorul public](https://ftcprogrammingatlas.com/study-library.html?view=labs&entry=flywheel), am mutat ambele glisoare la maxim și am verificat valoarea de 400 J și legenda probei la 9 J. Verificarea punctului final de viteză zero este acoperită de testul numeric. [GitHub Actions](https://github.com/KiyamaPaD/FTC-Programming-Atlas/actions/runs/48631981841) a trecut pentru commitul de implementare.
