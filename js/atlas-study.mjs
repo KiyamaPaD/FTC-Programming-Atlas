@@ -1,17 +1,26 @@
 import { hydrateAtlasMath } from './atlas-math.js?v=148'
 import { formulas } from './atlas-formulas.mjs?v=225'
 import { experiments } from './atlas-experiments.mjs?v=225'
-import { studyLibraryUrl, studyTeamId, studyTraceCsv } from './atlas-study-utils.mjs?v=224'
+import { buildStudySearchIndex, studyLibraryUrl, studyQueryText, studyResultPage, studyTeamId, studyTraceCsv }
+  from './atlas-study-utils.mjs?v=226'
 
 const params = new URLSearchParams(location.search)
 const isLab = params.get('view') === 'labs'
+const currentView = isLab ? 'labs' : 'formulas'
 const teamId = studyTeamId(params.get('team'))
 const entries = isLab ? experiments : formulas
 const results = document.querySelector('#studyResults')
 const status = document.querySelector('#studyStatus')
+const pager = document.querySelector('#studyPager')
 const search = document.querySelector('#studySearch')
 const category = document.querySelector('#studyCategory')
 const target = entries.find(entry => entry.id === params.get('entry'))
+const categories = [...new Set(entries.map(entry => entry.category))]
+const context = {
+  query: studyQueryText(params.get('q')),
+  category: categories.includes(params.get('category')) ? params.get('category') : '',
+  page: params.get('page')
+}
 const format = new Intl.NumberFormat('ro-RO', { maximumSignificantDigits: 5 })
 const ticks = new Intl.NumberFormat('ro-RO', { maximumSignificantDigits: 3 })
 const colors = ['#d3b1fa', '#6ee7d9', '#fdad76', '#f691ba', '#9abaff']
@@ -25,7 +34,7 @@ function element(tag, value) {
 }
 
 function studyURL(view, id) {
-  return studyLibraryUrl(view, { entry: id, team: teamId })
+  return studyLibraryUrl(view, { ...(view === currentView ? context : { query: context.query }), entry: id, team: teamId })
 }
 
 function link(name, url) {
@@ -256,13 +265,7 @@ function renderEntry(entry, catalog) {
   return card
 }
 
-function fold(value) {
-  return value.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
-}
-
 const catalog = (await import('./atlas-study-lessons.mjs?v=223')).lessonCatalog
-document.querySelector('#formulasNav').href = studyURL('formulas')
-document.querySelector('#labsNav').href = studyURL('labs')
 document.querySelector(isLab ? '#labsNav' : '#formulasNav').setAttribute('aria-current', 'page')
 if (teamId) document.querySelector('#atlasHome').href = '/#team-' + teamId
 const pageName = isLab ? 'Laboratoare experimentale' : 'Biblioteca de formule'
@@ -271,27 +274,58 @@ document.querySelector('#studyTitle').textContent = target?.title || pageName
 document.querySelector('#studyIntro').textContent = isLab
   ? 'Simulări idealizate cu parametri reglabili. Graficele sunt calculate din modelele afișate.'
   : 'Fiecare formulă include notația, unitățile, ipotezele și un exemplu de calcul.'
-category.append(new Option('Toate categoriile', ''), ...[...new Set(entries.map(entry => entry.category))].map(value => new Option(value, value)))
+category.append(new Option('Toate categoriile', ''), ...categories.map(value => new Option(value, value)))
 
-function paintCatalog() {
-  const terms = fold(search.value.trim()).split(/\s+/)
-  const matching = entries.filter(entry => {
-    const keywords = fold([entry.title, entry.category, entry.meaning, entry.objective, ...entry.nodes.map(id => catalog[id]?.title)].join(' '))
-    return (!category.value || category.value === entry.category) && terms.every(term => keywords.includes(term))
-  })
-  status.textContent = matching.length ? matching.length + ' rezultate' : 'Niciun rezultat.'
-  results.replaceChildren(...matching.map(entry => renderEntry(entry, catalog)))
-  void hydrateAtlasMath(results, copyText)
+function updateNavLinks() {
+  document.querySelector('#formulasNav').href = studyURL('formulas')
+  document.querySelector('#labsNav').href = studyURL('labs')
+}
+
+function updatePager({ current, pageCount }) {
+  pager.replaceChildren()
+  pager.hidden = pageCount <= 1
+  if (pager.hidden) return
+  function pageLink(label, page) {
+    return link(label, studyLibraryUrl(currentView, { ...context, team: teamId, page }))
+  }
+  if (current > 1) pager.append(pageLink('Pagina anterioară', current - 1))
+  pager.append(element('span', 'Pagina ' + current + ' din ' + pageCount))
+  if (current < pageCount) pager.append(pageLink('Pagina următoare', current + 1))
 }
 
 if (target) {
   document.querySelector('#studyFilters').hidden = true
-  const back = link(isLab ? 'Toate laboratoarele' : 'Toate formulele', studyURL(isLab ? 'labs' : 'formulas'))
-  status.append(back)
+  const hasFilter = context.query.trim() || context.category || Number(context.page) > 1
+  const backLabel = hasFilter ? 'Înapoi la rezultate' : (isLab ? 'Toate laboratoarele' : 'Toate formulele')
+  status.append(link(backLabel, studyURL(currentView)))
   results.append(renderEntry(target, catalog))
+  updateNavLinks()
   void hydrateAtlasMath(results, copyText)
 } else {
-  search.addEventListener('input', paintCatalog)
-  category.addEventListener('change', paintCatalog)
+  const index = buildStudySearchIndex(entries, catalog)
+  search.value = context.query
+  category.value = context.category
+
+  function paintCatalog() {
+    const page = studyResultPage(index, context)
+    context.page = page.current
+    const url = studyURL(currentView)
+    if (location.pathname + location.search !== url) history.replaceState(history.state, '', url)
+    status.textContent = page.total ? 'Rezultate ' + page.first + '–' + page.last + ' din ' + page.total : 'Niciun rezultat.'
+    results.replaceChildren(...page.items.map(entry => renderEntry(entry, catalog)))
+    updatePager(page)
+    updateNavLinks()
+    if (!isLab) void hydrateAtlasMath(results, copyText)
+  }
+
+  function applyFilters() {
+    context.query = search.value
+    context.category = category.value
+    context.page = 1
+    paintCatalog()
+  }
+
+  search.addEventListener('input', applyFilters)
+  category.addEventListener('change', applyFilters)
   paintCatalog()
 }

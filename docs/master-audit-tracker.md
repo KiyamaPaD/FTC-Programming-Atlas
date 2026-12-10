@@ -1080,3 +1080,14 @@ Fiecare fișă și laborator se leagă reciproc prin catalogul de studiu. Diagra
 **Teste.** 139 teste locale, inclusiv verificări KaTeX stricte, legături fișă–laborator și cazuri numerice pentru toate cele șase modele. Acest lot adaugă șase laboratoare la catalogul static partajat. Fără migrare SQL. Niciun nod, fragment Java, roadmap sau relație din graful lecțiilor nu a fost editat.
 
 **Verificare după publicare.** Site-ul livrează versiunea 225 a bibliotecii. Catalogul conține 55 de fișe și 110 intrări de laborator, dintre care 109 cu simulare integrată și un simulator de autonomie separat. În browser am urmat linkul din [fișa Leibniz](https://ftcprogrammingatlas.com/study-library.html?view=formulas&entry=triangle-leibniz) spre [laborator](https://ftcprogrammingatlas.com/study-library.html?view=labs&entry=leibniz-centroid). La deplasarea pe X de la 2 la 2,25 u, valoarea 3PG² a crescut de la 15 la 18,188 u², iar diferența dintre membri a rămas zero la precizia afișată. Am verificat celelalte cinci modele și legăturile prin testele offline. Buildul web mobil și verificarea de release au trecut. [GitHub Actions](https://github.com/KiyamaPaD/FTC-Programming-Atlas/actions/runs/48626274009) a trecut pentru commitul de implementare.
+
+## POST-MASTER AUDIT I — LOT 05 · Căutare și paginare în biblioteca de studiu
+
+Punct de plecare: `4996b91c427b10998d144c07decce991c19e9b7e`. A12 urmărește găsirea și verificarea materialelor, iar A13 urmărește paginarea datelor și performanța aplicației.
+
+- Catalogul căuta în titlu, categorie, rezumat și titlurile lecțiilor conectate. Indexul include acum variabile, ipoteze, deducții, exemple, notație matematică, întrebări și controale ale laboratoarelor. Căutarea ignoră diferențele de majuscule și diacritice, normalizează notații uzuale precum `k_V` și acordă prioritate titlurilor relevante.
+- Catalogul filtrează toate intrările înainte de a afișa câte 12 rezultate. Paginile invalide sunt limitate la intervalul disponibil sau reluate de la prima pagină. Modificarea filtrului pornește de la prima pagină.
+- Parametrii URL păstrează textul, categoria, pagina și contextul Team. Deschiderea unei fișe și revenirea din ea duc la același set de rezultate. La schimbarea între formule și laboratoare rămâne textul de căutare, iar categoria și pagina pornesc de la valorile implicite în noul catalog.
+- Confirmat prin inspecție statică: interogările pentru legăturile nod–departament Global și mai multe seturi din bootstrap-ul Team încă nu paginează la nivel Supabase. Acest punct rămâne deschis în A13. Paginarea catalogului de studiu operează asupra catalogului static.
+
+**Teste.** 142 teste locale, incluzând căutarea în câmpuri noi, prioritatea titlului, paginile fără omisiuni și serializarea contextului. Verificările de release și build web mobil au trecut. Cele 55 de fișe și 110 intrări de laborator folosesc același conținut. Fără migrare SQL.

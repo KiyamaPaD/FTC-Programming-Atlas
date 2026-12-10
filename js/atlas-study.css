@@ -24,7 +24,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   gap: .75rem 1.5rem;
 }
 .study-header nav { display: flex; flex-wrap: wrap; gap: .5rem; }
-.study-header nav a, button {
+.study-header nav a, .study-pager a, button {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -79,6 +79,8 @@ output, .muted, #studyIntro { color: var(--muted); }
 }
 .study-card > span { color: var(--muted); font-size: .9rem; }
 .study-card h2 a { color: inherit; }
+.study-pager { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; }
+.study-pager[hidden] { display: none; }
 summary { color: var(--accent); cursor: pointer; min-height: 44px; padding: .5rem 0; }
 figure { margin: 1rem 0; background: #0c0a10; padding: .6rem; border: 1px solid var(--line); border-radius: .55rem; }
 figure > svg { width: 100%; display: block; }

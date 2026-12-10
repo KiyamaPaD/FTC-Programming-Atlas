@@ -1271,3 +1271,56 @@ test('Menelaus uses signed extensions and Euler displays independently construct
   assert.ok(equilateral.labels['O = G = H'])
   assert.equal(new Map(equilateral.measurements).get('GH / OG'), 'Nedefinit pentru centre coincidente')
 })
+
+test('study search includes examples, assumptions, notation and lab controls', async () => {
+  const { buildStudySearchIndex, studyResultPage } = await import('../js/atlas-study-utils.mjs')
+  const formulaIndex = buildStudySearchIndex(formulas, lessonCatalog)
+  const experimentIndex = buildStudySearchIndex(experiments, lessonCatalog)
+  const ids = (index, query, category) => studyResultPage(index, { query, category }).items.map(item => item.id)
+
+  assert.deepEqual(ids(experimentIndex, 'RAZA RELATIV'), ['ptolemy-circle'])
+  assert.ok(ids(formulaIndex, 'secanta', 'Geometrie de bază').includes('menelaus-collinearity'))
+  assert.deepEqual(ids(formulaIndex, '3PG²'), ['triangle-leibniz'])
+  assert.deepEqual(ids(formulaIndex, '3PG^2'), ['triangle-leibniz'])
+  assert.equal(ids(formulaIndex, 'k_V')[0], 'feedforward')
+  assert.deepEqual(ids(experimentIndex, 'RAZA RELATIV', 'Control modern'), [])
+
+  const topical = [
+    { id: 'detail-first', title: 'Dinamică', category: 'Control', nodes: [], example: 'Apare θ aici.' },
+    { id: 'title-match', title: 'Theta', category: 'Control', nodes: [] }
+  ]
+  assert.deepEqual(ids(buildStudySearchIndex(topical, {}), 'θ'), ['title-match', 'detail-first'])
+})
+
+test('study pagination searches the full catalog and clamps out-of-range results', async () => {
+  const { buildStudySearchIndex, studyResultPage } = await import('../js/atlas-study-utils.mjs')
+  const index = buildStudySearchIndex(experiments, lessonCatalog)
+  const first = studyResultPage(index)
+  assert.equal(first.first, 1)
+  assert.equal(first.last, 12)
+  assert.equal(first.total, experiments.length)
+  const all = Array.from({ length: first.pageCount }, (_, page) => studyResultPage(index, { page: page + 1 }))
+    .flatMap(page => page.items)
+  assert.deepEqual(all.map(x => x.id), experiments.map(x => x.id))
+  const last = studyResultPage(index, { page: '99999' })
+  assert.equal(last.current, first.pageCount)
+  assert.equal(last.last, experiments.length)
+  for (const page of ['-2', '2.5', '0', '9007199254740992']) assert.equal(studyResultPage(index, { page }).current, 1)
+  assert.deepEqual(studyResultPage(index, { query: 'fărărezultate123', page: 10 }),
+    { items: [], total: 0, current: 1, pageCount: 1, first: 0, last: 0 })
+  assert.equal(studyResultPage(index, { query: 'exportă punctele', page: 2 }).total, 0)
+})
+
+test('the study detail and return URLs preserve Team, search, category and page', async () => {
+  const { studyLibraryUrl } = await import('../js/atlas-study-utils.mjs')
+  const view = 'labs'
+  const state = { team: 42, query: '  rază × Δt  ', category: 'Geometrie de bază', page: '2' }
+  for (const entry of ['ptolemy-circle', undefined]) {
+    const url = new URL(studyLibraryUrl(view, { ...state, entry }), 'https://ftcprogrammingatlas.com')
+    assert.equal(url.pathname, '/study-library.html')
+    assert.deepEqual(Object.fromEntries(url.searchParams), {
+      view, ...(entry ? { entry } : {}), team: '42', q: 'rază × Δt', category: 'Geometrie de bază', page: '2'
+    })
+  }
+  assert.equal(studyLibraryUrl(view, { query: ' ', page: '1' }), '/study-library.html?view=labs')
+})
