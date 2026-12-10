@@ -1105,3 +1105,5 @@ Punct de plecare: `f2b8081320e9a44b439cf68abafacc1f5a7d9044`. A13 urmărește ac
 - Listele administrative separate de bootstrap, inclusiv contextul de membri și numărătorile agregate de echipă, rămân de verificat în A13. Listele cu limită deliberată, precum istoricul de revizii, păstrează limita existentă.
 
 **Teste.** 146 teste locale trecute. Verificările simulează 1.253 de rânduri cu plafon API de 500, capăt de pagină exact, eșecul citirii, schimbarea echipei și legături Global nod–departament aflate pe pagini ulterioare. Verificarea de release și buildul web mobil au trecut. Fără migrare SQL.
+
+**Verificare după publicare.** Site-ul servește runtime-ul v153. API-ul public a răspuns cu HTTP 206 și intervalele `0–1/168` și `2–3/168` la două cereri ordonate pentru legăturile nod–departament. În browser, lecția Global Back-calculation și exemplul ei Java s-au încărcat. Traseul Team autentificat nu a fost testat în browser. Comportamentul cu mai multe pagini și o sesiune Team schimbată este acoperit de testele offline. [GitHub Actions](https://github.com/KiyamaPaD/FTC-Programming-Atlas/actions/runs/48629117571) a trecut pentru commitul de implementare.
