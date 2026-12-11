@@ -1176,3 +1176,11 @@ Punct de plecare: `adaf123e8477b095b94ee4c471c16754aa2de5eb`. Corpul lecției Gl
 **Teste.** 156 teste locale, verificarea release-ului și buildul web mobil. O migrare SQL. Verificarea autentificată a copierii în Team Atlas și traducerea celorlalte lecții rămân deschise.
 
 **Verificare după publicare.** Site-ul servește v158, iar inventarul indică patru corpuri de lecție Global în engleză. În [Android Studio for FTC](https://ftcprogrammingatlas.com/node/999469/android-studio-in-ftc-interfata-si-workflow), am verificat tabelul Build–INIT, fragmentul ADB, legendele capturii Gradle și ale videoclipului REV, precum și secțiunea `.gradle.backup`. Hash-ul sursei românești este identic. Legendele traduse sunt disponibile în cititorul lecției; biblioteca separată folosește metadatele originale. [GitHub Actions](https://github.com/KiyamaPaD/FTC-Programming-Atlas/actions/runs/48883381806) a trecut.
+
+## POST-MASTER AUDIT I — LOT 13 · Bazele Java pentru FTC, în engleză
+
+Punct de plecare: `789778c6f8740326f8bee67a1f0a8a6ce1b9c391`. Am tradus corpul lecției Global `999470`, cu 20 de secțiuni numerotate, exemplul complet și recapitularea. Rămân aceleași 13 fragmente de cod, cele două tabele, exercițiul despre maparea servo-urilor și cele 11 linkuri. Cititorul Global EN afișează și titlurile și explicațiile celor 13 fragmente. Codul, comentariile și mesajele din exemplul Java descărcabil rămân la sursă. Textul explică în engleză valorile din ieșire.
+
+Migrarea verifică hash-ul lecției românești și păstrează traducerile existente. Scrie exclusiv date de traducere Global. Verificările testează citirea publică a corpului și a metadatelor, fără schimbarea sursei. Fișierul `AtlasJavaBasicsDemo.java` a fost compilat cu `-source 8 -target 8` și rulat pe Java 21. Ieșirea a confirmat 2, 2,5, 1,0, ținta 12,5 înainte și după reasignarea parametrului local și valoarea 0,8 după apel. Testul nu implică SDK sau hardware.
+
+**Teste.** 156 teste locale, verificarea release-ului și buildul web mobil. O migrare SQL. Traducerea continuă cu OpModes. Verificarea fluxului de copiere într-un Team Atlas autentificat rămâne deschisă.
