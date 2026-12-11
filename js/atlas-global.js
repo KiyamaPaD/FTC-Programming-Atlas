@@ -4,6 +4,18 @@ const englishRows = (client, projectId, entityType, scope = query => query) =>
   readAtlasRows(client, 'atlas_translations', 'entity_id,field_name,value,content_format', query =>
     scope(query.eq('project_id', projectId).eq('entity_type', entityType).eq('language', 'en')).order('id'))
 
+async function englishAttachments(client, projectId, type, attachments, fields) {
+  if (!attachments.length) return null
+  const { data } = await englishRows(client, projectId, type, query =>
+    query.in('entity_id', attachments.map(item => item.id)).in('field_name', fields))
+  if (!data?.length) return null
+  const values = new Map(data.map(row => [`${row.entity_id}:${row.field_name}`, row.value]))
+  return attachments.map(item => ({
+    ...item,
+    ...Object.fromEntries(fields.map(field => [field, values.get(`${item.id}:${field}`)?.trim() || item[field]]))
+  }))
+}
+
 // Public reading uses public tables only. Team nodes and their read state stay isolated.
 export async function publicRows(client, projectId, table, columns = '*') {
   const { data, error } = await readAtlasRows(client, table, columns, query =>
@@ -75,13 +87,24 @@ export async function loadGlobalDetail(client, projectId, node, { english = fals
   const translation = translationResult.data?.find(row => row.field_name === 'content' && row.value.trim())
   const englishOverview = translationResult.data?.find(row => row.field_name === 'overview')?.value || ''
   const common = r => ({id: Number(r.id), nodeId: node.id, title: r.title || '', description: r.description || '', sortOrder: r.sort_order})
+  const codeSnippets = codes.map(r => ({...common(r), language: r.language, code: r.code}))
+  const mediaItems = media.map(r => ({...common(r), mediaType: r.media_type, storagePath: r.storage_path,
+    externalUrl: r.external_url, mimeType: r.mime_type, fileSize: r.file_size, caption: r.caption || ''}))
+  let englishDocument = null
+  if (translation) {
+    const [translatedCode, translatedMedia] = await Promise.all([
+      englishAttachments(client, projectId, 'snippet', codeSnippets, ['title', 'description']),
+      englishAttachments(client, projectId, 'media', mediaItems, ['title', 'caption'])
+    ])
+    englishDocument = { content: translation.value, contentFormat: translation.content_format }
+    if (translatedCode) englishDocument.codeSnippets = translatedCode
+    if (translatedMedia) englishDocument.media = translatedMedia
+  }
   return {
     content: document.content || '', contentFormat: document.content_format, updatedAt: document.updated_at,
-    englishDocument: translation ? { content: translation.value, contentFormat: translation.content_format } : null, englishOverview,
+    englishDocument, englishOverview,
     contentLoaded: true, attachmentsLoaded: true, contentLoadError: null,
-    codeSnippets: codes.map(r => ({...common(r), language: r.language, code: r.code})),
-    media: media.map(r => ({...common(r), mediaType: r.media_type, storagePath: r.storage_path,
-      externalUrl: r.external_url, mimeType: r.mime_type, fileSize: r.file_size, caption: r.caption || ''})),
+    codeSnippets, media: mediaItems,
     files: files.map(r => ({...common(r), storagePath: r.storage_path, originalName: r.original_name,
       relativePath: r.relative_path, mimeType: r.mime_type, fileSize: r.file_size}))
   }

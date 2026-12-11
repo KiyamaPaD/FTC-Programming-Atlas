@@ -28,6 +28,7 @@ function fixture() {
   }
   return {
     calls,
+    tables,
     from(table) {
       const filters = []
       calls.push({ table, filters })
@@ -87,4 +88,32 @@ test('Global roadmap translations belong to each roadmap and keep the editor sou
   const ro = await loadGlobalIndex(client, 'atlas')
   assert.equal(ro.roadmaps[0].description, 'Începe cu FIRST.')
   assert.equal(ro.roadmaps[0].steps[1].note, 'Privește tangenta.')
+})
+
+test('English embedded captions are scoped to the current lesson and preserve the source attachments', async () => {
+  const client = fixture()
+  client.tables.atlas_node_code_snippets = [
+    { id: 1, node_id: 999630, title: 'Exemplu', description: 'Explicație', code: 'int n = 1;' },
+    { id: 2, node_id: 999631, title: 'Alt fragment' }
+  ]
+  client.tables.atlas_node_media = [
+    { id: 1, node_id: 999630, title: 'Imagine', caption: 'Legendă', external_url: 'https://example.com/ref' }
+  ]
+  client.tables.atlas_translations.push(
+    { entity_type: 'snippet', entity_id: 1, language: 'en', field_name: 'description', value: 'Explanation' },
+    { entity_type: 'snippet', entity_id: 2, language: 'en', field_name: 'title', value: 'Another snippet' },
+    { entity_type: 'media', entity_id: 1, language: 'en', field_name: 'title', value: 'Picture' }
+  )
+  const doc = await loadGlobalDetail(client, 'atlas', { id: 999630 }, { english: true })
+  assert.equal(doc.codeSnippets[0].description, 'Explicație')
+  assert.equal(doc.englishDocument.codeSnippets[0].description, 'Explanation')
+  assert.equal(doc.englishDocument.codeSnippets[0].title, 'Exemplu')
+  assert.equal(doc.englishDocument.codeSnippets[0].code, 'int n = 1;')
+  assert.equal(doc.englishDocument.media[0].title, 'Picture')
+  assert.equal(doc.englishDocument.media[0].externalUrl, 'https://example.com/ref')
+  for (const type of ['snippet', 'media']) {
+    const fetch = client.calls.find(call => call.table === 'atlas_translations' &&
+      call.filters.some(([key, values]) => key === 'entity_type' && values[0] === type))
+    assert.deepEqual(fetch.filters.find(([key]) => key === 'entity_id'), ['entity_id', [1]])
+  }
 })
