@@ -1155,3 +1155,5 @@ Punct de plecare: `11b40f580700636fee96cba889761b9b3690a31d`. În modul EN, cata
 - Proba SQL cu rollback a verificat că rolul public poate citi 31 de titluri, 31 de descrieri și 81 de note. Testul de regresie acoperă alegerea textului în EN, fallback-ul românesc, păstrarea sursei pentru editor și asocierea unei note cu roadmap-ul ei.
 
 **Teste.** 155 teste locale, verificarea release-ului și buildul web mobil. O migrare SQL. Traducerea integrală a lecțiilor și verificarea în browser a fluxului Team autentificat rămân deschise.
+
+**Verificare după publicare.** Site-ul servește versiunea 156. Citirea publică din Supabase confirmă 31 de titluri, 31 de descrieri și 81 de note. În [Global → Roadmaps](https://ftcprogrammingatlas.com/?lang=en), am deschis Programming Foundations și am verificat titlul, descrierea și ambele note EN. Titlul static al secțiunii, „Roadmaps globale”, apare încă în română. [GitHub Actions](https://github.com/KiyamaPaD/FTC-Programming-Atlas/actions/runs/48880620379) a trecut pentru commitul de implementare.
