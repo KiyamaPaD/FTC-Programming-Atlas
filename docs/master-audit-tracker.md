@@ -1174,3 +1174,5 @@ Punct de plecare: `adaf123e8477b095b94ee4c471c16754aa2de5eb`. Corpul lecției Gl
 - Migrarea verifică hash-ul lecției românești și păstrează traducerile editoriale existente. Sunt vizate exclusiv traduceri Global. Testul de regresie verifică ID-urile atașamentelor din lecția curentă și că traducerea nu modifică codul sau URL-ul de origine.
 
 **Teste.** 156 teste locale, verificarea release-ului și buildul web mobil. O migrare SQL. Verificarea autentificată a copierii în Team Atlas și traducerea celorlalte lecții rămân deschise.
+
+**Verificare după publicare.** Site-ul servește v158, iar inventarul indică patru corpuri de lecție Global în engleză. În [Android Studio for FTC](https://ftcprogrammingatlas.com/node/999469/android-studio-in-ftc-interfata-si-workflow), am verificat tabelul Build–INIT, fragmentul ADB, legendele capturii Gradle și ale videoclipului REV, precum și secțiunea `.gradle.backup`. Hash-ul sursei românești este identic. Legendele traduse sunt disponibile în cititorul lecției; biblioteca separată folosește metadatele originale. [GitHub Actions](https://github.com/KiyamaPaD/FTC-Programming-Atlas/actions/runs/48883381806) a trecut.
