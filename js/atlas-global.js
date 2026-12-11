@@ -1,41 +1,8 @@
 import { readAtlasRows } from './atlas-paged-rows.mjs?v=153'
 
-const roadmapTitlesEn = {
-  "1": "Programming Foundations",
-  "97": "00 — Recommended Programming Path",
-  "98": "Chapter 1 — FTC Programming Basics",
-  "99": "Chapter 2 — Hardware, Control System, and Sensors",
-  "100": "Chapter 3 — Tools, Debugging, and Engineering Workflow",
-  "101": "Chapter 4 — Control Loops and Motion",
-  "102": "Chapter 5 — Localization and Autonomous",
-  "103": "Chapter 6 — Vision",
-  "104": "Chapter 7 — Mechanisms and Shooter",
-  "105": "Chapter 8 — Shooter Engineering Lab",
-  "106": "Chapter 9 — FTC SDK Advanced",
-  "107": "Chapter 10 — Build System & Modern FTC Tooling",
-  "108": "Chapter 11 — Command Architectures",
-  "109": "Chapter 12 — Autonomous Frameworks — Pedro 3 & Road Runner 1.0.x",
-  "110": "Chapter 13 — Runtime & Concurrency",
-  "111": "Chapter 14 — State Estimation & Sensor Fusion",
-  "112": "Chapter 15 — Advanced Control — State Space, LQR & MPC",
-  "113": "Chapter 16 — SLAM & Advanced Localization",
-  "114": "Deep Track — Control & Localization",
-  "115": "Deep Track — Diagnostics & Vision",
-  "116": "Deep Track — Shooter & Mechanisms",
-  "117": "Deep Track — SDK, Tooling & Frameworks",
-  "118": "Deep Track — Robotics Software Theory",
-  "119": "Control System — Operation, Errors, and Recovery",
-  "120": "Global Roadmap · FTC Programming",
-  "121": "FTC Control Fundamentals — From Encoders to PIDF",
-  "124": "Mathematical Foundations — From Derivatives to Stability",
-  "127": "FTC Mechanics — From Tools to Mechanisms",
-  "128": "FTC CAD — From Dimensions to Fabrication",
-  "130": "Applied Mechanics and CAD Workshops",
-  "132": "FTC Rookie — From the First Meeting to Choosing a Department"
-}
-const englishRows = (client, projectId, scope) => readAtlasRows(client, 'atlas_translations',
-  'entity_id,field_name,value,content_format', query =>
-    scope(query.eq('project_id', projectId).eq('entity_type', 'node').eq('language', 'en')).order('id'))
+const englishRows = (client, projectId, entityType, scope = query => query) =>
+  readAtlasRows(client, 'atlas_translations', 'entity_id,field_name,value,content_format', query =>
+    scope(query.eq('project_id', projectId).eq('entity_type', entityType).eq('language', 'en')).order('id'))
 
 // Public reading uses public tables only. Team nodes and their read state stay isolated.
 export async function publicRows(client, projectId, table, columns = '*') {
@@ -48,16 +15,20 @@ export async function publicRows(client, projectId, table, columns = '*') {
 export async function loadGlobalIndex(client, projectId, { english = false } = {}) {
   const names = ['atlas_nodes', 'atlas_edges', 'atlas_roadmaps', 'atlas_roadmap_steps',
     'atlas_categories', 'atlas_difficulties']
-  const [nodeRows, edges, roadmaps, steps, categories, difficulties, departmentsResult, translationResult] = await Promise.all([
+  const [nodeRows, edges, roadmaps, steps, categories, difficulties, departmentsResult, translationResult, roadmapTranslationResult] = await Promise.all([
     ...names.map(name => publicRows(client, projectId, name,
       name === 'atlas_nodes' ? 'id,title,tag,x,y,width,height,category_id,difficulty_id,content_format,created_at,updated_at' : '*')),
     readAtlasRows(client, 'atlas_node_departments', 'node_id,department_id', query =>
       query.eq('project_id', projectId).order('node_id').order('department_id')),
-    english ? englishRows(client, projectId, query => query.eq('field_name', 'title')) : { data: [] }
+    english ? englishRows(client, projectId, 'node', query => query.eq('field_name', 'title')) : { data: [] },
+    english ? englishRows(client, projectId, 'roadmap') : { data: [] }
   ])
   if (departmentsResult.error) throw departmentsResult.error
   const departments = departmentsResult.data
   const englishTitles = new Map((translationResult.data || []).map(row => [Number(row.entity_id), row.value]))
+  const roadmapTranslations = new Map((roadmapTranslationResult.data || []).map(row =>
+    [`${row.entity_id}:${row.field_name}`, row.value]))
+  const roadmapText = (id, field, source) => roadmapTranslations.get(`${id}:${field}`)?.trim() || source
   return {
     categories, difficulties,
     nodes: nodeRows.map(row => ({
@@ -75,10 +46,16 @@ export async function loadGlobalIndex(client, projectId, { english = false } = {
       createdAt: row.created_at, updatedAt: row.updated_at
     })),
     roadmaps: roadmaps.map(row => ({
-      id: Number(row.id), title: (english && roadmapTitlesEn[row.id]) || row.title, slug: row.slug, description: row.description,
+      id: Number(row.id), title: roadmapText(row.id, 'title', row.title), slug: row.slug,
+      description: row.description?.trim() ? roadmapText(row.id, 'description', row.description) : row.description,
+      sourceTitle: row.title, sourceDescription: row.description,
       departmentId: Number(row.department_id), isActive: row.is_active, sortOrder: row.sort_order,
       steps: steps.filter(s => s.roadmap_id === row.id).sort((a,b) => a.position - b.position || a.id - b.id)
-        .map(s => ({id: s.id, nodeId: Number(s.node_id), position: s.position, note: s.note, isOptional: s.is_optional}))
+        .map(s => ({
+          id: s.id, nodeId: Number(s.node_id), position: s.position,
+          note: s.note?.trim() ? roadmapText(row.id, `step:${s.node_id}:note`, s.note) : s.note,
+          sourceNote: s.note, isOptional: s.is_optional
+        }))
     }))
   }
 }
@@ -89,7 +66,7 @@ export async function loadGlobalDetail(client, projectId, node, { english = fals
   const [documentResult, codesResult, mediaResult, filesResult, translationResult] = await Promise.all([
     client.from('atlas_nodes').select('content,content_format,updated_at').eq('project_id', projectId).eq('id', node.id).single(),
     query('atlas_node_code_snippets'), query('atlas_node_media'), query('atlas_node_files'),
-    english ? englishRows(client, projectId, q => q.eq('entity_id', node.id).in('field_name', ['content', 'overview']))
+    english ? englishRows(client, projectId, 'node', q => q.eq('entity_id', node.id).in('field_name', ['content', 'overview']))
       : { data: [] }
   ])
   const results = [documentResult, codesResult, mediaResult, filesResult]

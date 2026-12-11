@@ -6,12 +6,24 @@ function fixture() {
   const calls = []
   const tables = {
     atlas_nodes: [{ id: 999630, title: 'Tangenta unei curbe Bézier', content: '<h2>Română</h2>', content_format: 'html' }],
-    atlas_roadmaps: [{ id: 132, title: 'Parcurs FTC Rookie' }],
+    atlas_roadmaps: [
+      { id: 132, title: 'Parcurs FTC Rookie', description: 'Începe cu FIRST.' },
+      { id: 133, title: 'Al doilea parcurs', description: 'Descriere originală.' }
+    ],
+    atlas_roadmap_steps: [
+      { id: 1, roadmap_id: 132, node_id: 999630, position: 2, note: 'Privește tangenta.', is_optional: true },
+      { id: 2, roadmap_id: 132, node_id: 999631, position: 1, note: null },
+      { id: 3, roadmap_id: 133, node_id: 999630, position: 1, note: 'Altă notă.' }
+    ],
     atlas_translations: [
       { entity_id: 999630, entity_type: 'node', language: 'en', field_name: 'title', value: 'The Tangent to a Bézier Curve' },
       { entity_id: 999630, entity_type: 'node', language: 'en', field_name: 'content', value: '<h2>English</h2>', content_format: 'html' },
       { entity_id: 999630, entity_type: 'node', language: 'en', field_name: 'overview', value: 'Overview' },
-      { entity_id: 999631, entity_type: 'node', language: 'en', field_name: 'content', value: 'Other document' }
+      { entity_id: 999631, entity_type: 'node', language: 'en', field_name: 'content', value: 'Other document' },
+      { entity_id: 132, entity_type: 'roadmap', language: 'en', field_name: 'title', value: 'FTC Rookie' },
+      { entity_id: 132, entity_type: 'roadmap', language: 'en', field_name: 'description', value: 'Start with FIRST.' },
+      { entity_id: 132, entity_type: 'roadmap', language: 'en', field_name: 'step:999630:note', value: 'Look at the tangent.' },
+      { entity_id: 132, entity_type: 'roadmap', language: 'en', field_name: 'step:999631:note', value: 'Old text for a removed note.' }
     ]
   }
   return {
@@ -56,4 +68,23 @@ test('English lesson content is scoped to the selected Public node and does not 
   const ro = fixture()
   assert.equal((await loadGlobalDetail(ro, 'atlas', { id: 999630 })).englishDocument, null)
   assert.ok(!ro.calls.some(call => call.table === 'atlas_translations'))
+})
+
+test('Global roadmap translations belong to each roadmap and keep the editor source and progress IDs', async () => {
+  const client = fixture()
+  const { roadmaps } = await loadGlobalIndex(client, 'atlas', { english: true })
+  const [rookie, other] = roadmaps
+  assert.equal(rookie.description, 'Start with FIRST.')
+  assert.equal(rookie.sourceDescription, 'Începe cu FIRST.')
+  assert.equal(rookie.sourceTitle, 'Parcurs FTC Rookie')
+  assert.deepEqual(rookie.steps.map(step => [step.id, step.nodeId, step.note]), [
+    [2, 999631, null], [1, 999630, 'Look at the tangent.']
+  ])
+  assert.equal(rookie.steps[1].sourceNote, 'Privește tangenta.')
+  assert.equal(rookie.steps[1].isOptional, true)
+  assert.equal(other.description, 'Descriere originală.')
+  assert.equal(other.steps[0].note, 'Altă notă.')
+  const ro = await loadGlobalIndex(client, 'atlas')
+  assert.equal(ro.roadmaps[0].description, 'Începe cu FIRST.')
+  assert.equal(ro.roadmaps[0].steps[1].note, 'Privește tangenta.')
 })

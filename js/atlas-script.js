@@ -5,14 +5,14 @@ import { createLessonHighlighter } from './atlas-search-highlight.js?v=130'
 import { atlasSearchGroups, matchesAtlasTerms, rankAtlasResults } from './atlas-search.js?v=130'
 import { hydrateAtlasMath, isAtlasMathSnippet } from './atlas-math.js?v=127'
 import { installMathPanel } from './atlas-math-panel.js?v=127'
-import { loadGlobalIndex, loadGlobalDetail, loadSourceComparison } from './atlas-global.js?v=155'
+import { loadGlobalIndex, loadGlobalDetail, loadSourceComparison } from './atlas-global.js?v=156'
 import { readAtlasRows } from './atlas-paged-rows.mjs?v=153'
 import { loadDirectoryAccess, loadDirectoryRecords, loadDirectoryInvites, loadDirectoryCounts } from './atlas-team-directory.mjs?v=154'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.112.3'
 
 import { createNodeReadStore } from './atlas-node-reads.js?v=122'
 
-console.log('ATLAS SCRIPT LOADED v155 · TEAM WORKSPACE')
+console.log('ATLAS SCRIPT LOADED v156 · TEAM WORKSPACE')
 
 // Project configuration and application limits
 const SUPABASE_URL = 'https://sznohntrlyynbhdigdgb.supabase.co'
@@ -3712,7 +3712,7 @@ function editRoadmap(id) {
   roadmapManagerEditingId = Number(roadmap.id)
   roadmapManagerDraftSteps = (roadmap.steps || []).map((step) => ({
     nodeId: Number(step.nodeId),
-    note: step.note || '',
+    note: (step.sourceNote ?? step.note) || '',
     isOptional: Boolean(step.isOptional)
   }))
 
@@ -3722,8 +3722,8 @@ function editRoadmap(id) {
   roadmapEditorHint.textContent =
     'Poți reordona pașii fără să blochezi accesul la niciun nod.'
 
-  roadmapTitleInput.value = roadmap.title || ''
-  roadmapDescriptionInput.value = roadmap.description || ''
+  roadmapTitleInput.value = (roadmap.sourceTitle ?? roadmap.title) || ''
+  roadmapDescriptionInput.value = (roadmap.sourceDescription ?? roadmap.description) || ''
   roadmapDepartmentInput.value = String(roadmap.departmentId || '')
 
   populateRoadmapEditorSelects()

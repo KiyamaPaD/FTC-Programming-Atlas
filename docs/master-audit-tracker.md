@@ -1145,3 +1145,13 @@ Punct de plecare: `9bbdc113a17166a8a76ee5cb9c2e17f110333fc6`. Tabelul de traduce
 **Teste.** 154 teste locale, verificarea release-ului și buildul web mobil. Două migrări, pentru procedura de copiere și datele de traducere Global.
 
 **Verificare după publicare.** Am confirmat în Supabase 168 de lecții Global și 168 InfotronX, 168 de titluri EN, opt rezumate și două corpuri integrale EN. Site-ul servește versiunea 155. În browser, lecția publică [Cubic Hermite Splines](https://ftcprogrammingatlas.com/node/999622/spline-hermite-cubic-pozitii-si-tangente) a afișat titlul și corpul în engleză în modul EN. Copierea a fost verificată în SQL cu rollback, iar fluxul din interfața autentificată rămâne de verificat. [GitHub Actions](https://github.com/KiyamaPaD/FTC-Programming-Atlas/actions/runs/48635333065) a trecut pentru commitul de implementare.
+
+## POST-MASTER AUDIT I — LOT 10 · Roadmap-uri Global bilingve
+
+Punct de plecare: `11b40f580700636fee96cba889761b9b3690a31d`. În modul EN, catalogul Global prelua titlurile din JavaScript, iar descrierile și notele rămâneau în română. Editorul de traduceri folosea deja chei de roadmap, dar tabelul de traduceri nu accepta acel tip de entitate.
+
+- Migrarea adaugă tipul `roadmap` la tabelul existent și completează cele 31 de titluri, 31 de descrieri și 81 de note existente. Descrierile generice moștenite au fost adaptate subiectului fiecărui roadmap pentru publicul Global. Traducerile deja salvate de editori sunt păstrate.
+- Catalogul citește traducerile în modul EN. Sursa română rămâne disponibilă în editor, iar ID-urile, ordinea, stările opționale și asocierea progresului rămân aceleași. InfotronX nu este afectat de migrare.
+- Proba SQL cu rollback a verificat că rolul public poate citi 31 de titluri, 31 de descrieri și 81 de note. Testul de regresie acoperă alegerea textului în EN, fallback-ul românesc, păstrarea sursei pentru editor și asocierea unei note cu roadmap-ul ei.
+
+**Teste.** 155 teste locale, verificarea release-ului și buildul web mobil. O migrare SQL. Traducerea integrală a lecțiilor și verificarea în browser a fluxului Team autentificat rămân deschise.
