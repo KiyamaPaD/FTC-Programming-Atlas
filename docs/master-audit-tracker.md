@@ -1157,3 +1157,9 @@ Punct de plecare: `11b40f580700636fee96cba889761b9b3690a31d`. În modul EN, cata
 **Teste.** 155 teste locale, verificarea release-ului și buildul web mobil. O migrare SQL. Traducerea integrală a lecțiilor și verificarea în browser a fluxului Team autentificat rămân deschise.
 
 **Verificare după publicare.** Site-ul servește versiunea 156. Citirea publică din Supabase confirmă 31 de titluri, 31 de descrieri și 81 de note. În [Global → Roadmaps](https://ftcprogrammingatlas.com/?lang=en), am deschis Programming Foundations și am verificat titlul, descrierea și ambele note EN. Titlul static al secțiunii, „Roadmaps globale”, apare încă în română. [GitHub Actions](https://github.com/KiyamaPaD/FTC-Programming-Atlas/actions/runs/48880620379) a trecut pentru commitul de implementare.
+
+## POST-MASTER AUDIT I — LOT 11 · Introducere în programarea FTC, în engleză
+
+Punct de plecare: `5e17936c29f1d26a749de793c987f143a4e06688`. Lecția Global `999032` avea titlu și rezumat în engleză. Acest lot adaugă traducerea corpului, cu toate cele 17 secțiuni, exercițiul Deploy Check, cele opt fragmente încorporate, fotografia și cele 14 linkuri. Codul și metadatele atașamentelor rămân la sursă. Au fost verificate [cerințele SDK 12.0](https://github.com/FIRST-Tech-Challenge/FtcRobotController/releases/tag/v12.0). Titlul și descrierea secțiunii Global Roadmaps sunt traduse în interfață.
+
+Migrarea verifică hash-ul lecției-sursă și păstrează traducerile deja salvate de editori. Scrie doar traducerea Global. Proba SQL cu rollback a confirmat accesul public și inventarul celor 17 secțiuni, 9 embed-uri și 14 linkuri. Au trecut 155 de teste locale, verificarea release-ului și buildul web mobil. Traducerea celorlalte lecții și verificarea copierii prin interfața Team autentificată rămân deschise.

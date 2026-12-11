@@ -1,5 +1,5 @@
 // FTC Programming Atlas
-// v156 · English Global roadmaps
+// v157 · English Global programming introduction
 //
 // Source language: Romanian
 // Secondary language: English
@@ -97,6 +97,8 @@ const UI_EN = new Map(Object.entries({
   "Reîncearcă": "Try again",
   "Bifa este personală și apare în toate roadmap-urile acestui nod.": "Your read marker appears in every roadmap containing this node.",
   "Deschide un traseu și bifează nodurile citite. Bifa se sincronizează cu documentația și harta.": "Open a roadmap and check the nodes you have read. Read markers are shared with the document and map.",
+  "Roadmaps globale": "Global Roadmaps",
+  "Colecția Programming, explicată și îngrijită de InfotronX. Citești fără cont; autentifică-te pentru a salva progresul. Progresul echipelor rămâne separat.": "Explore the collection maintained by InfotronX. Read without an account, or sign in to save your progress. Team progress is tracked separately.",
 
   'Navigare': 'Navigation',
   'Unelte': 'Tools',
