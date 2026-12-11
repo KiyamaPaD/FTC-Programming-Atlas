@@ -1186,3 +1186,9 @@ Migrarea verifică hash-ul lecției românești și păstrează traducerile exis
 **Teste.** 156 teste locale, verificarea release-ului și buildul web mobil. O migrare SQL. Traducerea continuă cu OpModes. Verificarea fluxului de copiere într-un Team Atlas autentificat rămâne deschisă.
 
 **Verificare după publicare.** Global are cinci corpuri de lecție traduse integral. În [Java Basics for FTC](https://ftcprogrammingatlas.com/node/999470/bazele-java-pentru-ftc), cititorul EN afișează exemplul despre împărțirea întreagă, secțiunea despre referințe și servo-uri, titlul localizat al exemplului complet și linkul către fișierul Java. SQL a confirmat hash-ul neschimbat al sursei românești. [GitHub Actions](https://github.com/KiyamaPaD/FTC-Programming-Atlas/actions/runs/48886520542) a trecut.
+
+## POST-MASTER AUDIT I — LOT 14 · Cinci lecții Global EN pentru primele comenzi pe robot
+
+Punct de plecare: `9b98e015914cee491cad6dfde6a4863e35f9544c`. Publicăm împreună OpModes (999471), HardwareMap (999472), DC Motors (999473), Servos (999474) și Gamepads (999475). Versiunile EN acoperă toate cele 104 secțiuni numerotate și păstrează 6 tabele, 60 de apariții de linkuri și toate cele 50 de atașamente încorporate. Am comprimat recapitulările repetitive și am păstrat exercițiile, valorile și formulele. Cele 44 de fragmente și 6 materiale media au titlurile și explicațiile traduse în cititor. Codul și fișierele sursă sunt aceleași.
+
+Migrarea verifică hash-urile surselor românești, păstrează traducerile editoriale existente și scrie exclusiv în catalogul de traduceri Global. Proba read-only din tranzacția anulată după verificare a confirmat că rolul public poate citi 5 corpuri, 88 de câmpuri pentru fragmente și 12 pentru media. Au trecut 156 de teste locale, verificarea release-ului și buildul web mobil. Nu există schimbări ale runtime-ului. Probele didactice pe robot rămân neverificate în acest lot.
