@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 42858)
-Total output lines: 1337
-
 # FTC Programming Atlas · Registru de rework
 
 Baseline live capturat pe 2 decembrie 2026 pentru proiectul ftc-main, la commitul 7a4c91756a4aecdaf57c45a6ade284a0717e6c56. Inventarul are 149 de lecții Global și 149 de copii InfotronX, 443 de fragmente, 405 referințe, 88 de media, 150 de relații, 27 de roadmap-uri și 416 pași. Inventarul și hash-urile servesc drept referință de comparare. Un rând inventariat este încă deschis până la trecerea verificărilor aplicabile.
@@ -511,7 +508,447 @@ Parcursurile și muchiile vecine au fost verificate în ambele spații. Legătur
 Migrare `20261204070000_atlas_master_audit_encoder_velocity_window.sql`. Lecțiile 999473 și 999485 au fost aprofundate în Global și InfotronX. Progres cumulativ **88/149 lecții modificate**, **0/149 validate integral**, **2/13 probleme închise**.
 
 - 999473 · Motoare DC. Traseul comenzii și cel al feedback-ului, tabel de diagnostic și protocol care compară estimări calculate din același log. Titlul despre alegerea comenzii a fost rescris neutru.
-- 999485…12858 tokens truncated…emplu DIO |
+- 999485 · Encodere. Secvențele A/B, determinarea semnului, deducerea erorii de cuantizare față de viteza medie și efectul ferestrei de măsurare la o oprire.
+
+Laboratorul `encoder-velocity-window` simulează contorul și estimarea vitezei pentru două sensuri și ferestre între 20 și 300 ms. Au trecut **89/89 teste**, **16 expresii KaTeX ale lecțiilor**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Probele pe robot și revizia integrală a codurilor existente rămân deschise.
+
+Muchia Motor–Encoder, coordonatele și pozițiile în parcursuri au fost verificate în ambele spații. Lecțiile trimit una la alta în text și la laborator din spațiul curent.
+
+## Lot E6 · Gamepad și vizibilitatea evenimentelor în telemetrie
+
+Migrare `20261204080000_atlas_master_audit_gamepad_event_visibility.sql`. Lecțiile 999475 și 999476 au fost aprofundate în Global și InfotronX. Progres cumulativ **90/149 lecții modificate**, **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999475 · Gamepad. Detecția discretă a frontului, efectul poziției apăsării între probe, exemplu pentru eliberarea ratată și precizarea că un toggle reacționează la frontul detectat.
+- 999476 · Telemetry și debugging. Cronologia unui eveniment care nu apare în câmpul de stare, contorul persistent, momentul ultimului front și verificarea acceptării comenzii de către subsistem.
+
+Laboratorul `gamepad-event-visibility` compară starea disponibilă în SDK, probele OpMode și cadrajul de telemetrie într-un model idealizat. Au trecut **90/90 teste**, **5 expresii KaTeX ale lecțiilor**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Probele pe Driver Station cu hardware real și revizia integrală a codurilor existente rămân deschise.
+
+Coordonatele, muchiile vecine și pozițiile din parcursuri au fost verificate în ambele spații. Legătura dintre lecții este disponibilă în text și în laborator.
+
+## Lot E6 · Bulk caching și vârsta datelor
+
+Migrare `20261204090000_atlas_master_audit_bulk_cache_freshness.sql`. Lecțiile 999491 și 999492 au fost aprofundate în Global și InfotronX. Progres cumulativ **92/149 lecții modificate**, **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999491 · REV Lynx Bulk Caching. Cronologia a două Hub-uri când unul păstrează o captură veche, consecința în odometrie și evidența separată a iterațiilor și achizițiilor.
+- 999492 · Data Validity & Freshness. Timpul real al probei, prag inclusiv și deducerea unui buget de vârstă din deplasarea maximă admisă.
+
+Laboratorul `bulk-cache-freshness` permite omiterea invalidării pe un Hub și separă poziția raportată de vârsta probei și la repaus. Au trecut **91/91 teste**, **10 expresii KaTeX ale lecțiilor**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Probele pe două Hub-uri reale și revizia integrală a codurilor existente rămân deschise.
+
+Coordonatele, muchiile vecine și pozițiile din parcursuri au fost verificate în ambele spații. Lecțiile trimit una la alta în text și în laborator.
+
+## Lot E6 · Perioada buclei și gruparea depășirilor
+
+Migrare `20261204100000_atlas_master_audit_loop_overrun_clusters.sql`. Lecțiile 999524 și 999494 au fost aprofundate în Global și InfotronX. Progres cumulativ **94/149 lecții modificate**, **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999524 · FTC Runtime. Două secvențe cu distribuții identice și serii diferite de depășiri. Calculul diferenței dintre începuturile iterațiilor și al lungimii maxime a unei serii.
+- 999494 · Experimentation & Reproducibility. Comparație A/B/A pe rulări, convenția p95, prag declarat înainte de probă și coloane CSV care păstrează ordinea.
+
+Laboratorul `loop-overrun-clusters` compară întârzieri izolate și grupate, cu buget reglabil. Au trecut **92/92 teste**, **9 expresii KaTeX ale lecțiilor**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Probele pe Control Hub și revizia integrală a codurilor existente rămân deschise.
+
+Coordonatele, muchiile vecine și pozițiile din parcursuri au fost verificate în ambele spații. Lecțiile trimit una la alta în text și în laborator.
+
+## Lot E6 · OpModes și timpul unei stări
+
+Migrare `20261204110000_atlas_master_audit_state_entry_vs_schedule.sql`. Lecțiile 999471 și 999481 au fost aprofundate în Global și InfotronX. Progres cumulativ **96/149 lecții modificate**, **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999471 · OpModes. Diferența dintre trecerea unui prag temporal și prima iterație care poate acționa.
+- 999481 · State machines. Fereastra globală, durata minimă de la intrare și tratamentul etapelor expirate.
+
+Laboratorul `state-entry-vs-schedule` compară cele două reguli pentru același semnal și aceeași pauză. Au trecut **93/93 teste**, **6 expresii KaTeX ale lecțiilor**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Probele pe Control Hub și revizia integrală a codurilor existente rămân deschise.
+
+Coordonatele, muchiile vecine și pozițiile din parcursuri au fost verificate în ambele spații. Lecțiile trimit una la alta în text și în laborator.
+
+## Lot E6 · Mecanum field-centric și cadre de coordonate
+
+Migrare `20261204120000_atlas_master_audit_mecanum_coordinate_frames.sql`. Lecțiile 999479 și 999527 au fost aprofundate în Global și InfotronX. Progres cumulativ **98/149 lecții modificate**, **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999479 · Mecanum drive. Deducerea rotației inverse prin proiecții pe axele șasiului și testul de strafe la heading ±90°.
+- 999527 · Navigation Types. Exemplu calculat pentru transformarea unui punct și a unui vector între teren și robot, formula inversă și rolul unităților Pose2D.
+
+Laboratorul `field-robot-point-vector` compară o țintă fixă și o comandă de direcție în timp ce utilizatorul mută și rotește șasiul. Au trecut **94/94 teste**, **25 expresii KaTeX ale lecțiilor**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Probele pe robot și revizia integrală a codurilor existente rămân deschise.
+
+Coordonatele, muchiile vecine și pozițiile din parcursuri au fost verificate în ambele spații. Lecțiile trimit una la alta în text și în laborator.
+
+## Lot E6 · Calibrare analogică și validarea între capete
+
+Migrare `20261204130000_atlas_master_audit_analog_calibration_validation.sql`. Lecțiile 999477 și 999528 au fost aprofundate în Global și InfotronX. Progres cumulativ **100/149 lecții modificate**, **49 fără rework** (42 în E6 și 7 în E3), **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999477 · Senzori în FTC. Deducerea calibrării din fracția de cursă, verificare pe poziții interioare și protocol cu probe de referință din ambele sensuri.
+- 999528 · FTC SDK Raw I/O. Conversia treptei de cuantizare din volți în grade, ipotezele limitei de jumătate de treaptă și comparația cu eroarea mapării.
+
+Laboratorul `analog-calibration-validation` modelează abaterea la mijloc, cuantizarea și verificarea toleranței pe nouă poziții de referință. Au trecut **95/95 teste**, **30 expresii KaTeX în cele patru completări**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Probele pe Hub cu un senzor și revizia integrală a fragmentelor Java rămân deschise.
+
+Muchia dintre lecții, relațiile vecine și pozițiile din parcursuri au fost verificate în ambele spații. Lecțiile trimit una la alta în text și în laborator.
+
+## Lot E6 · HardwareMap, porturi de motor și feedback
+
+Migrare `20261204140000_atlas_master_audit_motor_port_mapping.sql`. Lecțiile 999472 și 999483 au fost aprofundate în Global și InfotronX. Progres cumulativ **102/149 lecții modificate**, **47 fără rework** (40 în E6 și 7 în E3), **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999472 · HardwareMap. Traseul nume–Hub–port–roată, cazuri de diagnostic când INIT reușește și verificarea portului prin contractul SDK 12.
+- 999483 · Cablarea FTC. Două conexiuni inversate care lasă telemetria aparent corectă și probă de feedback independentă de comanda motorului.
+
+Laboratorul `motor-port-mapping` permite inversarea independentă a numelor configurate, a cablurilor de putere și a cablurilor de encoder. Au trecut **96/96 teste**, **26 expresii KaTeX în cele patru completări**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Probele pe Hub cu un șasiu și revizia integrală a fragmentelor Java rămân deschise.
+
+Muchia dintre lecții, relațiile vecine și pozițiile din parcursuri au fost verificate în ambele spații. Lecțiile trimit una la alta în text și în laborator.
+
+## Lot E6 · Worker, vârsta rezultatului și revizia țintei
+
+Migrare `20261204150000_atlas_master_audit_worker_result_age.sql`. Lecțiile 999547 și 999548 au fost aprofundate în Global și InfotronX. Progres cumulativ **104/149 lecții modificate**, **45 fără rework** (38 în E6 și 7 în E3), **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999547 · Threads în FTC. Diferența dintre durata calculului și vârsta la final sau la consum. Comparație între FIFO și o singură probă în așteptare, înlocuită de ultima probă disponibilă.
+- 999548 · Shared State. Verificarea sesiunii, secvenței, vârstei și reviziei țintei înainte de aplicare. Exemplu cu un rezultat proaspăt pentru ținta anterioară și probă A → B → A.
+
+Laboratorul `worker-result-age` compară lungimea cozii, vârsta la finalizare și rezultatele acceptate când se schimbă ținta. Au trecut **97/97 teste**, **22 expresii KaTeX în cele patru completări**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Măsurătorile pe Hub și revizia integrală a fragmentelor Java rămân deschise.
+
+Muchia dintre lecții, relațiile vecine și pozițiile din parcursuri au fost verificate în ambele spații. Lecțiile trimit una la alta în text și în laborator.
+
+## Lot E6 · Watchdog local și rearmare după revenirea datelor
+
+Migrare `20261204160000_atlas_master_audit_watchdog_rearm.sql`. Lecțiile 999514 și 999577 au fost aprofundate în Global și InfotronX. Progres cumulativ **106/149 lecții modificate**, **43 fără rework** (36 în E6 și 7 în E3), **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999514 · Runtime Safety & Watchdogs. Diferența dintre termenul heartbeatului, detecția efectivă în buclă și oprirea comandată sau observată fizic. Exemplu cu un termen de 80 ms și detecție abia la 140 ms.
+- 999577 · Oprire, restart și reluare. Tabel pentru recuperarea datelor, neutru observat și o apăsare nouă. Explică prioritatea STOP și revalidarea contextului.
+
+Laboratorul `watchdog-rearm` compară termenul, prima verificare după pauză și reluarea cu sau fără rearmare explicită. Au trecut **98/98 teste**, **8 expresii KaTeX în cele două copii ale completărilor cu formule**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Măsurătorile pe Hub și revizia integrală a fragmentelor Java rămân deschise.
+
+Relațiile vecine și pozițiile din parcursuri au fost verificate în ambele spații. Lecțiile trimit una la alta în text și în laborator.
+
+## Lot E6 · Servo, confirmarea poziției și feedback proaspăt
+
+Migrare `20261204170000_atlas_master_audit_servo_arrival_feedback.sql`. Lecțiile 999474 și 999511 au fost aprofundate în Global și InfotronX. Progres cumulativ **108/149 lecții modificate**, **41 fără rework** (35 în E6 și 6 în E3), **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999474 · Servos în FTC. Diferența dintre comanda de poziție, timpul estimat de deplasare și confirmarea fizică înainte de un pas dependent.
+- 999511 · Axon MAX MK2. Fereastra de confirmare în toleranță, reset la absența probelor proaspete și logarea motivului.
+
+Laboratorul `servo-arrival-feedback` compară timerul cu confirmarea analogică într-un model cu viteză reglabilă, cursă limitată și întrerupere a probelor. Au trecut **99/99 teste**, **16 expresii KaTeX în cele patru completări**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Calibrarea și măsurătorile pe banc, precum și revizia integrală a fragmentelor Java, rămân deschise.
+
+Muchia dintre lecții, relațiile vecine și pozițiile din parcursuri au fost verificate în ambele spații. Lecțiile trimit una la alta în text și în laborator.
+
+## Lot E6 · Cerințele unui grup secvențial și revenirea comenzii implicite
+
+Migrare `20261204180000_atlas_master_audit_command_group_requirements.sql`. Lecțiile 999536 și 999539 au fost aprofundate în Global și InfotronX. Progres cumulativ **110/149 lecții modificate**, **39 fără rework** (33 în E6 și 6 în E3), **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999536 · Command Architecture. Alegerea între rezervarea șasiului până la final și eliberarea lui după aliniere, cu condiție de finalizare și diagnostic pe iterații.
+- 999539 · FTCLib Command-Based. Reuniunea cerințelor, diferența dintre inițializare și execuție pentru comanda implicită și efectul unei întreruperi asupra copilului activ.
+
+Laboratorul `command-group-requirements` compară o secvență cu două comenzi programate separat. Au trecut **100/100 teste**, **6 expresii KaTeX în cele două copii ale completărilor cu formule**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Proba într-un OpMode pasiv pe Hub și revizia integrală a fragmentelor Java rămân deschise.
+
+Muchia dintre lecții, relațiile vecine și pozițiile din parcursuri au fost verificate în ambele spații. Lecțiile trimit una la alta în text și în laborator.
+
+## Lot E6 · Contendența unui lock și vârsta snapshotului
+
+Migrare `20261204190000_atlas_master_audit_lock_snapshot_freshness.sql`. Lecțiile 999549 și 999550 au fost aprofundate în Global și InfotronX. Progres cumulativ **112/149 lecții modificate**, **37 fără rework** (31 în E6 și 6 în E3), **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999549 · Mutex, Semaphore și Deadlock. Timpii cererii, achiziției și eliberării pentru un lock ținut de worker. Diferența dintre așteptare și omiterea unei citiri opționale.
+- 999550 · Producer–Consumer & ExecutorService. Vârsta calculată de la captură, copia coerentă înainte de lucru și decizia de fallback pentru un rezultat expirat.
+
+Laboratorul `lock-snapshot-freshness` compară verificările amânate de lock cu citirea dintr-un snapshot imuabil publicat atomic. Au trecut **101/101 teste**, **12 expresii KaTeX în cele patru completări**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Măsurătorile pe Hub și revizia integrală a fragmentelor Java rămân deschise.
+
+Muchia dintre lecții, relațiile vecine și pozițiile din parcursuri au fost verificate în ambele spații. Lecțiile trimit una la alta în text și în laborator.
+
+## Lot E6 · Loguri cu ordine explicită și replay al tranzițiilor
+
+Migrare `20261204200000_atlas_master_audit_replay_event_order.sql`. Lecțiile 999530 și 999569 au fost aprofundate în Global și InfotronX. Progres cumulativ **114/149 lecții modificate**, **35 fără rework** (29 în E6 și 6 în E3), **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999530 · RobotLog & Match Diagnostics. Timpul monoton, timpul afișat și secvența ownerului. Schema minimă pentru reproducerea unui incident cu timestampuri egale.
+- 999569 · Simulation & Offline Testing. Replay cu stare inițială și intrări ordonate. Verificarea tranzițiilor surprinde o activare tranzitorie chiar și când starea finală coincide.
+
+Laboratorul `replay-event-order` compară ordinea înregistrată cu o reconstrucție greșită când evenimentele au același timp afișat. Au trecut **102/102 teste**, **4 expresii KaTeX în cele două copii ale completării cu formule**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Proba cu un log real pe Hub și revizia integrală a fragmentelor Java rămân deschise.
+
+Relațiile vecine și pozițiile din parcursuri au fost verificate în ambele spații. Lecțiile trimit una la alta în text și în laborator.
+
+## Lot E6 · Vârfuri de telemetrie și dovezi măsurabile
+
+Migrare `20261204210000_atlas_master_audit_telemetry_peak_window.sql`. Lecțiile 999484 și 999515 au fost aprofundate în Global și InfotronX. Progres cumulativ **116/149 lecții modificate**, **33 fără rework** (27 în E6 și 6 în E3), **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999484 · FTC Dashboard. Diferența dintre ultima probă raportată, maximul pe fereastră și momentul măsurării maximului.
+- 999515 · FTC Research Methodology. Comparație între două serii de afișare obținute dintr-o singură captură și delimitarea concluziilor despre mecanism.
+
+Laboratorul `telemetry-peak-window` compară ultima probă cu maximul pe fereastră, folosind aceeași serie de control. Au trecut **103/103 teste**, **10 expresii KaTeX în cele două copii ale completării cu formule**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Proba de achiziție și export pe Hub și revizia integrală a fragmentelor Java rămân deschise.
+
+Relațiile vecine și pozițiile din parcursuri au fost verificate în ambele spații. Lecțiile trimit una la alta în text și în laborator.
+
+## Lot E6 · Classpath-uri Gradle și furnizorii unei clase
+
+Migrare `20261204220000_atlas_master_audit_gradle_classpath_providers.sql`. Lecțiile 999531 și 999532 au fost aprofundate în Global și InfotronX. Progres cumulativ **118/149 lecții modificate**, **31 fără rework** (25 în E6 și 6 în E3), **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999531 · Gradle & Maven. Selecția independentă a versiunii la compilare și rulare, cu două rapoarte `dependencyInsight`.
+- 999532 · Dependency Conflicts. Excludere pe căi distincte, verificarea clasei în JAR sau AAR și diferența dintre unicitate și compatibilitate binară.
+
+Laboratorul `gradle-classpath-providers` compară selecția versiunii și numărul furnizorilor aceleiași clase. Au trecut **104/104 teste**, verificarea formulei KaTeX, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Cinci scenarii au fost confirmate separat cu Gradle 8.14.3 pe un depozit Maven local sintetic, cu configurații explicite și JAR-uri inspectate pentru clasa duplicată. Verificarea într-un build Android FTC rămâne deschisă.
+
+Muchia dintre lecții, relațiile vecine și pozițiile din parcursuri au fost verificate în ambele spații. Lecțiile trimit una la alta în text și în laborator.
+
+## Lot E6 · Referințe Java și scrierea comenzilor pe servo
+
+Migrare `20261204230000_atlas_master_audit_servo_command_ownership.sql`. Lecțiile 999470 și 999480 au fost aprofundate în Global și InfotronX. Progres cumulativ **120/149 lecții modificate**, **29 fără rework** (23 în E6 și 6 în E3), **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999470 · Bazele Java pentru FTC. Identitatea referințelor, identificarea canalului prin controler și port, plus un exemplu cu două servo-uri.
+- 999480 · Arhitectura codului FTC. Dashboard și gamepad ca surse de ținte, validarea perechii înainte de scriere și comanda rămasă în cazul unei scrieri suplimentare.
+
+Laboratorul `servo-command-ownership` compară comenzile dintr-un ciclu pe cele două canale. Au trecut **105/105 teste**, verificarea formulei KaTeX, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Exemplul `HoodPair` a trecut șase verificări cu un stub Java pentru servo. Proba cu un Hub și două servo-uri calibrate rămâne deschisă.
+
+Muchia dintre lecții și pozițiile din parcursuri au fost verificate în ambele spații. Lecțiile trimit una la alta în text și în laborator.
+
+## Lot E6 · De la TeamCode la OpMode-ul de pe Hub
+
+Migrare `20261204233000_atlas_master_audit_deploy_checkpoint.sql`. Lecțiile 999032 și 999469 au fost aprofundate în Global și InfotronX. Progres cumulativ **122/149 lecții modificate**, **27 fără rework** (21 în E6 și 6 în E3), **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999032 · Introducere în programarea FTC. Exemplul Deploy Check arată în telemetrie ce versiune a OpMode-ului rulează după INIT.
+- 999469 · Android Studio. Diagnostic pe etape pentru un build eșuat, o instalare pe alt Hub și un OpMode care lipsește din listă.
+
+Laboratorul `ftc-deploy-checkpoint` separă APK-ul construit, versiunea instalată pe fiecare Hub și versiunea observată după INIT. Au trecut **106/106 teste**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Exemplul Java a fost verificat cu stub-uri pentru ordinea apelurilor și adnotare. Proba completă cu Android Studio, Hub și Driver Station rămâne deschisă.
+
+Muchia dintre lecții și ordinea lor în parcursurile comune au fost verificate în ambele spații. Lecțiile trimit una la alta în text și în laborator.
+
+## Audit didactic · Cum se citesc și se reconstruiesc formulele
+
+Feedbackul testerilor din 5 decembrie 2026 indică două blocaje. Unele notații rămân neclare la prima apariție, iar unele formule sunt date fără pașii de care cititorul are nevoie ca să le poată reconstrui. Verificarea acoperă matematica și fizica, inclusiv formulele folosite în control, autonomie, localizare și senzori.
+
+### Criterii de revizie
+
+1. Pornește de la întrebarea concretă. Arată ce se măsoară sau se calculează și ce schimbare ar trebui să observe cititorul.
+2. La prima apariție, citește formula în cuvinte. Definește simbolurile, indicii, reperele, semnul și unitățile, inclusiv când aceeași literă are alt sens în altă lecție. De exemplu, `i` este un index într-o sumă, iar în `z = x + iy` este unitatea imaginară. Alege notații diferite când apar împreună.
+3. Dedu fiecare formulă folosită în exerciții din definiția sau legea de la care pornește. Arată pașii dintre expresii, ipotezele și locul unde intervine aproximația. Pentru definiții și legi empirice, precizează ce reprezintă, când se aplică și verifică printr-un exemplu. Când demonstrația depinde de materie avansată, dă întâi ideea și leagă demonstrația completă ca aprofundare.
+4. Adaugă un exemplu numeric cu unități și o întrebare de transfer în care schimbi o singură condiție. Dacă un tester poate reproduce formula, dar se blochează când schimbi datele, notează pasul lipsă și completează-l în lecție.
+5. Leagă lecția, fișa de formule și laboratorul. Un tester trebuie să poată explica ce controlează, să anticipeze ce se va întâmpla și să justifice rezultatul. Verifică Global, InfotronX, KaTeX și utilizarea pe mobil.
+
+### Laboratoare de matematică
+
+| Prioritate | Temă | Experiment și explicație |
+| --- | --- | --- |
+| Prima rundă | Integrala definită · 999592 | Publicat. Mută capetele și schimbă numărul de dreptunghiuri. Explică `a`, `b`, `f(x)`, `dx`, `Δx` și diferența dintre acumulare cu semn și arie geometrică. |
+| Prima rundă | Lungime de arc · 999619 | Publicat. Explicația existentă pornește de la Pitagora. Completarea deduce rolul modulului în pasul parametrului la întoarcere. În `autonomy` poți compara aproximările cu un număr diferit de coarde. |
+| Prima rundă | Numere complexe și contur · 999686 | Publicat. Explică punctul `z = x + iy`, rotația prin `i` și deduce `dz = z′(t)dt`. Laboratorul `contour` arată și partea reală, care poate fi nenulă când arcul este deschis. |
+| Următoarea rundă | Derivată, Jacobian și Hessian · 999684 | Mută secanta către tangentă. Schimbă fiecare intrare a unei funcții și vezi coloana Jacobianului. Construiește apoi o derivată de ordinul doi din două pante apropiate. |
+| Următoarea rundă | Vectori, matrice, Bézier și Hermite | Pornește cu proiectarea pe o axă, rotația unui vector și interpolarea punctelor. Extinde laboratoarele de autonomie cu deducerea relațiilor de pantă, a condițiilor la capete și a coeficienților. |
+| Următoarea rundă | Ecuații diferențiale și probabilități | Dedu pasul Euler din aproximația locală a derivatei și compară cu soluția exactă. Într-un laborator separat, schimbă distribuția și varianța unui senzor și compară efectul unui bias cu zgomotul de medie zero. |
+
+### Laboratoare de fizică și electronică
+
+| Temă | Experiment și explicație |
+| --- | --- |
+| Tensiune, curent, energie și PWM | Extinde `pwm` și `rl`. Pentru un rezistor, compară tensiunea medie, curentul RMS și puterea medie. Dedu încălzirea medie pornind de la puterea instantanee și marchează ce ipoteze se schimbă la motor. |
+| Motor DC, inductanță și Back EMF | Extinde `back-emf` și `rl`. Dedu bilanțul de tensiuni și urmărește separat curentul, viteza și căderile de tensiune. Schimbă câte o mărime și arată ce se întâmplă imediat și în regim staționar. |
+| Baterie și putere | Extinde `sag` și `power-sample-skew`. Compară tensiunea la borne cu tensiunea în gol și măsoară efectul sincronizării citirilor pentru produsul dintre tensiune și curent. |
+| Rotație, inerție și transmisii | Extinde `flywheel` cu distribuția aceleiași mase la raze diferite. Dedu dependența de rază la pătrat din energia maselor în rotație. Definește raportul transmisiei înainte de a raporta inerția la celălalt arbore. |
+| Măsurare și calibrare | Extinde `adc` și `analog-calibration-validation`. Compară cuantizarea, zgomotul, decalajul de zero și eroarea de calibrare. Cere utilizatorului să identifice care dintre ele se schimbă când crește rezoluția. |
+
+### Alte audituri și verificări deschise
+
+| Audit | Lucrări de continuat |
+| --- | --- |
+| Structură, harta conceptelor și editorial | Continuă A04–A11 după registrul de probleme. Verifică taxonomia, sensul relațiilor, lecțiile introductive absente din roadmap, referințele, ilustrațiile, paritatea și redundanța. Confirmă perechile de fragmente duplicate înainte de consolidare. |
+| Cod și release | Continuă A02, A12 și A13. Identifică exemplele executabile, versiunile FTC SDK și dependențele. Compilează acolo unde există context complet și verifică contractele API. Clasificarea fișierului JKS rămâne la responsabilul de release, în KEY-01. |
+| Validare pe robot | Colectează loguri pentru mecanisme, control, estimare și autonomie. Documentează condițiile, unitățile, versiunea codului și comparația cu modelul. Înregistrează separat verificarea offline și proba fizică. |
+| Parcursuri mai avansate | Revizuiește golurile în Laplace, transformata Z, Fourier, eșantionare, Bode și Nyquist, probabilități și geometria reperelor SO/SE. Leagă fiecare aprofundare de o problemă din Atlas și de prerechizitele ei. |
+| Impact și portofoliu FTC | Documentează feedbackul testerilor, rezultatele exercițiilor de transfer și studiile de caz cu date de pe robot. Verifică ediția manualului înainte de folosirea portofoliului la un eveniment. |
+
+### Primul lot didactic · Integrala definită
+
+Migrare `20261205014000_atlas_didactic_integral_notation.sql`. Lecția 999592 primește citirea formulei simbol cu simbol, trecerea de la dreptunghiuri la acumulare și un exemplu cu capetele inversate. Lecția trimite la fișa `definite-integral` și laboratorul `definite-integral-rectangles`. Au trecut **120/120 teste** și proba SQL cu rollback pentru Global și InfotronX. Validarea cu testeri a explicațiilor, următoarele loturi de matematică și laboratoarele de fizică rămân deschise.
+
+### Al doilea lot didactic · Lungime și deplasare pe o curbă
+
+Migrare `20261205015000_atlas_didactic_arc_contour.sql`, lecțiile 999619 și 999686. Deducerea lui `2πi` trece acum explicit prin sinus, cosinus și regula `i² = −1`. Deducțiile existente despre Simpson și numărul de înfășurări rămân în lecțiile lor. Au fost extinse două laboratoare existente. Cel de arc variază numărul de coarde, iar cel de contur explică schimbarea distanței față de origine în plus față de schimbarea direcției. Au trecut **120/120 teste** cu verificări noi în cazurile existente și proba SQL cu rollback pentru Global și InfotronX. Verificarea cu voluntarii rămâne deschisă.
+
+## Lot E6 · Probe lipsă pe Driver Station
+
+Migrare `20261204234000_atlas_master_audit_driver_telemetry_gap.sql`. Lecțiile 999572 și 999574 au fost aprofundate în Global și InfotronX. Progres cumulativ **124/149 lecții modificate**, **25 fără rework** (19 în E6 și 6 în E3), **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999572 · Driver Station. Număr de probă și ID de sesiune pentru diagnosticarea unui afișaj care stă pe loc.
+- 999574 · Comunicații FTC. Compararea logului local cu probele observate și diferența dintre probe lipsă și pachete pierdute.
+
+Laboratorul `driver-station-telemetry-gap` compară o pauză de producere cu una de livrare. Au trecut **107/107 teste**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Muchia dintre lecții și ordinea lor în parcursurile comune au fost verificate în ambele spații. Captura pereche de pe Robot Controller și Driver Station rămâne de verificat pe banc.
+
+## Lot E6 · Teste după actualizarea Driver Hub
+
+Migrare `20261204235000_atlas_master_audit_driver_hub_update_matrix.sql`. Lecțiile 999573 și 999493 au fost aprofundate în Global și InfotronX. Progres cumulativ **126/149 lecții modificate**, **23 fără rework** (17 în E6 și 6 în E3), **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999573 · Driver Hub. Procedură repetabilă de test pentru alocarea gamepadului și recepția intrării în OpMode.
+- 999493 · REV Hardware Client. Inventarul versiunilor și matricea de comparație pentru actualizarea OS și a aplicației Driver Station.
+
+Laboratorul `driver-hub-update-matrix` compară o actualizare simultană cu probe separate. Au trecut **108/108 teste**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Lecțiile trimit una la alta în text și în laborator. Pozițiile din parcursuri au fost verificate în ambele spații. Proba pe Driver Hub fizic cu versiuni suportate rămâne deschisă.
+
+## Lot E6 · Momentele de citire în diagnosticul de putere
+
+Migrare `20261204235500_atlas_master_audit_power_sample_skew.sql`. Lecțiile 999490 și 999529 au fost aprofundate în Global și InfotronX. Progres cumulativ **128/149 lecții modificate**, **21 fără rework** (15 în E6 și 6 în E3), **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999490 · Power Diagnostics. Exemplu numeric în care căderea de tensiune este captată, iar curentul este citit după sfârșitul sarcinii.
+- 999529 · LynxModule Deep Dive. Diferența dintre durata măsurată a unui apel, timpul probei din cache și citirile pe hub-uri diferite.
+
+Laboratorul `power-sample-skew` arată efectul decalajului dintre citirile de tensiune și curent. Au trecut **109/109 teste**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Pozițiile din parcursuri au fost verificate în ambele spații. Proba cu loggerul pe un Hub fizic rămâne deschisă.
+
+## Lot E6 · Cod activ după hot reload și APK instalat
+
+Migrare `20261205000000_atlas_master_audit_sloth_reload_provenance.sql`. Lecțiile 999533 și 999534 au fost aprofundate în Global și InfotronX. Progres cumulativ **130/149 lecții modificate**, **19 fără rework** (13 în E6 și 6 în E3), **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999533 · Sloth. Urmărirea marcajului de cod la upload, după încheierea OpMode-ului, după restart și după instalare completă.
+- 999534 · Slothboard, FTC Dashboard și Panels. Separarea marcajului de cod, a valorii primite din browser și a rezultatului calculat în OpMode.
+
+Laboratorul `sloth-reload-provenance` compară o schimbare eligibilă, o clasă pinned și o dependență. Au trecut **110/110 teste**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Muchia dintre lecții și ordinea în parcursurile comune au fost verificate în ambele spații. Proba Sloth și Slothboard pe un Hub fizic rămâne deschisă.
+
+## Lot E6 · Cerințele Ivy și instanța Mechanism în NextFTC
+
+Migrare `20261205001000_atlas_master_audit_ivy_mechanism_requirement_identity.sql`. Lecțiile 999537 și 999538 au fost aprofundate în Global și InfotronX. Progres cumulativ **132/149 lecții modificate**, **17 fără rework** (11 în E6 și 6 în E3), **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999537 · Ivy. Conflict declarat printr-un requirement partajat, politică la egalitate și comportament la prioritate diferită.
+- 999538 · NextFTC. Succesiunea de la instanța Mechanism înregistrată până la comenzile legate de gamepad, cu o probă fără actuatoare.
+
+Laboratorul `ivy-mechanism-requirement-identity` compară o cheie comună cu două chei pentru același canal fizic. Au trecut **111/111 teste**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Cinci cazuri de lifecycle au trecut separat cu Ivy core 1.1.1 în Java. Muchia și ordinea din parcursurile comune au fost verificate în ambele spații. Integrarea NextFTC pe un Hub fizic rămâne deschisă.
+
+## Lot E6 · Cine actualizează componentele și cum se măsoară expirarea
+
+Migrare `20261205002000_atlas_master_audit_architecture_update_cadence.sql`. Lecțiile 999535 și 999540 au fost aprofundate în Global și InfotronX. Progres cumulativ **134/149 lecții modificate**, **15 fără rework** (9 în E6 și 6 în E3), **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999535 · FTC Library Map. Harta apelurilor de actualizare pentru FSM, Ivy, NextFTC și Pedro, cu verificarea apelurilor duplicate.
+- 999540 · FSM vs Ivy vs NextFTC vs FTCLib. Aceeași probă de expirare pentru arhitecturi diferite și diferența dintre timpul din contor și timpul măsurat.
+
+Laboratorul `architecture-update-cadence` compară numărul de apeluri, perioada iterației și momentul de expirare. Au trecut **112/112 teste**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Pozițiile din parcursuri au fost verificate în ambele spații. Proba cu un OpMode instrumentat pe Hub rămâne deschisă.
+
+## Lot E6 · Când se evaluează un rezultat din AUTO
+
+Migrare `20261205003000_atlas_master_audit_decode_scoring_checkpoints.sql`. Lecțiile 999584 și 999587 au fost aprofundate în Global și InfotronX. Progres cumulativ **136/149 lecții modificate**, **13 fără rework** (7 în E6 și 6 în E3), **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999584 · Competition Manual. Un exemplu de citare a sezonului, reviziei, secțiunii și excepției aplicabile tipului de eveniment.
+- 999587 · Cum funcționează un meci FTC. Cronologie pentru finalul AUTO, momentul când o piesă îndeplinește criteriul și momentul de evaluare AUTO PATTERN.
+
+Laboratorul `decode-scoring-checkpoints` folosește exemplul istoric DECODE TU32 și compară tranziția standard cu cea de la FIRST Championship. Au trecut **113/113 teste**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Lecțiile trimit una la alta în text și în laborator. Perechea nu avea pași în roadmap în niciunul dintre cele două spații la momentul verificării. Revizia completă a exemplelor pentru sezonul activ rămâne deschisă.
+
+## Lot E6 · Alimentarea și legăturile sistemului de control
+
+Migrare `20261205004000_atlas_master_audit_control_hub_link_isolation.sql`. Lecțiile 999585 și 999586 au fost aprofundate în Global și InfotronX. Progres cumulativ **138/149 lecții modificate**, **11 fără rework** (5 în E6 și 6 în E3), **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999585 · Robotul FTC. Separarea cablului de alimentare XT30, a legăturii RS-485 și a porturilor de actuator pe fiecare hub.
+- 999586 · FTC Control System. Trierea după conexiunea Driver Station, alimentarea modulului, detectare și configurație.
+
+Laboratorul `control-hub-link-isolation` compară trei pierderi de alimentare sau comunicație cu efecte diferite asupra observațiilor. Au trecut **114/114 teste**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Lecțiile trimit una la alta în text și în laborator. Perechea nu avea pași în roadmap în niciunul dintre cele două spații la momentul verificării. Proba cu un Control Hub și un Expansion Hub pe banc rămâne deschisă.
+
+## Lot E6 · Clasament, premii și locuri de avansare
+
+Migrare `20261205005000_atlas_master_audit_ftc_advancement_slots.sql`. Lecțiile 999030 și 999588 au fost aprofundate în Global și InfotronX. Progres cumulativ **140/149 lecții modificate**, **9 fără rework** (3 în E6 și 6 în E3), **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999030 · Introducere în FIRST. Cele trei tipuri de rezultate la primul eveniment și pagina oficială unde poți căuta avansarea.
+- 999588 · Events & competiții FTC. Calcul fictiv cu date furnizate, total de avansare, departajarea prin premiu și distribuirea locurilor.
+
+Laboratorul `ftc-advancement-slots` compară alocarea locurilor în exemplul istoric DECODE TU32. Au trecut **115/115 teste**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Lecțiile trimit una la alta în text și în laborator. Poziția lecției Introducere în FIRST a fost verificată în parcursul introductiv Global și InfotronX. Verificarea integrală a exemplelor pentru sezonul și evenimentul activ rămâne deschisă.
+
+## Lot E6 · Replay pentru regresii de validare și diagnostic ESD
+
+Migrare `20261205010000_atlas_master_audit_pr_sensor_replay_regression.sql`. Lecțiile 999513 și 999575 au fost aprofundate în Global și InfotronX. Progres cumulativ **142/149 lecții modificate**, **7 fără rework** (1 în E6 și 6 în E3), **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999513 · GitHub PR Workflow. Aceleași intrări rulate înainte de PR, cu PR-ul și după revert, cu verificarea separată a APK-ului.
+- 999575 · ESD în FTC. Diferența dintre repetarea valorii și repetarea probei, plus ce arată replay-ul despre reacția software.
+
+Laboratorul `pr-sensor-replay-regression` compară o probă nouă, un duplicat și o valoare NaN. Au trecut **116/116 teste**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Într-un repository de probă, `git revert` a refăcut rezultatul de bază și a păstrat un commit ulterior fără legătură. Pozițiile din parcursuri au fost verificate în ambele spații. Verificarea cu un log fizic și build identificat rămâne deschisă.
+
+## Lot E3 · Pulsul barierei optice și deadline-ul transferului
+
+Migrare `20261205011000_atlas_master_audit_beam_polling_deadline.sql`. Lecțiile 999510 și 999571 au fost aprofundate în Global și InfotronX. Progres cumulativ **144/149 lecții modificate**, **5 fără rework** (1 în E6 și 4 în E3), **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999510 · Shooter și Transfer Timing. Timp candidat, momentul confirmării, expirarea cererii și ce înseamnă o confirmare întârziată.
+- 999571 · Beam-break. Citiri discrete și timp de stabilitate, cu cazuri de puls ratat, filtrat și confirmat târziu.
+
+Laboratorul `beam-polling-deadline` compară semnalul, citirile, confirmarea și deadline-ul. Au trecut **117/117 teste**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Pozițiile în parcursuri au fost verificate în ambele spații. Proba de eșantionare și asociere cu cererile de transfer pe robot rămâne deschisă.
+
+## Lot E3 · Compararea configurațiilor la calibrarea shooterului
+
+Migrare `20261205012000_atlas_master_audit_shooter_calibration_blocks.sql`. Lecțiile 999520 și 999525 au fost aprofundate în Global și InfotronX. Progres cumulativ **146/149 lecții modificate**, **3 fără rework** (1 în E6 și 2 în E3), **0/149 validate integral**, **2/13 probleme închise**.
+
+- 999520 · Shooter Mechanics. Comparație A/B în intervale comune de tensiune, cu ordine alternată și observații separate pentru intrarea piesei și rezultatul la țintă.
+- 999525 · Shooter Calibration Lab. Un exemplu de paradox al lui Simpson cu numărători, procente pe condiții și o alocare egală a probelor.
+
+Laboratorul `shooter-calibration-blocks` arată cum se schimbă clasamentul total când muți probe între două condiții ale bateriei. Au trecut **118/118 teste**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Fiecare lecție apare în trei parcursuri în fiecare spațiu. Proba cu serii A/B pe robot rămâne deschisă.
+
+## Ultimul lot E3 și E6 · Axe de shooter, inerție și calendarul de reguli BIOBUZZ
+
+Migrare `20261205013000_atlas_master_audit_final_flywheel_biobuzz.sql`. Lecțiile 999506, 999521 și 999589 au fost revizuite în Global și InfotronX. Progres cumulativ **149/149 lecții modificate**, **0 fără rework**, **0/149 validate integral**, **2/13 probleme închise**. Acest lot închide lista de lecții care mai aveau nevoie de rework.
+
+- 999506 · Dual Independent Shooter & Backspin. Două viteze independente, două estimări ale unei viteze comune și ce ascunde media.
+- 999521 · Flywheel Physics. Răspuns la impuls, inerție echivalentă și deducerea pătratului raportului de transmisie din energia de rotație.
+- 999589 · BIOBUZZ. Actualizare din TU02 la TU12 (3 decembrie 2026), preload obligatoriu de patru POLLEN, pragurile RP regionale, G409/G411 și exercițiul la 61 s și 60 s pentru G410 și G426/G427.
+
+Laboratorul `flywheel-axis-coupling` compară o perturbare pe axe independente cu aceeași perturbare pe ax comun. Au trecut **119/119 teste**, verificarea release-ului, build-ul web mobil și proba SQL cu rollback. Fiecare lecție de shooter are câte patru poziții în parcursuri în fiecare spațiu. BIOBUZZ nu are poziții în parcursuri în niciunul dintre cele două spații. Proba fizică pe cele două topologii și verificarea ediției manualului pentru fiecare eveniment rămân deschise.
+
+## Al treilea lot didactic · Opt laboratoare de matematică și fizică
+
+Laboratoarele sunt grupate în Matematică și Fizică și hardware în biblioteca de studiu. Fiecare explică simbolurile, deduce relația folosită și oferă o întrebare pentru un al doilea set de date. Am păstrat modelele idealizate și legăturile către lecțiile existente.
+
+| Domeniu | Laborator | Verificare cheie |
+| --- | --- | --- |
+| Matematică | [Secantă și tangentă](https://ftcprogrammingatlas.com/study-library.html?view=labs&entry=derivative-secant-limit) | La parabolă, diferența dintre pantele secantei și tangentei este chiar pasul h. |
+| Matematică | [Aproximația cu Jacobianul](https://ftcprogrammingatlas.com/study-library.html?view=labs&entry=jacobian-arm-local-error) | Pentru brațul la unghi fix, schimbarea lungimii este aproximată exact. O schimbare mare a unghiului introduce eroare. |
+| Matematică | [Termenul mixt din Hessian](https://ftcprogrammingatlas.com/study-library.html?view=labs&entry=hessian-mixed-area) | Contribuția mixtă a ariei este ΔxΔy și dispare dacă una dintre schimbări este zero. |
+| Matematică | [Alarme false și evenimente rare](https://ftcprogrammingatlas.com/study-library.html?view=labs&entry=sensor-base-rate) | Un senzor ipotetic cu sensibilitate de 90% dă aproximativ 32% alarme corecte în scenariul inițial. |
+| Fizică | [PWM și încălzirea rezistorului](https://ftcprogrammingatlas.com/study-library.html?view=labs&entry=pwm-resistor-heating) | La aceeași tensiune medie, modelul inițial dă 12 W pentru PWM și 6 W pentru tensiunea constantă. |
+| Fizică | [Unghiul forței și cuplul](https://ftcprogrammingatlas.com/study-library.html?view=labs&entry=lever-force-projection) | La 90° și −90° cuplurile au aceeași mărime și semne opuse. La 180° cuplul este zero. |
+| Fizică | [Distribuția masei și inerția](https://ftcprogrammingatlas.com/study-library.html?view=labs&entry=rotor-mass-radius) | Dublarea razei la masă și viteză unghiulară fixe multiplică energia cu patru în modelul maselor punctiforme. |
+| Fizică | [Lucru mecanic și putere](https://ftcprogrammingatlas.com/study-library.html?view=labs&entry=lift-work-vs-power) | Două ridicări ideale au același lucru total. Cea de două ori mai rapidă cere de două ori puterea medie. |
+
+Au trecut **122/122 teste**, inclusiv verificările de mai sus, KaTeX strict, verificarea release-ului și generarea bundle-ului web mobil. Verificarea cu voluntarii și laboratoarele rămase din plan rămân deschise.
+
+## Al patrulea lot didactic · Pasul Euler, proiecția pe segment și două aplicații de fizică
+
+| Domeniu | Laborator | Verificare cheie |
+| --- | --- | --- |
+| Matematică | [Pasul Euler și stabilitatea](https://ftcprogrammingatlas.com/study-library.html?view=labs&entry=euler-decay-step) | La k = 1,5, cu patru pași pe șase secunde, factorul Euler este −1,25. Soluția exactă scade, iar aproximația oscilează cu amplitudine crescătoare. |
+| Matematică | [Proiecția pe un segment](https://ftcprogrammingatlas.com/study-library.html?view=labs&entry=point-segment-projection) | Produsul scalar dă proiecția pe dreaptă. Pentru proiecția în afara traseului, capătul relevant este punctul cel mai apropiat de pe segment. |
+| Fizică | [Raport, viteză și cuplu](https://ftcprogrammingatlas.com/study-library.html?view=labs&entry=gear-ratio-power) | La raport 3, 90 rad/s și 0,3 N·m la intrare devin 30 rad/s și 0,9 N·m la ieșire în modelul ideal. |
+| Fizică | [Încărcarea unui divizor de tensiune](https://ftcprogrammingatlas.com/study-library.html?view=labs&entry=voltage-divider-loading) | Două rezistențe de 10 kΩ dau 2,5 V fără sarcină la o sursă de 5 V. O intrare de 10 kΩ conectată la ieșire reduce tensiunea la aproximativ 1,67 V. |
+
+Au trecut **124/124 teste**, inclusiv verificările de mai sus, KaTeX strict, verificarea release-ului și generarea bundle-ului web mobil. Evaluarea didactică cu voluntarii rămâne deschisă.
+
+## Al cincilea lot didactic · Geometrie de bază pe teren
+
+Categoria **Geometrie de bază** include 18 fișe și trei laboratoare. Fișele pornesc de la Pitagora și măsurarea diagonalei și continuă cu triunghiuri dreptunghice, asemănare, teoremele sinusurilor și cosinusului, arie, mediane, bisectoare, cercuri și teste de apartenență.
+
+| Laborator | Verificare cheie |
+| --- | --- |
+| [Diagonala pe teren](https://ftcprogrammingatlas.com/study-library.html?view=labs&entry=field-right-triangle) | Catetele 90 și 120 cm dau o diagonală de 150 cm și o înălțime de 72 cm pe ipotenuză. |
+| [Triunghi din două distanțe și un unghi](https://ftcprogrammingatlas.com/study-library.html?view=labs&entry=field-triangle-cosines) | La unghi de 90°, teorema cosinusului dă aceeași distanță ca Pitagora. |
+| [Apartenența prin arii](https://ftcprogrammingatlas.com/study-library.html?view=labs&entry=point-in-polygon-areas) | În dreptunghi, punctele de interior și contur păstrează suma ariilor, dar o muchie confirmă conturul. Forma în L folosește triunghiurile unei partiții. O diagonală de partiționare poate trece prin interior. |
+
+Au trecut **126/126 teste**, inclusiv cazurile de frontieră, KaTeX strict, verificarea release-ului și generarea bundle-ului web mobil.
+
+## Al șaselea lot didactic · Teoreme de triunghi, cerc și patrulater
+
+Categoria **Geometrie de bază** primește opt fișe. Ceva și Menelaus dezvoltă concurența și coliniaritatea. Mediatoarea și dreapta lui Euler explică locuri geometrice și relații între centre. Puterea punctului, criteriul de inscriptibilitate, Ptolemeu și Varignon leagă cercurile și patrulaterele de măsurători.
+
+- [Laboratorul lui Ceva](https://ftcprogrammingatlas.com/study-library.html?view=labs&entry=ceva-three-lines) arată când produsul rapoartelor este 1 și cele trei drepte se întâlnesc.
+- [Laboratorul puterii punctului](https://ftcprogrammingatlas.com/study-library.html?view=labs&entry=circle-point-power) arată intersecțiile, distanțele cu semn și puterea punctului la schimbarea direcției secantei.
+
+Au trecut **128/128 teste**, inclusiv verificarea formulelor cu KaTeX strict, verificarea release-ului și generarea bundle-ului web mobil.
+
+## CAD & Mechanical · Extinderea primelor zece lecții
+
+Migrare `20261205160000_atlas_cad_mechanical_course.sql`. Lecțiile create în migrarea anterioară primesc conținut extins în Global și InfotronX, pe aceleași noduri și în cele două roadmap-uri existente. Numărul de cuvinte include textul vizibil al introducerii și capitolelor, fără URL-uri, atribuiri sau etichete HTML.
+
+| Global | InfotronX | Lecție | Cuvinte |
+| --- | --- | --- | ---: |
+| 999707 | 252 | Atelier, scule și siguranță | 2.079 |
+| 999708 | 253 | Șubler, măsurare și toleranțe | 2.026 |
+| 999709 | 254 | Șuruburi, piulițe, șaibe și strângere | 2.002 |
+| 999710 | 255 | Materiale, imprimare 3D și fabricație | 2.000 |
+| 999711 | 256 | goBILDA, REV DUO și alte kituri | 2.031 |
+| 999712 | 257 | CAD parametric și prima piesă | 2.010 |
+| 999713 | 258 | Axe, rulmenți și transmisii | 2.019 |
+| 999714 | 259 | Ansambluri CAD și interferențe | 2.014 |
+| 999715 | 260 | Șasiu, braț, lift și intake | 2.008 |
+| 999716 | 261 | Desen, BOM și prima piesă | 2.044 |
+
+Media per spațiu cuprinde 24 de imagini tehnice și 7 clipuri. Fiecare imagine are atribuire, sursă și licență. Traseul CAD are cinci ședințe cu modelare, export și verificare, plus cursuri și playlisturi externe. Pachetul de atelier include șablonul la scară și fișele CSV. Pozele și exemplele descriu situații didactice, iar probele fizice pe robot și instruirea de atelier rămân de făcut de echipă.
+
+## Componente FTC · Atelier, mecanică și cablare
+
+Migrare `20261205170000_atlas_ftc_components_field_guide.sql`. Zece lecții sunt completate în Global și InfotronX. Opt lecții de mecanică, scule și fizică primesc cataloage de piese și exemple lucrate, iar nodurile de senzori și cablare primesc fișe REV și regulile de interfațare. Sunt asociate nouă fotografii și scheme cu atribuire.
+
+| Noduri Global | Conținut adăugat |
+| --- | --- |
+| 999707, 999709 | Imbus metric/SAE, amprente, clichete, chei, scule de atelier și catalog de prinderi |
+| 999710, 999713 | Filamente, curele TPU și comerciale, calcul de raport și lungime, fante de reglaj și roți conice |
+| 999711, 999714 | Profile, butuci, distanțiere, actuatoare, mounts de servo, Hub-uri și baterie |
+| 999715, 999521 | Cinematică mecanum, centru de masă, intake activ/pasiv și fizica flywheel-ului |
+| 999477, 999483 | Catalog de senzori, pinout, adaptoare, logic level converter și exemplu DIO |
 
 Găurile de montaj ale Color Sensor V3 sunt documentate de REV. Amprenta și mărimea șuruburilor inferioare ale carcasei rămân neconfirmate. Probele pe robot și selecția exactă a hardware-ului pentru fiecare SKU se fac conform fișelor și procedurilor atelierului.
 
@@ -897,4 +1334,6 @@ Punct de plecare: `745e45a4c42a32b24324e7ce3baea419b3a733f7`. Lotul traduce lec�
 
 Migrarea verifică hash-urile surselor RO și păstrează traducerile existente. Proba SQL cu rollback a confirmat accesul public la 5 corpuri, 20 de câmpuri pentru fragmente și 2 pentru media. Am verificat exemplele de timing, covarianță, latență și derivă, Kalman scalar cu măsurători lipsă și reluarea traiectoriei EKF. Au trecut 156 de teste locale, verificarea release-ului și buildul web mobil. Validarea pe robot rămâne deschisă.
 
-**Verificare după publicare.** În browser am confirmat conținutul EN în toate cele cinci lecții, toate cele 4 tabele, 10 fragmente și videoclipul MathWorks, plus 129 de formule randate fără erori KaTeX. Verificarea locală strictă KaTeX confirmă aceleași 129 de formule. Migrarea recuperată corespunde exact celor cinci corpuri publicate. Supabase confirmă 90 de corpuri EN și aceleași hash-uri pentru cele cinci surse RO.
+**Verificare după publicare.** În browser am confirmat conținutul EN în toate cele cinci lecții, toate cele 4 tabele, 10 fragmente și videoclipul MathWorks, plus 129 de formule randate fără erori KaTeX. Verificarea locală strictă KaTeX confirmă aceleași 129 de formule. Migrarea recuperată corespunde exact celor cinci corpuri publicate. Supabase confirmă 90 de corpuri EN și aceleași hash-uri pentru cele cinci surse RO. [GitHub Actions](https://github.com/KiyamaPaD/FTC-Programming-Atlas/actions/runs/49041396397) a trecut.
+
+**Continuare.** Lotul 31: 999556–999560 — Vision Fusion, State-Space Control, LQR, MPC și System Identification.
