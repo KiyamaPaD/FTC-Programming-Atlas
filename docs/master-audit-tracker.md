@@ -1236,3 +1236,10 @@ Punct de plecare: `b4c8e3ea34fda05a545c76c8d3d11327e3bc5efd`. Am tradus lecțiil
 Migrarea verifică hash-urile celor cinci surse RO și păstrează traducerile editoriale existente. În proba SQL cu rollback, rolul public a citit 5 corpuri, 50 de câmpuri de fragmente și 6 câmpuri media. Am verificat numeric rezoluția podului, efectul offsetului la rotație, eroarea de scară, distanța de oprire, transferul de heading, matricea de clasificare și termenul de confirmare. Au trecut 156 de teste, verificarea release-ului și buildul web mobil. Validarea pe robot rămâne deschisă.
 
 **Verificare după publicare.** Cele cinci lecții Global EN afișează exemplele verificate, cu 50 de formule randate și zero erori KaTeX. Supabase confirmă 35 de corpuri EN și aceleași hash-uri pentru cele cinci surse românești. [GitHub Actions](https://github.com/KiyamaPaD/FTC-Programming-Atlas/actions/runs/48907389943) a trecut.
+
+
+## POST-MASTER AUDIT I — LOT 20 · Limelight, AprilTag, OpenCV și fuziune în Global EN
+
+Punct de plecare: `3b28051b87819221848b60b987d086139186c225`. Am tradus lecțiile 999501–999505. Am condensat unele explicații și am păstrat exercițiile, exemplele de calcul, cele 6 tabele, cele 41 de apariții ale linkurilor și toate cele 27 de resurse încorporate. Cititorul include titluri și descrieri EN pentru 23 de fragmente și 4 materiale media.
+
+Migrarea verifică hash-urile surselor RO și păstrează traducerile existente. Proba SQL cu rollback a confirmat accesul public la 5 corpuri, 46 de câmpuri pentru fragmente și 8 pentru media. Am verificat numeric orientarea MegaTag2, efectul latenței, transformarea poziției camerei, masca HSV circulară și corecția de pose cu erori corelate. Au trecut 156 de teste locale, verificarea release-ului și buildul web mobil. Validarea pe robot rămâne deschisă.
