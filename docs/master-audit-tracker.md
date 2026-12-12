@@ -1263,3 +1263,10 @@ Punct de plecare: `993a1e6879ddfbf8701f875e32074cc3e8e1c735`. Lotul traduce lec�
 Migrarea verifică hash-urile surselor RO și păstrează traducerile existente. În proba SQL cu rollback, rolul public a citit 5 corpuri, 46 de câmpuri pentru fragmente și 2 pentru media. Am verificat numeric interpolarea, ferestrele de confirmare, replay-ul PR, întârzierea watchdog-ului și efectul eșantionării asupra vârfului raportat. Au trecut 156 de teste locale, verificarea release-ului și buildul web mobil. Validarea pe robot rămâne deschisă.
 
 **Verificare după publicare.** Cele cinci lecții Global EN afișează exemplele verificate, cu 9 formule randate și zero erori KaTeX. Supabase confirmă 50 de corpuri EN și aceleași hash-uri pentru cele cinci surse românești. [GitHub Actions](https://github.com/KiyamaPaD/FTC-Programming-Atlas/actions/runs/48972828212) a trecut.
+
+
+## POST-MASTER AUDIT I — LOT 23 · Rampe, curent, profiluri și probe de mecanică în Global EN
+
+Punct de plecare: `7bf21ef4d044f4a800b350629d3996d910b6f88b`. Lotul traduce lecțiile 999516–999520. Am condensat explicații și recapitulări, păstrând exercițiile, blocul Java, 9 tabele, 27 de apariții ale linkurilor și 22 de resurse încorporate. Am tradus titlurile și descrierile celor 20 de fragmente și ale celor două materiale media.
+
+Migrarea verifică hash-urile surselor RO și păstrează traducerile existente. În proba SQL cu rollback, rolul public a citit 5 corpuri, 40 de câmpuri pentru fragmente și 4 pentru media. Am verificat numeric rampa, inversarea, RMS, saturația, actualizarea Take-Back-Half, profilurile de mișcare și compresia nominală. Au trecut 156 de teste locale, verificarea release-ului și buildul web mobil. Validarea pe robot rămâne deschisă.
