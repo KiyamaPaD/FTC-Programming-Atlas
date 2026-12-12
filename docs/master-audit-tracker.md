@@ -1336,4 +1336,15 @@ Migrarea verifică hash-urile surselor RO și păstrează traducerile existente.
 
 **Verificare după publicare.** În browser am confirmat conținutul EN în toate cele cinci lecții, toate cele 4 tabele, 10 fragmente și videoclipul MathWorks, plus 129 de formule randate fără erori KaTeX. Verificarea locală strictă KaTeX confirmă aceleași 129 de formule. Migrarea recuperată corespunde exact celor cinci corpuri publicate. Supabase confirmă 90 de corpuri EN și aceleași hash-uri pentru cele cinci surse RO. [GitHub Actions](https://github.com/KiyamaPaD/FTC-Programming-Atlas/actions/runs/49041396397) a trecut.
 
-**Continuare.** Lotul 31: 999556–999560 — Vision Fusion, State-Space Control, LQR, MPC și System Identification.
+**Continuare preluată în Lotul 31:** 999556–999560 — Vision Fusion, State-Space Control, LQR, MPC și System Identification.
+
+
+## POST-MASTER AUDIT I — LOT 31 · Vision Fusion, State-Space, LQR, MPC și identificare în Global EN
+
+Punct de plecare: `ac435adedbbc2bbcc0ce0ffb4212860e0909482d`. Lotul traduce lecțiile 999556–999560. Am condensat explicații și recapitulări, păstrând calculele, exercițiile, tabelul de dimensiuni, cele 33 de apariții ale linkurilor, șapte fragmente și videoclipul MathWorks. Titlurile și descrierile celor opt resurse sunt disponibile în EN. Versiunea EN repară și lipsa barei inverse din comanda LaTeX `\qquad` a ecuației observatorului.
+
+Migrarea verifică hash-urile surselor RO, păstrează traducerile existente și adaugă numai traduceri Global. Proba SQL cu rollback a confirmat accesul public la cinci corpuri, 14 câmpuri pentru fragmente și două pentru media. Am verificat numeric scorurile Mahalanobis și schimbarea corelației, discretizarea ZOH, rangurile și polii observatorului, calculele Riccati/LQR, costurile și fezabilitatea MPC, precum și fit-ul și interpolarea constantei de timp. Au trecut 156 de teste locale, verificarea release-ului și buildul web mobil. Validarea pe robot rămâne deschisă.
+
+**Verificare după publicare.** În browser am confirmat conținutul EN în toate cele cinci lecții, tabelul, cele șapte fragmente (inclusiv schema CSV) și videoclipul MathWorks. Cele 93 de formule se randează fără erori KaTeX și trec verificarea locală strictă. Supabase confirmă 95 de corpuri EN, aceleași hash-uri pentru cele cinci surse RO și corespondența exactă dintre traducerile publicate și migrare.
+
+**Continuare.** Lotul 32: 999561–999565 — PID vs LQR vs MPC, Localization vs Mapping vs SLAM, Landmarks & Data Association, Pose Graph & Loop Closure și SLAM în FTC.
