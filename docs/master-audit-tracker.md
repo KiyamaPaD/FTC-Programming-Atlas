@@ -1218,3 +1218,10 @@ Punct de plecare: `75e7ecd99126e01b513d29881a91a750f8532bf4`. Am tradus lecțiil
 Migrarea verifică hash-urile celor cinci surse românești, păstrează traducerile editoriale existente și scrie doar traduceri în Global. În proba SQL cu rollback, rolul public a citit 5 corpuri, 54 câmpuri pentru fragmente și 6 pentru media. Am verificat numeric conversia în volți, interpolarea feedforward, cele trei politici anti-windup, viteza în RPM, integrarea unui arc și estimarea rezistenței pe același interval de sarcină. Au trecut 156 de teste locale, verificarea release-ului și buildul web mobil. Lotul nu include probe fizice pe robot.
 
 **Verificare după publicare.** Cele cinci lecții Global EN afișează exemplele verificate, cu 81 de formule randate și zero erori KaTeX. Supabase confirmă 25 de corpuri EN și aceleași hash-uri pentru cele cinci surse românești. [GitHub Actions](https://github.com/KiyamaPaD/FTC-Programming-Atlas/actions/runs/48903022711) a trecut.
+
+
+## POST-MASTER AUDIT I — LOT 18 · Achiziții, diagnoză și experimente în Global EN
+
+Punct de plecare: `297e40bb64ee0bac0c5c4a3cd5065e4e54e4144c`. Am tradus lecțiile 999491–999495 despre Lynx, validitatea datelor, REV Hardware Client, A/B/A și răspunsul la treaptă. Am păstrat cele 16 tabele, cele 31 de apariții ale linkurilor și cele 26 de resurse încorporate. Am condensat unele recapitulări și am tradus titlurile și descrierile a 24 de fragmente și două materiale media.
+
+Migrarea verifică hash-urile surselor românești, păstrează traducerile existente și adaugă câmpuri EN în Global. În proba SQL cu rollback, rolul public a citit 5 lecții, 48 de câmpuri pentru fragmente și 4 pentru media. Am verificat numeric vârsta probelor, bugetul de prospețime, p95 și seriile de depășiri, plus interpolarea pragurilor, overshoot și durata de menținere. Au trecut 156 de teste locale, verificarea release-ului și buildul web mobil. Validarea hardware rămâne deschisă.
