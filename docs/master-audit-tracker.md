@@ -1324,3 +1324,5 @@ Migrarea verifică hash-urile surselor RO și păstrează traducerile existente.
 Punct de plecare: `2b01e802b7fe06fb2ded050af79c74d0d398ac0a`. Lotul traduce lecțiile 999546–999550. Am condensat explicații și recapitulări, păstrând exercițiile, cele 9 tabele, 36 de apariții ale linkurilor și toate cele 17 fragmente. Am tradus titlurile și descrierile fragmentelor.
 
 Migrarea verifică hash-urile surselor RO și păstrează traducerile existente. Proba SQL cu rollback a confirmat accesul public la 5 corpuri și 34 de câmpuri pentru fragmente. Am verificat exemplele de conversie, distanță de oprire, vârstă a probelor, așteptare la lock și creștere a cozii. Au trecut 156 de teste locale, verificarea release-ului și buildul web mobil. Validarea pe robot rămâne deschisă.
+
+**Verificare după publicare.** În browser am confirmat conținutul EN în toate cele cinci lecții, toate cele 9 tabele și 17 fragmente, plus 23 de formule randate fără erori KaTeX. Supabase confirmă 85 de corpuri EN și aceleași hash-uri pentru cele cinci surse RO. [GitHub Actions](https://github.com/KiyamaPaD/FTC-Programming-Atlas/actions/runs/49037240390) a trecut.
