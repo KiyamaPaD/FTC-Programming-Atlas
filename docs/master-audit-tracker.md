@@ -1272,3 +1272,10 @@ Punct de plecare: `7bf21ef4d044f4a800b350629d3996d910b6f88b`. Lotul traduce lec�
 Migrarea verifică hash-urile surselor RO și păstrează traducerile existente. În proba SQL cu rollback, rolul public a citit 5 corpuri, 40 de câmpuri pentru fragmente și 4 pentru media. Am verificat numeric rampa, inversarea, RMS, saturația, actualizarea Take-Back-Half, profilurile de mișcare și compresia nominală. Au trecut 156 de teste locale, verificarea release-ului și buildul web mobil. Validarea pe robot rămâne deschisă.
 
 **Verificare după publicare.** Cele cinci lecții Global EN afișează exemplele verificate, cu 77 de formule randate și zero erori KaTeX. Supabase confirmă 55 de corpuri EN și aceleași hash-uri pentru cele cinci surse românești. [GitHub Actions](https://github.com/KiyamaPaD/FTC-Programming-Atlas/actions/runs/48977211824) a trecut.
+
+
+## POST-MASTER AUDIT I — LOT 24 · Inerție, EMA, PID 2DOF, runtime și calibrare în Global EN
+
+Punct de plecare: `0310b13015634715506d189ebec55081c01f6d01`. Lotul traduce lecțiile 999521–999525. Am condensat explicații și recapitulări, păstrând exemplele de calcul, exercițiile, cele 6 tabele, 35 de apariții ale linkurilor și toate cele 14 resurse încorporate. Am tradus titlurile și descrierile celor 12 fragmente și ale celor două materiale media.
+
+Migrarea verifică hash-urile surselor RO și păstrează traducerile existente. Proba SQL cu rollback a confirmat accesul public la 5 corpuri, 24 de câmpuri pentru fragmente și 4 pentru media. Am verificat exemplele de energie, EMA, PID 2DOF, statistici de loop și paradoxul lui Simpson. Au trecut 156 de teste locale, verificarea release-ului și buildul web mobil. Validarea pe robot rămâne deschisă.
