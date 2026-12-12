@@ -1299,3 +1299,10 @@ Punct de plecare: `1e49a11e8da83691086ef8a2be428360e243beb8`. Lotul traduce lec�
 Migrarea verifică hash-urile surselor RO și păstrează traducerile existente. Proba SQL cu rollback a confirmat accesul public la 5 corpuri, 24 de câmpuri pentru fragmente și 4 pentru media. Am verificat numărul de provideri pe cele două classpath-uri și exemplul de configurare live cu rezultat 6 → 12. Au trecut 156 de teste locale, verificarea release-ului și buildul web mobil. Validarea pe robot rămâne deschisă.
 
 **Verificare după publicare.** Cele cinci lecții Global EN afișează exemplele și toate cele 18 tabele. Am confirmat în browser și cele două capturi Sloth. Supabase confirmă 70 de corpuri EN și aceleași hash-uri pentru cele cinci surse RO. [GitHub Actions](https://github.com/KiyamaPaD/FTC-Programming-Atlas/actions/runs/49033145978) a trecut.
+
+
+## POST-MASTER AUDIT I — LOT 27 · Arhitectura comenzilor și alegerea framework-ului în Global EN
+
+Punct de plecare: `0d5f6fb538884e96a04d31f24584157696515348`. Lotul traduce lecțiile 999536–999540. Am condensat explicații și recapitulări, păstrând exercițiile, cele 17 tabele, 32 de apariții ale linkurilor și toate cele 12 fragmente încorporate. Titlurile și descrierile celor 12 fragmente sunt disponibile și în engleză.
+
+Migrarea verifică hash-urile surselor RO și păstrează traducerile existente. Proba SQL cu rollback a confirmat accesul public la 5 corpuri și 24 de câmpuri pentru fragmente. Am verificat calculele pentru revenirea comenzii implicite în exemplul FTCLib și pentru timeout cu timp măsurat față de numărul de apeluri. Au trecut 156 de teste locale, verificarea release-ului și buildul web mobil. Validarea pe robot rămâne deschisă.
