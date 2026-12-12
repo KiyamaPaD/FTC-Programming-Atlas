@@ -1254,3 +1254,10 @@ Punct de plecare: `ce287d31994c82e4ec8d5b32c45b0d3566900235`. Lotul traduce lec�
 Migrarea verifică hash-urile surselor RO și păstrează traducerile editoriale existente. În proba SQL cu rollback, rolul public a citit 5 corpuri, 46 de câmpuri pentru fragmente și 4 pentru media. Am verificat numeric cinematica de contact, estimarea parametrilor de feedforward, recuperarea, fereastra comună READY, cadența și expirarea cererilor. Au trecut 156 de teste locale, verificarea release-ului și buildul web mobil. Validarea pe robot rămâne deschisă.
 
 **Verificare după publicare.** Cele cinci lecții Global EN afișează exemplele verificate, cu 38 de formule randate și zero erori KaTeX. Supabase confirmă 45 de corpuri EN și aceleași hash-uri pentru cele cinci surse românești. [GitHub Actions](https://github.com/KiyamaPaD/FTC-Programming-Atlas/actions/runs/48971476183) a trecut.
+
+
+## POST-MASTER AUDIT I — LOT 22 · Axon, intake, GitHub, watchdog-uri și research în Global EN
+
+Punct de plecare: `993a1e6879ddfbf8701f875e32074cc3e8e1c735`. Lotul traduce lecțiile 999511–999515. Am condensat explicații și recapitulări, păstrând exercițiile, cele cinci laboratoare GitHub, cele trei blocuri de comenzi, 16 tabele, 38 de apariții ale linkurilor și 24 de resurse încorporate. Am tradus titlurile și descrierile celor 23 de fragmente și ale capturii GitHub. Am clarificat cronologia exemplului Axon: ultima probă înaintea pauzei este la 360 ms, deci vârsta ajunge la 40 ms la 400 ms.
+
+Migrarea verifică hash-urile surselor RO și păstrează traducerile existente. În proba SQL cu rollback, rolul public a citit 5 corpuri, 46 de câmpuri pentru fragmente și 2 pentru media. Am verificat numeric interpolarea, ferestrele de confirmare, replay-ul PR, întârzierea watchdog-ului și efectul eșantionării asupra vârfului raportat. Au trecut 156 de teste locale, verificarea release-ului și buildul web mobil. Validarea pe robot rămâne deschisă.
