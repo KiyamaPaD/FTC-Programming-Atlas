@@ -1279,3 +1279,5 @@ Migrarea verifică hash-urile surselor RO și păstrează traducerile existente.
 Punct de plecare: `0310b13015634715506d189ebec55081c01f6d01`. Lotul traduce lecțiile 999521–999525. Am condensat explicații și recapitulări, păstrând exemplele de calcul, exercițiile, cele 6 tabele, 35 de apariții ale linkurilor și toate cele 14 resurse încorporate. Am tradus titlurile și descrierile celor 12 fragmente și ale celor două materiale media.
 
 Migrarea verifică hash-urile surselor RO și păstrează traducerile existente. Proba SQL cu rollback a confirmat accesul public la 5 corpuri, 24 de câmpuri pentru fragmente și 4 pentru media. Am verificat exemplele de energie, EMA, PID 2DOF, statistici de loop și paradoxul lui Simpson. Au trecut 156 de teste locale, verificarea release-ului și buildul web mobil. Validarea pe robot rămâne deschisă.
+
+**Verificare după publicare.** Cele cinci lecții Global EN afișează exemplele verificate, cu 94 de formule randate și zero erori KaTeX. Supabase confirmă 60 de corpuri EN și aceleași hash-uri pentru cele cinci surse românești. [GitHub Actions](https://github.com/KiyamaPaD/FTC-Programming-Atlas/actions/runs/49024458979) a trecut.
