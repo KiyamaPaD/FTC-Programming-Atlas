@@ -1227,3 +1227,10 @@ Punct de plecare: `297e40bb64ee0bac0c5c4a3cd5065e4e54e4144c`. Am tradus lecțiil
 Migrarea verifică hash-urile surselor românești, păstrează traducerile existente și adaugă câmpuri EN în Global. În proba SQL cu rollback, rolul public a citit 5 lecții, 48 de câmpuri pentru fragmente și 4 pentru media. Am verificat numeric vârsta probelor, bugetul de prospețime, p95 și seriile de depășiri, plus interpolarea pragurilor, overshoot și durata de menținere. Au trecut 156 de teste locale, verificarea release-ului și buildul web mobil. Validarea hardware rămâne deschisă.
 
 **Verificare după publicare.** Cele cinci lecții Global EN afișează secțiunile de control, cu 24 de formule randate și zero erori KaTeX. Supabase confirmă 30 de corpuri EN și aceleași hash-uri pentru cele cinci surse românești. [GitHub Actions](https://github.com/KiyamaPaD/FTC-Programming-Atlas/actions/runs/48906479029) a trecut.
+
+
+## POST-MASTER AUDIT I — LOT 19 · Localizare, transfer de pose și HuskyLens în Global EN
+
+Punct de plecare: `b4c8e3ea34fda05a545c76c8d3d11327e3bc5efd`. Am tradus lecțiile 999496–999500 despre Pinpoint V2, Pedro Pathing, transferul Auto–TeleOp și HuskyLens. Am condensat unele recapitulări și am păstrat cele 7 tabele, cele 39 de apariții ale linkurilor și cele 28 de resurse încorporate. Titlurile și descrierile pentru 25 de fragmente și 3 materiale media sunt disponibile în engleză.
+
+Migrarea verifică hash-urile celor cinci surse RO și păstrează traducerile editoriale existente. În proba SQL cu rollback, rolul public a citit 5 corpuri, 50 de câmpuri de fragmente și 6 câmpuri media. Am verificat numeric rezoluția podului, efectul offsetului la rotație, eroarea de scară, distanța de oprire, transferul de heading, matricea de clasificare și termenul de confirmare. Au trecut 156 de teste, verificarea release-ului și buildul web mobil. Validarea pe robot rămâne deschisă.
