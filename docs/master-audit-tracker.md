@@ -1290,3 +1290,10 @@ Punct de plecare: `63930072efcd43881b448b2ae549513af4f190f5`. Lotul traduce lec�
 Migrarea verifică hash-urile surselor RO și păstrează traducerile existente. Proba SQL cu rollback a confirmat accesul public la 5 corpuri, 32 de câmpuri pentru fragmente și 4 pentru media. Am verificat numeric compensarea tensiunii, conversiile de unități și cadre, calibrarea analogică, cuantizarea ADC, reprezentarea adreselor I²C și ordinea din replay. Au trecut 156 de teste locale, verificarea release-ului și buildul web mobil. Validarea pe robot rămâne deschisă.
 
 **Verificare după publicare.** Cele cinci lecții Global EN afișează exemplele verificate, cu 23 de formule randate și zero erori KaTeX. Supabase confirmă 65 de corpuri EN și aceleași hash-uri pentru cele cinci surse românești. [GitHub Actions](https://github.com/KiyamaPaD/FTC-Programming-Atlas/actions/runs/49032331733) a trecut.
+
+
+## POST-MASTER AUDIT I — LOT 26 · Gradle, Sloth și harta bibliotecilor în Global EN
+
+Punct de plecare: `1e49a11e8da83691086ef8a2be428360e243beb8`. Lotul traduce lecțiile 999531–999535. Am condensat explicații și recapitulări, păstrând exercițiile, cele 18 tabele, 36 de apariții ale linkurilor, blocul de comenzi Gradle și toate cele 14 resurse încorporate. Am tradus titlurile și descrierile celor 12 fragmente și ale celor două capturi Sloth.
+
+Migrarea verifică hash-urile surselor RO și păstrează traducerile existente. Proba SQL cu rollback a confirmat accesul public la 5 corpuri, 24 de câmpuri pentru fragmente și 4 pentru media. Am verificat numărul de provideri pe cele două classpath-uri și exemplul de configurare live cu rezultat 6 → 12. Au trecut 156 de teste locale, verificarea release-ului și buildul web mobil. Validarea pe robot rămâne deschisă.
