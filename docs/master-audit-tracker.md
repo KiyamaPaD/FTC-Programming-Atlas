@@ -1245,3 +1245,10 @@ Punct de plecare: `3b28051b87819221848b60b987d086139186c225`. Am tradus lecțiil
 Migrarea verifică hash-urile surselor RO și păstrează traducerile existente. Proba SQL cu rollback a confirmat accesul public la 5 corpuri, 46 de câmpuri pentru fragmente și 8 pentru media. Am verificat numeric orientarea MegaTag2, efectul latenței, transformarea poziției camerei, masca HSV circulară și corecția de pose cu erori corelate. Au trecut 156 de teste locale, verificarea release-ului și buildul web mobil. Validarea pe robot rămâne deschisă.
 
 **Verificare după publicare.** Cele cinci lecții Global EN afișează exemplele verificate, cu 46 de formule randate și zero erori KaTeX. Supabase confirmă 40 de corpuri EN și aceleași hash-uri pentru cele cinci surse românești. [GitHub Actions](https://github.com/KiyamaPaD/FTC-Programming-Atlas/actions/runs/48908160478) a trecut.
+
+
+## POST-MASTER AUDIT I — LOT 21 · Flywheel, READY și transferul pieselor de joc în Global EN
+
+Punct de plecare: `ce287d31994c82e4ec8d5b32c45b0d3566900235`. Lotul traduce lecțiile 999506–999510. Am condensat explicații și recapitulări, păstrând exemplele de calcul, exercițiile, cele 6 tabele, 29 de apariții ale linkurilor și 25 de resurse încorporate. Am tradus titlurile și descrierile celor 23 de fragmente și două materiale media.
+
+Migrarea verifică hash-urile surselor RO și păstrează traducerile editoriale existente. În proba SQL cu rollback, rolul public a citit 5 corpuri, 46 de câmpuri pentru fragmente și 4 pentru media. Am verificat numeric cinematica de contact, estimarea parametrilor de feedforward, recuperarea, fereastra comună READY, cadența și expirarea cererilor. Au trecut 156 de teste locale, verificarea release-ului și buildul web mobil. Validarea pe robot rămâne deschisă.
