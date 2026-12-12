@@ -1308,3 +1308,10 @@ Punct de plecare: `0d5f6fb538884e96a04d31f24584157696515348`. Lotul traduce lec�
 Migrarea verifică hash-urile surselor RO și păstrează traducerile existente. Proba SQL cu rollback a confirmat accesul public la 5 corpuri și 24 de câmpuri pentru fragmente. Am verificat calculele pentru revenirea comenzii implicite în exemplul FTCLib și pentru timeout cu timp măsurat față de numărul de apeluri. Au trecut 156 de teste locale, verificarea release-ului și buildul web mobil. Validarea pe robot rămâne deschisă.
 
 **Verificare după publicare.** În browser am confirmat conținutul EN în toate cele cinci lecții, toate cele 17 tabele și 12 fragmente, plus trei formule randate fără erori KaTeX. Supabase confirmă 75 de corpuri EN și aceleași hash-uri pentru cele cinci surse RO. [GitHub Actions](https://github.com/KiyamaPaD/FTC-Programming-Atlas/actions/runs/49034243649) a trecut.
+
+
+## POST-MASTER AUDIT I — LOT 28 · Pedro 3 și Road Runner 1.0.x în Global EN
+
+Punct de plecare: `72a7979e6c144e01bbff7cfb42e15bad135e5d09`. Lotul traduce lecțiile 999541–999545. Am condensat explicații și recapitulări, păstrând exercițiile, cele 12 tabele, 71 de apariții ale linkurilor, 17 fragmente și patru videoclipuri. Titlurile și descrierile resurselor sunt disponibile și în engleză.
+
+Migrarea verifică hash-urile surselor RO și păstrează traducerile existente. Proba SQL cu rollback a confirmat accesul public la 5 corpuri, 34 de câmpuri pentru fragmente și 8 pentru media. Am verificat valorile din exemplele Bézier, de frânare, de confirmare a stabilității, de proiecție pe segment, de profil temporal și de expirare a unui RaceAction. Au trecut 156 de teste locale, verificarea release-ului și buildul web mobil. Validarea pe robot rămâne deschisă.
