@@ -1371,4 +1371,17 @@ Proba SQL cu rollback a confirmat accesul public la cinci corpuri, 20 de câmpur
 
 **Verificare după publicare.** Browserul a confirmat toate cele cinci lecții EN, 12 tabele, zece fragmente și încărcarea ambelor imagini cu legende EN. Cele 18 formule se randează fără erori KaTeX și trec verificarea strictă locală. Supabase confirmă 105 corpuri EN, sursele RO neschimbate și corespondența exactă dintre migrare și traducerile publicate.
 
-**Continuare.** Lotul 34: 999571–999575 — Beam-break Projectile Detection, Driver Station, Driver Hub, Comunicații FTC și ESD.
+[GitHub Actions pentru Lotul 33](https://github.com/KiyamaPaD/FTC-Programming-Atlas/actions/runs/49102720645) a trecut.
+
+**Continuare preluată în Lotul 34:** 999571–999575 — Beam-break Projectile Detection, Driver Station, Driver Hub, Comunicații FTC și ESD.
+
+
+## POST-MASTER AUDIT I — LOT 34 · Beam-break, dispozitive operator și diagnostic în Global EN
+
+Punct de plecare: `e29ab4c86da248c76d60efd13507ad7c8bf679c1`. Lotul traduce lecțiile 999571–999575. Am condensat explicații și recapitulări, păstrând exemplele, exercițiile, cele 12 tabele, 50 de apariții ale linkurilor, nouă fragmente și trei imagini. Titlurile și descrierile celor 12 resurse sunt disponibile în EN, cu atribuirea imaginilor păstrată.
+
+Migrarea verifică hash-urile surselor RO, păstrează traducerile existente și adaugă numai traduceri Global. Proba SQL cu rollback a confirmat accesul public la cinci corpuri, 18 câmpuri pentru fragmente și șase pentru media. Am verificat dwell time, polling/debounce, confirmarea și livrarea întârziată, frecvența afișării, media intervalelor și numerele lipsă din telemetrie. Au trecut 156 de teste locale, verificarea release-ului și buildul web mobil. Validarea pe robot rămâne deschisă.
+
+**Verificare după publicare.** Browserul a confirmat toate cele cinci lecții EN, 12 tabele, nouă resurse text/cod (inclusiv stack trace-ul explicat) și încărcarea efectivă a celor trei imagini cu legende EN. Formula de dwell se randează fără erori KaTeX și trece verificarea strictă locală. Supabase confirmă 110 corpuri EN, aceleași hash-uri pentru cele cinci surse RO și corespondența exactă dintre migrare și traducerile publicate.
+
+**Continuare.** Lotul 35: 999576, 999577, 999584, 999585, 999586 — Homing și limite, Oprire/restart, Competition Manual, Robotul FTC și FTC Control System.
