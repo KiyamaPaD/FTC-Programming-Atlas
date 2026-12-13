@@ -1410,4 +1410,17 @@ Migrarea verifică hash-urile surselor RO, păstrează traducerile existente și
 
 **Verificare după publicare.** Browserul a confirmat toate cele cinci lecții EN, 11 tabele, trei fragmente, patru videoclipuri încorporate și încărcarea efectivă a ambelor imagini cu legende EN. Cele 58 de formule se randează fără erori KaTeX și trec verificarea strictă locală. Supabase confirmă 120 de corpuri EN, aceleași hash-uri pentru cele cinci surse RO și corespondența exactă dintre migrare și traducerile publicate.
 
-**Continuare.** Lotul 37: 999594, 999619, 999620, 999621, 999623 — Matematica senzorului de culoare, Lungimea de arc, Curba Bézier, Continuitatea între curbe și Curbura/accelerația laterală.
+[GitHub Actions pentru Lotul 36](https://github.com/KiyamaPaD/FTC-Programming-Atlas/actions/runs/49107562938) a trecut.
+
+**Continuare preluată în Lotul 37:** 999594, 999619, 999620, 999621, 999623 — Matematica senzorului de culoare, Lungimea de arc, Curba Bézier, Continuitatea între curbe și Curbura/accelerația laterală.
+
+
+## POST-MASTER AUDIT I — LOT 37 · Clasificare de culoare și geometria curbelor în Global EN
+
+Punct de plecare: `d81bb88da4ed4d648530e9d1408243aaf27492dc`. Lotul traduce lecțiile 999594, 999619, 999620, 999621 și 999623, păstrând demonstrațiile, exemplele, exercițiile, cele trei tabele, 23 de apariții ale linkurilor și imaginea clasificării RGB. Titlul și legenda imaginii sunt disponibile în EN. Referințele API păstrează versiunile discutate în sursă, Pedro 3.0.2 și Road Runner 1.0.1.
+
+Migrarea verifică hash-urile surselor RO, păstrează traducerile existente și adaugă numai traduceri Global. Proba SQL cu rollback a confirmat accesul public la cinci corpuri și două câmpuri pentru media. Am verificat normalizarea și clasamentele RGB, marja de respingere, saturația și distanța circulară hue, identitățile subdivizării De Casteljau pe eșantioane, derivatele locale și raportul curburilor, integrala analitică de referință, trapezele/Simpson și coardele, încadrarea prin poligoane de control și bugetele de accelerație/viteză/frânare. Au trecut 156 de teste locale, verificarea release-ului și buildul web mobil. Validarea pe robot rămâne deschisă.
+
+**Verificare după publicare.** Browserul a confirmat toate cele cinci lecții EN, trei tabele și încărcarea efectivă a imaginii cu legenda EN. Cele 199 de formule se randează fără erori KaTeX și trec verificarea strictă locală. Supabase confirmă 125 de corpuri EN, aceleași hash-uri pentru cele cinci surse RO și corespondența exactă dintre migrare și traducerile publicate.
+
+**Continuare.** Lotul 38: 999624–999628 — Markeri în autonomie, Traseu/heading/traiectorie, Regresie în Pedro AutoTune, Pole placement pentru PI de viteză și Hermite quintic în Road Runner.
