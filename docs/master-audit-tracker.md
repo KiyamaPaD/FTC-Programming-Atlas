@@ -1397,4 +1397,17 @@ Migrarea verifică hash-urile surselor RO, păstrează traducerile existente și
 
 **Verificare după publicare.** Browserul a confirmat toate cele cinci lecții EN, 12 tabele, patru fragmente și încărcarea efectivă a celor opt imagini cu legende EN. Formula se randează fără erori KaTeX și trece verificarea strictă locală. Supabase confirmă 115 corpuri EN, aceleași hash-uri pentru cele cinci surse RO și corespondența exactă dintre migrare și traducerile publicate.
 
-**Continuare.** Lotul 36: 999587, 999588, 999589, 999591, 999592 — Meciul FTC, Events & competiții, BIOBUZZ 2026–2027, Prima autonomie completă și Matematică pentru control FTC.
+[GitHub Actions pentru Lotul 35](https://github.com/KiyamaPaD/FTC-Programming-Atlas/actions/runs/49105689195) a trecut.
+
+**Continuare preluată în Lotul 36:** 999587, 999588, 999589, 999591, 999592 — Meciul FTC, Events & competiții, BIOBUZZ 2026–2027, Prima autonomie completă și Matematică pentru control FTC.
+
+
+## POST-MASTER AUDIT I — LOT 36 · Meciuri, competiții, BIOBUZZ, autonomie și matematică în Global EN
+
+Punct de plecare: `7cd84c4771ea60a12119e402678f991210aac221`. Lotul traduce lecțiile 999587, 999588, 999589, 999591 și 999592. Am condensat explicații și recapitulări, păstrând exemplele, exercițiile, cele 11 tabele, 76 de apariții ale linkurilor, trei fragmente, patru videoclipuri și două imagini. Titlurile și descrierile celor nouă resurse sunt disponibile în EN. Exemplele de regulament păstrează explicit edițiile TU12 și DECODE TU32, iar registrul de sezon păstrează data de 5 decembrie 2026 a sursei; traducerea nu revendică o reverificare a ultimei ediții a regulamentului.
+
+Migrarea verifică hash-urile surselor RO, păstrează traducerile existente și adaugă numai traduceri Global. Proba SQL cu rollback a confirmat accesul public la cinci corpuri, șase câmpuri pentru fragmente și 12 pentru media. Am verificat totalurile și exercițiul de avansare, SWARM, conversia TPS–RPM, panta și acumularea erorii, contribuțiile PID, efectul timpului de eșantionare, eroarea de pose, sosirea înaintea deadline-ului și respingerea după alunecare în pauză. Au trecut 156 de teste locale, verificarea release-ului și buildul web mobil. Validarea pe robot rămâne deschisă; exemplele de autonomie rămân @Disabled.
+
+**Verificare după publicare.** Browserul a confirmat toate cele cinci lecții EN, 11 tabele, trei fragmente, patru videoclipuri încorporate și încărcarea efectivă a ambelor imagini cu legende EN. Cele 58 de formule se randează fără erori KaTeX și trec verificarea strictă locală. Supabase confirmă 120 de corpuri EN, aceleași hash-uri pentru cele cinci surse RO și corespondența exactă dintre migrare și traducerile publicate.
+
+**Continuare.** Lotul 37: 999594, 999619, 999620, 999621, 999623 — Matematica senzorului de culoare, Lungimea de arc, Curba Bézier, Continuitatea între curbe și Curbura/accelerația laterală.
