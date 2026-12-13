@@ -1347,4 +1347,17 @@ Migrarea verifică hash-urile surselor RO, păstrează traducerile existente și
 
 **Verificare după publicare.** În browser am confirmat conținutul EN în toate cele cinci lecții, tabelul, cele șapte fragmente (inclusiv schema CSV) și videoclipul MathWorks. Cele 93 de formule se randează fără erori KaTeX și trec verificarea locală strictă. Supabase confirmă 95 de corpuri EN, aceleași hash-uri pentru cele cinci surse RO și corespondența exactă dintre traducerile publicate și migrare.
 
-**Continuare.** Lotul 32: 999561–999565 — PID vs LQR vs MPC, Localization vs Mapping vs SLAM, Landmarks & Data Association, Pose Graph & Loop Closure și SLAM în FTC.
+[GitHub Actions pentru Lotul 31](https://github.com/KiyamaPaD/FTC-Programming-Atlas/actions/runs/49042536120) a trecut.
+
+**Continuare preluată în Lotul 32:** 999561–999565 — PID vs LQR vs MPC, Localization vs Mapping vs SLAM, Landmarks & Data Association, Pose Graph & Loop Closure și SLAM în FTC.
+
+
+## POST-MASTER AUDIT I — LOT 32 · Comparație de control și fundamente SLAM în Global EN
+
+Punct de plecare: `61906cfc6b4df9794199e52a59c860cccfeb87b5`. Lotul traduce lecțiile 999561–999565. Am condensat explicații și recapitulări, păstrând calculele, exercițiile, cele șase tabele, 35 de apariții ale linkurilor, trei fragmente și diagrama GTSAM. Titlurile și descrierile celor patru resurse sunt disponibile în EN; atribuirea și sursa diagramei sunt păstrate.
+
+Migrarea verifică hash-urile surselor RO, păstrează traducerile existente și adaugă numai traduceri Global. Proba SQL cu rollback a confirmat accesul public la cinci corpuri, șase câmpuri pentru fragmente și două pentru media. Am verificat numeric comparația frânării liftului, transformarea reperului, minimizarea comună robot–reper, scorurile de asociere, distribuirea corecției de graf, ramurile Huber și transformarea map–odom. Au trecut 156 de teste locale, verificarea release-ului și buildul web mobil. Validarea pe robot rămâne deschisă.
+
+**Verificare după publicare.** În browser am confirmat conținutul EN în toate cele cinci lecții, toate cele șase tabele, trei fragmente și încărcarea efectivă a imaginii GTSAM cu legenda EN. Cele 31 de formule se randează fără erori KaTeX și trec verificarea locală strictă. Supabase confirmă 100 de corpuri EN, aceleași hash-uri pentru cele cinci surse RO și corespondența exactă dintre traducerile publicate și migrare.
+
+**Continuare.** Lotul 33: 999566–999570 — Kinematics & Coordinate Transforms, AprilTag Clusters & SDK 12.0, Vision Performance & Camera Lifecycle, Simulation & Offline Testing și Mechanism State Machines.
