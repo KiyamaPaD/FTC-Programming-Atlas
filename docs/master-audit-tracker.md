@@ -1360,4 +1360,15 @@ Migrarea verifică hash-urile surselor RO, păstrează traducerile existente și
 
 **Verificare după publicare.** În browser am confirmat conținutul EN în toate cele cinci lecții, toate cele șase tabele, trei fragmente și încărcarea efectivă a imaginii GTSAM cu legenda EN. Cele 31 de formule se randează fără erori KaTeX și trec verificarea locală strictă. Supabase confirmă 100 de corpuri EN, aceleași hash-uri pentru cele cinci surse RO și corespondența exactă dintre traducerile publicate și migrare.
 
-**Continuare.** Lotul 33: 999566–999570 — Kinematics & Coordinate Transforms, AprilTag Clusters & SDK 12.0, Vision Performance & Camera Lifecycle, Simulation & Offline Testing și Mechanism State Machines.
+**Continuare preluată în Lotul 33:** 999566–999570 — Kinematics & Coordinate Transforms, AprilTag Clusters & SDK 12.0, Vision Performance & Camera Lifecycle, Simulation & Offline Testing și Mechanism State Machines.
+
+
+## POST-MASTER AUDIT I — LOT 33 · Cinematică, vision, replay și mecanisme în Global EN
+
+Punct de plecare: `b3d79bc2ecffc9f9747f576ef1602205a498c972`. Lotul traduce lecțiile 999566–999570, păstrând exemplele, exercițiile, cele 12 tabele, 29 de apariții ale linkurilor, zece fragmente și două imagini. Titlurile și descrierile celor 12 resurse sunt disponibile în EN. Migrarea verifică hash-urile surselor RO și păstrează traducerile existente.
+
+Proba SQL cu rollback a confirmat accesul public la cinci corpuri, 20 de câmpuri pentru fragmente și patru pentru media. Am verificat transformările și round-trip-ul, cinematica mecanum, normalizarea, unghiul până la sticker, vârsta cadrelor și ordinea evenimentelor în replay. Au trecut 156 de teste locale, verificarea release-ului și buildul web mobil. Validarea pe robot rămâne deschisă.
+
+**Verificare după publicare.** Browserul a confirmat toate cele cinci lecții EN, 12 tabele, zece fragmente și încărcarea ambelor imagini cu legende EN. Cele 18 formule se randează fără erori KaTeX și trec verificarea strictă locală. Supabase confirmă 105 corpuri EN, sursele RO neschimbate și corespondența exactă dintre migrare și traducerile publicate.
+
+**Continuare.** Lotul 34: 999571–999575 — Beam-break Projectile Detection, Driver Station, Driver Hub, Comunicații FTC și ESD.
