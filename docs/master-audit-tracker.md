@@ -1384,4 +1384,17 @@ Migrarea verifică hash-urile surselor RO, păstrează traducerile existente și
 
 **Verificare după publicare.** Browserul a confirmat toate cele cinci lecții EN, 12 tabele, nouă resurse text/cod (inclusiv stack trace-ul explicat) și încărcarea efectivă a celor trei imagini cu legende EN. Formula de dwell se randează fără erori KaTeX și trece verificarea strictă locală. Supabase confirmă 110 corpuri EN, aceleași hash-uri pentru cele cinci surse RO și corespondența exactă dintre migrare și traducerile publicate.
 
-**Continuare.** Lotul 35: 999576, 999577, 999584, 999585, 999586 — Homing și limite, Oprire/restart, Competition Manual, Robotul FTC și FTC Control System.
+[GitHub Actions pentru Lotul 34](https://github.com/KiyamaPaD/FTC-Programming-Atlas/actions/runs/49103422145) a trecut.
+
+**Continuare preluată în Lotul 35:** 999576, 999577, 999584, 999585, 999586 — Homing și limite, Oprire/restart, Competition Manual, Robotul FTC și FTC Control System.
+
+
+## POST-MASTER AUDIT I — LOT 35 · Homing, lifecycle și fundamente FTC în Global EN
+
+Punct de plecare: `4abacdbfca826cb68195c13d25caeb3f794361c5`. Lotul traduce lecțiile 999576, 999577, 999584, 999585 și 999586, păstrând exemplele, exercițiile, cele 12 tabele, 65 de apariții ale linkurilor, patru fragmente și opt imagini. Titlurile și descrierile celor 12 resurse sunt disponibile în EN. Referințele manualului sunt datate explicit; TU02 este prezentat ca reper istoric, iar exemplele de reguli rămân dependente de sezon.
+
+Migrarea verifică hash-urile surselor RO, păstrează traducerile existente și adaugă numai traduceri Global. Proba SQL cu rollback a confirmat accesul public la cinci corpuri, opt câmpuri pentru fragmente și 16 pentru media. Am verificat conversia encoder–deplasare, contactul și confirmarea homingului, prioritatea STOP, rearmarea neutră, distanța de oprire și calculele mecanice. Au trecut 156 de teste locale, verificarea release-ului și buildul web mobil. Validarea pe robot rămâne deschisă; exemplul de homing este pentru axă orizontală și rămâne @Disabled.
+
+**Verificare după publicare.** Browserul a confirmat toate cele cinci lecții EN, 12 tabele, patru fragmente și încărcarea efectivă a celor opt imagini cu legende EN. Formula se randează fără erori KaTeX și trece verificarea strictă locală. Supabase confirmă 115 corpuri EN, aceleași hash-uri pentru cele cinci surse RO și corespondența exactă dintre migrare și traducerile publicate.
+
+**Continuare.** Lotul 36: 999587, 999588, 999589, 999591, 999592 — Meciul FTC, Events & competiții, BIOBUZZ 2026–2027, Prima autonomie completă și Matematică pentru control FTC.
