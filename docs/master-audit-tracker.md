@@ -1462,4 +1462,17 @@ Migrarea verifică hash-urile surselor RO, păstrează traducerile existente și
 
 **Verificare după publicare.** Browserul a confirmat toate cele cinci lecții EN și tabelul. Cele 140 de formule se randează fără erori KaTeX și trec verificarea strictă locală. Supabase confirmă 140 de corpuri EN, aceleași hash-uri pentru cele cinci surse RO și corespondența exactă dintre migrare și traducerile publicate.
 
-**Continuare.** Lotul 41: 999689–999693 — FTCLib PIDFController 2.1.1, Anti-windup back-calculation, Limitarea contribuției integrale, Integrarea condiționată și Limelight 3A cu suport panoramic.
+[GitHub Actions pentru Lotul 40](https://github.com/KiyamaPaD/FTC-Programming-Atlas/actions/runs/49279460563) a trecut.
+
+**Continuare preluată în Lotul 41:** 999689–999693 — FTCLib PIDFController 2.1.1, Anti-windup back-calculation, Limitarea contribuției integrale, Integrarea condiționată și Limelight 3A cu suport panoramic.
+
+
+## POST-MASTER AUDIT I — LOT 41 · FTCLib PIDF, anti-windup și urmărire panoramică în Global EN
+
+Punct de plecare: `c0273ae88b07e39518f7f789402fcb99cbae032c`. Lotul traduce lecțiile 999689–999693, păstrând exemplele, exercițiile, tabelul de ordine a actualizărilor, 15 apariții ale linkurilor și trei fragmente Java. Titlurile și descrierile fragmentelor sunt disponibile în EN; codul canonic rămâne identic. Semantica FTCLib este explicit legată de versiunea 2.1.1.
+
+Migrarea verifică hash-urile surselor RO, păstrează traducerile existente și adaugă numai traduceri Global. Proba SQL cu rollback a confirmat accesul public la cinci corpuri și șase câmpuri pentru fragmente. Am verificat numeric contribuțiile PIDF și cazurile de țintă/perioadă, back-calculation și reziduul după feedforward/limitare în volți, clamparea și schimbarea Ki, regula condiționată la ambele limite și diferența dintre comanda curentă și candidat. Pentru standul Limelight am verificat conversia rad/s–TPS, interpolarea encoderului și alinierea captură–citire, inclusiv trecerea unghiului prin ±180°. Au trecut 156 de teste locale, verificarea release-ului și buildul web mobil. Compilarea Java este validarea anterioară descrisă în sursă; în acest lot au fost reverificate aritmetica și regulile, fără modificarea fragmentelor. Validarea pe robot rămâne deschisă.
+
+**Verificare după publicare.** Browserul a confirmat toate cele cinci lecții EN, tabelul și trei fragmente. Cele 56 de formule se randează fără erori KaTeX și trec verificarea strictă locală. Supabase confirmă 145 de corpuri EN, aceleași hash-uri pentru cele cinci surse RO și corespondența exactă dintre migrare și traducerile publicate.
+
+**Continuare.** Lotul 42: 999694, 999695, 999696, 999707, 999708 — Limelight timestamp/predicție, EMA și frecvență, Kalman unghi/viteză, Atelier FTC și Șubler/măsurare/toleranțe.
