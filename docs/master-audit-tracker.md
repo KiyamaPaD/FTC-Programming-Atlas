@@ -1423,4 +1423,17 @@ Migrarea verifică hash-urile surselor RO, păstrează traducerile existente și
 
 **Verificare după publicare.** Browserul a confirmat toate cele cinci lecții EN, trei tabele și încărcarea efectivă a imaginii cu legenda EN. Cele 199 de formule se randează fără erori KaTeX și trec verificarea strictă locală. Supabase confirmă 125 de corpuri EN, aceleași hash-uri pentru cele cinci surse RO și corespondența exactă dintre migrare și traducerile publicate.
 
-**Continuare.** Lotul 38: 999624–999628 — Markeri în autonomie, Traseu/heading/traiectorie, Regresie în Pedro AutoTune, Pole placement pentru PI de viteză și Hermite quintic în Road Runner.
+[GitHub Actions pentru Lotul 37](https://github.com/KiyamaPaD/FTC-Programming-Atlas/actions/runs/49157259408) a trecut.
+
+**Continuare preluată în Lotul 38:** 999624–999628 — Markeri în autonomie, Traseu/heading/traiectorie, Regresie în Pedro AutoTune, Pole placement pentru PI de viteză și Hermite quintic în Road Runner.
+
+
+## POST-MASTER AUDIT I — LOT 38 · Markeri, traiectorii, AutoTune, PI și Hermite quintic în Global EN
+
+Punct de plecare: `90f010f431734d5ca3787c20bac790bbffbb04d5`. Lotul traduce lecțiile 999624–999628, păstrând demonstrațiile, exemplele, exercițiile, cele trei tabele și 29 de apariții ale linkurilor. Acest grup nu conține resurse media sau fragmente încorporate. Referințele API păstrează versiunile discutate în sursă, Pedro 3.0.2 și Road Runner 1.0.1.
+
+Migrarea verifică hash-urile surselor RO, păstrează traducerile existente și adaugă numai traduceri Global. Proba SQL cu rollback a confirmat accesul public la cinci corpuri. Am verificat programarea și confirmarea markerilor, fracția parametrică, plafonul datorat heading-ului și fezabilitatea scalară a vitezelor, eroarea estimării platoului, regresia opririi, ponderile modurilor PI cu feedforward, depășirea și polii modelului eșantionat. Reconstrucția quintică a trecut cele șase condiții la capete și comparația cu forma Bézier pentru mai multe seturi de date. Au trecut 156 de teste locale, verificarea release-ului și buildul web mobil. Validarea pe robot rămâne deschisă; pragurile de eșantionare din exemplu sunt ale modelului și ordinii sale de actualizare.
+
+**Verificare după publicare.** Browserul a confirmat toate cele cinci lecții EN și trei tabele. Cele 143 de formule se randează fără erori KaTeX și trec verificarea strictă locală. Supabase confirmă 130 de corpuri EN, aceleași hash-uri pentru cele cinci surse RO și corespondența exactă dintre migrare și traducerile publicate.
+
+**Continuare.** Lotul 39: 999629, 999680, 999681, 999682, 999683 — Regresie liniară Road Runner kS/kV, Motor DC cu perii, Electricitate pentru FTC, Modelul matricial/funcția de transfer a motorului și Inductanță/Back EMF.
