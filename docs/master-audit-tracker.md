@@ -1533,4 +1533,17 @@ Migrarea verifică hash-urile surselor RO, păstrează traducerile existente și
 
 **Verificare după publicare.** Browserul a confirmat toate cele cinci corpuri EN, patru tabele, șapte elemente imagine cu texte alternative EN și nota privind variantele Viper. Încărcarea binară a tuturor imaginilor lazy nu a fost verificată în acest lot. Supabase confirmă 165 de corpuri EN, aceleași hash-uri pentru cele cinci surse RO, corespondența exactă dintre migrare și corpurile publicate și toate cele 14 etichete media identice. Conținutul canonic RO și conținutul echipei InfotronX nu au fost modificate.
 
-**Continuare.** Lotul 46: 999030, 999733 și 999734 — Introducere în FIRST, Teren BIOBUZZ/montaj/toleranțe/autonomie și Flywheel/hood/turelă. Interogarea tuturor nodurilor Global cu corp canonic nevid a identificat numai aceste trei corpuri fără traducere EN. După traducere urmează verificarea finală a acoperirii, inclusiv câmpurile și resursele asociate.
+[GitHub Actions pentru Lotul 45](https://github.com/KiyamaPaD/FTC-Programming-Atlas/actions/runs/49366494397) a trecut.
+
+**Continuare preluată în Lotul 46:** 999030, 999733 și 999734 — Introducere în FIRST, Teren BIOBUZZ/montaj/toleranțe/autonomie și Flywheel/hood/turelă. Interogarea tuturor nodurilor Global cu corp canonic nevid a identificat numai aceste trei corpuri fără traducere EN. După traducere urmează verificarea finală a acoperirii, inclusiv câmpurile și resursele asociate.
+
+
+## POST-MASTER AUDIT I — LOT 46 · Ultimele corpuri EN și audit de acoperire
+
+Punct de plecare: 09bdfc61deec2c13bb7d07cbfd0d3de05c1471a7. Traduse 999030, 999733 și 999734: FIRST/organizare, teren BIOBUZZ și flywheel/hood/turelă. Explicațiile au fost condensate, iar referințele au fost consolidate într-un index cu toate cele 50 de apariții ale linkurilor originale. Păstrate șapte tabele și două imagini, cu titluri și legende EN. Datele de înscriere sunt repere ale ghidului sursă, nu termene actuale garantate; toleranțele păstrează explicit TU12/checklist 26–27.3. Nu s-a revendicat reverificarea acestor ediții.
+
+Proba SQL cu rollback confirmă trei corpuri publice. Calculele limitelor de toleranță, clearance-ului, unghiului hood-ului, raportului turelei și deplasării tangențiale au fost verificate. Au trecut 156 de teste și release/build mobil. Validarea fizică rămâne deschisă. Nu s-a efectuat verificare în browser pentru acest lot.
+
+Auditul SQL a confirmat 168/168 corpuri, 168/168 titluri, 137/137 titluri și legende media. A identificat două fragmente Slothboard la 999532 fără etichete EN; au fost completate patru câmpuri pentru 2216/2217, fără schimbarea codului. Conținutul RO și InfotronX nu au fost modificate.
+
+Continuare: verificare editorială și vizuală finală, denumiri descriptive în indexurile consolidate ale lotului 46, acoperirea overview/roadmap și verificarea că nu există traduceri învechite față de reviziile canonice. Acoperirea existenței traducerilor nu dovedește echivalență editorială completă.
