@@ -1475,4 +1475,17 @@ Migrarea verifică hash-urile surselor RO, păstrează traducerile existente și
 
 **Verificare după publicare.** Browserul a confirmat toate cele cinci lecții EN, tabelul și trei fragmente. Cele 56 de formule se randează fără erori KaTeX și trec verificarea strictă locală. Supabase confirmă 145 de corpuri EN, aceleași hash-uri pentru cele cinci surse RO și corespondența exactă dintre migrare și traducerile publicate.
 
-**Continuare.** Lotul 42: 999694, 999695, 999696, 999707, 999708 — Limelight timestamp/predicție, EMA și frecvență, Kalman unghi/viteză, Atelier FTC și Șubler/măsurare/toleranțe.
+[GitHub Actions pentru Lotul 41](https://github.com/KiyamaPaD/FTC-Programming-Atlas/actions/runs/49281475307) a trecut.
+
+**Continuare preluată în Lotul 42:** 999694, 999695, 999696, 999707, 999708 — Limelight timestamp/predicție, EMA și frecvență, Kalman unghi/viteză, Atelier FTC și Șubler/măsurare/toleranțe.
+
+
+## POST-MASTER AUDIT I — LOT 42 · Latență, EMA, Kalman și primele ateliere mecanice în Global EN
+
+Punct de plecare: `02909bab53af90babcaff5fee608417d4208c629`. Lotul traduce lecțiile 999694, 999695, 999696, 999707 și 999708. Am păstrat exemplele, exercițiile, cele cinci tabele, 51 de apariții ale linkurilor, fragmentul EMA, cinci imagini și videoclipul Mitutoyo. Titlurile și descrierile celor șapte resurse sunt disponibile în EN, cu atribuirea și licențele imaginilor păstrate. Atelierul are 2293 de cuvinte, iar lecția de măsurare 2020, cu explicații suplimentare de predare și verificare a coordonatelor. Prețurile sunt explicit un reper istoric al sursei din 5 decembrie 2026, nu oferte reverificate.
+
+Migrarea verifică hash-urile surselor RO, păstrează traducerile existente și adaugă numai traduceri Global. Proba SQL cu rollback a confirmat accesul public la cinci corpuri, două câmpuri pentru fragment și 12 pentru media. Am verificat transportul temporal al unghiului, invarianta EMA la durata totală pentru intrare constantă, câștigurile Kalman, echivalența Joseph și scalarea Q, totalurile coșului istoric, conversiile inch–mm, nonierul, centrele găurilor, jocurile și variația indicată. Au trecut 156 de teste locale, verificarea release-ului și buildul web mobil. Codul canonic EMA rămâne identic; validarea pe robot și probele fizice de atelier rămân deschise.
+
+**Verificare după publicare.** Browserul a confirmat toate cele cinci lecții EN, cinci tabele, fragmentul, videoclipul și încărcarea efectivă a celor cinci imagini cu legende EN. Cele 39 de formule se randează fără erori KaTeX și trec verificarea strictă locală. Supabase confirmă 150 de corpuri EN, aceleași hash-uri pentru cele cinci surse RO și corespondența exactă dintre migrare și traducerile publicate.
+
+**Continuare.** Lotul 43: 999709–999713 — Șuruburi/piulițe/șaibe/strângere, Tablă/profile/imprimare 3D/fabricație, goBILDA/REV DUO, CAD parametric și Axe/rulmenți/transmisii.
