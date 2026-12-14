@@ -1449,4 +1449,17 @@ Migrarea verifică hash-urile surselor RO, păstrează traducerile existente și
 
 **Verificare după publicare.** Browserul a confirmat toate cele cinci lecții EN și tabelul. Cele 138 de formule se randează fără erori KaTeX și trec verificarea strictă locală. Supabase confirmă 135 de corpuri EN, aceleași hash-uri pentru cele cinci surse RO și corespondența exactă dintre migrare și traducerile publicate.
 
-**Continuare.** Lotul 40: 999684–999688 — Funcții de mai multe variabile, Transformări liniare, Integrale de contur, Ecuații diferențiale și Stabilitate Lyapunov.
+[GitHub Actions pentru Lotul 39](https://github.com/KiyamaPaD/FTC-Programming-Atlas/actions/runs/49277748651) a trecut.
+
+**Continuare preluată în Lotul 40:** 999684–999688 — Funcții de mai multe variabile, Transformări liniare, Integrale de contur, Ecuații diferențiale și Stabilitate Lyapunov.
+
+
+## POST-MASTER AUDIT I — LOT 40 · Multivariabile, transformări, contururi, ODE și Lyapunov în Global EN
+
+Punct de plecare: `bf6869dd488d51cfd8232579da0bf6624f639e56`. Lotul traduce lecțiile 999684–999688, păstrând demonstrațiile, exemplele, exercițiile, tabelul de integrare numerică și 22 de apariții ale linkurilor. Acest grup nu conține resurse media sau fragmente încorporate. Exemplul MPC explicitează dinamica scalară, limita de comandă și costul de etapă confirmate în implementarea laboratorului.
+
+Migrarea verifică hash-urile surselor RO, păstrează traducerile existente și adaugă numai traduceri Global. Proba SQL cu rollback a confirmat accesul public la cinci corpuri. Am verificat Taylor/Jacobianul și eroarea de heading, transformările și modurile proprii, integralele complexe prin cuadratură pe contururi nesingulare, Euler/Heun/RK4 și condițiile inițiale, anularea termenilor elastici din derivata energiei și scăderea costului MPC pentru stări fezabile, inclusiv inegalitatea terminală. Au trecut 156 de teste locale, verificarea release-ului și buildul web mobil. Validarea pe robot rămâne deschisă; argumentele de stabilitate păstrează ipotezele și domeniul modelului nominal.
+
+**Verificare după publicare.** Browserul a confirmat toate cele cinci lecții EN și tabelul. Cele 140 de formule se randează fără erori KaTeX și trec verificarea strictă locală. Supabase confirmă 140 de corpuri EN, aceleași hash-uri pentru cele cinci surse RO și corespondența exactă dintre migrare și traducerile publicate.
+
+**Continuare.** Lotul 41: 999689–999693 — FTCLib PIDFController 2.1.1, Anti-windup back-calculation, Limitarea contribuției integrale, Integrarea condiționată și Limelight 3A cu suport panoramic.
