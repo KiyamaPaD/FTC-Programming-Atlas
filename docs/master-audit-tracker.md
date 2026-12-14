@@ -1436,4 +1436,17 @@ Migrarea verifică hash-urile surselor RO, păstrează traducerile existente și
 
 **Verificare după publicare.** Browserul a confirmat toate cele cinci lecții EN și trei tabele. Cele 143 de formule se randează fără erori KaTeX și trec verificarea strictă locală. Supabase confirmă 130 de corpuri EN, aceleași hash-uri pentru cele cinci surse RO și corespondența exactă dintre migrare și traducerile publicate.
 
-**Continuare.** Lotul 39: 999629, 999680, 999681, 999682, 999683 — Regresie liniară Road Runner kS/kV, Motor DC cu perii, Electricitate pentru FTC, Modelul matricial/funcția de transfer a motorului și Inductanță/Back EMF.
+[GitHub Actions pentru Lotul 38](https://github.com/KiyamaPaD/FTC-Programming-Atlas/actions/runs/49276448521) a trecut.
+
+**Continuare preluată în Lotul 39:** 999629, 999680, 999681, 999682, 999683 — Regresie liniară Road Runner kS/kV, Motor DC cu perii, Electricitate pentru FTC, Modelul matricial/funcția de transfer a motorului și Inductanță/Back EMF.
+
+
+## POST-MASTER AUDIT I — LOT 39 · Regresie, motor DC, electricitate și Back EMF în Global EN
+
+Punct de plecare: `77c19d0b2e0790646b352d16a213ae8352a4e8a7`. Lotul traduce lecțiile 999629, 999680, 999681, 999682 și 999683. Am păstrat demonstrațiile, exemplele, exercițiile, tabelul de măsurări și 24 de apariții ale linkurilor. Acest grup nu conține resurse media sau fragmente încorporate. Referința Forward Ramp păstrează versiunea discutată în sursă, rr:ftc:0.1.25.
+
+Migrarea verifică hash-urile surselor RO, păstrează traducerile existente și adaugă numai traduceri Global. Proba SQL cu rollback a confirmat accesul public la cinci corpuri. Am verificat regresia OLS și confuzia viteză–accelerație, conversia kV, cuplul și comutația, bilanțurile putere/energie, echilibrele motorului cu și fără sarcină, actualizarea Euler din stările vechi, răspunsul Laplace, polii continui/discreți, plasarea polilor prin feedback de stare și răspunsurile RL/Back EMF. Au trecut 156 de teste locale, verificarea release-ului și buildul web mobil. Validarea pe robot rămâne deschisă; cifrele circuitelor și motoarelor sunt exemplele ipotetice ale lecțiilor.
+
+**Verificare după publicare.** Browserul a confirmat toate cele cinci lecții EN și tabelul. Cele 138 de formule se randează fără erori KaTeX și trec verificarea strictă locală. Supabase confirmă 135 de corpuri EN, aceleași hash-uri pentru cele cinci surse RO și corespondența exactă dintre migrare și traducerile publicate.
+
+**Continuare.** Lotul 40: 999684–999688 — Funcții de mai multe variabile, Transformări liniare, Integrale de contur, Ecuații diferențiale și Stabilitate Lyapunov.
