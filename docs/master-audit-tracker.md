@@ -1488,4 +1488,19 @@ Migrarea verifică hash-urile surselor RO, păstrează traducerile existente și
 
 **Verificare după publicare.** Browserul a confirmat toate cele cinci lecții EN, cinci tabele, fragmentul, videoclipul și încărcarea efectivă a celor cinci imagini cu legende EN. Cele 39 de formule se randează fără erori KaTeX și trec verificarea strictă locală. Supabase confirmă 150 de corpuri EN, aceleași hash-uri pentru cele cinci surse RO și corespondența exactă dintre migrare și traducerile publicate.
 
-**Continuare.** Lotul 43: 999709–999713 — Șuruburi/piulițe/șaibe/strângere, Tablă/profile/imprimare 3D/fabricație, goBILDA/REV DUO, CAD parametric și Axe/rulmenți/transmisii.
+[GitHub Actions pentru Lotul 42](https://github.com/KiyamaPaD/FTC-Programming-Atlas/actions/runs/49314776325) a trecut.
+
+**Continuare preluată în Lotul 43:** 999709–999713 — Șuruburi/piulițe/șaibe/strângere, Tablă/profile/imprimare 3D/fabricație, goBILDA/REV DUO, CAD parametric și Axe/rulmenți/transmisii.
+
+
+## POST-MASTER AUDIT I — LOT 43 · Prinderi, fabricație, kituri, CAD și transmisii în Global EN
+
+Punct de plecare: 04874215eb0b48474b5d75302c5ad96f3c497d2f. Lotul traduce lecțiile 999709–999713, inclusiv completările despre filamente, servouri Axon/REV/goBILDA, reductoare, roți și conversii CAD. Am păstrat exemplele, exercițiile, cele 10 tabele, 133 de apariții ale linkurilor și toate cele 24 de resurse: 19 imagini și cinci videoclipuri. Titlurile și legendele resurselor sunt disponibile în EN, cu atribuirea și licențele păstrate. Lecțiile au, în ordine, 2335, 2584, 2587, 2422 și 2284 de cuvinte după eliminarea marcajelor HTML; fiecare depășește 2000 de cuvinte. Explicațiile au fost condensate fără eliminarea laboratoarelor sau exemplelor de calcul.
+
+Migrarea verifică hash-urile surselor RO, păstrează traducerile existente și adaugă numai traduceri Global. Proba SQL cu rollback a confirmat accesul public la cinci corpuri și 48 de câmpuri pentru media. Cele 42 de verificări numerice au acoperit lungimile de șurub, protruzia și filetul orb, conversia TPI, cuplul de forțe, cantitățile BOM, forța la horn, TPS–RPM și encoderul, lanțurile de cote CAD, simetria și fanta, eroarea locală de gaură, rapoartele și randamentele compuse, viteza roții, înfășurarea, diametrele de pas și lungimea aproximativă a curelei. Au trecut 156 de teste locale, verificarea release-ului v158 și buildul web mobil. Nu există formule delimitate pentru KaTeX în acest lot; calculele sunt text simplu. Validarea fizică a îmbinărilor, printurilor și transmisiilor rămâne deschisă.
+
+Am reverificat paginile oficiale Bambu Lab pentru arhitectura X2D și încetarea fabricației X1, desenul REV Color Sensor V3 pentru M3 clearance/32 mm și documentația Axon MAX MK2/goBILDA 2000-0025-0502 pentru distincțiile de model și mod de funcționare. Pagina de ajutor SOLIDWORKS a returnat numai structura de navigare, iar manualul Blender nu a fost accesibil prin căutare; pașii de export păstrează fluxul sursei și necesită verificarea versiunii instalate. Nu sunt oferte de cumpărare, recomandări de clasament sau o reverificare a regulamentului actual de sezon.
+
+**Verificare după publicare.** Browserul a confirmat toate cele cinci corpuri EN, cele 10 tabele, 19 elemente imagine cu texte alternative EN și cinci iframe-uri video. Încărcarea binară a tuturor imaginilor lazy nu a fost verificată în acest lot. Supabase confirmă 155 de corpuri EN, aceleași hash-uri pentru cele cinci surse RO și corespondența exactă dintre migrare și traducerile publicate. Conținutul canonic RO și conținutul echipei InfotronX nu au fost modificate.
+
+**Continuare.** Lotul 44: 999714, 999715, 999716, 999726, 999727 — Ansambluri CAD/mates/cursă/interferențe, Șasiu/braț/lift/intake, Din CAD în atelier/desen/BOM/prima piesă, Bride/adezivi/cărucior și Atelier de cabluri/sertizare/lipire/verificare.
