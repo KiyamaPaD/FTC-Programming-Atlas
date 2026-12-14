@@ -1503,4 +1503,19 @@ Am reverificat paginile oficiale Bambu Lab pentru arhitectura X2D și încetarea
 
 **Verificare după publicare.** Browserul a confirmat toate cele cinci corpuri EN, cele 10 tabele, 19 elemente imagine cu texte alternative EN și cinci iframe-uri video. Încărcarea binară a tuturor imaginilor lazy nu a fost verificată în acest lot. Supabase confirmă 155 de corpuri EN, aceleași hash-uri pentru cele cinci surse RO și corespondența exactă dintre migrare și traducerile publicate. Conținutul canonic RO și conținutul echipei InfotronX nu au fost modificate.
 
-**Continuare.** Lotul 44: 999714, 999715, 999716, 999726, 999727 — Ansambluri CAD/mates/cursă/interferențe, Șasiu/braț/lift/intake, Din CAD în atelier/desen/BOM/prima piesă, Bride/adezivi/cărucior și Atelier de cabluri/sertizare/lipire/verificare.
+[GitHub Actions pentru Lotul 43](https://github.com/KiyamaPaD/FTC-Programming-Atlas/actions/runs/49358560008) a trecut.
+
+**Continuare preluată în Lotul 44:** 999714, 999715, 999716, 999726, 999727 — Ansambluri CAD/mates/cursă/interferențe, Șasiu/braț/lift/intake, Din CAD în atelier/desen/BOM/prima piesă, Bride/adezivi/cărucior și Atelier de cabluri/sertizare/lipire/verificare.
+
+
+## POST-MASTER AUDIT I — LOT 44 · Ansambluri, mecanisme și predarea în atelier în Global EN
+
+Punct de plecare: 3b1bb72905d7e7bd5cd2dce4cebff68f9044e58e. Lotul traduce lecțiile 999714, 999715, 999716, 999726 și 999727. Am păstrat exemplele, exercițiile, cele cinci tabele, 66 de apariții ale linkurilor și toate cele nouă resurse: opt imagini și un videoclip. Titlurile și legendele resurselor sunt disponibile în EN, cu atribuirea și licențele păstrate. Primele trei lecții au 2037, 2454 și 2049 de cuvinte; atelierele concentrate au 817 și 855. Lecția de fabricație include o explicație suplimentară de citire și predare a fișei de inspecție. Linkurile și fișierele descărcabile canonice au fost păstrate.
+
+Migrarea verifică hash-urile surselor RO, păstrează traducerile existente și adaugă numai traduceri Global. Proba SQL cu rollback a confirmat accesul public la cinci corpuri și 18 câmpuri pentru media. Cele 56 de verificări numerice acoperă toleranțele de clearance și stiva axială, momentele gravitaționale, circumferința tamburului, cinematica mecanum directă/inversă și normalizarea, centrul de masă și estimarea răsturnării, cântărirea pe punți, ajustajele, schimbarea originii CAD, cantitățile BOM și sarcina idealizată pe roțile căruciorului. Au trecut 156 de teste locale, verificarea release-ului v158 și buildul web mobil. Calculele sunt text simplu, fără formule delimitate KaTeX. Validarea fizică a mecanismelor, cablurilor, prinderilor și căruciorului rămâne deschisă.
+
+Am consultat documentația oficială Onshape pentru mates, ghidul HSE INDG249 pentru fum de flux și manualele REV ale Hub-urilor. Referințele R609/R610/R612/R613 și E507 păstrează explicit contextul BIOBUZZ TU12 al sursei; traducerea cere verificarea ediției aplicabile evenimentului și nu revendică o reverificare a regulamentului actual. Limitele rigide de răsturnare sunt estimări ale modelului și nu comenzi de test.
+
+**Verificare după publicare.** Browserul a confirmat toate cele cinci corpuri EN, cinci tabele, opt elemente imagine cu texte alternative EN și un iframe video. Încărcarea binară a tuturor imaginilor lazy nu a fost verificată în acest lot. Supabase confirmă 160 de corpuri EN, aceleași hash-uri pentru cele cinci surse RO, corespondența exactă dintre migrare și corpurile publicate și toate cele 18 etichete media identice. Conținutul canonic RO și conținutul echipei InfotronX nu au fost modificate.
+
+**Continuare.** Lotul 45: 999728–999732 — Materiale industriale/fabricația structurii, Angrenaje/profile de curea/PTO, Glisiere MiSUMI/Viper/șnur/curea, Clești/intake/sortare și Șasiu custom/cadru în H/rigiditate/vibrații.
