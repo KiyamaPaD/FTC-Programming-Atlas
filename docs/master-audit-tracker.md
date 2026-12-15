@@ -1667,3 +1667,14 @@ Pagina REV RHC1 și pagina Installation accesate direct marchează end of life �
 Surse: REV Overview, Installation, Navigating the Client, Control Hub Connection, Updating a Control Hub, Restoring Control Hub Data, Troubleshooting, Managing Settings, Accessing Log Files; FIRST Installing and Updating RHC. Harta de navigare mai veche cu trei taburi este delimitată de sursa Log Viewer care arată Utilities; inventarul complet pe build nu este revendicat. Capturile oficiale sunt legate, nu republicate ca materiale proprii. Nu au fost trimise diagnostice către suport.
 
 Proba SQL cu rollback și rol anon a trecut, inclusiv păstrarea CSE-09. Publicarea confirmă secțiunea RO și nota EN CSE-12-pending. Au trecut 156 de teste și release/build mobil. Turul vizual complet rămâne VISUAL AUDIT PENDING / MEDIA REQUIRED; instalarea, updateul, restore și validarea dispozitivelor rămân DEVICE VALIDATION PENDING. Fără verificare în browser pretinsă. EN ulterior. CSE-07 rămâne parțial. Urmează CSE-13 — REV Hardware Client 2; Field View după întreaga ramură CSE.
+
+
+## CSE-13 — REV Hardware Client 2, workflow RO pe versiuni
+
+Publicat în Global 999493, păstrând secțiunile și resursele anterioare. Aproximativ 1639 de cuvinte în extensie după eliminarea tagurilor. Acoperă generație/build/canal, platforme, coexistență RHC1/RHC2, compatibilitate produs/funcție/versiune, conexiune, Update, Program & Manage, backup, fișiere offline, loguri și diagnostic. Trei dosare fictive pentru laborator pasiv, evaluare și glosar; legătură către 999586.
+
+Surse primare: REV RHC2 Overview & Installation, distribuția stabilă RHC2 și release notes, RHC2 Troubleshooting, Professional Development Updating și Managing Settings, DUO Updating Firmware. Reper documentar din pagina stabilă: RHC2 1.5.0, publicat 25 noiembrie 2026; nu este o versiune instalată testată. Separat numărul generației de numărul buildului.
+
+Sursa FIRST găsită prin căutare încă exclude RC pe telefoane, iar pagina deschisă direct nu a fost accesibilă în două încercări. Release notes REV 1.4.4 adaugă explicit instalarea RC pe telefoane; concluzia este condiționată de build și funcție, fără certificare hardware. Cerința generală 26.x din overview nu este transformată în cerință Lynx/DUO: ghidul specific Hub documentează familia 1.8.2. Aceste distincții sunt explicite în lecție. Capturile oficiale sunt legate prin surse, fără republicare ca materiale proprii.
+
+Proba SQL cu rollback și rol anon confirmă secțiunea nouă și păstrarea CSE-12. Aplicarea și citirea ulterioară confirmă secțiunea RO și nota EN CSE-13-pending. Au trecut 156 de teste și release/build mobil. Turul propriu pe build identificat rămâne VISUAL AUDIT PENDING / MEDIA REQUIRED; instalările și validările dispozitivelor rămân DEVICE VALIDATION PENDING. Fără verificare în browser pretinsă. EN ulterior. CSE-07 rămâne parțial. Urmează CSE-14 — Firmware Updates & Recovery. Field View rămâne după întreaga ramură CSE.
