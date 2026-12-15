@@ -1630,3 +1630,18 @@ Surse primare consultate: Android Application fundamentals, Processes and app li
 După revenirea conectorului Supabase, hash-ul sursei a confirmat că prima încercare nu modificase corpul. Proba SQL cu rollback și rol anon a trecut, inclusiv păstrarea CSE-07. Migrarea aplicată cu succes; citirea ulterioară confirmă secțiunea RO și nota EN CSE-09-pending. Au trecut 156 de teste locale și release/build mobil. CI pentru pregătirea migrării a trecut; actualizarea trackerului înregistrează publicarea confirmată.
 
 Nu s-au executat comenzi pe hardware, ștergeri, teste de permisiuni sau audit vizual OS; MEDIA REQUIRED / DEVICE VALIDATION PENDING rămân deschise. CSE-07 rămâne parțial. Global generic, EN ulterior. Urmează CSE-10 — Android Boot, Services & Crash Loops.
+
+
+## CSE-10 — Android Boot, Services & Crash Loops, RO
+
+Publicat în Global 999530 (RobotLog & Match Diagnostics), păstrând textul și resursele anterioare. Aproximativ 1675 de cuvinte în extensie și 2830 în corpul integrat după eliminarea tagurilor. Acoperă straturile alimentare/bootloader/kernel/Android/RC/operare, proces/activitate/Service/thread, crash versus ANR, supraveghere și relansare, cronologie/PID, diferența dintre restart de proces și reboot, triage și recovery. Trei dosare fictive pentru laborator pasiv, evaluare și glosar; legături la 999493, 999469 și 999490.
+
+Surse primare consultate: AOSP Bootloader overview și Kernel overview; Android Crashes, ANRs și Services overview; REV Control Hub OS Changelog și Control Hub Troubleshooting. Monitorizarea RC este atribuită explicit notei OS 1.1.2 și cerinței RC 6.1+, fără presupunerea versiunii instalate. Modelul AOSP nu este prezentat ca inventar exact al partițiilor produsului. Timpii și procesele sunt fictive; nu se publică un incident de echipă.
+
+Proba SQL cu rollback și rol anon a trecut; după aplicare au fost confirmate secțiunea RO și nota EN CSE-10-pending. Au trecut 156 de teste și release/build mobil. Nu s-au executat defecte, recovery sau validări hardware; capturile și verificările OS rămân MEDIA REQUIRED / DEVICE VALIDATION PENDING. Fără verificare în browser pretinsă pentru acest lot. CSE-07 rămâne parțial până la inventarul vizual. Urmează CSE-11 — Firmware vs OS vs Software vs SDK.
+
+## Plan ulterior — Field View, după întreaga ramură CSE
+
+La instrucțiunea explicită a utilizatorului, setul de noduri din FTC_Atlas_Field_View_Master_Prompt.md este programat DUPĂ CSE-01–36 și etapele de închidere ale ramurii CSE, nu după CSE-10. Copia de plan este în docs/plans/field-view-after-cse.md. Sursa completă a fost citită din copia de lucru atașată; fișierul Library original nu este modificat.
+
+Ținta propusă este 12 noduri în trei loturi de patru, RO apoi EN: fundamente și imagine custom, coordonate și randare, localizare/traiectorii/erori, diagnostic și motor reutilizabil de vizualizare. Widgeturile și codul sunt numai cerințe viitoare, nu funcționalități implementate. Înainte de dezvoltare se reverifică suprapunerile, API-urile/versiunile, sursele sezoniere și drepturile media. Nicio afirmație, imagine sau semnătură API din prompt nu este certificată prin simpla păstrare a planului.
