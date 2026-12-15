@@ -1556,3 +1556,10 @@ Publicată extensia CSE-01 în nodul Global existent 999586, păstrând textul �
 Migrarea are gardă pe hash-ul RO anterior. EN existent rămâne disponibil cu notă explicită că extensia RO nu este încă tradusă. InfotronX nu este modificat. Proba SQL cu rollback confirmă accesul public, iar verificarea după publicare confirmă secțiunea CSE și nota EN. Au trecut 156 de teste locale și release/build mobil. Calculele exemplului: 1120/560=2 rotații/s, 120 rpm; reducerea externă 3:1 dă 40 rpm. Hardware nevalidat; fotografii suplimentare rămân MEDIA REQUIRED.
 
 Stadiu: CSE-01 integrat. CSE-02–05 rămân de dezvoltat; nu sunt declarate publicate. Noua ramură nu este completă. Următorul pas este Control Hub în profunzime și integrarea progresivă a celorlalte teme ale primului lot.
+
+
+## CSE-02 — Control Hub în profunzime, RO
+
+Integrat ca un capitol dedicat în nodul Global existent 999483, fără nod duplicat sau schimbare de graph. Corpul integrat are aproximativ 3776 de cuvinte; nu este revendicat un nod nou de 2000 de cuvinte. Păstrate conținutul și resursele anterioare. Secțiunea adaugă separarea plăcilor Android/I/O, RAM versus eMMC/card, identificarea porturilor, alimentare versus semnal, diagnostic, laborator pasiv, evaluare și glosar. Surse consultate: REV Control Hub Specifications, REV Updating Firmware și FIRST Control Hub Ports. Citirea ulterioară a paginii FIRST a eșuat, însă conținutul inițial a fost accesibil; specificațiile folosite au fost confirmate în REV.
+
+Proba SQL cu rollback și rol anon a trecut. Au trecut 156 de teste și release/build mobil. Modificat numai Global 999483 și nota de decalaj editorial EN. Nu sunt fotografii suplimentare cu drepturi verificate sau teste hardware executate; acestea rămân cerințe deschise. EN al extensiei se face ulterior. Urmează CSE-03, extinderea 999529 pentru Expansion Hub/RS485.
