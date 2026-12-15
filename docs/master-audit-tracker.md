@@ -1581,3 +1581,12 @@ Integrat în Global 999573, păstrând articolul și resursele anterioare. Corpu
 Surse primare consultate: REV Driver Hub Getting Started, REV Driver Hub Troubleshooting și FIRST Troubleshooting Common Issues. Nu sunt inventate meniuri sau versiuni curente. Recomandarea pentru volum este o practică de operare pentru avertismente, fără afirmații despre performanța robotului.
 
 Proba SQL cu rollback și rol anon a trecut; după publicare au fost confirmate secțiunea RO și nota CSE-04-pending din EN. Au trecut 156 de teste și release/build mobil. Extensia EN rămâne pentru etapa de traducere. Fără incidente private, validare hardware sau verificare în browser pretinse. Capturile suplimentare rămân MEDIA REQUIRED. Urmează CSE-05 — alimentare și defecte.
+
+
+## CSE-05 — Alimentare și defecte, RO
+
+Integrat în Global 999490 (Power Diagnostics), păstrând textul și resursele anterioare. Aproximativ 2587 de cuvinte în corpul integrat, dintre care 1441 în extensie, după eliminarea tagurilor. Acesta este un capitol într-un nod existent, nu un nod nou de 2000 de cuvinte. Legături către 999681 și 999517, fără duplicarea lecțiilor. Extensia acoperă traseul comun și ramurile alimentării, separarea puterii de comunicație, clasificarea evenimentelor, limitele eșantionării, comparația controlată între baterii, inspecția fără alimentare și recuperarea verificată. Laboratorul pasiv are trei dosare fictive cu observație/ipoteze/verificare/revenire și repere de corectare.
+
+Surse primare consultate: FIRST Robot Wiring Guide, FIRST Power Management Best Practices, REV 12V Battery Best Practices and Troubleshooting, REV Control Hub Troubleshooting. Exemplul ipotetic de 0,03 ohmi produce 0,30 V/3 W la 10 A și 0,60 V/12 W la 20 A; nu este prag hardware. Nu sunt recomandate defecte provocate, blocaje intenționate sau mișcarea cablurilor pe robot activ.
+
+Proba SQL cu rollback și rol anon a trecut, iar după publicare au fost confirmate secțiunea RO și nota CSE-05-pending în EN. Au trecut 156 de teste și release/build mobil. Global generic, fără incidente private; extensia este numai RO. Validarea hardware, media suplimentară și verificarea în browser nu sunt revendicate. README CSE actualizat pentru integrarea CSE-01–05; ramura de 36 de teme nu este declarată completă.

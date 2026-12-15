@@ -1,9 +1,17 @@
 # CSE — RO înainte de EN
 
-CSE-01 este integrat în nodul global 999586 (FTC Control System), prin migrarea 20261215031000_cse_architecture_ro.sql. Textul existent este păstrat; EN are o notă explicită pentru extensia netradusă.
+Primele cinci teme sunt integrate în nodurile Global existente, cu păstrarea textului și resurselor anterioare:
 
-CSE-02–05 rămân planificate: Control Hub în profunzime; extinderea 999529 pentru Expansion Hub/RS485; extinderea 999573 pentru Driver Hub; alimentare și defecte cu reutilizarea 999483/999681/999517. Nu sunt declarate implementate.
+| Temă | Nod | Migrare |
+| --- | --- | --- |
+| CSE-01 — Arhitectura sistemului de control | 999586 | 20261215031000_cse_architecture_ro.sql |
+| CSE-02 — Control Hub în profunzime | 999483 | 20261215140000_cse_control_hub_ro.sql |
+| CSE-03 — Expansion Hub și RS485 | 999529 | 20261215143000_cse_expansion_rs485_ro.sql |
+| CSE-04 — Driver Hub | 999573 | 20261215150000_cse_driver_hub_ro.sql |
+| CSE-05 — Alimentare și defecte | 999490 | 20261215153000_cse_power_faults_ro.sql |
 
-Global conține documentație și exemple neutre. Prima etapă este RO; EN urmează după validarea materialului RO. Nu sunt publicate detalii de incidente private. Laboratoarele hardware și media suplimentară rămân de verificat.
+CSE-05 trimite și către 999681 (Electricitate pentru FTC) și 999517 (Current-Aware Motor Control). Nu sunt create noduri duplicate.
 
-Mostra CSE-01-arhitectura-RO-draft.md este versiunea editorială inițială; corpul live extins este definit în migrare și se citește la https://ftcprogrammingatlas.com/node/999586.
+Extensiile sunt RO. EN anterior este păstrat cu note explicite privind extensiile netraduse; traducerea urmează după etapa RO. Global conține documentație și exemple neutre, fără incidente private. Laboratoarele hardware și media suplimentară rămân de verificat. Integrarea primelor cinci teme nu încheie ramura de 36 de teme.
+
+Mostra CSE-01-arhitectura-RO-draft.md este versiunea editorială inițială; corpul live extins este definit în migrare și se citește la https://ftcprogrammingatlas.com/node/999586. Progresul detaliat este în docs/master-audit-tracker.md.
