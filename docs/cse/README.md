@@ -1,6 +1,6 @@
 # CSE — RO înainte de EN
 
-Primele cinci teme sunt integrate în nodurile Global existente, cu păstrarea textului și resurselor anterioare:
+Primele șase teme sunt integrate în nodurile Global existente, cu păstrarea textului și resurselor anterioare:
 
 | Temă | Nod | Migrare |
 | --- | --- | --- |
@@ -9,9 +9,12 @@ Primele cinci teme sunt integrate în nodurile Global existente, cu păstrarea t
 | CSE-03 — Expansion Hub și RS485 | 999529 | 20261215143000_cse_expansion_rs485_ro.sql |
 | CSE-04 — Driver Hub | 999573 | 20261215150000_cse_driver_hub_ro.sql |
 | CSE-05 — Alimentare și defecte | 999490 | 20261215153000_cse_power_faults_ro.sql |
+| CSE-06 — Stație de diagnostic HDMI | 999493 | 20261215160000_cse_hdmi_diagnostics_ro.sql |
 
 CSE-05 trimite și către 999681 (Electricitate pentru FTC) și 999517 (Current-Aware Motor Control). Nu sunt create noduri duplicate.
 
-Extensiile sunt RO. EN anterior este păstrat cu note explicite privind extensiile netraduse; traducerea urmează după etapa RO. Global conține documentație și exemple neutre, fără incidente private. Laboratoarele hardware și media suplimentară rămân de verificat. Integrarea primelor cinci teme nu încheie ramura de 36 de teme.
+Extensiile sunt RO. EN anterior este păstrat cu note explicite privind extensiile netraduse; traducerea urmează după etapa RO. Global conține documentație și exemple neutre, fără incidente private. Laboratoarele hardware și media suplimentară rămân de verificat. Integrarea primelor șase teme nu încheie ramura de 36 de teme.
 
 Mostra CSE-01-arhitectura-RO-draft.md este versiunea editorială inițială; corpul live extins este definit în migrare și se citește la https://ftcprogrammingatlas.com/node/999586. Progresul detaliat este în docs/master-audit-tracker.md.
+
+Urmează CSE-07 — Android Settings Complete Tour. Capturile și inventarul meniurilor trebuie legate de versiunea OS efectivă; nu sunt declarate deja realizate.

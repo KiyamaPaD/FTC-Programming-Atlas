@@ -1590,3 +1590,12 @@ Integrat în Global 999490 (Power Diagnostics), păstrând textul și resursele 
 Surse primare consultate: FIRST Robot Wiring Guide, FIRST Power Management Best Practices, REV 12V Battery Best Practices and Troubleshooting, REV Control Hub Troubleshooting. Exemplul ipotetic de 0,03 ohmi produce 0,30 V/3 W la 10 A și 0,60 V/12 W la 20 A; nu este prag hardware. Nu sunt recomandate defecte provocate, blocaje intenționate sau mișcarea cablurilor pe robot activ.
 
 Proba SQL cu rollback și rol anon a trecut, iar după publicare au fost confirmate secțiunea RO și nota CSE-05-pending în EN. Au trecut 156 de teste și release/build mobil. Global generic, fără incidente private; extensia este numai RO. Validarea hardware, media suplimentară și verificarea în browser nu sunt revendicate. README CSE actualizat pentru integrarea CSE-01–05; ramura de 36 de teme nu este declarată completă.
+
+
+## CSE-06 — Stație de diagnostic HDMI, RO
+
+Integrat în Global 999493 (service și diagnostic), fără nod duplicat. Textul și resursele anterioare sunt păstrate, iar legăturile trimit la 999483, 999490 și 999530. Aproximativ 2649 de cuvinte în corpul integrat, 1794 în extensie, după eliminarea tagurilor. Adăugate conexiunile HDMI/USB/alimentare, rolurile distincte ale porturilor, trusa și alternativele, procedura locală fără activarea unui OpMode, No Signal versus ecran negru, intrări USB versus afișaj, Android funcțional fără RC, conservarea dovezilor, fișa de predare și trei dosare fictive pentru laborator pasiv. Extensia nu este prezentată ca nod nou de 2000 de cuvinte.
+
+Surse primare consultate: REV Control Hub Specifications, REV Hardware Client Control Hub și Troubleshooting, FIRST Control Hub Ports și FIRST Self-Inspect. Accesarea inițială a paginii FIRST Ports și a sursei raw a eșuat; căutarea în al doilea motor a returnat documentația oficială și a confirmat diferența USB-C/Mini-USB. Nu sunt inventate capturi, versiuni OS, meniuri sau rezultate hardware. Inventarul meniurilor aparține CSE-07; debugging-ul CSE-08.
+
+Proba SQL cu rollback și rol anon a trecut; publicarea a confirmat secțiunea RO și nota CSE-06-pending în EN. Au trecut 156 de teste și release/build mobil. Laboratorul este pasiv, validarea fizică și media suplimentară rămân deschise; nu s-a executat verificare în browser. Global conține numai documentație și exemple neutre. Urmează CSE-07 — Android Settings Complete Tour, cu cerința de capturi autentice pentru OS-ul identificat.
