@@ -1645,3 +1645,14 @@ Proba SQL cu rollback și rol anon a trecut; după aplicare au fost confirmate s
 La instrucțiunea explicită a utilizatorului, setul de noduri din FTC_Atlas_Field_View_Master_Prompt.md este programat DUPĂ CSE-01–36 și etapele de închidere ale ramurii CSE, nu după CSE-10. Copia de plan este în docs/plans/field-view-after-cse.md. Sursa completă a fost citită din copia de lucru atașată; fișierul Library original nu este modificat.
 
 Ținta propusă este 12 noduri în trei loturi de patru, RO apoi EN: fundamente și imagine custom, coordonate și randare, localizare/traiectorii/erori, diagnostic și motor reutilizabil de vizualizare. Widgeturile și codul sunt numai cerințe viitoare, nu funcționalități implementate. Înainte de dezvoltare se reverifică suprapunerile, API-urile/versiunile, sursele sezoniere și drepturile media. Nicio afirmație, imagine sau semnătură API din prompt nu este certificată prin simpla păstrare a planului.
+
+
+## CSE-11 — Firmware vs OS vs Software vs SDK, RO
+
+Publicat în Global 999586 (FTC Control System), păstrând conținutul și resursele anterioare, inclusiv CSE-01. Aproximativ 1706 cuvinte în extensie și 5397 în corpul integrat, după eliminarea tagurilor. Acoperă firmware și bootloader conceptual la nivel de microcontroler, OS, drivere, APK/SDK/TeamCode, configurația XML, vocabularul intervențiilor și matricea de versiuni. Patru dosare fictive pentru laborator pasiv, evaluare și glosar; legături la 999493 și 999530.
+
+Surse primare consultate: REV Updating Firmware, Updating Operating System și Updating a Control Hub; FIRST Updating Components, SDK overview, Updating RC App, Creating a Configuration și Updating and Exploring Your Robot Controller Software; repository-ul oficial FTC SDK; TI MSP432E4 Bootloader Guide ca exemplu generic de arhitectură, explicit fără identificarea MCU-ului din REV sau transferarea procedurii TI la hub.
+
+Separată explicit actualizarea RC pentru Android Studio de OS/firmware: TeamCode este inclus în RC construit, iar înlocuirea cu APK standard poate elimina codul echipei din aplicația instalată. Nu este declarată o interdicție generală de utilizare RHC pentru OS/firmware. Configurația hardware, commitul și versiunile instalate sunt dovezi distincte; rollbackul nu este redus la git checkout.
+
+Proba SQL cu rollback și rol anon a trecut; aplicarea și citirea ulterioară confirmă secțiunea RO și nota EN CSE-11-pending. Au trecut 156 de teste și release/build mobil. Fără updateuri executate pe hardware sau verificare în browser pretinse; MEDIA REQUIRED / DEVICE VALIDATION PENDING rămân deschise. CSE-07 rămâne parțial. Urmează CSE-12 — REV Hardware Client 1 Masterclass. Field View rămâne după întreaga ramură CSE și etapele de închidere.
