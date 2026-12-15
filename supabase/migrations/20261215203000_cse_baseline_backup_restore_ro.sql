@@ -1,0 +1,72 @@
+begin;
+do $guard$ begin if (select md5(content) from public.atlas_nodes where project_id='ftc-main' and id=999493) is distinct from '4a95cad5592cec83c1e1ae43d38a585e' then raise exception 'Source changed'; end if; end $guard$;
+update public.atlas_nodes set content=replace(content,'</article>',$cse$
+<section data-cse-module="CSE-15" data-cse-status="documented-baseline-workflow-device-validation-pending">
+<h2>CSE-15 — Backup, Restore &amp; Version Management</h2>
+<p>O copie utilă trebuie să permită reconstruirea unei stări cunoscute, cu limite explicite. Un ZIP numit „final” poate lipsi de configurația activă, iar un tag Git poate descrie sursa fără să identifice APK-ul instalat. Scopul capitolului este să legi sursele, fișierele, versiunile și probele într-o configurație de referință, numită baseline.</p>
+<p><strong>Obiective:</strong> construiești inventarul copiei, verifici integritatea, documentezi proveniența buildului și planifici o restaurare. Prerechizite: CSE-09 și CSE-12–14 din această lecție, plus <a href="https://ftcprogrammingatlas.com/node/999586">CSE-11 — componentele software</a>. <a href="https://github.com/KiyamaPaD/FTC-Programming-Atlas/blob/main/docs/cse/robot-baseline-template.md">Șablonul Markdown de baseline</a> este fișă de lucru; câmpurile lui nu reprezintă măsurători reale.</p>
+<h3>1. Backup, istoric și baseline</h3>
+<p>Backupul este o copie cu acoperire definită. Versionarea păstrează relația dintre revizii. Baseline-ul adaugă identitatea sistemului și dovezile că funcțiile declarate au trecut probele. Aceste trei lucruri se completează. Dacă păstrezi numai fișierele, pierzi contextul; dacă păstrezi numai raportul, poți pierde artefactele necesare revenirii.</p>
+<p>O stare „cunoscută bună” trebuie să spună pentru ce condiții este bună: ce robot, ce configurație, ce sarcini și ce rezultate. Nu există validare universală obținută printr-un nume de folder. O probă pe stand poate fi relevantă pentru pornire, dar nu demonstrează toate comportamentele cu sarcina din meci.</p>
+<h3>2. Ce intră în pachet</h3>
+<table><thead><tr><th>Categorie</th><th>Ce păstrezi</th><th>Ce verifici separat</th></tr></thead><tbody>
+<tr><td>Surse</td><td>Commit, proiect, configurație de build și resurse relevante</td><td>Modificări locale, fișiere ignorate și dependențe</td></tr>
+<tr><td>Aplicație</td><td>APK propriu, identificator build și proveniență</td><td>Ținta și versiunea instalării</td></tr>
+<tr><td>Hardware</td><td>Configurație activă și mapare modul/port/nume</td><td>Topologia fizică reală</td></tr>
+<tr><td>Versiuni</td><td>OS, firmware per modul, RC/DS, SDK, client și biblioteci</td><td>Sursa fiecărei valori</td></tr>
+<tr><td>Calibrări și assets</td><td>Fișiere și parametri necesari funcției</td><td>Unități, produs și versiune</td></tr>
+<tr><td>Dovezi</td><td>Loguri, condiții și rezultate de test</td><td>Acoperirea și funcțiile neverificate</td></tr>
+</tbody></table>
+<p>Include Dashboard, varianta exactă Panels dacă există și celelalte biblioteci folosite. Nu completa o versiune disponibilă online în locul celei instalate. Un câmp „necunoscut” păstrează corectitudinea raportului și arată următoarea verificare necesară.</p>
+<h3>3. Copia RHC și sursa Android Studio</h3>
+<p><a href="https://docs.revrobotics.com/rev-hardware-client/duo/control-hub/restore">REV Restoring Control Hub Data</a> documentează backupul și restaurarea fișierelor din fluxul RHC1. <a href="https://docs.revrobotics.com/rev-professional-development-technical-path/gs/setup/managing-settings">REV Managing Settings</a> descrie și ruta RHC2 prin Backup, Backup Files și Open Backup Folder. Identifică generația și verifică lista inclusă în arhiva efectivă.</p>
+<p>Mesajul de finalizare al clientului nu demonstrează că ai o imagine completă Android sau toate datele private. Păstrează sursele Android Studio în repository și identifică resursele care nu sunt acoperite de acesta. O copie de configurații și programe gestionate de client nu înlocuiește automat proiectul de dezvoltare de pe laptop.</p>
+<p><a href="https://ftc-docs.firstinspires.org/en/latest/ftc_sdk/updating/rc_app/Updating-the-RC-App.html">FIRST Updating RC App</a> explică diferența dintre Android Studio și Blocks/OnBot Java. În Android Studio, TeamCode este inclus în aplicația construită; pentru celelalte medii, programele sunt gestionate diferit. Planul copiei și planul revenirii trebuie să precizeze mediul, nu doar „cod Java”.</p>
+<h3>4. Blocks și OnBot Java</h3>
+<p><a href="https://ftc-docs.firstinspires.org/en/latest/tech_tips/tech-tips/tech-tip-protecting-robot-code/tech-tip-protecting-robot-code.html">FIRST Protecting and Backing Up Your Robot Code</a> recomandă exportul regulat al programelor Blocks și OnBot Java. Pagina descrie și copii automate OnBot Java asociate compilării, în FIRST/java/srcBackups, cu o fereastră limitată de istoric. Verifică disponibilitatea efectivă pe versiunea folosită.</p>
+<p>Un istoric automat pe același dispozitiv nu este o copie independentă. Dacă dispozitivul nu mai poate fi citit, existența unei arhive numai acolo nu îți oferă acces. Exportă prin metoda suportată și confirmă că fișierele copiate pot fi deschise pe calculator. Nu presupune că o compilare recentă include o schimbare care nu fusese salvată.</p>
+<h3>5. Commitul și tagul</h3>
+<p><a href="https://git-scm.com/docs/git-status">git status</a> raportează starea fișierelor din repository, iar <a href="https://git-scm.com/docs/git-rev-parse">git rev-parse</a> permite identificarea commitului. În rădăcina proiectului, pentru inventar poți folosi:</p>
+<pre><code>git status --short
+git rev-parse --verify HEAD</code></pre>
+<p>Un commit nu include automat modificările nesalvate în el, fișierele neurmărite sau fișierele ignorate. Un status scurt fără ieșire nu dovedește că orice resursă necesară buildului este arhivată. Verifică explicit fișierele externe și disponibilitatea dependențelor.</p>
+<p><a href="https://git-scm.com/book/en/v2/Git-Basics-Tagging">Git Tagging</a> descrie tagurile lightweight și annotated. Pentru o revizie validată, un tag adnotat poate lega numele de commit și un mesaj. Exemplu pentru un repository de exercițiu, după verificarea commitului și a numelui liber:</p>
+<pre><code>git tag -a atlas-baseline-01 -m "Baseline documentat; vezi manifestul"
+git show atlas-baseline-01</code></pre>
+<p>Crearea tagului nu include modificările locale în commit și nu dovedește că acel cod rulează pe robot. Notează și commitul complet, APK-ul și dovada instalării. În echipă, păstrează etichetele de release stabile și verifică disponibilitatea lor în copia partajată; un tag local nu este automat publicat.</p>
+<h3>6. Identitatea fișierului și integritatea arhivei</h3>
+<p>Dimensiunea și numele fișierului sunt indicii slabe de identitate. O amprentă SHA-256 calculată înainte și după copiere permite compararea conținutului. Păstrează valoarea în manifest și compară aceleași fișiere. Egalitatea amprentelor este dovadă de integritate a copiei în acest scop, nu certificat că imaginea este potrivită sau că programul funcționează.</p>
+<p>O arhivă ZIP trebuie să se deschidă, să treacă verificarea de integritate disponibilă și să conțină fișierele așteptate. O arhivă validă poate fi incompletă din punctul de vedere al robotului. De aceea lista așteptată și lista prezentă se compară separat de verificarea tehnică a containerului.</p>
+<p>Exemplu fictiv: arhiva trece verificarea, dar nu include calibrarea folosită de viziune. Integritatea arhivei este bună; acoperirea baseline-ului rămâne insuficientă. Nu transforma un singur rezultat „OK” într-o validare a tuturor categoriilor.</p>
+<h3>7. Stocare independentă și acces offline</h3>
+<p>Păstrează o copie accesibilă în afara dispozitivului și verifică citirea ei pe stația de service. Copiile din două foldere ale aceluiași disc nu acoperă indisponibilitatea acelui disc. Alege locurile de păstrare și accesul în funcție de modul real de lucru al echipei.</p>
+<p>Verifică offline ceea ce pretinzi că este disponibil offline. Un repository clonat nu garantează că toate dependențele pentru reconstruire sunt deja locale. Un APK păstrat poate ajuta o revenire, dar trebuie identificat și să existe o metodă de instalare potrivită. Nu promite build sau restore fără internet doar pe baza unui folder cu surse.</p>
+<p>Păstrează parolele, tokenurile și cheile într-un loc privat adecvat, nu în manifestul public. Logurile și capturile pot conține date de acces sau identificatori; păstrează originalul privat și o copie redactată pentru documentație. Un baseline public trebuie să explice proveniența fără să publice secrete.</p>
+<h3>8. Restaurarea este o intervenție</h3>
+<ol><li>Identifică robotul țintă și salvează starea lui actuală înainte de suprascriere.</li><li>Alege baseline-ul, verifică manifestul și confirmă copiile necesare.</li><li>Verifică procedura și compatibilitatea pentru produs, aplicație și versiuni.</li><li>Stabilește exact fișierele sau componentele care vor fi restaurate.</li><li>Aplică procedura suportată cu sistemul pregătit pentru service.</li><li>Recitește versiunile și configurația, apoi execută probele planificate.</li></ol>
+<p>Nu restaura un backup vechi numai pentru a testa dacă arhiva se deschide. Restaurarea poate înlocui date utile ale stării curente. Pentru exercițiu folosește fișiere sintetice sau o țintă adecvată de test, cu procedura și domeniul ei documentate. Pe robotul operațional, intervenția trebuie să aibă un motiv și un criteriu de succes.</p>
+<p>Configurația restaurată trebuie corelată cu cablarea actuală. Un XML valid pentru alt montaj poate produce o mapare nepotrivită. Nu schimba numele din cod la întâmplare doar pentru ca INIT să nu mai raporteze eroare; verifică dispozitivul fizic și rolul lui.</p>
+<h3>9. Rollbackul acoperă întregul ansamblu declarat</h3>
+<p>Dacă ai modificat numai sursa, revenirea poate porni de la un commit anterior și un build verificat. Dacă ai schimbat și OS, firmware, configurație sau profiluri de periferice, fiecare cere o cale suportată. Git nu modifică automat software-ul instalat pe dispozitive.</p>
+<p>Downgrade nu este garantat, iar o configurație creată de o versiune nouă poate cere verificări înainte de folosirea cu una veche. Nu forța revenirea doar ca să obții numerele din manifest. Dacă o componentă nu poate fi readusă printr-o procedură suportată, documentează noua combinație și valideaz-o ca ansamblu distinct.</p>
+<h3>10. Trei niveluri de dovadă</h3>
+<table><thead><tr><th>Nivel</th><th>Ce poți afirma</th><th>Ce rămâne deschis</th></tr></thead><tbody>
+<tr><td>Copie verificată</td><td>Fișierele selectate sunt prezente și integre.</td><td>Compatibilitatea restaurării și funcționarea</td></tr>
+<tr><td>Restaurare executată</td><td>Procedura a fost aplicată pe ținta documentată.</td><td>Funcțiile care nu au fost probate</td></tr>
+<tr><td>Validare funcțională</td><td>Probele enumerate au trecut în condițiile înregistrate.</td><td>Condițiile și funcțiile netestate</td></tr>
+</tbody></table>
+<p>Marchează fiecare nivel separat în șablon. „Restaurare neexecutată” este o limită legitimă pentru o copie inspectată. Nu bifa „validat hardware” după o simulare sau o verificare de fișiere pe laptop. Păstrează și problemele rămase, nu numai rezultatul favorabil.</p>
+<h3>Laborator pasiv — manifest și repetiție pe fișiere sintetice</h3>
+<p><strong>Intrări:</strong> șablonul Markdown și un mic set de fișiere demonstrative, fără date de robot. Creează o arhivă, verifică lista și integritatea, extrage într-un folder nou și compară amprentele. Modifică apoi un fișier extras și observă că identitatea lui diferă de original. Nu folosi directoarele reale ale robotului pentru această demonstrație.</p>
+<p>Dosar suplimentar fictiv: ZIP-ul se deschide, tagul există, dar APK-ul nu este identificat și configurația activă lipsește. Completează manifestul cu necunoscute și explică de ce ansamblul nu este încă o configurație de referință completă. Propune verificări care nu suprascriu dispozitivul.</p>
+<p><strong>Rezultat așteptat:</strong> copia nemodificată are aceleași amprente; fișierul schimbat diferă; acoperirea este evaluată separat. <strong>Rezultat observat pe robot:</strong> neexecutat. <strong>Revenire:</strong> demonstrația lucrează numai în foldere temporare distincte; nu există restore hardware. Pentru o intervenție reală, păstrează starea anterioară și procedura suportată.</p>
+<h3>Evaluare și master challenge</h3>
+<ol><li>De ce un tag nu identifică singur APK-ul instalat?</li><li>Ce diferență există între integritate și acoperire?</li><li>De ce backupul OnBot Java de pe același hub nu este copie independentă?</li><li>Ce informație lipsește dintr-un ZIP numit „final” fără manifest?</li><li>Când poți afirma că restaurarea a fost validată funcțional?</li></ol>
+<p><strong>Master challenge:</strong> pregătește o fișă de predare pentru alt membru care are numai stația de service și pachetul de baseline. Trebuie să poată identifica produsul, fișierele și pașii fără să ghicească versiuni. Marchează ce ar împiedica revenirea dacă lipsește internetul și ce probe trebuie efectuate înainte de reluarea operării.</p>
+<p><strong>Glosar:</strong> baseline — configurație de referință documentată; manifest — inventarul și proveniența pachetului; artefact — rezultat păstrat, precum APK sau arhivă; integritate — corespondența conținutului; acoperire — categoriile incluse; restore — aplicarea copiei; rollback — revenire controlată; retenție — politica de păstrare.</p>
+<p><strong>Stare editorială:</strong> CSE-15 RO, 15 decembrie 2026. Șablon generic și laborator pe fișiere; restaurarea și probele funcționale pe robot rămân DEVICE VALIDATION PENDING, capturile suplimentare MEDIA REQUIRED. EN după RO. Continuarea: CSE-16 — TCP/IP &amp; Networking Fundamentals.</p>
+</section>
+</article>$cse$) where project_id='ftc-main' and id=999493;
+update public.atlas_translations set value=$cse$<blockquote data-cse-translation-status="CSE-15-pending"><p><strong>Romanian expansion available.</strong> CSE-15 and its baseline template have been added in Romanian; the English text below covers the earlier revision. Hardware restore validation remains pending.</p></blockquote>
+$cse$||value where project_id='ftc-main' and entity_type='node' and entity_id=999493 and field_name='content' and language='en' and position('CSE-15-pending' in value)=0;
+commit;
