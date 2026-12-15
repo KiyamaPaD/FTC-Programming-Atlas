@@ -1572,3 +1572,12 @@ Integrat în Global 999529, în articolul existent, păstrând secțiunile avans
 Surse primare consultate: REV Adding an Expansion Hub și Expansion Hub Troubleshooting; FIRST wiki Using Two Expansion Hubs. Explicită distincția dintre Control Hub + un Expansion Hub și configurația istorică telefon + două Expansion Hub-uri. Nu se recomandă schimbarea adresei ca ritual. Referințele istorice la regulament nu sunt prezentate ca reguli actuale.
 
 Proba SQL cu rollback și rol anon a trecut; 156 de teste și release/build mobil trecute. EN anterior păstrat cu notă CSE-03-pending; extensia este numai RO. Fără date private sau incidente de echipă, fără validare hardware pretinsă. Capturile suplimentare rămân MEDIA REQUIRED. Urmează CSE-04, Driver Hub.
+
+
+## CSE-04 — Driver Hub ca stație de operare, RO
+
+Integrat în Global 999573, păstrând articolul și resursele anterioare. Corpul integrat are aproximativ 2377 de cuvinte după eliminarea tagurilor. Adăugate separarea Android/DS/pairing/intrări, configurarea inițială versus operarea robotului, evidența versiunilor și a stării consolei, rolul sunetului, atribuirea gamepadurilor și verificarea revenirii într-o stare cunoscută. Laboratorul pasiv include rezultat așteptat, observații și revenire; evaluarea separă corelația de cauza unei remedieri.
+
+Surse primare consultate: REV Driver Hub Getting Started, REV Driver Hub Troubleshooting și FIRST Troubleshooting Common Issues. Nu sunt inventate meniuri sau versiuni curente. Recomandarea pentru volum este o practică de operare pentru avertismente, fără afirmații despre performanța robotului.
+
+Proba SQL cu rollback și rol anon a trecut; după publicare au fost confirmate secțiunea RO și nota CSE-04-pending din EN. Au trecut 156 de teste și release/build mobil. Extensia EN rămâne pentru etapa de traducere. Fără incidente private, validare hardware sau verificare în browser pretinse. Capturile suplimentare rămân MEDIA REQUIRED. Urmează CSE-05 — alimentare și defecte.
