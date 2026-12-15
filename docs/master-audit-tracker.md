@@ -1563,3 +1563,12 @@ Stadiu: CSE-01 integrat. CSE-02–05 rămân de dezvoltat; nu sunt declarate pub
 Integrat ca un capitol dedicat în nodul Global existent 999483, fără nod duplicat sau schimbare de graph. Corpul integrat are aproximativ 3776 de cuvinte; nu este revendicat un nod nou de 2000 de cuvinte. Păstrate conținutul și resursele anterioare. Secțiunea adaugă separarea plăcilor Android/I/O, RAM versus eMMC/card, identificarea porturilor, alimentare versus semnal, diagnostic, laborator pasiv, evaluare și glosar. Surse consultate: REV Control Hub Specifications, REV Updating Firmware și FIRST Control Hub Ports. Citirea ulterioară a paginii FIRST a eșuat, însă conținutul inițial a fost accesibil; specificațiile folosite au fost confirmate în REV.
 
 Proba SQL cu rollback și rol anon a trecut. Au trecut 156 de teste și release/build mobil. Modificat numai Global 999483 și nota de decalaj editorial EN. Nu sunt fotografii suplimentare cu drepturi verificate sau teste hardware executate; acestea rămân cerințe deschise. EN al extensiei se face ulterior. Urmează CSE-03, extinderea 999529 pentru Expansion Hub/RS485.
+
+
+## CSE-03 — Expansion Hub și RS485, RO
+
+Integrat în Global 999529, în articolul existent, păstrând secțiunile avansate și toate resursele. Corpul integrat are aproximativ 2294 de cuvinte după eliminarea tagurilor. Adăugate protocolul de izolare, modul/port/nume logic, configurație versus detectare, adrese în topologii diferite, revenire și laborator cu trei dosare conceptuale.
+
+Surse primare consultate: REV Adding an Expansion Hub și Expansion Hub Troubleshooting; FIRST wiki Using Two Expansion Hubs. Explicită distincția dintre Control Hub + un Expansion Hub și configurația istorică telefon + două Expansion Hub-uri. Nu se recomandă schimbarea adresei ca ritual. Referințele istorice la regulament nu sunt prezentate ca reguli actuale.
+
+Proba SQL cu rollback și rol anon a trecut; 156 de teste și release/build mobil trecute. EN anterior păstrat cu notă CSE-03-pending; extensia este numai RO. Fără date private sau incidente de echipă, fără validare hardware pretinsă. Capturile suplimentare rămân MEDIA REQUIRED. Urmează CSE-04, Driver Hub.
