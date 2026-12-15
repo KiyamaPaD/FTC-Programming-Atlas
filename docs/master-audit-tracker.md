@@ -1547,3 +1547,12 @@ Proba SQL cu rollback confirmă trei corpuri publice. Calculele limitelor de tol
 Auditul SQL a confirmat 168/168 corpuri, 168/168 titluri, 137/137 titluri și legende media. A identificat două fragmente Slothboard la 999532 fără etichete EN; au fost completate patru câmpuri pentru 2216/2217, fără schimbarea codului. Conținutul RO și InfotronX nu au fost modificate.
 
 Continuare: verificare editorială și vizuală finală, denumiri descriptive în indexurile consolidate ale lotului 46, acoperirea overview/roadmap și verificarea că nu există traduceri învechite față de reviziile canonice. Acoperirea existenței traducerilor nu dovedește echivalență editorială completă.
+
+
+## CSE — integrarea RO a arhitecturii (15 decembrie 2026)
+
+Publicată extensia CSE-01 în nodul Global existent 999586, păstrând textul și resursele anterioare. Aproximativ 3693 de cuvinte în corpul integrat, după eliminarea tagurilor. Adăugate traseul conceptual setPower, separarea Android/firmware, proprietarul comenzii, unități și encoder, laborator nealimentat cu rezultat așteptat/observat/revenire, evaluare și glosar. Exemple neutre, fără identificarea echipelor sau incidentelor private.
+
+Migrarea are gardă pe hash-ul RO anterior. EN existent rămâne disponibil cu notă explicită că extensia RO nu este încă tradusă. InfotronX nu este modificat. Proba SQL cu rollback confirmă accesul public, iar verificarea după publicare confirmă secțiunea CSE și nota EN. Au trecut 156 de teste locale și release/build mobil. Calculele exemplului: 1120/560=2 rotații/s, 120 rpm; reducerea externă 3:1 dă 40 rpm. Hardware nevalidat; fotografii suplimentare rămân MEDIA REQUIRED.
+
+Stadiu: CSE-01 integrat. CSE-02–05 rămân de dezvoltat; nu sunt declarate publicate. Noua ramură nu este completă. Următorul pas este Control Hub în profunzime și integrarea progresivă a celorlalte teme ale primului lot.

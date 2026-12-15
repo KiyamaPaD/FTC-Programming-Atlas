@@ -1,19 +1,9 @@
-# CSE — primul lot, RO înainte de EN
+# CSE — RO înainte de EN
 
-Stare: audit inițial. Curriculumul complet nu este implementat.
+CSE-01 este integrat în nodul global 999586 (FTC Control System), prin migrarea 20261215031000_cse_architecture_ro.sql. Textul existent este păstrat; EN are o notă explicită pentru extensia netradusă.
 
-| Reper | Destinație propusă | Conținut reutilizat |
-|---|---|---|
-| CSE-01 Arhitectura | Extindere 999586 | FTC Control System |
-| CSE-02 Control Hub în profunzime | Nod specializat nou, ID nealocat | 999586 și 999483 |
-| CSE-03 Expansion Hub / RS485 | Extindere 999529 | LynxModule, bulk I/O |
-| CSE-04 Driver Hub | Extindere 999573 | Pornire, baterie, USB, recuperare |
-| CSE-05 Alimentare și defecte | Nod practic nou, ID nealocat | 999483, 999681, 999517 |
+CSE-02–05 rămân planificate: Control Hub în profunzime; extinderea 999529 pentru Expansion Hub/RS485; extinderea 999573 pentru Driver Hub; alimentare și defecte cu reutilizarea 999483/999681/999517. Nu sunt declarate implementate.
 
-Global conține documentație și exemple neutre, fără identificarea echipelor sau a incidentelor private. Prima etapă este redactarea și validarea RO; traducerea EN urmează ulterior. Nu se modifică nodurile live în această etapă de draft.
+Global conține documentație și exemple neutre. Prima etapă este RO; EN urmează după validarea materialului RO. Nu sunt publicate detalii de incidente private. Laboratoarele hardware și media suplimentară rămân de verificat.
 
-Auditul a identificat și baze reutilizabile pentru RHC (999493), Axon (999511), Dashboard (999484), Slothboard/Panels (999534), Android Studio (999469) și debugging (999476).
-
-Înaintea publicării: integrare fără dubluri, verificarea versiunilor, referințe la nivel de afirmație, minimumul editorial cerut, laboratoare complete, media autentică sau marcată lipsă, graph și prerequisites. Pentru extinderile RO trebuie tratată explicit diferența față de EN deja existent, astfel încât acesta să nu fie prezentat drept traducerea noii revizii.
-
-Draftul alăturat este o mostră editorială CSE-01, sub ținta finală de 2.000–3.000+ cuvinte, nu o lecție completă. Nu revendică validare hardware.
+Mostra CSE-01-arhitectura-RO-draft.md este versiunea editorială inițială; corpul live extins este definit în migrare și se citește la https://ftcprogrammingatlas.com/node/999586.
