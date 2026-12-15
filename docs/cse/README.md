@@ -17,4 +17,4 @@ Extensiile sunt RO. EN anterior este păstrat cu note explicite privind extensii
 
 Mostra CSE-01-arhitectura-RO-draft.md este versiunea editorială inițială; corpul live extins este definit în migrare și se citește la https://ftcprogrammingatlas.com/node/999586. Progresul detaliat este în docs/master-audit-tracker.md.
 
-Urmează CSE-07 — Android Settings Complete Tour. Capturile și inventarul meniurilor trebuie legate de versiunea OS efectivă; nu sunt declarate deja realizate.
+CSE-07 are nucleul documentat RO integrat în 999493 prin 20261215163000_cse_android_settings_ro.sql. Auditul vizual complet pe versiuni OS rămâne DEVICE AUDIT PENDING / MEDIA REQUIRED; nu este declarat complet. Căile și defaulturile neconfirmate sunt marcate explicit. Urmează CSE-08 — Developer Options & USB Debugging.
