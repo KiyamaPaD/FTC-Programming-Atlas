@@ -1766,3 +1766,18 @@ Catalogul separă versiunea clientului, ajutorul local, transporturile și get-s
 O verificare locală a disponibilității uneltelor nu a găsit adb sau pwsh în mediul de execuție. Nu s-au rulat comenzi ADB, CMD sau PowerShell, nu s-au instalat Platform-Tools și nu s-a modificat PATH ori un dispozitiv. Exemplele sunt documentate, nu execuții Windows/hardware pretinse.
 
 Proba SQL cu rollback și rol anon confirmă secțiunea nouă și păstrarea CSE-08. Aplicarea și citirea ulterioară confirmă secțiunea RO și nota EN CSE-21-pending. Au trecut 156 de teste și release/build mobil. Execuția pe CMD/PowerShell, autorizarea, detectarea USB, capturile și verificările pe dispozitive rămân DEVICE VALIDATION PENDING / MEDIA REQUIRED. Fără verificare în browser pretinsă. Tema Masterclass din roadmap are nucleul documentat; nu este declarată complet validată. EN ulterior. CSE-07 rămâne parțial. Urmează CSE-22 — Logcat & Stack Trace Analysis. Field View rămâne după întreaga ramură CSE și închiderea ei.
+
+
+## CSE-22 — Logcat & Stack Trace Analysis, RO
+
+Publicat în Global 999530, păstrând secțiunile anterioare CSE-10 și CSE-19 și legând CSE-21 din 999469. Aproximativ 1393 de cuvinte în extensie după eliminarea tagurilor. Acoperă buffere circulare, capturi finite/live, export local versus -f pe dispozitiv, timestamp/PID/TID, priorități, filtre CLI versus query IDE, crash, excepție/cauză/suppressed/cadre comune, identitatea buildului și analiză cauzală. Fragmentul de stack trace este explicit fictiv; nu folosește un incident privat.
+
+Surse primare consultate: Android Logcat command-line tool, Android View logs with Logcat, sursa AOSP logcat.cpp pentru ajutor/opțiuni, Java SE 8 Throwable. Pagina Android despre analiza separată de stack trace nu a fost accesibilă; structura lanțului se bazează pe Throwable deschis. Opțiunile AOSP main nu sunt presupuse disponibile pe orice Control Hub; se cere --help pe ținta reală. package:mine/is:crash/is:stacktrace sunt delimitate de CLI; age depinde de ceasul hostului conform ghidului IDE. Filtrul PID poate pierde instanța relansată. Stack trace tipărit nu dovedește singur terminarea procesului.
+
+Laboratorul este pasiv, pe text sintetic: cauză versus suppressed, captură incompletă și filtru PID rămas pe instanța anterioară. Nu s-au rulat comenzi ADB ori filtre IDE și nu s-au colectat loguri hardware. Mediul are java, dar nu javac/adb în PATH; nu este pretinsă compilarea sau execuția unui laborator Java. Exemplele nu validează integrarea Android.
+
+Proba SQL cu rollback și rol anon confirmă secțiunea nouă și păstrarea CSE-19. Aplicarea și citirea ulterioară confirmă secțiunea RO și nota EN CSE-22-pending. Au trecut 156 de teste și release/build mobil. Exporturile reale, interfața IDE pe build identificat și capturile proprii rămân DEVICE VALIDATION PENDING / MEDIA REQUIRED. Fără verificare în browser pretinsă. EN ulterior. CSE-07 rămâne parțial.
+
+### Punct de oprire și volum rămas
+
+Roadmap-ul sursă are 36 de teme. După nucleul editorial CSE-22, rămân 14 teme RO noi: CSE-23–24 (2, procese/resurse și APK/dependențe), CSE-25–28 (4, Axon/servo), CSE-29–33 (5, statusuri și izolare/recuperare/cazuri), CSE-34–36 (3, fiabilitate, protocoale și evaluare). Numărul nu declară primele 22 complet validate; verificările și media restante, inclusiv CSE-07, rămân în tracker. Separat urmează auditul de închidere și traducerea EN. Pentru reducerea numărului de iterații, continuarea poate fi grupată în loturi de aproximativ cinci teme, cu aceeași verificare per conținut. Nu se extinde roadmap-ul cu teme noi în această etapă. Field View rămâne după întreaga ramură CSE și închiderea ei.
