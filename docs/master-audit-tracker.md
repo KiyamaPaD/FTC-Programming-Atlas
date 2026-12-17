@@ -1781,3 +1781,30 @@ Proba SQL cu rollback și rol anon confirmă secțiunea nouă și păstrarea CSE
 ### Punct de oprire și volum rămas
 
 Roadmap-ul sursă are 36 de teme. După nucleul editorial CSE-22, rămân 14 teme RO noi: CSE-23–24 (2, procese/resurse și APK/dependențe), CSE-25–28 (4, Axon/servo), CSE-29–33 (5, statusuri și izolare/recuperare/cazuri), CSE-34–36 (3, fiabilitate, protocoale și evaluare). Numărul nu declară primele 22 complet validate; verificările și media restante, inclusiv CSE-07, rămân în tracker. Separat urmează auditul de închidere și traducerea EN. Pentru reducerea numărului de iterații, continuarea poate fi grupată în loturi de aproximativ cinci teme, cu aceeași verificare per conținut. Nu se extinde roadmap-ul cu teme noi în această etapă. Field View rămâne după întreaga ramură CSE și închiderea ei.
+
+
+## Lot CSE-23–27 — Android, APK și Axon/servo, RO
+
+Publicate cinci extensii RO în nodurile existente, printr-o migrare atomică cu hash-uri de gardă pentru cele patru noduri, fără duplicate:
+
+| Temă | Nod Global | Cuvinte noi aproximative |
+| --- | --- | --- |
+| CSE-23 — Processes, Threads, CPU & Memory | 999547 | 1144 |
+| CSE-24 — APK, Gradle & Dependency Conflicts | 999531 | 985 |
+| CSE-25 — Axon Programmer generations | 999511 | 922 |
+| CSE-26 — Axon Software MK2 workflow | 999511 | 1003 |
+| CSE-27 — Servo Firmware & Internal Control | 999474 | 1224 |
+
+Total aproximativ 5278 de cuvinte după eliminarea tagurilor. CSE-23 separă CPU/așteptare/coadă/RAM/stocare/GC/ANR și colectarea condiționată. CSE-24 leagă dependențele de manifest, APK, certificat, instalare și rollback. CSE-25 păstrează matricea generației legacy versus MK2 și separă limitele programatorului de ale servo-ului. CSE-26 explică Read/Write/Save/Open/Default/UPF, proveniența valorilor și limitele auditului vizual. CSE-27 separă pulse width/perioadă/duty cycle, poziție/CR, feedback, parametri și protecții.
+
+Surse primare consultate: Android Processes and threads, Memory overview, ANRs, dumpsys, app signing, manage manifests, apkanalyzer/apksigner; Gradle Viewing Dependencies; Axon Programmer MK2, Servo Programmer arhivat, Quickstart, MAX MK2, MINI MK2 și Analog Output; REV Programming Servos și Switching Operating Modes pentru SRS. Javadoc RobotCore 12 Servo/CRServo și o cale REV generică nu au fost accesibile; nu sunt utilizate ca bază a unor API-uri noi neverificate. Procedurile REV SRS nu sunt transplantate la Axon.
+
+Matrice Axon: programatorul legacy pentru MAX+/MINI+/MICRO+, nu MAX/MINI MK2; Programmer MK2 pentru MAX/MINI MK2, nu familia +. Eticheta colocvială MK1 este delimitată de sursa arhivată. Axon Software MK2 v1.1.2/beta este reper de pagină, nu build instalat. Fișierele model–mod sunt separate; Swerve rămâne coming soon conform sursei, fără implementare pretinsă. Pagina Analog Output confirmă scopul, dar are Docs coming soon; nu se inventează calibrare sau interval universal. Nicio setare legacy nu devine implicit aceeași unitate/algoritm MK2.
+
+Verificări locale sintetice executate: model de coadă cu sosiri la 10 ms și serviciu de 25 ms — începeri [0,25,50,75,100], așteptări [0,15,30,45,60], vârste la final [25,40,55,70,85] ms. Calcul duty cycle pentru 1500 μs: 7,5% la 20000 μs și 15% la 10000 μs. Cinci aserțiuni trecute; acestea nu validează performanță Control Hub sau frecvențe acceptate de servo. Celelalte dosare sunt pasive. Nu s-au rulat comenzi ADB/Gradle pe robot, instalat APK/software Axon, scris configurații/firmware, alimentat programatoare ori acționat mecanisme.
+
+Proba SQL cu rollback și rol anon confirmă toate cele cinci secțiuni pe cele patru noduri. Aplicarea și citirea ulterioară confirmă secțiunile și marcajele EN; eliminarea exactă a extensiilor reproduce hash-ul conținutului anterior pentru fiecare nod. Au trecut 156 de teste și release/build mobil. Migrarea: 20261217210000_cse_23_27_android_axon_servo_ro.sql.
+
+DEVICE VALIDATION PENDING / MEDIA REQUIRED rămân pentru profilare, variante APK/SDK, porturi/alimentare, compatibilitate fizică, read/write/UPF și probe mecanice. Turul complet CSE-26 rămâne VISUAL AUDIT PENDING; este publicat workflow-ul documentat, nu certificarea tuturor meniurilor. CSE-07 rămâne parțial. EN ulterior. Fără verificare în browser pretinsă și fără incidente private adăugate.
+
+Rămân 9 teme RO noi: lotul următor CSE-28–32 (5), apoi CSE-33–36 (4). Auditul final, EN și verificările pe dispozitive sunt etape separate. Field View rămâne după ramura CSE și închiderea ei.

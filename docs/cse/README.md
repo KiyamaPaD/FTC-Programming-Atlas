@@ -22,3 +22,12 @@ CSE-07 are nucleul documentat RO integrat în 999493 prin 20261215163000_cse_and
 ## Ordinea următoarelor ramuri
 
 Se continuă CSE până la CSE-36 și etapele de închidere. Setul Field View este planificat numai după întreaga ramură CSE, conform instrucțiunii utilizatorului. Cerințele viitoare sunt păstrate în [field-view-after-cse.md](../plans/field-view-after-cse.md); nu sunt declarate implementate sau verificate tehnic.
+
+
+## Lotul CSE-23–27
+
+Integrat în RO prin 20261217210000_cse_23_27_android_axon_servo_ro.sql: CSE-23 în 999547, CSE-24 în 999531, CSE-25–26 în 999511 și CSE-27 în 999474. Cinci extensii, aproximativ 5278 de cuvinte, fără noduri duplicate. Conținutul anterior și EN sunt păstrate, cu marcaje EN pending pentru extensii.
+
+Nucleele documentate nu certifică validarea fizică sau turul vizual complet MK2. Modelul de coadă și calculele duty cycle sunt sintetice, nu teste hardware. Starea detaliată și sursele sunt în tracker.
+
+**Următorul lot: CSE-28–32. Rămân 9 teme RO noi**, apoi auditul de închidere și EN, cu verificările hardware/media restante păstrate explicit.
