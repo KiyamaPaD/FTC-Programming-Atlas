@@ -1808,3 +1808,18 @@ Proba SQL cu rollback și rol anon confirmă toate cele cinci secțiuni pe cele 
 DEVICE VALIDATION PENDING / MEDIA REQUIRED rămân pentru profilare, variante APK/SDK, porturi/alimentare, compatibilitate fizică, read/write/UPF și probe mecanice. Turul complet CSE-26 rămâne VISUAL AUDIT PENDING; este publicat workflow-ul documentat, nu certificarea tuturor meniurilor. CSE-07 rămâne parțial. EN ulterior. Fără verificare în browser pretinsă și fără incidente private adăugate.
 
 Rămân 9 teme RO noi: lotul următor CSE-28–32 (5), apoi CSE-33–36 (4). Auditul final, EN și verificările pe dispozitive sunt etape separate. Field View rămâne după ramura CSE și închiderea ei.
+
+
+## Lot CSE-28–32 — Servo Hub, LED și recuperare, RO
+
+Publicat prin 20261218001000_cse_28_32_servo_hub_recovery_ro.sql, în cinci noduri existente: CSE-28 → 999474; CSE-29 → 999586; CSE-30 → 999490; CSE-31 → 999530; CSE-32 → 999574. Aproximativ 4600 de cuvinte noi. Fără noduri duplicate sau incidente private.
+
+CSE-28 separă alimentarea/comunicația, RS485 FTC de CAN FRC, ID-urile, ratingul conectorilor de protecții și funcțiile FTC SDK de RHC2/REVLib. Tensiunea configurabilă rămâne funcție viitoare conform overview-ului consultat. CSE-29 publică un catalog documentar condiționat de versiune pentru CH/EH/DH/Servo Hub; nu revendică întreaga enciclopedie vizuală. Tabelul Servo Hub deschis indică cyan pentru RHC, diferit de fragmente indexate vechi. CSE-30 tratează izolarea și înlocuirea controlată. CSE-31 diferențiază restart/reinstall/restore/OS/firmware, cu avertisment FIRST pentru înlocuirea aplicației Android Studio cu APK standard (TeamCode este inclus). CSE-32 separă Wi-Fi/IP/DS/RS485/I2C și prospețimea datelor.
+
+Surse primare: paginile REV Servo Hub, Wiring, Configuring with a Control Hub, Channel Power, Channel Pulse, LED Patterns și Troubleshooting; REV DUO LED Blink Codes, General/CH/EH Troubleshooting, Updating RC/OS/Firmware, Managing Wi-Fi, Console și Restore; FIRST Updating RC App; Android ADB; REV I2C. Căile și versiunile de referință nu certifică unități fizice. Nu sunt transplantate API-uri REVLib în FTC sau recovery ION la DUO.
+
+Verificări sintetice locale: bugete 12 A și 16 A față de reperul total 15 A; unicitatea cheii I2C (modul,bus,adresă), cu adrese egale pe bus-uri ori module diferite permise în model. Șase aserțiuni trecute, fără test hardware. Celelalte dosare sunt pasive. Nu s-au alimentat module, schimbat ID-uri, scanat rețele, instalat APK-uri sau aplicat recovery.
+
+Rollback SQL cu rol anon a confirmat cinci secțiuni. Citirea post-publicare confirmă secțiunile, marcajele EN și păstrarea exactă a conținutului anterior (hash reconstituit după eliminarea extensiei, inclusiv delimitarea liniilor). 156 de teste și release/build mobil trecute; logurile sunt păstrate local pentru lot. Migrarea a fost aplicată înaintea finalizării commitului, apoi verificată fără reaplicare.
+
+DEVICE VALIDATION PENDING / MEDIA REQUIRED pentru toate probele fizice; catalogul CSE-29 rămâne incomplet vizual și ca acoperire universală. CSE-07 rămâne parțial. EN ulterior. Rămâne lotul final CSE-33–36; auditul complet și validările sunt distincte de publicarea nucleelor RO.

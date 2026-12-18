@@ -31,3 +31,10 @@ Integrat în RO prin 20261217210000_cse_23_27_android_axon_servo_ro.sql: CSE-23 
 Nucleele documentate nu certifică validarea fizică sau turul vizual complet MK2. Modelul de coadă și calculele duty cycle sunt sintetice, nu teste hardware. Starea detaliată și sursele sunt în tracker.
 
 **Următorul lot: CSE-28–32. Rămân 9 teme RO noi**, apoi auditul de închidere și EN, cu verificările hardware/media restante păstrate explicit.
+
+
+## Lotul CSE-28–32
+
+Publicat prin 20261218001000_cse_28_32_servo_hub_recovery_ro.sql: Servo Hub în 999474, catalog LED în 999586, izolare în 999490, software recovery în 999530, comunicații în 999574. Aproximativ 4600 de cuvinte noi. 156 de teste și release/build mobil trecute. Catalogul LED este condiționat de versiune; probele fizice și media rămân deschise.
+
+Urmează ultimul lot: **CSE-33–36, patru teme RO**. EN și verificările restante sunt etape separate.
