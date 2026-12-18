@@ -1838,3 +1838,12 @@ Verificări locale sintetice: vârsta 2500−100=2400 ms depășește pragul did
 Rollback SQL cu rol anon confirmă toate cele patru secțiuni. Aplicarea și citirea ulterioară confirmă secțiunile, marcajele EN și păstrarea exactă a conținutului anterior pe cele trei noduri. 156 de teste și release/build mobil trecute. Inventarul întregii ramuri confirmă CSE-01–36 în 14 noduri, fiecare o singură dată, zero lipsuri/duplicate. Această verificare nu este audit complet de conținut sau randare browser.
 
 **Nu mai sunt teme RO noi din cele 36.** Rămân auditul aprofundat final, EN și validările hardware/media, cu limitele CSE-07/CSE-26/CSE-29 explicite. CSE-33 rămâne colecție publică/scenarii, nu reproducere locală; CSE-36 rămâne neadministrat. Field View nu este implementat și rămâne după ramura CSE/închiderea ei.
+
+
+## Livrare 18 decembrie 2026 — Field View, desenare și catalog de sezoane
+- Prioritate explicită a utilizatorului după nucleele CSE: extensie FV-DRAW-01 publicată în nodul Global existent **999484 FTC Dashboard**, fără duplicare de noduri.
+- RO: aproximativ 2.600 de cuvinte/elemente separate prin spații, incluzând codul și catalogul; ghid pentru Canvas, coordonate, robot dreptunghiular, polilinie și țintă, background custom și selecție numerică @Config.
+- [Inventar livrare](field-view/README.md), două fișiere Java didactice și catalog cu 22 sezoane / 7 surse raster identificate. BIOBUZZ are sursă CAD FIRST, nu raster gata de utilizare confirmat. Imaginile nu sunt redistribuite.
+- API verificat în sursa Dashboard v0.6.0. Migrare hash-guarded; dry-run cu rollback și citire anon; verificare post-publicare a păstrării conținutului anterior și a markerului unic.
+- 156/156 teste site; release checks v158 și mobile build trecute; HTML și geometrie numerică verificate. Compilarea FTC/Java și testul Control Hub/browser nu sunt executate.
+- EN anterior păstrat cu notice pentru extensia RO. Planul amplu de 12 teme Field View nu este declarat complet; integrarea localizatoarelor, vision, widgeturile și testele hardware sunt în continuare separate.

@@ -365,3 +365,9 @@ Lucrează pe loturi A, B, C. Pentru fiecare: inventar al conținutului relevant,
 La finalul fiecărui lot, raportează noduri create/modificate, slug-uri, fișiere, număr de cuvinte pe limbă, surse, exemple/laboratoare/widgeturi, teste efectuate și rezultate, teste neefectuate, limitări, riscuri și pașii următori. Nu inventa commit-uri, rezultate de compilare, teste hardware sau statistici. Raportează diferențele dintre propunere și implementarea efectivă.
 
 Obiectivul final: utilizatorul Atlas să poată porni de la un FTC Dashboard cu teren vechi, să adauge legal și corect un teren nou, să înțeleagă matematic unde și cum se desenează robotul, să integreze localizarea și path following și să diagnosticheze sistematic problemele folosind telemetrie și dovezi, nu încercări aleatorii.
+
+
+## Checkpoint de implementare — 18 decembrie 2026
+Cererea explicită de desenare în Field View, schimbare de fundal și surse pentru sezoane este livrată RO ca extensie **FV-DRAW-01** în nodul existent **999484 FTC Dashboard**. Vezi [inventarul livrării](../field-view/README.md). Sunt incluse drawer pentru robot, exemplu sintetic cu selector numeric, transformări introductive, laborator/depanare și catalogul de surse pentru 22 sezoane (7 rastere identificate). BIOBUZZ trimite la CAD oficial, cu pregătirea imaginii declarată în așteptare.
+
+Acest checkpoint suprascrie doar ordinea de priorități: cererea utilizatorului a devansat separarea inițială în 12 noduri. Nu reprezintă realizarea tuturor cerințelor de mai sus, a celor 12 teme sau a widgeturilor. Rămân EN, compilarea FTC și proba pe dispozitiv, verificarea geometriei imaginilor și modulele complete de integrare/localizare/path/vision/performance.

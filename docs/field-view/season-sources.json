@@ -1,0 +1,202 @@
+{
+  "verified": "2026-12-18",
+  "policy": "Source links only; image geometry and redistribution rights require verification. No season images bundled.",
+  "seasons": [
+    {
+      "season": "2005–2006",
+      "name": "HALF-PIPE HUSTLE",
+      "source": "https://ftc-resources.firstinspires.org/ftc/archive/2006",
+      "asset": null,
+      "status": "Arhivă oficială; raster top-down neconfirmat"
+    },
+    {
+      "season": "2006–2007",
+      "name": "HANGIN'-A-ROUND",
+      "source": "https://ftc-resources.firstinspires.org/ftc/archive/2007",
+      "asset": null,
+      "status": "Pagină de arhivă fără resurse de joc listate"
+    },
+    {
+      "season": "2007–2008",
+      "name": "QUAD QUANDARY",
+      "source": "https://ftc-resources.firstinspires.org/ftc/archive/2008",
+      "asset": null,
+      "status": "Arhivă oficială; raster top-down neconfirmat"
+    },
+    {
+      "season": "2008–2009",
+      "name": "FACE OFF!",
+      "source": "https://ftc-resources.firstinspires.org/ftc/archive/2009",
+      "asset": null,
+      "status": "Arhivă oficială; raster top-down neconfirmat"
+    },
+    {
+      "season": "2009–2010",
+      "name": "HOT SHOT!",
+      "source": "https://ftc-resources.firstinspires.org/ftc/archive/2010",
+      "asset": null,
+      "status": "Arhivă oficială; raster top-down neconfirmat"
+    },
+    {
+      "season": "2010–2011",
+      "name": "GET OVER IT!",
+      "source": "https://ftc-resources.firstinspires.org/ftc/archive/2011",
+      "asset": null,
+      "status": "Arhivă oficială; raster top-down neconfirmat"
+    },
+    {
+      "season": "2011–2012",
+      "name": "BOWLED OVER!",
+      "source": "https://ftc-resources.firstinspires.org/ftc/archive/2012",
+      "asset": null,
+      "status": "Arhivă oficială; raster top-down neconfirmat"
+    },
+    {
+      "season": "2012–2013",
+      "name": "RING IT UP!",
+      "source": "https://ftc-resources.firstinspires.org/ftc/archive/2013",
+      "asset": null,
+      "status": "Arhivă oficială; raster top-down neconfirmat"
+    },
+    {
+      "season": "2013–2014",
+      "name": "BLOCK PARTY!",
+      "source": "https://ftc-resources.firstinspires.org/ftc/archive/2014",
+      "asset": null,
+      "status": "Arhivă oficială; raster top-down neconfirmat"
+    },
+    {
+      "season": "2014–2015",
+      "name": "CASCADE EFFECT",
+      "source": "https://ftc-resources.firstinspires.org/ftc/archive/2015",
+      "asset": null,
+      "status": "Arhivă oficială; raster top-down neconfirmat"
+    },
+    {
+      "season": "2015–2016",
+      "name": "RES-Q",
+      "source": "https://ftc-resources.firstinspires.org/ftc/archive/2016",
+      "asset": null,
+      "status": "Arhivă oficială; raster top-down neconfirmat"
+    },
+    {
+      "season": "2016–2017",
+      "name": "VELOCITY VORTEX",
+      "source": "https://ftc-resources.firstinspires.org/ftc/archive/2017",
+      "asset": null,
+      "status": "Arhivă oficială; raster top-down neconfirmat"
+    },
+    {
+      "season": "2017–2018",
+      "name": "RELIC RECOVERY",
+      "source": "https://ftc-resources.firstinspires.org/ftc/archive/2018",
+      "asset": null,
+      "status": "Arhivă oficială; raster top-down neconfirmat"
+    },
+    {
+      "season": "2018–2019",
+      "name": "ROVER RUCKUS",
+      "source": "https://ftc-resources.firstinspires.org/ftc/archive/2019",
+      "asset": null,
+      "status": "Arhivă oficială; raster top-down neconfirmat"
+    },
+    {
+      "season": "2019–2020",
+      "name": "SKYSTONE",
+      "source": "https://ftc-resources.firstinspires.org/ftc/archive/2020",
+      "asset": {
+        "repo": "NoahBres/MeepMeep",
+        "ref": "d95047785f54cf3974828c1e3ab0cd371a0df372",
+        "path": "src/main/resources/background/season-2019-skystone/field-2019-skystone-official.png",
+        "url": "https://github.com/NoahBres/MeepMeep/blob/d95047785f54cf3974828c1e3ab0cd371a0df372/src/main/resources/background/season-2019-skystone/field-2019-skystone-official.png",
+        "raw": "https://raw.githubusercontent.com/NoahBres/MeepMeep/d95047785f54cf3974828c1e3ab0cd371a0df372/src/main/resources/background/season-2019-skystone/field-2019-skystone-official.png"
+      },
+      "status": "Fișier raster identificat; verifică orientarea și crop-ul"
+    },
+    {
+      "season": "2020–2021",
+      "name": "ULTIMATE GOAL",
+      "source": "https://ftc-resources.firstinspires.org/ftc/archive/2021",
+      "asset": {
+        "repo": "NoahBres/MeepMeep",
+        "ref": "d95047785f54cf3974828c1e3ab0cd371a0df372",
+        "path": "src/main/resources/background/season-2020-ultimategoal/field-2020-innov8rz-dark.jpg",
+        "url": "https://github.com/NoahBres/MeepMeep/blob/d95047785f54cf3974828c1e3ab0cd371a0df372/src/main/resources/background/season-2020-ultimategoal/field-2020-innov8rz-dark.jpg",
+        "raw": "https://raw.githubusercontent.com/NoahBres/MeepMeep/d95047785f54cf3974828c1e3ab0cd371a0df372/src/main/resources/background/season-2020-ultimategoal/field-2020-innov8rz-dark.jpg"
+      },
+      "status": "Fișier raster identificat; verifică orientarea și crop-ul"
+    },
+    {
+      "season": "2021–2022",
+      "name": "FREIGHT FRENZY",
+      "source": "https://ftc-resources.firstinspires.org/ftc/archive/2022",
+      "asset": {
+        "repo": "NoahBres/MeepMeep",
+        "ref": "d95047785f54cf3974828c1e3ab0cd371a0df372",
+        "path": "src/main/resources/background/season-2021-freightfrenzy/field-2021-official.png",
+        "url": "https://github.com/NoahBres/MeepMeep/blob/d95047785f54cf3974828c1e3ab0cd371a0df372/src/main/resources/background/season-2021-freightfrenzy/field-2021-official.png",
+        "raw": "https://raw.githubusercontent.com/NoahBres/MeepMeep/d95047785f54cf3974828c1e3ab0cd371a0df372/src/main/resources/background/season-2021-freightfrenzy/field-2021-official.png"
+      },
+      "status": "Fișier raster identificat; verifică orientarea și crop-ul"
+    },
+    {
+      "season": "2022–2023",
+      "name": "POWERPLAY",
+      "source": "https://ftc-resources.firstinspires.org/ftc/archive/2023",
+      "asset": {
+        "repo": "acmerobotics/ftc-dashboard",
+        "ref": "v0.4.17",
+        "path": "client/public/powerplay.png",
+        "url": "https://github.com/acmerobotics/ftc-dashboard/blob/v0.4.17/client/public/powerplay.png",
+        "raw": "https://raw.githubusercontent.com/acmerobotics/ftc-dashboard/v0.4.17/client/public/powerplay.png"
+      },
+      "status": "Fișier raster identificat; verifică orientarea și crop-ul"
+    },
+    {
+      "season": "2023–2024",
+      "name": "CENTERSTAGE",
+      "source": "https://ftc-resources.firstinspires.org/ftc/archive/2024",
+      "asset": {
+        "repo": "acmerobotics/ftc-dashboard",
+        "ref": "v0.4.17",
+        "path": "client/public/centerstage.webp",
+        "url": "https://github.com/acmerobotics/ftc-dashboard/blob/v0.4.17/client/public/centerstage.webp",
+        "raw": "https://raw.githubusercontent.com/acmerobotics/ftc-dashboard/v0.4.17/client/public/centerstage.webp"
+      },
+      "status": "Fișier raster identificat; verifică orientarea și crop-ul"
+    },
+    {
+      "season": "2024–2025",
+      "name": "INTO THE DEEP",
+      "source": "https://ftc-resources.firstinspires.org/ftc/archive/2025",
+      "asset": {
+        "repo": "acmerobotics/ftc-dashboard",
+        "ref": "v0.4.17",
+        "path": "client/public/into-the-deep.png",
+        "url": "https://github.com/acmerobotics/ftc-dashboard/blob/v0.4.17/client/public/into-the-deep.png",
+        "raw": "https://raw.githubusercontent.com/acmerobotics/ftc-dashboard/v0.4.17/client/public/into-the-deep.png"
+      },
+      "status": "Fișier raster identificat; verifică orientarea și crop-ul"
+    },
+    {
+      "season": "2025–2026",
+      "name": "DECODE",
+      "source": "https://ftc-resources.firstinspires.org/ftc/archive/2026",
+      "asset": {
+        "repo": "acmerobotics/ftc-dashboard",
+        "ref": "v0.6.0",
+        "path": "client/public/decode.webp",
+        "url": "https://github.com/acmerobotics/ftc-dashboard/blob/v0.6.0/client/public/decode.webp",
+        "raw": "https://raw.githubusercontent.com/acmerobotics/ftc-dashboard/v0.6.0/client/public/decode.webp"
+      },
+      "status": "Fișier raster identificat; verifică orientarea și crop-ul"
+    },
+    {
+      "season": "2026–2027",
+      "name": "BIOBUZZ",
+      "source": "https://ftc-resources.firstinspires.org/ftc/archive/2027",
+      "asset": null,
+      "status": "CAD oficial; export top-down de pregătit"
+    }
+  ]
+}
