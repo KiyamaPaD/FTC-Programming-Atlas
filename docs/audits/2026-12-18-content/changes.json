@@ -1,0 +1,2852 @@
+[
+  {
+    "kind": "node",
+    "id": 999030,
+    "node_id": 999030,
+    "title": "Introducere în FIRST",
+    "language": "ro",
+    "before_md5": "f800c83c03c9dfe5aad7be4af5275972",
+    "after_md5": "e59b7f2c73ef9e299015e9ca21ec7a2e",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999469,
+    "node_id": 999469,
+    "title": "Android Studio în FTC — interfață și workflow",
+    "language": "ro",
+    "before_md5": "425352f218d1b862932e829c1fd6d8f5",
+    "after_md5": "0fe456ddfa25e1c469ab2227383bb5c6",
+    "reasons": [
+      "1 standalone practice prompts",
+      "1 repeated master-challenge prompts",
+      "question-only evaluation list",
+      "2 publication-status paragraphs consolidated"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999470,
+    "node_id": 999470,
+    "title": "Bazele Java pentru FTC",
+    "language": "ro",
+    "before_md5": "0902fa60b1f8a398af97b27123f58e96",
+    "after_md5": "52d1f367aa2d23a158aa3687fbfef2f5",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999471,
+    "node_id": 999471,
+    "title": "OpModes în FTC",
+    "language": "ro",
+    "before_md5": "c34cc537ea3b0fdc05e99ddcc97c2c23",
+    "after_md5": "8b42c9da7839a82812089c61f79612b7",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999472,
+    "node_id": 999472,
+    "title": "HardwareMap și configurarea hardware",
+    "language": "ro",
+    "before_md5": "3d2a27391e1964785e8365e1f2e35404",
+    "after_md5": "cffb0c18854817910cf400ec5e7a7ea0",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999473,
+    "node_id": 999473,
+    "title": "DC Motors în FTC",
+    "language": "ro",
+    "before_md5": "c76803aac844fbdef43874eb19c8de24",
+    "after_md5": "d61d50c0aa115de643a3aaa0e2698589",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999474,
+    "node_id": 999474,
+    "title": "Servos în FTC",
+    "language": "ro",
+    "before_md5": "3a135a11c5fe5fbed08b98963989b7b5",
+    "after_md5": "e949845c4c3158c2458d7ea0220660dd",
+    "reasons": [
+      "1 standalone practice prompts",
+      "2 publication-status paragraphs consolidated"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999475,
+    "node_id": 999475,
+    "title": "Gamepad în FTC",
+    "language": "ro",
+    "before_md5": "6398a8ac57dc67546170253537a1c787",
+    "after_md5": "f1a4d6a5e4a0c282f774c107f0bd3102",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999476,
+    "node_id": 999476,
+    "title": "Telemetry și debugging în FTC",
+    "language": "ro",
+    "before_md5": "e13f6b5d8ab56b362c3b87cd5848f097",
+    "after_md5": "81b2c78a9f8f71f35626ad53d17dc9e1",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999477,
+    "node_id": 999477,
+    "title": "Senzori în FTC",
+    "language": "ro",
+    "before_md5": "6a534d478d3a17c3214b71f71114499c",
+    "after_md5": "765dafa5c201f5976944f5d980693610",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999478,
+    "node_id": 999478,
+    "title": "IMU și orientarea robotului",
+    "language": "ro",
+    "before_md5": "d8f3362c6d0050cbba70a0ce2afbe850",
+    "after_md5": "be86fd730ae6ae32ae8900b02d511875",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999479,
+    "node_id": 999479,
+    "title": "Mecanum drive în FTC",
+    "language": "ro",
+    "before_md5": "a4334f004a142f74e00c5a2ae8596929",
+    "after_md5": "99fe36fa403e9f56697be973ed3497fc",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999481,
+    "node_id": 999481,
+    "title": "State machines în FTC",
+    "language": "ro",
+    "before_md5": "959ac74a1b89162a629ce6fd9929248a",
+    "after_md5": "60daa6c767121b82d10779182b3c1a7b",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999483,
+    "node_id": 999483,
+    "title": "Cablarea și conectarea hardware-ului FTC",
+    "language": "ro",
+    "before_md5": "cbfd5205b7b0768e7faf9b991ac33b28",
+    "after_md5": "31eab68347b1d61083882ba3fd53dab3",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999484,
+    "node_id": 999484,
+    "title": "FTC Dashboard",
+    "language": "ro",
+    "before_md5": "26de06713c9f3d4585d9ed387e7f26b8",
+    "after_md5": "c2ac07f0fcd143b9421a0e629a6491e4",
+    "reasons": [
+      "repair HTML-safe math / Romanian text label",
+      "1 standalone practice prompts",
+      "1 publication-status paragraphs consolidated"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999485,
+    "node_id": 999485,
+    "title": "Encodere în FTC — ticks, RPM, gear ratio și distanță",
+    "language": "ro",
+    "before_md5": "ffb78d0043c0edd11f9a8f53ae1d3807",
+    "after_md5": "884a369d8d300db596220bd4c594507a",
+    "reasons": [
+      "1 standalone practice prompts",
+      "1 duplicate mini-recaps"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999487,
+    "node_id": 999487,
+    "title": "PID robust — saturare, anti-windup și derivative filtering",
+    "language": "ro",
+    "before_md5": "ce48c85e7dbb991096b7a4e9cb68326e",
+    "after_md5": "42ed71172443e34ef10a7eddf6f7d498",
+    "reasons": [
+      "1 duplicate mini-recaps"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999488,
+    "node_id": 999488,
+    "title": "FTC Motor Velocity — setVelocity(), REV PIDF și controller custom",
+    "language": "ro",
+    "before_md5": "a4fc9a584e08d7daf04d3f3710a306c7",
+    "after_md5": "fa62d759ce76f2d676966284d6787b92",
+    "reasons": [
+      "1 duplicate mini-recaps"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999489,
+    "node_id": 999489,
+    "title": "Odometrie în FTC — dead wheels, pose și coordinate frames",
+    "language": "ro",
+    "before_md5": "a06ef62d1ed63d2b80432174da9e8c2d",
+    "after_md5": "a72397c9b5784562d9a967f5e087f010",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999490,
+    "node_id": 999490,
+    "title": "Power Diagnostics — battery sag, current și brownout",
+    "language": "ro",
+    "before_md5": "790b72b750755fad7fefc1739d220c03",
+    "after_md5": "d97e9955deff01fe512de2456c00c5ef",
+    "reasons": [
+      "1 standalone practice prompts",
+      "1 duplicate mini-recaps",
+      "2 publication-status paragraphs consolidated"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999491,
+    "node_id": 999491,
+    "title": "REV Lynx — Bulk Caching AUTO vs MANUAL",
+    "language": "ro",
+    "before_md5": "7fe4c1dc4c6fc90c703c9d8eb684277c",
+    "after_md5": "8700d2592cc6a7eeb1edd4953b212fb6",
+    "reasons": [
+      "1 standalone practice prompts",
+      "1 duplicate mini-recaps"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999492,
+    "node_id": 999492,
+    "title": "Data Validity & Freshness — null, NaN și stale data",
+    "language": "ro",
+    "before_md5": "9c3f3c819e45bb4f982f5e1af8bfe3d7",
+    "after_md5": "4a977d076894882814d6e237434f0319",
+    "reasons": [
+      "repair HTML-safe math / Romanian text label",
+      "1 standalone practice prompts",
+      "1 duplicate mini-recaps"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999493,
+    "node_id": 999493,
+    "title": "REV Hardware Client — firmware, logs, backup și diagnostic",
+    "language": "ro",
+    "before_md5": "59063db63f3375e51c2fcf8679ed8c5d",
+    "after_md5": "7b9896e15d7e5441d35876f7a48c4a12",
+    "reasons": [
+      "1 standalone practice prompts",
+      "7 repeated master-challenge prompts",
+      "1 duplicate mini-recaps",
+      "question-only evaluation list",
+      "6 publication-status paragraphs consolidated"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999494,
+    "node_id": 999494,
+    "title": "Experimentation & Reproducibility — CSV, A/B/A și Utility OpModes",
+    "language": "ro",
+    "before_md5": "ae236d7381aadfceb2ac32d23ffd1bbd",
+    "after_md5": "9fa5b24bf448b265552b085d94955f7a",
+    "reasons": [
+      "1 standalone practice prompts",
+      "1 duplicate mini-recaps"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999495,
+    "node_id": 999495,
+    "title": "Step Response & Tuning Lab — rise time, overshoot și settling",
+    "language": "ro",
+    "before_md5": "2af588771b93737bea6fcacf506e4330",
+    "after_md5": "c76bba68c4d73cc38123cc60bc597605",
+    "reasons": [
+      "1 standalone practice prompts",
+      "1 duplicate mini-recaps"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999496,
+    "node_id": 999496,
+    "title": "goBILDA Pinpoint V2 — setup, Pose2D și diagnostics",
+    "language": "ro",
+    "before_md5": "3a67d408a694a2a1f3d2e974e19f0ac3",
+    "after_md5": "532da974b9d43d161ce08020ae62cce6",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999497,
+    "node_id": 999497,
+    "title": "Pedro Pathing — Follower, Foresight și tuning",
+    "language": "ro",
+    "before_md5": "8614e184980d24926363c52b16f6e91c",
+    "after_md5": "840398a5855b8aaac129a9e74a1b53d9",
+    "reasons": [
+      "repair HTML-safe math / Romanian text label",
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999498,
+    "node_id": 999498,
+    "title": "Autonomous → TeleOp Pose Handoff",
+    "language": "ro",
+    "before_md5": "fb6ec65d2b844a3e4ca7e64a3228d966",
+    "after_md5": "0977679c66034b83b70157e39e1fb17a",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999499,
+    "node_id": 999499,
+    "title": "HuskyLens în FTC — I²C, algorithms și Color Recognition",
+    "language": "ro",
+    "before_md5": "e3b454232bd44934bf18f7e7395c7245",
+    "after_md5": "4fcfdb1229bc8058b61b05658054a222",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999500,
+    "node_id": 999500,
+    "title": "Robust HuskyLens Detection — filtering, confirmation și fallback",
+    "language": "ro",
+    "before_md5": "835f5f67dfe92486af779da8c1553dc9",
+    "after_md5": "da1b69765cddb0a2ac366e17eebfa6fb",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999501,
+    "node_id": 999501,
+    "title": "Limelight 3A în FTC — setup, pipelines și status",
+    "language": "ro",
+    "before_md5": "96a809f7f30ae38b92cc2c4b60ca05d1",
+    "after_md5": "b0d42fa6dd7e1a989987345bdc1c0799",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999502,
+    "node_id": 999502,
+    "title": "Limelight Result Validity — staleness, latency și botpose gating",
+    "language": "ro",
+    "before_md5": "871fa4f82518ec915e7aa8e8a24bbf0f",
+    "after_md5": "6a1e72e1be355d63d258711f184b1e25",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999503,
+    "node_id": 999503,
+    "title": "AprilTag Geometry — camera pose, ftcPose și robotPose",
+    "language": "ro",
+    "before_md5": "9c2aeeb70546f4dbe5dfc8cd4ac74b5f",
+    "after_md5": "6d924a9cf795c3215cf06c982e07a755",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999504,
+    "node_id": 999504,
+    "title": "VisionPortal & OpenCV Color Processing",
+    "language": "ro",
+    "before_md5": "bfcdb9083d1dc8fefaa1fcbcbb38ea10",
+    "after_md5": "5def43fe5273052f18e3e6fd944e26f8",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999505,
+    "node_id": 999505,
+    "title": "Vision + Odometry Fusion — gating, latency și relocalization",
+    "language": "ro",
+    "before_md5": "2b59ba618183c193eb098a001e9202c5",
+    "after_md5": "dbede50cfc77e9c55a108d2f6f36cda7",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999506,
+    "node_id": 999506,
+    "title": "Dual Independent Shooter & Backspin",
+    "language": "ro",
+    "before_md5": "8c267256eec0078db6492b38899fe3f9",
+    "after_md5": "e9bdd85bb8b6627cf09b2a1c5f8757d2",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999507,
+    "node_id": 999507,
+    "title": "Flywheel Characterization — command, velocity, voltage și current",
+    "language": "ro",
+    "before_md5": "632e04bb7a30f936038f22aed676cb09",
+    "after_md5": "43b94d8dffa510043f5cc8496370b925",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999510,
+    "node_id": 999510,
+    "title": "Shooter → Transfer Timing — non-blocking shot cadence",
+    "language": "ro",
+    "before_md5": "39d04d964d45b10d4bc44638f7d3e549",
+    "after_md5": "83c3c845627b2ff9a94454fde78c42c1",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999511,
+    "node_id": 999511,
+    "title": "Axon MAX MK2 & Programmer MK2 — limits, inversion și analog feedback",
+    "language": "ro",
+    "before_md5": "66320ae650118fa9f7483d957b0bd3f5",
+    "after_md5": "9ce3bde2cdb70732692e9b98392f5ec3",
+    "reasons": [
+      "1 standalone practice prompts",
+      "1 duplicate mini-recaps",
+      "2 publication-status paragraphs consolidated"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999512,
+    "node_id": 999512,
+    "title": "Intake Jam Detection & Recovery",
+    "language": "ro",
+    "before_md5": "238307227180a0961232d47f24e70b7d",
+    "after_md5": "0c5b7347435e25a871e91a72fb62b9e0",
+    "reasons": [
+      "1 standalone practice prompts",
+      "1 duplicate mini-recaps"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999513,
+    "node_id": 999513,
+    "title": "GitHub PR Workflow — branches, review, merge și rollback",
+    "language": "ro",
+    "before_md5": "df8a0f3487171288c579b24c4706b9c9",
+    "after_md5": "b35dd9fe4e223af1fdf933e476b0e4fe",
+    "reasons": [
+      "1 standalone practice prompts",
+      "1 duplicate mini-recaps"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999514,
+    "node_id": 999514,
+    "title": "Runtime Safety & Watchdogs — timeouts, safe stop și fault containment",
+    "language": "ro",
+    "before_md5": "404676acd6481c06a61f374bf9a2f7cb",
+    "after_md5": "4c65180d7ed3d697f0b9db37de750335",
+    "reasons": [
+      "1 standalone practice prompts",
+      "1 duplicate mini-recaps",
+      "2 publication-status paragraphs consolidated"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999515,
+    "node_id": 999515,
+    "title": "FTC Research Methodology — provenance, evidence și reproducible claims",
+    "language": "ro",
+    "before_md5": "b118465b67081adbba52880dedc38c7a",
+    "after_md5": "ef558728126c4013e960edf08e271fd0",
+    "reasons": [
+      "1 standalone practice prompts",
+      "1 duplicate mini-recaps"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999516,
+    "node_id": 999516,
+    "title": "Soft Start & Slew Rate Limiting",
+    "language": "ro",
+    "before_md5": "8b032e28104787beda5b21a934abf19e",
+    "after_md5": "59d5d1473052b1cb5f5d88bca3d9787a",
+    "reasons": [
+      "1 standalone practice prompts",
+      "1 duplicate mini-recaps"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999517,
+    "node_id": 999517,
+    "title": "Current-Aware Motor Control — alerts, derating și stall protection",
+    "language": "ro",
+    "before_md5": "09d338f4a094bd52ba5f45e79523e32c",
+    "after_md5": "b6abe1c21ed1ff620f0eb817c76f6d48",
+    "reasons": [
+      "1 standalone practice prompts",
+      "1 duplicate mini-recaps"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999519,
+    "node_id": 999519,
+    "title": "Motion Profiles — trapezoid, constraints și reference tracking",
+    "language": "ro",
+    "before_md5": "ac9181a4263416f20fd8e446517b4f06",
+    "after_md5": "0ac9483ca4fc80d8bf90713c96700c60",
+    "reasons": [
+      "1 standalone practice prompts",
+      "1 duplicate mini-recaps"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999520,
+    "node_id": 999520,
+    "title": "Shooter Mechanics — compresie, hood și intrare repetabilă",
+    "language": "ro",
+    "before_md5": "4554e7cb12b39071105443f239ebb374",
+    "after_md5": "6f3f7f82f00d327b1eea0afac20afcd2",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999521,
+    "node_id": 999521,
+    "title": "Flywheel Physics — inerție, energie și forța asupra bilei",
+    "language": "ro",
+    "before_md5": "536978ca2719037293e17e30af321e2d",
+    "after_md5": "83f801dde7fc2b9a4aca5358792a6a3b",
+    "reasons": [
+      "repair HTML-safe math / Romanian text label",
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999523,
+    "node_id": 999523,
+    "title": "PID 2DOF — beta, gamma și derivative kick",
+    "language": "ro",
+    "before_md5": "304dee38b1f2c178c44ad238c62f4dd2",
+    "after_md5": "0eaba1dea312244b8f6f9183448a1c3f",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999524,
+    "node_id": 999524,
+    "title": "FTC Runtime — referințe Java, GC și timp de loop",
+    "language": "ro",
+    "before_md5": "e90c8c4bdfc6b3e279f7a758f56b5e85",
+    "after_md5": "73b484dba5c71d7a17346ba2021f383e",
+    "reasons": [
+      "repair HTML-safe math / Romanian text label",
+      "1 standalone practice prompts",
+      "1 duplicate mini-recaps"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999526,
+    "node_id": 999526,
+    "title": "FTC SDK Advanced Hardware APIs — VoltageSensor și DcMotorEx",
+    "language": "ro",
+    "before_md5": "51022512d29f666859b2ddfed4fcd354",
+    "after_md5": "69ba1e47796ef19d4563efe7450742fd",
+    "reasons": [
+      "1 standalone practice prompts",
+      "1 duplicate mini-recaps"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999527,
+    "node_id": 999527,
+    "title": "FTC SDK Navigation Types — Pose2D, Pose3D, Quaternion și Units",
+    "language": "ro",
+    "before_md5": "ed4f7552c44af3633466bf4dddc3f024",
+    "after_md5": "61f9c9f12e0bfe4426be4fb7d79ad6e1",
+    "reasons": [
+      "1 standalone practice prompts",
+      "1 duplicate mini-recaps"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999528,
+    "node_id": 999528,
+    "title": "FTC SDK Raw I/O — Analog, Digital, I²C și PWM",
+    "language": "ro",
+    "before_md5": "d49a9496800ab11f747174510e8ab7da",
+    "after_md5": "7ccbc62ef61afcc7b417c7fdb006c104",
+    "reasons": [
+      "1 standalone practice prompts",
+      "1 duplicate mini-recaps"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999529,
+    "node_id": 999529,
+    "title": "LynxModule Deep Dive — hubs, RS-485 și bulk I/O",
+    "language": "ro",
+    "before_md5": "a70c43f9f5ba8a105766b86c166ff926",
+    "after_md5": "508b8ffdb133445f22731aa604bcdd0f",
+    "reasons": [
+      "1 duplicate mini-recaps",
+      "1 publication-status paragraphs consolidated"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999530,
+    "node_id": 999530,
+    "title": "RobotLog & Match Diagnostics — logs care chiar salvează un meci",
+    "language": "ro",
+    "before_md5": "576d72a26d9c98e17436c4c38cd124e8",
+    "after_md5": "1420ac71d292c2356dc765626de7aa82",
+    "reasons": [
+      "1 standalone practice prompts",
+      "1 repeated master-challenge prompts",
+      "1 duplicate mini-recaps",
+      "question-only evaluation list",
+      "1 evaluation prompt paragraphs",
+      "5 publication-status paragraphs consolidated"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999531,
+    "node_id": 999531,
+    "title": "Gradle & Maven în FTC — group, artifact, version și transitive dependencies",
+    "language": "ro",
+    "before_md5": "69a2fd6a397e2f3b189cabd10c8558b8",
+    "after_md5": "09ffd0f8429607b746c3b0f4b534d49d",
+    "reasons": [
+      "1 standalone practice prompts",
+      "1 duplicate mini-recaps",
+      "1 evaluation prompt paragraphs",
+      "1 publication-status paragraphs consolidated"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999532,
+    "node_id": 999532,
+    "title": "Dependency Conflicts în FTC — exclusions fără magie neagră",
+    "language": "ro",
+    "before_md5": "b8182292374cc712fad8748aefbddf8a",
+    "after_md5": "263616c59c2abf979f177afe7b3c7271",
+    "reasons": [
+      "1 standalone practice prompts",
+      "1 duplicate mini-recaps"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999533,
+    "node_id": 999533,
+    "title": "Sloth — hot reload, @Pinned și full install",
+    "language": "ro",
+    "before_md5": "2778f70a700e41df06ee218e0f5317a1",
+    "after_md5": "7fa86800dc08b45508421b3f7267aad0",
+    "reasons": [
+      "1 standalone practice prompts",
+      "1 duplicate mini-recaps"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999534,
+    "node_id": 999534,
+    "title": "Slothboard, FTC Dashboard & Panels — cine îl înlocuiește pe cine",
+    "language": "ro",
+    "before_md5": "8c23aa990319344815997be7a7752b20",
+    "after_md5": "9636fda09980ff3cb6b887bcbe2b759e",
+    "reasons": [
+      "1 standalone practice prompts",
+      "1 duplicate mini-recaps"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999535,
+    "node_id": 999535,
+    "title": "FTC Library Map — SDK, Pedro, Road Runner, Ivy, NextFTC, FTCLib",
+    "language": "ro",
+    "before_md5": "7df7c95f4cb1a8b595f9bc1ad7b1ed52",
+    "after_md5": "c70802dbec5b8bc957525a0b894d2e61",
+    "reasons": [
+      "1 duplicate mini-recaps"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999536,
+    "node_id": 999536,
+    "title": "Command Architecture — scheduler, subsystem, requirement și lifecycle",
+    "language": "ro",
+    "before_md5": "15302d6be4b81a1e09830d3008bedd39",
+    "after_md5": "0db9ff1f583e3efbcc5d36ea83f3bc7a",
+    "reasons": [
+      "1 standalone practice prompts",
+      "1 duplicate mini-recaps",
+      "duplicate lifecycle text card; attachment preserved in library"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999537,
+    "node_id": 999537,
+    "title": "Ivy — commands, priorities, requirements și Pedro integration",
+    "language": "ro",
+    "before_md5": "887eb4b1ea59cb4a2aabca7c923c2dd1",
+    "after_md5": "0a89269159166d6449991b659d0be937",
+    "reasons": [
+      "1 duplicate mini-recaps"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999538,
+    "node_id": 999538,
+    "title": "NextFTC v2 — Mechanism, Commands, Hardware și Control",
+    "language": "ro",
+    "before_md5": "5d22e62557a0c742956003d836609dce",
+    "after_md5": "4ddeddac2d2dca62d4177d043db43d3d",
+    "reasons": [
+      "1 standalone practice prompts",
+      "1 duplicate mini-recaps"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999539,
+    "node_id": 999539,
+    "title": "FTCLib Command-Based — CommandScheduler, groups și CommandOpMode",
+    "language": "ro",
+    "before_md5": "e4358a5c2d7141a290c3cdb39038183b",
+    "after_md5": "3e9e2d7d237fba7b551974efc4ef3172",
+    "reasons": [
+      "1 standalone practice prompts",
+      "1 duplicate mini-recaps"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999540,
+    "node_id": 999540,
+    "title": "FSM vs Ivy vs NextFTC vs FTCLib — cum alegi arhitectura",
+    "language": "ro",
+    "before_md5": "8998e86ba342d01eb0df001ce2b5187b",
+    "after_md5": "cea95b53f5526cba6511416b977e662f",
+    "reasons": [
+      "1 standalone practice prompts",
+      "1 duplicate mini-recaps"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999541,
+    "node_id": 999541,
+    "title": "Pedro 3 Deep Dive — Follower, Foresight și architecture",
+    "language": "ro",
+    "before_md5": "fdd036d5c53912f8ca1ad534746f9e74",
+    "after_md5": "d13b2b0a63de6d39a186452e110893c7",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999542,
+    "node_id": 999542,
+    "title": "Pedro 3 Constraints — velocity, acceleration, braking și endpoints",
+    "language": "ro",
+    "before_md5": "2840be6e1f9b04ddc79d6a82c51da3c6",
+    "after_md5": "1d0a7fa4f1c1f4ce7b4b9c476d8479d7",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999543,
+    "node_id": 999543,
+    "title": "Pedro 3 AutoTune, Debugging și Dynamic Pathing",
+    "language": "ro",
+    "before_md5": "f8ac962ba5ce20e906eca8c0a7132eaa",
+    "after_md5": "374b8b1fedd1f07e6fb966f8f0b5e6c9",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999544,
+    "node_id": 999544,
+    "title": "Road Runner 1.0.x — core, actions, ftc și architecture",
+    "language": "ro",
+    "before_md5": "aa4f0862ed76cc2dc9cecabf974f7333",
+    "after_md5": "2b2673b89cc851f48458cb5ac5870f41",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999545,
+    "node_id": 999545,
+    "title": "Road Runner Actions — sequential, parallel și cooperative execution",
+    "language": "ro",
+    "before_md5": "9047517f90a4ebe227713846784a6c0b",
+    "after_md5": "88e5c79ac3730e9e23f4a8c228928323",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999546,
+    "node_id": 999546,
+    "title": "Road Runner 1.0 — tuning, constraints, pose mapping și cancellation",
+    "language": "ro",
+    "before_md5": "8d98e09157a983a313de2a071826c8d5",
+    "after_md5": "0d6515441250bb5797a1b771f6cf5f47",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999547,
+    "node_id": 999547,
+    "title": "Threads în FTC — concurrency, scheduling și costul real",
+    "language": "ro",
+    "before_md5": "66c48d9ff31dbb2cbb182e5ceb3c45a2",
+    "after_md5": "ee125c2506bff695d437e1f456da9bf1",
+    "reasons": [
+      "1 standalone practice prompts",
+      "1 publication-status paragraphs consolidated"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999549,
+    "node_id": 999549,
+    "title": "Mutex, Semaphore și Deadlock — semaforul pe bune",
+    "language": "ro",
+    "before_md5": "b6460d6dfd842f4724d2ac60111d8273",
+    "after_md5": "013ca739154d9b46ae8c996974a9a766",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999550,
+    "node_id": 999550,
+    "title": "Producer–Consumer & ExecutorService — workers fără haos",
+    "language": "ro",
+    "before_md5": "2588102322c0240c0347cc832973ec9e",
+    "after_md5": "07c348ab365ab19078c76271f79d0ff2",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999553,
+    "node_id": 999553,
+    "title": "Complementary Filter — fusion simplu înainte de Kalman",
+    "language": "ro",
+    "before_md5": "33eafcb2f8401ae917395f5d4c739a04",
+    "after_md5": "d0ce800f86f0dbeba7fefeefe4cf66a2",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999554,
+    "node_id": 999554,
+    "title": "Kalman Filter 1D — prediction, correction și Kalman gain",
+    "language": "ro",
+    "before_md5": "c529d15442c92d72df6d2344ff6c706a",
+    "after_md5": "53b6ea98cc6df5cd48e2848cdf75bb36",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999555,
+    "node_id": 999555,
+    "title": "EKF pentru robot — nonlinear motion și Jacobians",
+    "language": "ro",
+    "before_md5": "cce2780a500ba9b40e682383563a4926",
+    "after_md5": "2e3f5d158d3f74aea5723cb09890651e",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999556,
+    "node_id": 999556,
+    "title": "Vision Fusion — latency, gating și Mahalanobis distance",
+    "language": "ro",
+    "before_md5": "0ce4c26462e49581237418ab6a7b423a",
+    "after_md5": "aac07d171eddefecafd5b21337aec2c7",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999557,
+    "node_id": 999557,
+    "title": "State-Space Control — x, A, B, C, D fără magie",
+    "language": "ro",
+    "before_md5": "d0935b55d5a005ef470234184e354a5c",
+    "after_md5": "14cf0f0e997142030b2261a9fb42cc78",
+    "reasons": [
+      "2 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999558,
+    "node_id": 999558,
+    "title": "LQR — control optim cu Q și R",
+    "language": "ro",
+    "before_md5": "96f9dee61b70f83e09db863449d015ca",
+    "after_md5": "065f35fc66c1319d3244ea02651fe4a3",
+    "reasons": [
+      "repair HTML-safe math / Romanian text label",
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999559,
+    "node_id": 999559,
+    "title": "MPC — Model Predictive Control cu constraints",
+    "language": "ro",
+    "before_md5": "0ca8555188cad14656edfd5ac93fee01",
+    "after_md5": "f50d10735268bfb75e50dd25dba2bec4",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999560,
+    "node_id": 999560,
+    "title": "System Identification — cum obții un model din date",
+    "language": "ro",
+    "before_md5": "2994ab7421117e7e06e92b914cf240ac",
+    "after_md5": "5ce3a572ed575c215b502d8376ed5fcf",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999561,
+    "node_id": 999561,
+    "title": "PID vs LQR vs MPC — când merită complexitatea",
+    "language": "ro",
+    "before_md5": "ffcd5751b5d106cd7416de3d178c3214",
+    "after_md5": "9854d99aabeab9ecd3e8eb2f24464394",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999562,
+    "node_id": 999562,
+    "title": "Localization vs Mapping vs SLAM — ce problemă rezolvi",
+    "language": "ro",
+    "before_md5": "93f92d360fee895bf6051137d4f85cc7",
+    "after_md5": "bb0441b363fe34f69624cf846539a445",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999563,
+    "node_id": 999563,
+    "title": "Landmarks & Data Association — ce observație aparține cui",
+    "language": "ro",
+    "before_md5": "620cc807aaa97029409af2b8a101bfef",
+    "after_md5": "c59c4d830de8096ad4e882265c720d34",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999564,
+    "node_id": 999564,
+    "title": "Pose Graph & Loop Closure — corectarea drift-ului global",
+    "language": "ro",
+    "before_md5": "c482bbdabc2ed6fb87b7471f2ab954e5",
+    "after_md5": "54cedf8e7bd26c0098a8dfe7eba16e5e",
+    "reasons": [
+      "repair HTML-safe math / Romanian text label",
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999565,
+    "node_id": 999565,
+    "title": "SLAM în FTC — când este util și când este overkill",
+    "language": "ro",
+    "before_md5": "20201a1bfccd7c3c243c7df6fbe016ff",
+    "after_md5": "1f8359fa8b9c487ad21e2d2ef2a7b5b6",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999566,
+    "node_id": 999566,
+    "title": "Kinematics & Coordinate Transforms — forward, inverse, robot-centric și field-centric",
+    "language": "ro",
+    "before_md5": "3a86e77f393a6b938f147b3c88d96b31",
+    "after_md5": "698f0fd22c9df61130e528bc7d078bbd",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999567,
+    "node_id": 999567,
+    "title": "AprilTag Clusters & SDK 12.0 — Single vs Cluster detections",
+    "language": "ro",
+    "before_md5": "744ed2bab52ed1d9080f649a6aeec4e1",
+    "after_md5": "d5ec3085dcb200c5aa01c62b6fca4c2d",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999568,
+    "node_id": 999568,
+    "title": "Vision Performance & Camera Lifecycle — FPS, resolution, decimation și CPU",
+    "language": "ro",
+    "before_md5": "1b03335db92f6f865e8ef878ac68b87c",
+    "after_md5": "cd9f923d1a1a340e718b591b4092195d",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999569,
+    "node_id": 999569,
+    "title": "Simulation & Offline Testing — pure Java, replay și EOCV-Sim",
+    "language": "ro",
+    "before_md5": "f015e32df5438d12fe5c20e35c042215",
+    "after_md5": "9c7c012f4638406ee1ceb99fee91c63d",
+    "reasons": [
+      "1 standalone practice prompts",
+      "1 duplicate mini-recaps"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999570,
+    "node_id": 999570,
+    "title": "Mechanism State Machines — intake, transfer, jam și override",
+    "language": "ro",
+    "before_md5": "1643945ccafe354e3155049af8a7e33f",
+    "after_md5": "90a4331ed7398ec14ed2e091176f7687",
+    "reasons": [
+      "1 standalone practice prompts",
+      "1 duplicate mini-recaps"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999571,
+    "node_id": 999571,
+    "title": "Beam-break Projectile Detection — timing fără ghicit",
+    "language": "ro",
+    "before_md5": "cfb10f5869675799990445a4dbcd9554",
+    "after_md5": "5e85b98a502c4521de76a66576e779af",
+    "reasons": [
+      "1 duplicate mini-recaps"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999573,
+    "node_id": 999573,
+    "title": "Driver Hub — pornire, baterie, USB și recuperare",
+    "language": "ro",
+    "before_md5": "09d266c824b1d82e1240143aced35a0a",
+    "after_md5": "35ca46bf41ad1890d402bd1fbaa16d51",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999574,
+    "node_id": 999574,
+    "title": "Comunicații FTC — Wi-Fi, ping, deconectări și diagnostic",
+    "language": "ro",
+    "before_md5": "f6dc0614509f176a43a734bc65ecb9f3",
+    "after_md5": "83cf61ff5672205a4eabe1eb40f5df87",
+    "reasons": [
+      "1 standalone practice prompts",
+      "4 evaluation prompt paragraphs",
+      "5 publication-status paragraphs consolidated"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999575,
+    "node_id": 999575,
+    "title": "ESD în FTC — efecte, prevenție și diagnostic",
+    "language": "ro",
+    "before_md5": "fe42b8acb84fc215a5f2bbd1c0e2c6ca",
+    "after_md5": "e446fc13bb9326781bb50fe10fae194e",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999576,
+    "node_id": 999576,
+    "title": "Homing și limite — zero, senzori și mecanisme",
+    "language": "ro",
+    "before_md5": "ddfc49750628828756669bd23d7b161e",
+    "after_md5": "e8e8e6cf3f0fa1186023b176db667fa1",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999577,
+    "node_id": 999577,
+    "title": "Oprire, restart și reluarea programului FTC",
+    "language": "ro",
+    "before_md5": "0834834f1f10d0224d5b7dcc420ad51e",
+    "after_md5": "b8fbff3a275d10463ccb34d4b8d4cc40",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999584,
+    "node_id": 999584,
+    "title": "Competition Manual / Game Manual",
+    "language": "ro",
+    "before_md5": "a0e097f0dde481c3dc46e11bf948f28c",
+    "after_md5": "14c2848f58e0d40d515bc3ca8908bfbc",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999585,
+    "node_id": 999585,
+    "title": "Robotul FTC",
+    "language": "ro",
+    "before_md5": "53a73e802efe623c4282a65d177973e1",
+    "after_md5": "9573d1665928225f8fb15aca344c53c7",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999586,
+    "node_id": 999586,
+    "title": "FTC Control System",
+    "language": "ro",
+    "before_md5": "7f286416ddaa9640c47265cfd537c475",
+    "after_md5": "154b25004853a2d2633e8ec70d81ccea",
+    "reasons": [
+      "2 standalone practice prompts",
+      "1 repeated master-challenge prompts",
+      "question-only evaluation list",
+      "3 publication-status paragraphs consolidated"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999587,
+    "node_id": 999587,
+    "title": "Cum funcționează un meci FTC",
+    "language": "ro",
+    "before_md5": "e4104fdda2901f7c5a2fb706c88b9fb2",
+    "after_md5": "52624d27bb2c940dd6175a097ca0062b",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999588,
+    "node_id": 999588,
+    "title": "Events & competiții FTC",
+    "language": "ro",
+    "before_md5": "77ee4077c3c4b58faa6ab22c2cf89089",
+    "after_md5": "a0a2b50707d196057297940c89e8defc",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999591,
+    "node_id": 999591,
+    "title": "Prima autonomie completă — Pedro, Road Runner și simulare",
+    "language": "ro",
+    "before_md5": "e11e677db6ea9c496607860e892b0417",
+    "after_md5": "d610783181d937bb6ba68f4375e75dd0",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999594,
+    "node_id": 999594,
+    "title": "Matematica senzorului de culoare — RGB, Euclid, Manhattan și saturație",
+    "language": "ro",
+    "before_md5": "f9cfbb5493b7f85f847488d726c539b5",
+    "after_md5": "b9e3f4e98472c5dfd45ff73da9d248e5",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999620,
+    "node_id": 999620,
+    "title": "Curba Bézier — de la LERP la De Casteljau",
+    "language": "ro",
+    "before_md5": "ec835b03c255362b004fb68a4a6e4828",
+    "after_md5": "9488dc17d7f5852da95977315d1b9a47",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999621,
+    "node_id": 999621,
+    "title": "Continuitatea între curbe — C¹, C², G¹ și G²",
+    "language": "ro",
+    "before_md5": "f251cddbd71fe7a8f7a05b6659e4921a",
+    "after_md5": "59ba321da0f586043494a8ffe0c05f54",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999622,
+    "node_id": 999622,
+    "title": "Spline Hermite cubic — poziții și tangente",
+    "language": "ro",
+    "before_md5": "99f9089756381133496109ca520ae487",
+    "after_md5": "c7373ece365bde6bc55fdde167fb3927",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999623,
+    "node_id": 999623,
+    "title": "Curbura și accelerația laterală",
+    "language": "ro",
+    "before_md5": "f6253bf710fb61cdb0782ce50984ede1",
+    "after_md5": "d6ee9b3bccdc1090966a327785612da5",
+    "reasons": [
+      "repair HTML-safe math / Romanian text label",
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999624,
+    "node_id": 999624,
+    "title": "Markeri în autonomie — timp și distanță",
+    "language": "ro",
+    "before_md5": "90b41ae1acda4db778a851bc912b7d09",
+    "after_md5": "724c693940b332998e335b1c3bf84d0c",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999625,
+    "node_id": 999625,
+    "title": "Traseu, heading și traiectorie",
+    "language": "ro",
+    "before_md5": "a555d0acd1eea7fbbc066a31e320f76f",
+    "after_md5": "6521881b421a92299c065a9c0f96b535",
+    "reasons": [
+      "repair HTML-safe math / Romanian text label",
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999626,
+    "node_id": 999626,
+    "title": "Regresie în Pedro AutoTune — răspuns și frânare",
+    "language": "ro",
+    "before_md5": "d00399c87f714d1563a77db2521612f5",
+    "after_md5": "7d1b1999d6ec2d76de3af3d6db2e8203",
+    "reasons": [
+      "repair HTML-safe math / Romanian text label",
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999627,
+    "node_id": 999627,
+    "title": "Pole placement — câștigurile unui PI de viteză",
+    "language": "ro",
+    "before_md5": "81aebd09d480f6648fea12b146593c76",
+    "after_md5": "b21da6764571d6f7cdb00720df76c41e",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999628,
+    "node_id": 999628,
+    "title": "Hermite quintic în Road Runner",
+    "language": "ro",
+    "before_md5": "3d948695430b349009777e9dbaeb888e",
+    "after_md5": "08d5d3fa7c1dad63c31c6f45e1681bb9",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999629,
+    "node_id": 999629,
+    "title": "Regresie liniară în Road Runner — kS și kV",
+    "language": "ro",
+    "before_md5": "2653cdf2905c83e7c6710e5db22b687b",
+    "after_md5": "2cb8802c5058caa2a37a1fddff47a474",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999630,
+    "node_id": 999630,
+    "title": "Tangenta unei curbe Bézier",
+    "language": "ro",
+    "before_md5": "0a8babb88f9fad6e68109b5fb1236149",
+    "after_md5": "3a32b082f21404ee29638b71c5d3f1d2",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999682,
+    "node_id": 999682,
+    "title": "De la motorul DC la matrice și funcția de transfer",
+    "language": "ro",
+    "before_md5": "f5053cc1d9fa02134cb5a97da1244510",
+    "after_md5": "73b111af1f813967f3fa76d95296c11e",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999686,
+    "node_id": 999686,
+    "title": "Integrale de contur — cum apare 2πi pe cercul unitate",
+    "language": "ro",
+    "before_md5": "f9d3262f45abd20928438b13ae9741ec",
+    "after_md5": "c456153cff290226acffc3ff41d67b6d",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999687,
+    "node_id": 999687,
+    "title": "Ecuații diferențiale — exponentul, amortizarea și rădăcina dublă",
+    "language": "ro",
+    "before_md5": "460ad110253e36ab4c0698a78116abd5",
+    "after_md5": "721cca332d00946ecde42a3004a638eb",
+    "reasons": [
+      "repair HTML-safe math / Romanian text label"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999688,
+    "node_id": 999688,
+    "title": "Stabilitate Lyapunov — cum demonstrezi scăderea fără să rezolvi ecuația",
+    "language": "ro",
+    "before_md5": "1af1a649addcd36a20e737eefede180a",
+    "after_md5": "9041cefd397a5bf629ecd741001faedc",
+    "reasons": [
+      "repair HTML-safe math / Romanian text label",
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999690,
+    "node_id": 999690,
+    "title": "Anti-windup — back-calculation din comanda executată",
+    "language": "ro",
+    "before_md5": "e8ccf3295626f3df5fdeca16703f8775",
+    "after_md5": "7f41c6723e1261d05828d497bd477df5",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999691,
+    "node_id": 999691,
+    "title": "Anti-windup — limitarea contribuției integrale",
+    "language": "ro",
+    "before_md5": "d4295321508060a78223f30afa892984",
+    "after_md5": "79e39824a95a93cfb4de23238c79171c",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999692,
+    "node_id": 999692,
+    "title": "Anti-windup — integrarea condiționată în ambele sensuri",
+    "language": "ro",
+    "before_md5": "6f5ae914858fbeee9210134032a4dcef",
+    "after_md5": "b2ae39b56dfd62ecb6c38c9cff784c2c",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999693,
+    "node_id": 999693,
+    "title": "Limelight 3A — urmărirea unui AprilTag cu un suport panoramic",
+    "language": "ro",
+    "before_md5": "9432b96b3e2d865866fb91fa8270998c",
+    "after_md5": "3803948d0717962483ea133857453af5",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999694,
+    "node_id": 999694,
+    "title": "Limelight și predicție — timestamp, întârziere și cadre pierdute",
+    "language": "ro",
+    "before_md5": "14d75cae6a3e79e6e6eb56011674d6ae",
+    "after_md5": "e6ebafbbf2e660a7d34a2bddb10fdba7",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999696,
+    "node_id": 999696,
+    "title": "Kalman matricial — de la un unghi la unghi și viteză",
+    "language": "ro",
+    "before_md5": "6060301729e534a966672426809ec8a2",
+    "after_md5": "28a213f71a6b7b3d6e4f8c378acb1b21",
+    "reasons": [
+      "2 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999709,
+    "node_id": 999709,
+    "title": "Șuruburi, piulițe, șaibe și strângere",
+    "language": "ro",
+    "before_md5": "5f58369c67c4a64f97a6885ffce8c306",
+    "after_md5": "e08786cbb257d40918523cd10d63680f",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 355,
+    "node_id": 999622,
+    "title": "",
+    "language": "en",
+    "before_md5": "637ae94394ab98df52846046bd988eae",
+    "after_md5": "c3532a46dd2b5481ee1668eebe4e860d",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 356,
+    "node_id": 999630,
+    "title": "",
+    "language": "en",
+    "before_md5": "46359d6733714096f6f8923a9f154be5",
+    "after_md5": "f8fa57e12dcd3f45dca09ca1943a8fc5",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 837,
+    "node_id": 999469,
+    "title": "",
+    "language": "en",
+    "before_md5": "de383e3d85032fe3fa2b646cd5e76210",
+    "after_md5": "06c7ad11727b73d76125b674b8d5a5df",
+    "reasons": [
+      "1 standalone practice prompts",
+      "2 English translation notices consolidated"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 913,
+    "node_id": 999470,
+    "title": "",
+    "language": "en",
+    "before_md5": "68f3f0f7ba1545b764b88f8fc63ef6c3",
+    "after_md5": "a0b73708175d7df214b4d0acecc3a6d9",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 1048,
+    "node_id": 999474,
+    "title": "",
+    "language": "en",
+    "before_md5": "15fc75f9c8a57ed82a8902e8c0f66f3f",
+    "after_md5": "ea7ebf177d7aafa7bcbdc4c710662122",
+    "reasons": [
+      "2 English translation notices consolidated"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 1607,
+    "node_id": 999490,
+    "title": "",
+    "language": "en",
+    "before_md5": "7b00749d046d452c8c8ce4618cdacda1",
+    "after_md5": "f988b80258caff88f6dbbde6ad83fee6",
+    "reasons": [
+      "2 English translation notices consolidated"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 1725,
+    "node_id": 999491,
+    "title": "",
+    "language": "en",
+    "before_md5": "239f5f9249b9c26e95d94a81df53cb9b",
+    "after_md5": "fd17a908d65f980b7f5ca654cd763c55",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 1726,
+    "node_id": 999492,
+    "title": "",
+    "language": "en",
+    "before_md5": "ea5ae68088e95b1f6750a3390a7fca8d",
+    "after_md5": "d4d0f895d48a0fe2ef80d3e6793f7919",
+    "reasons": [
+      "repair HTML-safe math / Romanian text label",
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 1727,
+    "node_id": 999493,
+    "title": "",
+    "language": "en",
+    "before_md5": "8e4b9c6ee2c6c0e08bfc2e3726665a16",
+    "after_md5": "702bb1bcc2df272d09f679092e0b21a4",
+    "reasons": [
+      "1 standalone practice prompts",
+      "7 English translation notices consolidated"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 1728,
+    "node_id": 999494,
+    "title": "",
+    "language": "en",
+    "before_md5": "8131402b11f92d01e5687e022de96e4e",
+    "after_md5": "aa7420c8e1eb3104487abe38b8bbf2ba",
+    "reasons": [
+      "2 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 1729,
+    "node_id": 999495,
+    "title": "",
+    "language": "en",
+    "before_md5": "b1ba56cad5ae4093ebbb71e3acdda5f8",
+    "after_md5": "87d0e4786334e0ad5af9d8527b4a2a4f",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 1843,
+    "node_id": 999496,
+    "title": "",
+    "language": "en",
+    "before_md5": "fc8a74028eeec3b918a8ecee5cbb101e",
+    "after_md5": "bfdcb3f9c687cee917cc258dba282e02",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 1844,
+    "node_id": 999497,
+    "title": "",
+    "language": "en",
+    "before_md5": "d41a4c7f3e08f1974c12e14faeb4b44f",
+    "after_md5": "ca4fddd888d1b298d8ae2363b000c394",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 1846,
+    "node_id": 999499,
+    "title": "",
+    "language": "en",
+    "before_md5": "f5418dc9119e0124a867577f0ce8f28d",
+    "after_md5": "59c058b44eb17f2acbac429e113c54a0",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 1847,
+    "node_id": 999500,
+    "title": "",
+    "language": "en",
+    "before_md5": "78329720de5475650562e161993a3c60",
+    "after_md5": "0dd816cd3c6e91b36dafe208e3d074af",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 1963,
+    "node_id": 999501,
+    "title": "",
+    "language": "en",
+    "before_md5": "813a767a29570f12bdb243b4ac7de88c",
+    "after_md5": "70359b45ed35149c4047d591bac3abdf",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 1964,
+    "node_id": 999502,
+    "title": "",
+    "language": "en",
+    "before_md5": "99ded7b104b70bc1c6e4ac36b3717259",
+    "after_md5": "7d6efda0a7382a22e30dccf5767f54f2",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 1967,
+    "node_id": 999505,
+    "title": "",
+    "language": "en",
+    "before_md5": "a03b372ebe4a9bffde0bd4e5d74155d5",
+    "after_md5": "6db34e406814b84d0ce2e7936ac1a174",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 2078,
+    "node_id": 999507,
+    "title": "",
+    "language": "en",
+    "before_md5": "b3f4c437b2ba081edd06847aad89b750",
+    "after_md5": "33ed7e8804197a958600afda347387a6",
+    "reasons": [
+      "2 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 2079,
+    "node_id": 999508,
+    "title": "",
+    "language": "en",
+    "before_md5": "fa2f59384cd2fc8769b44d0f1aa5badb",
+    "after_md5": "fdf500154dc8a23b8223933184636444",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 2185,
+    "node_id": 999511,
+    "title": "",
+    "language": "en",
+    "before_md5": "204c23cb87ff820849084c8826c1e49a",
+    "after_md5": "5e8356776c8c98a14b8f1ad09f80aa98",
+    "reasons": [
+      "1 standalone practice prompts",
+      "2 English translation notices consolidated"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 2186,
+    "node_id": 999512,
+    "title": "",
+    "language": "en",
+    "before_md5": "7d4534c2156fa67f00d9715fe0b6fec1",
+    "after_md5": "34a9c6e8d6db4839887da15939201d4a",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 2187,
+    "node_id": 999513,
+    "title": "",
+    "language": "en",
+    "before_md5": "bf7a2010868ef7b953d45e57947777cd",
+    "after_md5": "3f0e43d3a1352a4d5942f71b711fe661",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 2188,
+    "node_id": 999514,
+    "title": "",
+    "language": "en",
+    "before_md5": "b3f0bd003eac2e1683c358e0c9fd512a",
+    "after_md5": "3c3dccdd9aa85ea9e0fca81fa229343a",
+    "reasons": [
+      "1 standalone practice prompts",
+      "2 English translation notices consolidated"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 2189,
+    "node_id": 999515,
+    "title": "",
+    "language": "en",
+    "before_md5": "8381212f24bbcae086050288c68fc212",
+    "after_md5": "9cfef247987c141b0be1a16eb12d6c99",
+    "reasons": [
+      "2 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 2287,
+    "node_id": 999516,
+    "title": "",
+    "language": "en",
+    "before_md5": "02d7a5c19ab9f74386c5021bc6f9720b",
+    "after_md5": "a82ac8129c9ad7acfd4c8ffc9e3b2463",
+    "reasons": [
+      "repair HTML-safe math / Romanian text label",
+      "2 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 2288,
+    "node_id": 999517,
+    "title": "",
+    "language": "en",
+    "before_md5": "d4aa3247bb7bddc2ef19c80a4708425a",
+    "after_md5": "d667eb25b258c0dcbf52139695d9f5dc",
+    "reasons": [
+      "2 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 2289,
+    "node_id": 999518,
+    "title": "",
+    "language": "en",
+    "before_md5": "8abb2ef456cb798ef9e32a8dc73ebcf5",
+    "after_md5": "cb461e8003ee696fc9d01feb63661d7d",
+    "reasons": [
+      "repair HTML-safe math / Romanian text label",
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 2290,
+    "node_id": 999519,
+    "title": "",
+    "language": "en",
+    "before_md5": "0de4072c4d1378d56482029f80e13ec2",
+    "after_md5": "105dd83987f25ecbf9c1bc5309a48789",
+    "reasons": [
+      "repair HTML-safe math / Romanian text label",
+      "2 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 2291,
+    "node_id": 999520,
+    "title": "",
+    "language": "en",
+    "before_md5": "a8e58f90527524937af7cc549f8662cc",
+    "after_md5": "4321e8428b8dd7c7190763ae59283a04",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 2369,
+    "node_id": 999521,
+    "title": "",
+    "language": "en",
+    "before_md5": "74de2ea14d079c466765bc1134afbd3d",
+    "after_md5": "dc2d718f98a75dafbdef61e4ce4c8d02",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 2370,
+    "node_id": 999522,
+    "title": "",
+    "language": "en",
+    "before_md5": "88104dffedca55052aa12c5bc0114888",
+    "after_md5": "2ebf861aada43668e17e59406b938112",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 2371,
+    "node_id": 999523,
+    "title": "",
+    "language": "en",
+    "before_md5": "641448d9507c34a1cd61ff4a9b2df572",
+    "after_md5": "b258705b7be2f026a38de484e34b2018",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 2372,
+    "node_id": 999524,
+    "title": "",
+    "language": "en",
+    "before_md5": "2f20317d1d71809648d18a258642f3f3",
+    "after_md5": "6c28c9e2013e828c961c1d6d54d37360",
+    "reasons": [
+      "repair HTML-safe math / Romanian text label",
+      "2 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 2443,
+    "node_id": 999526,
+    "title": "",
+    "language": "en",
+    "before_md5": "c9f5554971ffcf343edea42d51978efc",
+    "after_md5": "353d7232cd9ca279a0a10eb1fd52cded",
+    "reasons": [
+      "2 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 2445,
+    "node_id": 999528,
+    "title": "",
+    "language": "en",
+    "before_md5": "f8b3d3757fda0cb831b5bb91dba4e3aa",
+    "after_md5": "094a0f7e92a13a5d9125306632730b28",
+    "reasons": [
+      "2 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 2446,
+    "node_id": 999529,
+    "title": "",
+    "language": "en",
+    "before_md5": "4bd01cf471beba50694d51256d0fc64b",
+    "after_md5": "3efd38b5c3d6a4ec18808be5f20a2259",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 2447,
+    "node_id": 999530,
+    "title": "",
+    "language": "en",
+    "before_md5": "2e25d97a8e23e31b0d13ab4d78e60bda",
+    "after_md5": "1d5e3c72837f7eaf980acbb8f08bcb1f",
+    "reasons": [
+      "1 standalone practice prompts",
+      "5 English translation notices consolidated"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 2518,
+    "node_id": 999532,
+    "title": "",
+    "language": "en",
+    "before_md5": "8d430d6b2265395c97b1b20e266003d4",
+    "after_md5": "4f7163f58a163696311f22056b436d3f",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 2520,
+    "node_id": 999534,
+    "title": "",
+    "language": "en",
+    "before_md5": "726a7f229301faf5ca83ff92592ec1ac",
+    "after_md5": "e39e8e1005a1a0d2a52d16754446eb6a",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 2579,
+    "node_id": 999536,
+    "title": "",
+    "language": "en",
+    "before_md5": "1a056c9c25b288b47cf079932c8edbd1",
+    "after_md5": "e8d987db4ec3d02eec4455dee2f77daf",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 2581,
+    "node_id": 999538,
+    "title": "",
+    "language": "en",
+    "before_md5": "ca3216a36d712f71e0102b4448e30921",
+    "after_md5": "cc7b853dcf08ab3b84b112091bc69540",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 2582,
+    "node_id": 999539,
+    "title": "",
+    "language": "en",
+    "before_md5": "a5fd93216087363c9ddf1c845d7f3867",
+    "after_md5": "2698b87aaa12a78f8d2f90ea2d67fff3",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 2583,
+    "node_id": 999540,
+    "title": "",
+    "language": "en",
+    "before_md5": "b28bbf338c617d7d0c1a2e38f8f9da4c",
+    "after_md5": "5379486188f03c290662ba6cefdf44b8",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 2655,
+    "node_id": 999541,
+    "title": "",
+    "language": "en",
+    "before_md5": "59a8c224d7dd5d966b1f05a64473c5ec",
+    "after_md5": "1905d8516dcd5a34e14611fbbadc1e96",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 2656,
+    "node_id": 999542,
+    "title": "",
+    "language": "en",
+    "before_md5": "18ff4ea3ec505e74bd90c2b645427dc8",
+    "after_md5": "5fc28a93dc1e6c689a86899ac3985f5a",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 2657,
+    "node_id": 999543,
+    "title": "",
+    "language": "en",
+    "before_md5": "f7e9816a2bde3fa847a2040adcf5d810",
+    "after_md5": "f8874b158fc1d07f9d03a026592f2f28",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 2658,
+    "node_id": 999544,
+    "title": "",
+    "language": "en",
+    "before_md5": "f0ba90bae6a10b6a7311e3f06f71327c",
+    "after_md5": "b48d496b62365b4ffd75a106c2d34334",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 2659,
+    "node_id": 999545,
+    "title": "",
+    "language": "en",
+    "before_md5": "6bfb53c1a8b1f73e26599c8af38089db",
+    "after_md5": "14debc97f68aa849e9eb42e5e9703fbe",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 2741,
+    "node_id": 999546,
+    "title": "",
+    "language": "en",
+    "before_md5": "da4def4ffd3c2e431d5af1fcd9ec7193",
+    "after_md5": "0da0ee05456cb0d44aed991aafb71508",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 2742,
+    "node_id": 999547,
+    "title": "",
+    "language": "en",
+    "before_md5": "9476630f67f9b29e99e748081e5c985e",
+    "after_md5": "807e2aafbab19a0fd83997e6c0bed5fe",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 2744,
+    "node_id": 999549,
+    "title": "",
+    "language": "en",
+    "before_md5": "9104a3ffc8e66bd6a7eaaf7ec1346249",
+    "after_md5": "1b902b3d08b0d9a0151439a802a9633e",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 2745,
+    "node_id": 999550,
+    "title": "",
+    "language": "en",
+    "before_md5": "57d9f5daa502c5d4faa59c19b5c001cd",
+    "after_md5": "5858be076a390b23e31b616335e7f6f1",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 2807,
+    "node_id": 999551,
+    "title": "",
+    "language": "en",
+    "before_md5": "5ae6530cc7a6eca90da36b8509854f8f",
+    "after_md5": "07df4ab053731aa651072c9c224e972a",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 2809,
+    "node_id": 999553,
+    "title": "",
+    "language": "en",
+    "before_md5": "56c52b7658d77af949328f4a1deff930",
+    "after_md5": "14c152580c15e201342c1bc068b1fad5",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 2810,
+    "node_id": 999554,
+    "title": "",
+    "language": "en",
+    "before_md5": "64f9a469f9a6da333c7c0510b81f4edb",
+    "after_md5": "ccb8f3e85786749d2c8dbcc4c0ceb869",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 2811,
+    "node_id": 999555,
+    "title": "",
+    "language": "en",
+    "before_md5": "70cc98c72b8e686c41c179b015524a9a",
+    "after_md5": "ec7a89d2110fc13e7f8701232489899e",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 2882,
+    "node_id": 999556,
+    "title": "",
+    "language": "en",
+    "before_md5": "3b266156f245775a960561b5f5820d7d",
+    "after_md5": "b12ad4b90683e38573e70b8ab798797d",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 2883,
+    "node_id": 999557,
+    "title": "",
+    "language": "en",
+    "before_md5": "3bab998b309a9e5e3c12b57d03b70525",
+    "after_md5": "5f5e0b8a598c71b9c8f3d8f7d775e8d8",
+    "reasons": [
+      "2 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 2884,
+    "node_id": 999558,
+    "title": "",
+    "language": "en",
+    "before_md5": "5f41ef058b2d3faafc8906d5fb3c8acc",
+    "after_md5": "b0b76c0c6fbca0529c2a1057a32b7a13",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 2885,
+    "node_id": 999559,
+    "title": "",
+    "language": "en",
+    "before_md5": "f66309d136b831d77583c9353b6f28b5",
+    "after_md5": "0faf24b22c5bb8d1897663e1fc3d076b",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 2886,
+    "node_id": 999560,
+    "title": "",
+    "language": "en",
+    "before_md5": "232eb162797b8a3b0869967b5e1efa62",
+    "after_md5": "3afb5f74c9ce37796bc1a26aeb0c2e9b",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 2916,
+    "node_id": 999561,
+    "title": "",
+    "language": "en",
+    "before_md5": "add63722fca3dbff002acf8f685dc05d",
+    "after_md5": "08c635808ddb1d106ebeb2a6dec77065",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 2917,
+    "node_id": 999562,
+    "title": "",
+    "language": "en",
+    "before_md5": "4de83b5e80e46cce55be707a5b51bfa7",
+    "after_md5": "e13e521a3748d46f7b3868c8f0c263af",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 2918,
+    "node_id": 999563,
+    "title": "",
+    "language": "en",
+    "before_md5": "c736a53f1dc9b0a27d233d0f758864e2",
+    "after_md5": "a3fade4dca09fedf0ceecf0bae8c0ea9",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 2919,
+    "node_id": 999564,
+    "title": "",
+    "language": "en",
+    "before_md5": "959066da7f2ae37f1a7dd247d4d282c5",
+    "after_md5": "1abe9851533deacf578ad4a84de04226",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 2920,
+    "node_id": 999565,
+    "title": "",
+    "language": "en",
+    "before_md5": "1ffabceba09c10e33428da01620301f7",
+    "after_md5": "8f4cdd38fd5319799843ed6b3cf8a036",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 2958,
+    "node_id": 999566,
+    "title": "",
+    "language": "en",
+    "before_md5": "08190ef759ec728e373441c37b7635e4",
+    "after_md5": "d644c892efa4173df2f6bab6a63df426",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 2959,
+    "node_id": 999567,
+    "title": "",
+    "language": "en",
+    "before_md5": "8366eeffc87721853f191590e9b91e91",
+    "after_md5": "2a874de8dbc2939fc0324873b70f01db",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 2960,
+    "node_id": 999568,
+    "title": "",
+    "language": "en",
+    "before_md5": "3a505e6c8d7cebd4da656edce7e1f967",
+    "after_md5": "35fba261b63dbe73714b56e06b999c99",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 2961,
+    "node_id": 999569,
+    "title": "",
+    "language": "en",
+    "before_md5": "bbc1a063fdfb0b7029e6fd08ed687912",
+    "after_md5": "3b6d51c5e5e1d1ba789e4ffe25d3b8f7",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 2962,
+    "node_id": 999570,
+    "title": "",
+    "language": "en",
+    "before_md5": "1722e3f2b46aeac12393a834db0c0b4e",
+    "after_md5": "d2f4fafaf7bb1f621ca80c7dcbf81731",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 3018,
+    "node_id": 999573,
+    "title": "",
+    "language": "en",
+    "before_md5": "4fb1623a997c2f20c2d754e5c503f88c",
+    "after_md5": "1915e7c4f50197cba8d8e164beaf7db2",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 3019,
+    "node_id": 999574,
+    "title": "",
+    "language": "en",
+    "before_md5": "5b4b974553ff533c4b9b1e0d54bbaaf6",
+    "after_md5": "4323cb7187acca9838ddb98824900b7d",
+    "reasons": [
+      "1 standalone practice prompts",
+      "5 English translation notices consolidated"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 3020,
+    "node_id": 999575,
+    "title": "",
+    "language": "en",
+    "before_md5": "6cfa100c1254eab661855d2cd897a13a",
+    "after_md5": "a9f5947f2b13eeb25fa546cd2ad0567e",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 3074,
+    "node_id": 999576,
+    "title": "",
+    "language": "en",
+    "before_md5": "b2ec16eea4429b696dd7dec357e3af7b",
+    "after_md5": "f362bf61a67913bb8bbcd616dd336c7c",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 3075,
+    "node_id": 999577,
+    "title": "",
+    "language": "en",
+    "before_md5": "6e761a85b935730a3ef846522b782774",
+    "after_md5": "ecb093cc43bc16012c4749719e255ebb",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 3076,
+    "node_id": 999584,
+    "title": "",
+    "language": "en",
+    "before_md5": "c6ca2881499f26ec74ee4f1ee1874f43",
+    "after_md5": "486bda1a2d58bc18bbff0d9c3aaeaceb",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 3077,
+    "node_id": 999585,
+    "title": "",
+    "language": "en",
+    "before_md5": "3b772093fce713d359725731f2ba9b12",
+    "after_md5": "ddbb9d4e8b50919c41c4f1f80893a890",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 3078,
+    "node_id": 999586,
+    "title": "",
+    "language": "en",
+    "before_md5": "6061df04af55947c7ffb4de7628fdf57",
+    "after_md5": "5b344e0673d3c1421b31176736c1538c",
+    "reasons": [
+      "2 standalone practice prompts",
+      "4 English translation notices consolidated"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 3126,
+    "node_id": 999587,
+    "title": "",
+    "language": "en",
+    "before_md5": "3415fe1d73367e2a5790cb5a99ca7436",
+    "after_md5": "99773177bf9ddce115469e1bdd5b60f7",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 3127,
+    "node_id": 999588,
+    "title": "",
+    "language": "en",
+    "before_md5": "61a93ce19b0163d54d8cf3f5a7c7e174",
+    "after_md5": "57ecea315f1def0276ef2071c4e1a8c7",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 3129,
+    "node_id": 999591,
+    "title": "",
+    "language": "en",
+    "before_md5": "e11f01127871fbbd2127bf27164d4387",
+    "after_md5": "f50271c5b826876df9b06f45eca5bed5",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 3156,
+    "node_id": 999594,
+    "title": "",
+    "language": "en",
+    "before_md5": "04aa0267ef23973868cb56e2d4f32eda",
+    "after_md5": "e1ccd1570d246fd37ad8c2bfbc4a2db4",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 3158,
+    "node_id": 999620,
+    "title": "",
+    "language": "en",
+    "before_md5": "dbc3164c088ed72c336f8ce0c015870a",
+    "after_md5": "e6da214c0f3089a2e70ac258b96c0cd2",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 3159,
+    "node_id": 999621,
+    "title": "",
+    "language": "en",
+    "before_md5": "31c6b3adff71654bace6ec61ce0fefbe",
+    "after_md5": "4d2e7de2392d7391408f89c3ce9102d5",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 3160,
+    "node_id": 999623,
+    "title": "",
+    "language": "en",
+    "before_md5": "7f130528cbe965f58886edd778a52835",
+    "after_md5": "e748364645c9c1910631d2f7eda22fea",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 3168,
+    "node_id": 999624,
+    "title": "",
+    "language": "en",
+    "before_md5": "c3643815d13aa0af91dc9ec105a3ccc4",
+    "after_md5": "efdbb187dfcf2fb2d392897a5eaf7a29",
+    "reasons": [
+      "2 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 3169,
+    "node_id": 999625,
+    "title": "",
+    "language": "en",
+    "before_md5": "65b4e2ea2b5aad9b10c35569897d97e4",
+    "after_md5": "c0f9251e1267c06e471890ddaf5c7f78",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 3170,
+    "node_id": 999626,
+    "title": "",
+    "language": "en",
+    "before_md5": "6f8a41eeda522f909049ceb142058847",
+    "after_md5": "d3799a45c169247a5b68c269b5d2a662",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 3171,
+    "node_id": 999627,
+    "title": "",
+    "language": "en",
+    "before_md5": "d8422977a23c820bba74a237925797c3",
+    "after_md5": "0e9d360291365f771d69df908bc61c80",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 3172,
+    "node_id": 999628,
+    "title": "",
+    "language": "en",
+    "before_md5": "08f23a1bd94bb50869d41c2e2dfbc03a",
+    "after_md5": "e30f18b8d865ea68495ff9da55b151f2",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 3178,
+    "node_id": 999629,
+    "title": "",
+    "language": "en",
+    "before_md5": "fd5c338e7d81f957a7511eb407baae2e",
+    "after_md5": "48203a7f611a17969c599d9d7910a1b4",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 3181,
+    "node_id": 999682,
+    "title": "",
+    "language": "en",
+    "before_md5": "049a059c94e9ad1aacad638736cd2be2",
+    "after_md5": "62b5b389cabafb40ef7f53b8d544d68d",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 3190,
+    "node_id": 999686,
+    "title": "",
+    "language": "en",
+    "before_md5": "772710b0f69bedd159064b75be58c1e1",
+    "after_md5": "8bd173bb699a23d4f05f8ea2d9000cd2",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 3192,
+    "node_id": 999688,
+    "title": "",
+    "language": "en",
+    "before_md5": "ab33b364b63e7b6afe468a3c8d3205e4",
+    "after_md5": "5c183aeb71c50c9600f54699305b7c5d",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 3205,
+    "node_id": 999690,
+    "title": "",
+    "language": "en",
+    "before_md5": "7ec6fcabbe85f79288cf7552d90eff5f",
+    "after_md5": "297b0992ea641c9c6c876f3dfa12d6f2",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 3206,
+    "node_id": 999691,
+    "title": "",
+    "language": "en",
+    "before_md5": "8c8fe89b4c21773519c544e15dfb8789",
+    "after_md5": "9feb2afc65794c6971a0145add6f07ae",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 3207,
+    "node_id": 999692,
+    "title": "",
+    "language": "en",
+    "before_md5": "f2637ae32926d46bb5f8cb0dfab6f632",
+    "after_md5": "c3d814a03971b0cc7af70e4959b3df1b",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 3208,
+    "node_id": 999693,
+    "title": "",
+    "language": "en",
+    "before_md5": "703c592117fed63be9bdc582e78571df",
+    "after_md5": "5c4d2d2bd3fd4aea219813233bfef16e",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 3234,
+    "node_id": 999694,
+    "title": "",
+    "language": "en",
+    "before_md5": "5d42837bced124ad6b8daab80a166019",
+    "after_md5": "e49a30a94cdff92f1f305a5aa036ad20",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 3236,
+    "node_id": 999696,
+    "title": "",
+    "language": "en",
+    "before_md5": "756f9fed2cb52d0dfd5ffa11b973d834",
+    "after_md5": "4e2911d94562c6ec168297f516294098",
+    "reasons": [
+      "2 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 3309,
+    "node_id": 999712,
+    "title": "",
+    "language": "en",
+    "before_md5": "d01516479c85f95e778049bb341d63b7",
+    "after_md5": "1cd85c2e351b5d7c37c277e9b0bce60e",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  },
+  {
+    "kind": "translation",
+    "id": 3382,
+    "node_id": 999714,
+    "title": "",
+    "language": "en",
+    "before_md5": "71aa0c2e9009fda260160306fd655b07",
+    "after_md5": "84453807ea1c1cccb440274f8092c674",
+    "reasons": [
+      "1 standalone practice prompts"
+    ]
+  }
+]

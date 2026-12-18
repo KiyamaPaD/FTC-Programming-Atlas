@@ -1,5 +1,5 @@
 // FTC Programming Atlas
-// v158 · English FTC Android Studio workflow
+// v159 · English FTC Android Studio workflow
 //
 // Source language: Romanian
 // Secondary language: English
@@ -2482,7 +2482,7 @@ function englishSeoDescription(title, content) {
   }
 
   const prefix = `${title || 'FTC Programming'} — `
-  const maxLength = 158
+  const maxLength = 159
   const available = Math.max(40, maxLength - prefix.length)
 
   const excerpt =

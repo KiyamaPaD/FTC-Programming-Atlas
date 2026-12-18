@@ -1,0 +1,3554 @@
+[
+  {
+    "id": 1840,
+    "node_id": 999032,
+    "language": "cpp",
+    "title": "Același exemplu în C++",
+    "lines": 6,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1841,
+    "node_id": 999032,
+    "language": "java",
+    "title": "Același exemplu în Java",
+    "lines": 7,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1842,
+    "node_id": 999032,
+    "language": "java",
+    "title": "Capcane rapide C++ → Java",
+    "lines": 7,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1843,
+    "node_id": 999032,
+    "language": "java",
+    "title": "Package, import și clasă",
+    "lines": 7,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1844,
+    "node_id": 999032,
+    "language": "text",
+    "title": "Java compatibility în workspace-ul FTC",
+    "lines": 2,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1845,
+    "node_id": 999032,
+    "language": "bash",
+    "title": "Clonează proiectul oficial FTC",
+    "lines": 1,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1846,
+    "node_id": 999032,
+    "language": "java",
+    "title": "Primul LinearOpMode minimal",
+    "lines": 28,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1847,
+    "node_id": 999032,
+    "language": "java",
+    "title": "Java survival kit pentru primele lecții FTC",
+    "lines": 29,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1848,
+    "node_id": 999469,
+    "language": "bash",
+    "title": "Verifică device-urile văzute de ADB",
+    "lines": 1,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1849,
+    "node_id": 999469,
+    "language": "bash",
+    "title": "Conectare wireless la REV Control Hub",
+    "lines": 1,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1850,
+    "node_id": 999470,
+    "language": "java",
+    "title": "Variabile și tipuri uzuale",
+    "lines": 8,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1851,
+    "node_id": 999470,
+    "language": "java",
+    "title": "Operatori și capcana împărțirii întregi",
+    "lines": 11,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1852,
+    "node_id": 999470,
+    "language": "java",
+    "title": "if / else if / else",
+    "lines": 14,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1853,
+    "node_id": 999470,
+    "language": "java",
+    "title": "switch compatibil Java 8",
+    "lines": 16,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1854,
+    "node_id": 999470,
+    "language": "java",
+    "title": "for — când știi de câte ori repeți",
+    "lines": 4,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1855,
+    "node_id": 999470,
+    "language": "java",
+    "title": "while — cât timp condiția rămâne adevărată",
+    "lines": 12,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1856,
+    "node_id": 999470,
+    "language": "java",
+    "title": "Metode: parametri, return și void",
+    "lines": 19,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1857,
+    "node_id": 999470,
+    "language": "java",
+    "title": "Arrays",
+    "lines": 9,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1858,
+    "node_id": 999470,
+    "language": "java",
+    "title": "ArrayList",
+    "lines": 11,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1859,
+    "node_id": 999470,
+    "language": "java",
+    "title": "Clasă, obiect, câmp și constructor",
+    "lines": 23,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1860,
+    "node_id": 999470,
+    "language": "java",
+    "title": "static și final",
+    "lines": 7,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1861,
+    "node_id": 999470,
+    "language": "java",
+    "title": "enum pentru stări clare",
+    "lines": 24,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1862,
+    "node_id": 999473,
+    "language": "java",
+    "title": "Primul motor — LinearOpMode",
+    "lines": 52,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1863,
+    "node_id": 999473,
+    "language": "java",
+    "title": "Primul motor — iterative OpMode",
+    "lines": 44,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1864,
+    "node_id": 999473,
+    "language": "java",
+    "title": "Direcția motoarelor unui drivetrain",
+    "lines": 61,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1865,
+    "node_id": 999473,
+    "language": "java",
+    "title": "BRAKE vs FLOAT — iterative OpMode",
+    "lines": 45,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1866,
+    "node_id": 999473,
+    "language": "java",
+    "title": "Run modes",
+    "lines": 53,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1867,
+    "node_id": 999473,
+    "language": "java",
+    "title": "Citirea encoderului — iterative OpMode",
+    "lines": 35,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1868,
+    "node_id": 999473,
+    "language": "java",
+    "title": "RUN_TO_POSITION — LinearOpMode",
+    "lines": 81,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1869,
+    "node_id": 999473,
+    "language": "java",
+    "title": "DcMotorEx și velocity",
+    "lines": 57,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1870,
+    "node_id": 999473,
+    "language": "java",
+    "title": "DcMotorEx și curentul motorului",
+    "lines": 39,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1871,
+    "node_id": 999474,
+    "language": "java",
+    "title": "Primul Servo — LinearOpMode",
+    "lines": 64,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1872,
+    "node_id": 999474,
+    "language": "java",
+    "title": "Primul Servo — iterative OpMode",
+    "lines": 57,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1873,
+    "node_id": 999474,
+    "language": "java",
+    "title": "Servo.Direction",
+    "lines": 49,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1874,
+    "node_id": 999474,
+    "language": "java",
+    "title": "scaleRange() — iterative OpMode",
+    "lines": 42,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1875,
+    "node_id": 999474,
+    "language": "java",
+    "title": "Poziții logice cu constante",
+    "lines": 49,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1876,
+    "node_id": 999474,
+    "language": "java",
+    "title": "CRServo — LinearOpMode",
+    "lines": 50,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1877,
+    "node_id": 999474,
+    "language": "java",
+    "title": "CRServo — iterative OpMode",
+    "lines": 44,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1878,
+    "node_id": 999474,
+    "language": "java",
+    "title": "Două servos în oglindă",
+    "lines": 45,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1879,
+    "node_id": 999475,
+    "language": "java",
+    "title": "Gamepad drive — LinearOpMode",
+    "lines": 61,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1880,
+    "node_id": 999475,
+    "language": "java",
+    "title": "Gamepad drive — iterative OpMode",
+    "lines": 48,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1881,
+    "node_id": 999475,
+    "language": "java",
+    "title": "Buttons, bumpers și D-pad",
+    "lines": 35,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1882,
+    "node_id": 999475,
+    "language": "java",
+    "title": "Rising edge — LinearOpMode",
+    "lines": 37,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1883,
+    "node_id": 999475,
+    "language": "java",
+    "title": "Toggle — iterative OpMode",
+    "lines": 42,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1884,
+    "node_id": 999475,
+    "language": "java",
+    "title": "Triggers ca input analog",
+    "lines": 43,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1885,
+    "node_id": 999475,
+    "language": "java",
+    "title": "gamepad1 + gamepad2",
+    "lines": 60,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1886,
+    "node_id": 999475,
+    "language": "java",
+    "title": "Deadzone și input shaping",
+    "lines": 58,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1887,
+    "node_id": 999475,
+    "language": "java",
+    "title": "Rumble feedback",
+    "lines": 35,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1888,
+    "node_id": 999475,
+    "language": "java",
+    "title": "Xbox / PlayStation button aliases",
+    "lines": 24,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1889,
+    "node_id": 999476,
+    "language": "java",
+    "title": "Telemetry — LinearOpMode",
+    "lines": 37,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1890,
+    "node_id": 999476,
+    "language": "java",
+    "title": "Telemetry — iterative OpMode",
+    "lines": 29,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1891,
+    "node_id": 999476,
+    "language": "java",
+    "title": "Telemetry formatată",
+    "lines": 30,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1892,
+    "node_id": 999476,
+    "language": "java",
+    "title": "Linii și gruparea datelor",
+    "lines": 22,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1893,
+    "node_id": 999476,
+    "language": "java",
+    "title": "Telemetry.Item persistent",
+    "lines": 37,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1894,
+    "node_id": 999476,
+    "language": "java",
+    "title": "Transmission interval",
+    "lines": 31,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1895,
+    "node_id": 999476,
+    "language": "java",
+    "title": "Măsurarea loop time",
+    "lines": 46,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1896,
+    "node_id": 999476,
+    "language": "java",
+    "title": "RobotLog și Logcat",
+    "lines": 40,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1897,
+    "node_id": 999476,
+    "language": "java",
+    "title": "Telemetry log",
+    "lines": 31,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1898,
+    "node_id": 999476,
+    "language": "java",
+    "title": "Rate-limited logging",
+    "lines": 31,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1899,
+    "node_id": 999478,
+    "language": "java",
+    "title": "IMU — LinearOpMode",
+    "lines": 45,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1900,
+    "node_id": 999478,
+    "language": "java",
+    "title": "IMU — iterative OpMode",
+    "lines": 38,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1901,
+    "node_id": 999478,
+    "language": "java",
+    "title": "Hub montat în altă orientare",
+    "lines": 42,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1902,
+    "node_id": 999478,
+    "language": "java",
+    "title": "resetYaw() pe rising edge",
+    "lines": 47,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1903,
+    "node_id": 999478,
+    "language": "java",
+    "title": "Angular velocity",
+    "lines": 44,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1904,
+    "node_id": 999478,
+    "language": "java",
+    "title": "Heading error cu wrap-around",
+    "lines": 59,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1905,
+    "node_id": 999478,
+    "language": "java",
+    "title": "Orientation telemetry completă",
+    "lines": 40,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1906,
+    "node_id": 999478,
+    "language": "java",
+    "title": "Păstrarea referinței yaw între OpModes",
+    "lines": 47,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1907,
+    "node_id": 999479,
+    "language": "java",
+    "title": "Robot-centric mecanum — LinearOpMode",
+    "lines": 87,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1908,
+    "node_id": 999479,
+    "language": "java",
+    "title": "Robot-centric mecanum — iterative OpMode",
+    "lines": 70,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1909,
+    "node_id": 999479,
+    "language": "java",
+    "title": "Field-centric mecanum — LinearOpMode",
+    "lines": 109,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1910,
+    "node_id": 999479,
+    "language": "java",
+    "title": "Field-centric mecanum — iterative OpMode",
+    "lines": 117,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1911,
+    "node_id": 999479,
+    "language": "java",
+    "title": "De ce normalizăm?",
+    "lines": 36,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1912,
+    "node_id": 999479,
+    "language": "java",
+    "title": "Slow mode",
+    "lines": 79,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1913,
+    "node_id": 999479,
+    "language": "java",
+    "title": "Reset heading pentru driver",
+    "lines": 52,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1914,
+    "node_id": 999479,
+    "language": "java",
+    "title": "Mecanum debug telemetry",
+    "lines": 36,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1915,
+    "node_id": 999480,
+    "language": "java",
+    "title": "RobotHardware — hardware mapping centralizat",
+    "lines": 81,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1916,
+    "node_id": 999480,
+    "language": "java",
+    "title": "RobotHardware într-un LinearOpMode",
+    "lines": 43,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1917,
+    "node_id": 999480,
+    "language": "java",
+    "title": "RobotHardware într-un iterative OpMode",
+    "lines": 38,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1918,
+    "node_id": 999480,
+    "language": "java",
+    "title": "DriveSubsystem",
+    "lines": 59,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1919,
+    "node_id": 999480,
+    "language": "java",
+    "title": "IntakeSubsystem",
+    "lines": 36,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1920,
+    "node_id": 999480,
+    "language": "java",
+    "title": "LiftSubsystem",
+    "lines": 178,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1921,
+    "node_id": 999480,
+    "language": "java",
+    "title": "TeleOp compus din subsystems",
+    "lines": 95,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1922,
+    "node_id": 999480,
+    "language": "java",
+    "title": "Aceleași subsystems în Autonomous",
+    "lines": 77,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1923,
+    "node_id": 999481,
+    "language": "java",
+    "title": "State machine simplă — iterative OpMode",
+    "lines": 53,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1924,
+    "node_id": 999481,
+    "language": "java",
+    "title": "State machine simplă — LinearOpMode",
+    "lines": 58,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1925,
+    "node_id": 999481,
+    "language": "java",
+    "title": "Secvență timed non-blocking",
+    "lines": 106,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1926,
+    "node_id": 999481,
+    "language": "java",
+    "title": "Tranziții prin setState()",
+    "lines": 69,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1927,
+    "node_id": 999481,
+    "language": "java",
+    "title": "Gamepad edge pornește o secvență",
+    "lines": 54,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1928,
+    "node_id": 999481,
+    "language": "java",
+    "title": "Mecanism coordonat prin states",
+    "lines": 41,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1929,
+    "node_id": 999481,
+    "language": "java",
+    "title": "State machine într-un subsystem",
+    "lines": 105,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1930,
+    "node_id": 999481,
+    "language": "java",
+    "title": "Autonomous non-blocking cu state machine",
+    "lines": 120,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1931,
+    "node_id": 999481,
+    "language": "java",
+    "title": "Timeout + FAULT state",
+    "lines": 63,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1932,
+    "node_id": 999483,
+    "language": "java",
+    "title": "Motor test la putere mică",
+    "lines": 43,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1933,
+    "node_id": 999483,
+    "language": "java",
+    "title": "Encoder cable diagnostic",
+    "lines": 30,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1934,
+    "node_id": 999483,
+    "language": "java",
+    "title": "Servo wiring test",
+    "lines": 38,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1935,
+    "node_id": 999471,
+    "language": "java",
+    "title": "Linear TeleOp minimal",
+    "lines": 28,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1936,
+    "node_id": 999471,
+    "language": "java",
+    "title": "Linear Autonomous minimal",
+    "lines": 26,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1937,
+    "node_id": 999471,
+    "language": "java",
+    "title": "Iterative OpMode minimal",
+    "lines": 37,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1938,
+    "node_id": 999471,
+    "language": "java",
+    "title": "Init loop într-un LinearOpMode",
+    "lines": 19,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1939,
+    "node_id": 999471,
+    "language": "java",
+    "title": "@Disabled",
+    "lines": 22,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1940,
+    "node_id": 999471,
+    "language": "java",
+    "title": "Preselect TeleOp după Autonomous",
+    "lines": 20,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1941,
+    "node_id": 999471,
+    "language": "java",
+    "title": "Nu folosi while(true) ca loop principal",
+    "lines": 11,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1942,
+    "node_id": 999471,
+    "language": "java",
+    "title": "Oprirea din cod",
+    "lines": 11,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1943,
+    "node_id": 999472,
+    "language": "java",
+    "title": "Anatomia unui hardwareMap.get(...)",
+    "lines": 3,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1944,
+    "node_id": 999472,
+    "language": "java",
+    "title": "Hardware init — LinearOpMode",
+    "lines": 39,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1945,
+    "node_id": 999472,
+    "language": "java",
+    "title": "Hardware init — iterative OpMode",
+    "lines": 32,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1946,
+    "node_id": 999472,
+    "language": "java",
+    "title": "Primul motor — LinearOpMode",
+    "lines": 35,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1947,
+    "node_id": 999472,
+    "language": "java",
+    "title": "Primul servo — iterative OpMode",
+    "lines": 27,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1948,
+    "node_id": 999472,
+    "language": "java",
+    "title": "Mai multe device-uri — LinearOpMode",
+    "lines": 51,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1949,
+    "node_id": 999472,
+    "language": "java",
+    "title": "Hardware opțional — iterative OpMode",
+    "lines": 37,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1950,
+    "node_id": 999472,
+    "language": "java",
+    "title": "Numele trebuie să coincidă exact",
+    "lines": 6,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1951,
+    "node_id": 999484,
+    "language": "gradle",
+    "title": "Instalare FTC Dashboard",
+    "lines": 9,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1952,
+    "node_id": 999484,
+    "language": "java",
+    "title": "@Config — tunables live",
+    "lines": 14,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1953,
+    "node_id": 999484,
+    "language": "java",
+    "title": "Capcana valorii copiate o singură dată",
+    "lines": 22,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1954,
+    "node_id": 999484,
+    "language": "java",
+    "title": "Citire live a valorii @Config",
+    "lines": 22,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1955,
+    "node_id": 999484,
+    "language": "java",
+    "title": "MultipleTelemetry",
+    "lines": 24,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1956,
+    "node_id": 999484,
+    "language": "java",
+    "title": "TelemetryPacket pentru graphs",
+    "lines": 36,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1957,
+    "node_id": 999484,
+    "language": "java",
+    "title": "Servo tuning live",
+    "lines": 54,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1958,
+    "node_id": 999484,
+    "language": "java",
+    "title": "Tuning loop: target vs measured",
+    "lines": 62,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1959,
+    "node_id": 999477,
+    "language": "java",
+    "title": "DistanceSensor — LinearOpMode",
+    "lines": 35,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1960,
+    "node_id": 999477,
+    "language": "java",
+    "title": "TouchSensor — iterative OpMode",
+    "lines": 26,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1961,
+    "node_id": 999477,
+    "language": "java",
+    "title": "DigitalChannel — input",
+    "lines": 34,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1962,
+    "node_id": 999477,
+    "language": "java",
+    "title": "AnalogInput — iterative OpMode",
+    "lines": 36,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1963,
+    "node_id": 999477,
+    "language": "java",
+    "title": "NormalizedColorSensor",
+    "lines": 36,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1964,
+    "node_id": 999477,
+    "language": "java",
+    "title": "VoltageSensor",
+    "lines": 40,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1965,
+    "node_id": 999477,
+    "language": "java",
+    "title": "Threshold + hysteresis",
+    "lines": 58,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1966,
+    "node_id": 999477,
+    "language": "java",
+    "title": "Separă măsurarea de logică",
+    "lines": 61,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1967,
+    "node_id": 999482,
+    "language": "java",
+    "title": "P control — LinearOpMode",
+    "lines": 48,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1968,
+    "node_id": 999482,
+    "language": "java",
+    "title": "PID position — iterative OpMode",
+    "lines": 48,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1969,
+    "node_id": 999482,
+    "language": "java",
+    "title": "Reusable PIDController",
+    "lines": 71,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1970,
+    "node_id": 999485,
+    "language": "java",
+    "title": "Encoder direction diagnostic",
+    "lines": 38,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1971,
+    "node_id": 999485,
+    "language": "java",
+    "title": "Ticks ↔ distance math",
+    "lines": 33,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1972,
+    "node_id": 999485,
+    "language": "java",
+    "title": "Delta ticks → delta distance",
+    "lines": 36,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1973,
+    "node_id": 999485,
+    "language": "java",
+    "title": "RPM ↔ ticks per second",
+    "lines": 28,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1974,
+    "node_id": 999486,
+    "language": "java",
+    "title": "Simple motor feedforward",
+    "lines": 27,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1975,
+    "node_id": 999486,
+    "language": "java",
+    "title": "Arm gravity feedforward",
+    "lines": 20,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1976,
+    "node_id": 999486,
+    "language": "java",
+    "title": "PID + feedforward",
+    "lines": 16,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1977,
+    "node_id": 999487,
+    "language": "java",
+    "title": "Conditional integration anti-windup",
+    "lines": 76,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1978,
+    "node_id": 999487,
+    "language": "java",
+    "title": "Derivative on measurement + low-pass",
+    "lines": 44,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1979,
+    "node_id": 999487,
+    "language": "java",
+    "title": "Tolerance + settling time",
+    "lines": 41,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1980,
+    "node_id": 999488,
+    "language": "java",
+    "title": "setVelocity() minimal",
+    "lines": 72,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1981,
+    "node_id": 999488,
+    "language": "java",
+    "title": "REV velocity PIDF coefficients",
+    "lines": 22,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1982,
+    "node_id": 999488,
+    "language": "java",
+    "title": "Built-in vs custom velocity controller",
+    "lines": 11,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1983,
+    "node_id": 999489,
+    "language": "java",
+    "title": "Robot-frame → field-frame",
+    "lines": 45,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1984,
+    "node_id": 999489,
+    "language": "java",
+    "title": "3-wheel odometry update conceptual",
+    "lines": 30,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1985,
+    "node_id": 999489,
+    "language": "java",
+    "title": "2-wheel odometry + heading extern",
+    "lines": 47,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1986,
+    "node_id": 999489,
+    "language": "java",
+    "title": "Pose în FTC Dashboard",
+    "lines": 10,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1987,
+    "node_id": 999490,
+    "language": "java",
+    "title": "Battery voltage monitor",
+    "lines": 54,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1988,
+    "node_id": 999490,
+    "language": "java",
+    "title": "Per-motor current diagnostic",
+    "lines": 44,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1989,
+    "node_id": 999490,
+    "language": "java",
+    "title": "Controlled sag test logger",
+    "lines": 106,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1990,
+    "node_id": 999491,
+    "language": "java",
+    "title": "AUTO bulk caching",
+    "lines": 44,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1991,
+    "node_id": 999491,
+    "language": "java",
+    "title": "MANUAL cache — clear once per hardware loop",
+    "lines": 47,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1992,
+    "node_id": 999491,
+    "language": "java",
+    "title": "Loop timing monitor",
+    "lines": 63,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1993,
+    "node_id": 999492,
+    "language": "java",
+    "title": "Fresh numeric measurement",
+    "lines": 33,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1994,
+    "node_id": 999492,
+    "language": "java",
+    "title": "Limelight result — valid și fresh",
+    "lines": 31,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1995,
+    "node_id": 999492,
+    "language": "java",
+    "title": "Fail-safe measurement gate",
+    "lines": 23,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1996,
+    "node_id": 999493,
+    "language": "java",
+    "title": "Hub firmware inventory",
+    "lines": 39,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1997,
+    "node_id": 999493,
+    "language": "java",
+    "title": "Hub warning snapshot",
+    "lines": 52,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1998,
+    "node_id": 999493,
+    "language": "java",
+    "title": "Hub electrical snapshot",
+    "lines": 46,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 1999,
+    "node_id": 999494,
+    "language": "java",
+    "title": "Experiment sample record",
+    "lines": 37,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2000,
+    "node_id": 999494,
+    "language": "java",
+    "title": "A/B/A trial sequencer",
+    "lines": 65,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2001,
+    "node_id": 999494,
+    "language": "java",
+    "title": "Utility OpMode — isolated hardware test",
+    "lines": 58,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2002,
+    "node_id": 999495,
+    "language": "java",
+    "title": "Repeatable step target",
+    "lines": 29,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2003,
+    "node_id": 999495,
+    "language": "java",
+    "title": "Dashboard step-response packet",
+    "lines": 25,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2004,
+    "node_id": 999495,
+    "language": "java",
+    "title": "Step-response metrics tracker",
+    "lines": 108,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2005,
+    "node_id": 999496,
+    "language": "java",
+    "title": "Pinpoint — full configuration",
+    "lines": 53,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2006,
+    "node_id": 999496,
+    "language": "java",
+    "title": "Pinpoint Pose2D readout",
+    "lines": 36,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2007,
+    "node_id": 999496,
+    "language": "java",
+    "title": "Pinpoint field pose / relocalization",
+    "lines": 17,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2008,
+    "node_id": 999497,
+    "language": "java",
+    "title": "Pedro PinpointConfig",
+    "lines": 24,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2009,
+    "node_id": 999497,
+    "language": "java",
+    "title": "Follower composition",
+    "lines": 30,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2010,
+    "node_id": 999497,
+    "language": "java",
+    "title": "Minimal autonomous follower",
+    "lines": 34,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2011,
+    "node_id": 999498,
+    "language": "java",
+    "title": "PoseStorage",
+    "lines": 54,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2012,
+    "node_id": 999498,
+    "language": "java",
+    "title": "Save pose from Autonomous",
+    "lines": 42,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2013,
+    "node_id": 999498,
+    "language": "java",
+    "title": "Restore pose in TeleOp",
+    "lines": 62,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2014,
+    "node_id": 999499,
+    "language": "java",
+    "title": "HuskyLens Color setup",
+    "lines": 37,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2015,
+    "node_id": 999499,
+    "language": "java",
+    "title": "HuskyLens Block geometry",
+    "lines": 17,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2016,
+    "node_id": 999500,
+    "language": "java",
+    "title": "HuskyLens size filter",
+    "lines": 15,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2017,
+    "node_id": 999500,
+    "language": "java",
+    "title": "Choose largest valid block",
+    "lines": 34,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2018,
+    "node_id": 999500,
+    "language": "java",
+    "title": "Consecutive ID confirmation",
+    "lines": 53,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2019,
+    "node_id": 999501,
+    "language": "java",
+    "title": "Pipeline switch guard",
+    "lines": 40,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2020,
+    "node_id": 999501,
+    "language": "java",
+    "title": "Limelight setup/status",
+    "lines": 45,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2021,
+    "node_id": 999502,
+    "language": "java",
+    "title": "Limelight fresh-result gate",
+    "lines": 54,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2022,
+    "node_id": 999502,
+    "language": "java",
+    "title": "Limelight latency telemetry",
+    "lines": 20,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2023,
+    "node_id": 999502,
+    "language": "java",
+    "title": "Botpose plausibility gate",
+    "lines": 25,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2024,
+    "node_id": 999503,
+    "language": "java",
+    "title": "AprilTag geometry readout",
+    "lines": 25,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2025,
+    "node_id": 999503,
+    "language": "java",
+    "title": "Camera pose / extrinsics",
+    "lines": 15,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2026,
+    "node_id": 999503,
+    "language": "java",
+    "title": "AprilTag robotPose telemetry",
+    "lines": 22,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2027,
+    "node_id": 999504,
+    "language": "java",
+    "title": "ColorBlobLocator + VisionPortal",
+    "lines": 29,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2028,
+    "node_id": 999504,
+    "language": "java",
+    "title": "Blob filtering and sorting",
+    "lines": 18,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2029,
+    "node_id": 999504,
+    "language": "java",
+    "title": "VisionPortal runtime controls",
+    "lines": 18,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2030,
+    "node_id": 999505,
+    "language": "java",
+    "title": "Vision pose gate",
+    "lines": 25,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2031,
+    "node_id": 999505,
+    "language": "java",
+    "title": "Weighted pose correction",
+    "lines": 28,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2032,
+    "node_id": 999505,
+    "language": "java",
+    "title": "Gated correction application",
+    "lines": 25,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2033,
+    "node_id": 999506,
+    "language": "java",
+    "title": "Dual independent shooter",
+    "lines": 56,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2034,
+    "node_id": 999506,
+    "language": "java",
+    "title": "Flywheel speed ratio",
+    "lines": 11,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2035,
+    "node_id": 999506,
+    "language": "java",
+    "title": "Dual shooter telemetry",
+    "lines": 7,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2036,
+    "node_id": 999507,
+    "language": "java",
+    "title": "Velocity sample schema",
+    "lines": 21,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2037,
+    "node_id": 999507,
+    "language": "java",
+    "title": "Characterization sweep",
+    "lines": 65,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2038,
+    "node_id": 999507,
+    "language": "java",
+    "title": "Voltage-aware telemetry",
+    "lines": 8,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2039,
+    "node_id": 999508,
+    "language": "java",
+    "title": "Recovery tracker",
+    "lines": 88,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2040,
+    "node_id": 999508,
+    "language": "java",
+    "title": "Shot event integration",
+    "lines": 9,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2041,
+    "node_id": 999508,
+    "language": "java",
+    "title": "Velocity drop telemetry",
+    "lines": 5,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2042,
+    "node_id": 999509,
+    "language": "java",
+    "title": "READY gate with hysteresis",
+    "lines": 83,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2043,
+    "node_id": 999509,
+    "language": "java",
+    "title": "Dual READY gate",
+    "lines": 2,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2044,
+    "node_id": 999509,
+    "language": "java",
+    "title": "READY rumble edge",
+    "lines": 6,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2045,
+    "node_id": 999510,
+    "language": "java",
+    "title": "Shot state enum",
+    "lines": 3,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2046,
+    "node_id": 999510,
+    "language": "java",
+    "title": "Non-blocking shot machine",
+    "lines": 166,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2047,
+    "node_id": 999510,
+    "language": "java",
+    "title": "Shot timing telemetry",
+    "lines": 5,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2048,
+    "node_id": 999511,
+    "language": "java",
+    "title": "Axon MK2 range test",
+    "lines": 50,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2049,
+    "node_id": 999511,
+    "language": "java",
+    "title": "Axon analog feedback wrapper",
+    "lines": 39,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2050,
+    "node_id": 999511,
+    "language": "java",
+    "title": "Command vs analog feedback",
+    "lines": 7,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2051,
+    "node_id": 999512,
+    "language": "java",
+    "title": "Multi-signal jam detector",
+    "lines": 59,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2052,
+    "node_id": 999512,
+    "language": "java",
+    "title": "Jam recovery state machine",
+    "lines": 90,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2053,
+    "node_id": 999512,
+    "language": "java",
+    "title": "Jam diagnostic telemetry",
+    "lines": 6,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2054,
+    "node_id": 999513,
+    "language": "bash",
+    "title": "Feature branch workflow",
+    "lines": 11,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2055,
+    "node_id": 999513,
+    "language": "markdown",
+    "title": "FTC pull request template",
+    "lines": 28,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2056,
+    "node_id": 999513,
+    "language": "bash",
+    "title": "Explicit rollback with git revert",
+    "lines": 8,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2057,
+    "node_id": 999514,
+    "language": "java",
+    "title": "Application heartbeat watchdog",
+    "lines": 29,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2058,
+    "node_id": 999514,
+    "language": "java",
+    "title": "Safe-stop helpers",
+    "lines": 41,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2059,
+    "node_id": 999514,
+    "language": "java",
+    "title": "LinearOpMode cleanup with finally",
+    "lines": 27,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2060,
+    "node_id": 999515,
+    "language": "markdown",
+    "title": "Technical claim record",
+    "lines": 28,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2061,
+    "node_id": 999515,
+    "language": "text",
+    "title": "Source hierarchy matrix",
+    "lines": 8,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2062,
+    "node_id": 999515,
+    "language": "text",
+    "title": "Reproducible experiment record",
+    "lines": 18,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2063,
+    "node_id": 999516,
+    "language": "java",
+    "title": "Reusable SlewRateLimiter",
+    "lines": 69,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2064,
+    "node_id": 999516,
+    "language": "java",
+    "title": "Slew-limited driver command",
+    "lines": 11,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2065,
+    "node_id": 999516,
+    "language": "java",
+    "title": "Slew-limited velocity target",
+    "lines": 15,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2066,
+    "node_id": 999517,
+    "language": "java",
+    "title": "CurrentGuard",
+    "lines": 29,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2067,
+    "node_id": 999517,
+    "language": "java",
+    "title": "Current-aware derating",
+    "lines": 9,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2068,
+    "node_id": 999517,
+    "language": "java",
+    "title": "Multi-signal stall candidate",
+    "lines": 5,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2069,
+    "node_id": 999518,
+    "language": "java",
+    "title": "Bang-Bang flywheel controller",
+    "lines": 49,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2070,
+    "node_id": 999518,
+    "language": "java",
+    "title": "Take-Back-Half controller",
+    "lines": 74,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2071,
+    "node_id": 999518,
+    "language": "java",
+    "title": "Controller comparison telemetry",
+    "lines": 5,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2072,
+    "node_id": 999519,
+    "language": "java",
+    "title": "TrapezoidProfile1D",
+    "lines": 82,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2073,
+    "node_id": 999519,
+    "language": "java",
+    "title": "Profiled feedback + feedforward",
+    "lines": 10,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2074,
+    "node_id": 999519,
+    "language": "java",
+    "title": "Motion-profile telemetry",
+    "lines": 5,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2075,
+    "node_id": 999520,
+    "language": "java",
+    "title": "Calcul simplu al compresiei",
+    "lines": 16,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2076,
+    "node_id": 999521,
+    "language": "java",
+    "title": "Conversie RPM, energie și viteză periferică",
+    "lines": 44,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2077,
+    "node_id": 999522,
+    "language": "java",
+    "title": "EMA pentru velocity cu dt variabil",
+    "lines": 74,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2078,
+    "node_id": 999523,
+    "language": "java",
+    "title": "PID 2DOF — structură didactică",
+    "lines": 88,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2079,
+    "node_id": 999524,
+    "language": "java",
+    "title": "Loop timing: min/mean/max",
+    "lines": 56,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2080,
+    "node_id": 999525,
+    "language": "java",
+    "title": "Șablon CSV per lansare",
+    "lines": 30,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2081,
+    "node_id": 999487,
+    "language": "java",
+    "title": "Back-calculation anti-windup — integral contribution",
+    "lines": 45,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2082,
+    "node_id": 999526,
+    "language": "java",
+    "title": "Battery + motor health snapshot",
+    "lines": 47,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2083,
+    "node_id": 999527,
+    "language": "java",
+    "title": "Pose2D cu unități explicite",
+    "lines": 13,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2084,
+    "node_id": 999528,
+    "language": "java",
+    "title": "Limit switch defensiv",
+    "lines": 10,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2085,
+    "node_id": 999529,
+    "language": "java",
+    "title": "Bulk cache manual controlat",
+    "lines": 62,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2086,
+    "node_id": 999530,
+    "language": "java",
+    "title": "RobotLog cu context",
+    "lines": 11,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2087,
+    "node_id": 999531,
+    "language": "bash",
+    "title": "Inspectează dependency graph",
+    "lines": 2,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2088,
+    "node_id": 999532,
+    "language": "groovy",
+    "title": "Slothboard cu SDK exclus condițional",
+    "lines": 3,
+    "exact_duplicate_ids": [
+      2216
+    ]
+  },
+  {
+    "id": 2089,
+    "node_id": 999533,
+    "language": "groovy",
+    "title": "Sloth dependency skeleton",
+    "lines": 10,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2090,
+    "node_id": 999534,
+    "language": "groovy",
+    "title": "Road Runner fără vanilla Dashboard",
+    "lines": 6,
+    "exact_duplicate_ids": [
+      2217
+    ]
+  },
+  {
+    "id": 2091,
+    "node_id": 999535,
+    "language": "text",
+    "title": "Regula de alegere a stack-ului",
+    "lines": 6,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2092,
+    "node_id": 999536,
+    "language": "text",
+    "title": "Command lifecycle mental model",
+    "lines": 9,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2093,
+    "node_id": 999537,
+    "language": "java",
+    "title": "Ivy + Pedro follow",
+    "lines": 59,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2094,
+    "node_id": 999538,
+    "language": "groovy",
+    "title": "NextFTC v2 dependency skeleton",
+    "lines": 3,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2095,
+    "node_id": 999539,
+    "language": "java",
+    "title": "FTCLib scheduler heartbeat",
+    "lines": 83,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2096,
+    "node_id": 999540,
+    "language": "text",
+    "title": "Decision matrix",
+    "lines": 6,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2097,
+    "node_id": 999541,
+    "language": "java",
+    "title": "Pedro 3 debug telemetry",
+    "lines": 23,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2098,
+    "node_id": 999542,
+    "language": "java",
+    "title": "Foresight constraint sketch",
+    "lines": 20,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2099,
+    "node_id": 999543,
+    "language": "text",
+    "title": "Pedro tuning checklist",
+    "lines": 10,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2100,
+    "node_id": 999544,
+    "language": "text",
+    "title": "Road Runner modules mental map",
+    "lines": 7,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2101,
+    "node_id": 999545,
+    "language": "java",
+    "title": "Road Runner action composition",
+    "lines": 13,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2102,
+    "node_id": 999546,
+    "language": "text",
+    "title": "RR tuning invariant",
+    "lines": 7,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2103,
+    "node_id": 999547,
+    "language": "java",
+    "title": "Worker thread minimal",
+    "lines": 61,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2104,
+    "node_id": 999548,
+    "language": "java",
+    "title": "Atomic snapshot handoff",
+    "lines": 42,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2105,
+    "node_id": 999549,
+    "language": "java",
+    "title": "Semaphore cu release garantat",
+    "lines": 19,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2106,
+    "node_id": 999550,
+    "language": "java",
+    "title": "Latest-only work queue",
+    "lines": 27,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2107,
+    "node_id": 999551,
+    "language": "java",
+    "title": "Cadence gates",
+    "lines": 29,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2109,
+    "node_id": 999553,
+    "language": "java",
+    "title": "Complementary heading",
+    "lines": 28,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2110,
+    "node_id": 999554,
+    "language": "java",
+    "title": "Kalman 1D scalar",
+    "lines": 60,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2116,
+    "node_id": 999560,
+    "language": "text",
+    "title": "Antet CSV pentru caracterizare",
+    "lines": 1,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2122,
+    "node_id": 999482,
+    "language": "java",
+    "title": "PID minimal cu dt",
+    "lines": 31,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2123,
+    "node_id": 999482,
+    "language": "java",
+    "title": "PID telemetry de tuning",
+    "lines": 14,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2124,
+    "node_id": 999486,
+    "language": "java",
+    "title": "Feedforward simplu velocity",
+    "lines": 12,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2125,
+    "node_id": 999486,
+    "language": "java",
+    "title": "FF plus feedback",
+    "lines": 17,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2126,
+    "node_id": 999487,
+    "language": "java",
+    "title": "PI cu conditional integration",
+    "lines": 17,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2127,
+    "node_id": 999487,
+    "language": "java",
+    "title": "Back-calculation anti-windup",
+    "lines": 5,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2128,
+    "node_id": 999488,
+    "language": "java",
+    "title": "setVelocity minimal",
+    "lines": 8,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2129,
+    "node_id": 999488,
+    "language": "java",
+    "title": "TPS la RPM",
+    "lines": 22,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2130,
+    "node_id": 999495,
+    "language": "java",
+    "title": "CSV step-response row",
+    "lines": 11,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2131,
+    "node_id": 999495,
+    "language": "java",
+    "title": "Settling detector simplu",
+    "lines": 13,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2132,
+    "node_id": 999485,
+    "language": "java",
+    "title": "Encoder delta și distanță",
+    "lines": 5,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2133,
+    "node_id": 999485,
+    "language": "java",
+    "title": "Test de semn encoder",
+    "lines": 50,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2134,
+    "node_id": 999489,
+    "language": "java",
+    "title": "Rotate robot delta into field frame",
+    "lines": 4,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2135,
+    "node_id": 999489,
+    "language": "java",
+    "title": "Pose snapshot telemetry",
+    "lines": 7,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2136,
+    "node_id": 999566,
+    "language": "java",
+    "title": "Field to robot transform",
+    "lines": 24,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2137,
+    "node_id": 999566,
+    "language": "java",
+    "title": "Mecanum normalize",
+    "lines": 39,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2138,
+    "node_id": 999496,
+    "language": "java",
+    "title": "Pinpoint pose telemetry",
+    "lines": 8,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2139,
+    "node_id": 999496,
+    "language": "java",
+    "title": "Pinpoint relocalization concept",
+    "lines": 3,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2140,
+    "node_id": 999497,
+    "language": "java",
+    "title": "Pedro follower debug maps",
+    "lines": 5,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2141,
+    "node_id": 999497,
+    "language": "java",
+    "title": "Pedro constraint sketch",
+    "lines": 6,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2142,
+    "node_id": 999498,
+    "language": "java",
+    "title": "Pose handoff holder",
+    "lines": 7,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2143,
+    "node_id": 999498,
+    "language": "java",
+    "title": "TeleOp fallback",
+    "lines": 9,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2144,
+    "node_id": 999516,
+    "language": "java",
+    "title": "Slew rate limiter",
+    "lines": 38,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2145,
+    "node_id": 999519,
+    "language": "java",
+    "title": "Reference tracking sketch",
+    "lines": 16,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2146,
+    "node_id": 999490,
+    "language": "java",
+    "title": "Battery voltage service",
+    "lines": 19,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2147,
+    "node_id": 999490,
+    "language": "java",
+    "title": "Motor current alert",
+    "lines": 6,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2148,
+    "node_id": 999491,
+    "language": "java",
+    "title": "Bulk caching MANUAL",
+    "lines": 12,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2149,
+    "node_id": 999491,
+    "language": "java",
+    "title": "Loop timing around reads",
+    "lines": 8,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2150,
+    "node_id": 999492,
+    "language": "java",
+    "title": "Finite + freshness guard",
+    "lines": 10,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2151,
+    "node_id": 999492,
+    "language": "java",
+    "title": "Reject reason telemetry",
+    "lines": 24,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2152,
+    "node_id": 999493,
+    "language": "text",
+    "title": "Version matrix template",
+    "lines": 8,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2153,
+    "node_id": 999494,
+    "language": "java",
+    "title": "Timestamped sample object",
+    "lines": 15,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2154,
+    "node_id": 999494,
+    "language": "java",
+    "title": "A-B-A test note",
+    "lines": 12,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2155,
+    "node_id": 999513,
+    "language": "text",
+    "title": "PR checklist",
+    "lines": 9,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2156,
+    "node_id": 999514,
+    "language": "java",
+    "title": "State timeout",
+    "lines": 6,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2157,
+    "node_id": 999514,
+    "language": "java",
+    "title": "Safe stop subsystem",
+    "lines": 7,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2158,
+    "node_id": 999515,
+    "language": "text",
+    "title": "Evidence note template",
+    "lines": 8,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2159,
+    "node_id": 999499,
+    "language": "java",
+    "title": "HuskyLens Color Recognition",
+    "lines": 16,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2160,
+    "node_id": 999499,
+    "language": "java",
+    "title": "Centralized color-ID mapping",
+    "lines": 21,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2161,
+    "node_id": 999500,
+    "language": "java",
+    "title": "Husky candidate filter",
+    "lines": 11,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2162,
+    "node_id": 999500,
+    "language": "java",
+    "title": "Consecutive confirmation",
+    "lines": 27,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2163,
+    "node_id": 999501,
+    "language": "java",
+    "title": "Limelight FTC skeleton",
+    "lines": 32,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2164,
+    "node_id": 999501,
+    "language": "java",
+    "title": "Vision fallback state",
+    "lines": 32,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2165,
+    "node_id": 999502,
+    "language": "java",
+    "title": "Vision age guard",
+    "lines": 11,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2166,
+    "node_id": 999502,
+    "language": "java",
+    "title": "Pose innovation gate",
+    "lines": 18,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2167,
+    "node_id": 999503,
+    "language": "java",
+    "title": "Camera offset 2D concept",
+    "lines": 37,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2168,
+    "node_id": 999567,
+    "language": "java",
+    "title": "SDK 12 detection type guard",
+    "lines": 24,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2169,
+    "node_id": 999504,
+    "language": "java",
+    "title": "VisionPortal builder sketch",
+    "lines": 53,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2170,
+    "node_id": 999504,
+    "language": "java",
+    "title": "Processor lifecycle idea",
+    "lines": 18,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2171,
+    "node_id": 999568,
+    "language": "java",
+    "title": "Disable processor after detection",
+    "lines": 18,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2172,
+    "node_id": 999568,
+    "language": "java",
+    "title": "Close vision when done",
+    "lines": 27,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2173,
+    "node_id": 999505,
+    "language": "java",
+    "title": "Bounded pose correction 1D",
+    "lines": 13,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2174,
+    "node_id": 999505,
+    "language": "java",
+    "title": "Vision acceptance checklist",
+    "lines": 48,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2175,
+    "node_id": 999569,
+    "language": "java",
+    "title": "Pure transform test idea",
+    "lines": 32,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2176,
+    "node_id": 999569,
+    "language": "java",
+    "title": "Replay loop concept",
+    "lines": 108,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2177,
+    "node_id": 999506,
+    "language": "java",
+    "title": "Dual READY check",
+    "lines": 8,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2178,
+    "node_id": 999507,
+    "language": "java",
+    "title": "Characterization sample",
+    "lines": 19,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2179,
+    "node_id": 999507,
+    "language": "java",
+    "title": "Steady-state gate",
+    "lines": 52,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2180,
+    "node_id": 999508,
+    "language": "java",
+    "title": "Recovery tracker skeleton",
+    "lines": 11,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2181,
+    "node_id": 999508,
+    "language": "java",
+    "title": "Dual drop",
+    "lines": 6,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2182,
+    "node_id": 999509,
+    "language": "java",
+    "title": "READY state with hysteresis",
+    "lines": 92,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2183,
+    "node_id": 999510,
+    "language": "java",
+    "title": "Shot state machine skeleton",
+    "lines": 5,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2184,
+    "node_id": 999510,
+    "language": "java",
+    "title": "Queue shots",
+    "lines": 6,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2185,
+    "node_id": 999511,
+    "language": "java",
+    "title": "Analog servo position logging",
+    "lines": 5,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2186,
+    "node_id": 999511,
+    "language": "java",
+    "title": "Safe servo range wrapper",
+    "lines": 8,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2187,
+    "node_id": 999512,
+    "language": "java",
+    "title": "Timed jam detector",
+    "lines": 13,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2188,
+    "node_id": 999512,
+    "language": "java",
+    "title": "Jam recovery FSM",
+    "lines": 6,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2189,
+    "node_id": 999570,
+    "language": "java",
+    "title": "State transition helper",
+    "lines": 15,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2190,
+    "node_id": 999570,
+    "language": "java",
+    "title": "State output ownership",
+    "lines": 6,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2191,
+    "node_id": 999571,
+    "language": "java",
+    "title": "Beam break edge",
+    "lines": 87,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2192,
+    "node_id": 999571,
+    "language": "java",
+    "title": "Sensor stuck timeout",
+    "lines": 13,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2193,
+    "node_id": 999517,
+    "language": "java",
+    "title": "Sustained overcurrent",
+    "lines": 8,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2194,
+    "node_id": 999517,
+    "language": "java",
+    "title": "Simple derating",
+    "lines": 14,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2195,
+    "node_id": 999518,
+    "language": "java",
+    "title": "Bang-bang cu hysteresis",
+    "lines": 8,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2196,
+    "node_id": 999518,
+    "language": "java",
+    "title": "TBH cu dt",
+    "lines": 8,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2197,
+    "node_id": 999520,
+    "language": "java",
+    "title": "Compression math",
+    "lines": 9,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2198,
+    "node_id": 999521,
+    "language": "java",
+    "title": "Flywheel physics helpers",
+    "lines": 12,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2199,
+    "node_id": 999522,
+    "language": "java",
+    "title": "EMA cu tau",
+    "lines": 9,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2200,
+    "node_id": 999523,
+    "language": "java",
+    "title": "Experiment Java — treaptă de țintă și cădere de viteză",
+    "lines": 29,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2201,
+    "node_id": 999524,
+    "language": "java",
+    "title": "Loop timing stats",
+    "lines": 7,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2202,
+    "node_id": 999524,
+    "language": "java",
+    "title": "Section profiler",
+    "lines": 12,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2203,
+    "node_id": 999525,
+    "language": "java",
+    "title": "Shot CSV row",
+    "lines": 7,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2204,
+    "node_id": 999525,
+    "language": "java",
+    "title": "One-knob config label",
+    "lines": 6,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2205,
+    "node_id": 999526,
+    "language": "java",
+    "title": "Hardware health snapshot",
+    "lines": 7,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2206,
+    "node_id": 999526,
+    "language": "java",
+    "title": "Current alert setup",
+    "lines": 10,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2207,
+    "node_id": 999527,
+    "language": "java",
+    "title": "Pose2D unit-safe access",
+    "lines": 13,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2208,
+    "node_id": 999527,
+    "language": "java",
+    "title": "SDK Pose to internal snapshot",
+    "lines": 25,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2209,
+    "node_id": 999528,
+    "language": "java",
+    "title": "Analog input",
+    "lines": 7,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2210,
+    "node_id": 999528,
+    "language": "java",
+    "title": "Digital active-low input",
+    "lines": 6,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2211,
+    "node_id": 999529,
+    "language": "java",
+    "title": "Enumerate Lynx modules",
+    "lines": 6,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2212,
+    "node_id": 999530,
+    "language": "java",
+    "title": "Structured RobotLog",
+    "lines": 1,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2213,
+    "node_id": 999530,
+    "language": "java",
+    "title": "Exception with context",
+    "lines": 9,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2214,
+    "node_id": 999531,
+    "language": "text",
+    "title": "Dependency tree commands",
+    "lines": 2,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2215,
+    "node_id": 999531,
+    "language": "groovy",
+    "title": "Maven coordinate anatomy",
+    "lines": 7,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2216,
+    "node_id": 999532,
+    "language": "groovy",
+    "title": "Slothboard cu FTC SDK exclus",
+    "lines": 3,
+    "exact_duplicate_ids": [
+      2088
+    ]
+  },
+  {
+    "id": 2217,
+    "node_id": 999532,
+    "language": "groovy",
+    "title": "Road Runner fără vanilla Dashboard",
+    "lines": 7,
+    "exact_duplicate_ids": [
+      2090
+    ]
+  },
+  {
+    "id": 2218,
+    "node_id": 999533,
+    "language": "groovy",
+    "title": "Sloth Gradle skeleton",
+    "lines": 8,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2219,
+    "node_id": 999533,
+    "language": "text",
+    "title": "Deployment decision",
+    "lines": 5,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2220,
+    "node_id": 999534,
+    "language": "groovy",
+    "title": "Slothboard dependency",
+    "lines": 9,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2221,
+    "node_id": 999534,
+    "language": "java",
+    "title": "Dashboard config class",
+    "lines": 13,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2222,
+    "node_id": 999535,
+    "language": "text",
+    "title": "Stack decision sheet",
+    "lines": 10,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2223,
+    "node_id": 999536,
+    "language": "text",
+    "title": "Generic command lifecycle",
+    "lines": 9,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2224,
+    "node_id": 999537,
+    "language": "groovy",
+    "title": "Ivy install",
+    "lines": 3,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2225,
+    "node_id": 999537,
+    "language": "text",
+    "title": "Ivy Pedro follow skeleton",
+    "lines": 11,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2226,
+    "node_id": 999538,
+    "language": "groovy",
+    "title": "NextFTC v2 modules",
+    "lines": 6,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2227,
+    "node_id": 999539,
+    "language": "java",
+    "title": "FTCLib scheduler loop",
+    "lines": 28,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2228,
+    "node_id": 999539,
+    "language": "java",
+    "title": "Scheduler reset",
+    "lines": 27,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2229,
+    "node_id": 999540,
+    "language": "text",
+    "title": "Architecture decision matrix",
+    "lines": 12,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2230,
+    "node_id": 999541,
+    "language": "java",
+    "title": "Pedro debug bundle",
+    "lines": 25,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2231,
+    "node_id": 999541,
+    "language": "text",
+    "title": "Version guard note",
+    "lines": 7,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2232,
+    "node_id": 999543,
+    "language": "text",
+    "title": "AutoTune run record",
+    "lines": 10,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2233,
+    "node_id": 999544,
+    "language": "text",
+    "title": "Road Runner dependency map",
+    "lines": 7,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2234,
+    "node_id": 999544,
+    "language": "groovy",
+    "title": "RR existing-project install snapshot",
+    "lines": 11,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2235,
+    "node_id": 999545,
+    "language": "java",
+    "title": "RR action composition",
+    "lines": 56,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2236,
+    "node_id": 999545,
+    "language": "java",
+    "title": "Non-blocking mechanism Action rule",
+    "lines": 58,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2237,
+    "node_id": 999546,
+    "language": "text",
+    "title": "RR tuning record",
+    "lines": 8,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2238,
+    "node_id": 999547,
+    "language": "java",
+    "title": "Single worker ExecutorService",
+    "lines": 43,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2239,
+    "node_id": 999547,
+    "language": "java",
+    "title": "Worker shutdown",
+    "lines": 24,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2240,
+    "node_id": 999548,
+    "language": "java",
+    "title": "Atomic immutable snapshot",
+    "lines": 30,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2241,
+    "node_id": 999548,
+    "language": "java",
+    "title": "volatile is not atomic increment",
+    "lines": 18,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2242,
+    "node_id": 999549,
+    "language": "java",
+    "title": "Semaphore safely released",
+    "lines": 30,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2243,
+    "node_id": 999549,
+    "language": "java",
+    "title": "Non-blocking tryAcquire",
+    "lines": 24,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2244,
+    "node_id": 999550,
+    "language": "java",
+    "title": "Latest-only producer consumer",
+    "lines": 59,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2245,
+    "node_id": 999550,
+    "language": "java",
+    "title": "Executor lifecycle",
+    "lines": 31,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2246,
+    "node_id": 999551,
+    "language": "java",
+    "title": "Rate-limited telemetry",
+    "lines": 44,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2247,
+    "node_id": 999551,
+    "language": "java",
+    "title": "Deadline discard",
+    "lines": 14,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2249,
+    "node_id": 999553,
+    "language": "java",
+    "title": "Wrapped complementary heading",
+    "lines": 16,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2250,
+    "node_id": 999553,
+    "language": "java",
+    "title": "Wrap radians",
+    "lines": 13,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2251,
+    "node_id": 999554,
+    "language": "java",
+    "title": "Scalar Kalman",
+    "lines": 28,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2252,
+    "node_id": 999554,
+    "language": "java",
+    "title": "Measure static sensor noise",
+    "lines": 39,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2259,
+    "node_id": 999560,
+    "language": "java",
+    "title": "Residual computation",
+    "lines": 40,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2265,
+    "node_id": 999499,
+    "language": "java",
+    "title": "Centralized color-ID mapping",
+    "lines": 17,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2266,
+    "node_id": 999572,
+    "language": "text",
+    "title": "Exemplu explicat de stack trace",
+    "lines": 8,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2267,
+    "node_id": 999572,
+    "language": "java",
+    "title": "FirstFault — prima defecțiune rămâne vizibilă",
+    "lines": 37,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2268,
+    "node_id": 999573,
+    "language": "java",
+    "title": "AtlasPassiveStatusOpMode — informații locale corect etichetate",
+    "lines": 56,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2269,
+    "node_id": 999574,
+    "language": "java",
+    "title": "LoopTiming — intervalul local dintre iterații",
+    "lines": 40,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2270,
+    "node_id": 999574,
+    "language": "java",
+    "title": "Deadline — termen pentru o acțiune neblocantă",
+    "lines": 29,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2271,
+    "node_id": 999575,
+    "language": "java",
+    "title": "FiniteSampleGate — valoare, domeniu și vechime",
+    "lines": 73,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2272,
+    "node_id": 999575,
+    "language": "java",
+    "title": "AngleMath — normalizare fără buclă nelimitată",
+    "lines": 52,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2273,
+    "node_id": 999576,
+    "language": "java",
+    "title": "HomingAxis — logică neblocantă și limite",
+    "lines": 165,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2274,
+    "node_id": 999576,
+    "language": "java",
+    "title": "AtlasHomingOpMode — senzor, motor și lifecycle",
+    "lines": 95,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2275,
+    "node_id": 999577,
+    "language": "java",
+    "title": "AtlasLifecycleOpMode — INIT, START, armare și finally",
+    "lines": 75,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2276,
+    "node_id": 999577,
+    "language": "java",
+    "title": "Întrerupere cooperativă — fragment Java",
+    "lines": 11,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2277,
+    "node_id": 999530,
+    "language": "java",
+    "title": "TransitionLog — tranziții și excepții complete",
+    "lines": 42,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2278,
+    "node_id": 999475,
+    "language": "java",
+    "title": "NeutralRearmGate — neutru urmat de o comandă nouă",
+    "lines": 53,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2279,
+    "node_id": 999528,
+    "language": "java",
+    "title": "AtlasDigitalInputOpMode — nivel brut și contact active-low",
+    "lines": 44,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2280,
+    "node_id": 999470,
+    "language": "java",
+    "title": "AtlasJavaBasicsDemo — exemplu complet fără robot",
+    "lines": 122,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2281,
+    "node_id": 999541,
+    "language": "java",
+    "title": "Pedro 3 — linii, curbe și oglindire",
+    "lines": 28,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2282,
+    "node_id": 999541,
+    "language": "java",
+    "title": "Pedro 3 — execuție și oprire explicită",
+    "lines": 54,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2283,
+    "node_id": 999542,
+    "language": "java",
+    "title": "Endpoint — poziție, viteză și stabilitate",
+    "lines": 34,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2284,
+    "node_id": 999543,
+    "language": "java",
+    "title": "Pedro — replanificare din poziția actuală",
+    "lines": 30,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2285,
+    "node_id": 999544,
+    "language": "java",
+    "title": "RR 1.0 — traseu prin TrajectoryActionBuilder",
+    "lines": 21,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2286,
+    "node_id": 999546,
+    "language": "java",
+    "title": "RR — limite combinate pe un segment",
+    "lines": 18,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2287,
+    "node_id": 999546,
+    "language": "java",
+    "title": "RR — oglindire cu derivatele păstrate",
+    "lines": 11,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2288,
+    "node_id": 999546,
+    "language": "java",
+    "title": "RR — anulare la rădăcina rutinei",
+    "lines": 63,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2289,
+    "node_id": 999567,
+    "language": "java",
+    "title": "AprilTag — consumă fiecare cadru o singură dată",
+    "lines": 33,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2290,
+    "node_id": 999555,
+    "language": "java",
+    "title": "Model planar și Jacobian verificabil",
+    "lines": 31,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2291,
+    "node_id": 999556,
+    "language": "java",
+    "title": "Mahalanobis 2D prin Cholesky",
+    "lines": 25,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2292,
+    "node_id": 999557,
+    "language": "java",
+    "title": "Model scalar discretizat exact",
+    "lines": 42,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2293,
+    "node_id": 999558,
+    "language": "java",
+    "title": "LQR scalar — Riccati offline",
+    "lines": 41,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2294,
+    "node_id": 999559,
+    "language": "java",
+    "title": "MPC didactic — 27 secvențe cu deadline",
+    "lines": 66,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2295,
+    "node_id": 999560,
+    "language": "java",
+    "title": "Fit kS/kV pe date steady-state",
+    "lines": 38,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2296,
+    "node_id": 999562,
+    "language": "java",
+    "title": "Geometrie planar — reper și observație",
+    "lines": 39,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2297,
+    "node_id": 999563,
+    "language": "java",
+    "title": "Asociere conservatoare range–bearing",
+    "lines": 54,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2298,
+    "node_id": 999564,
+    "language": "java",
+    "title": "Laborator 1D — distribuirea corecției",
+    "lines": 32,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2302,
+    "node_id": 999591,
+    "language": "java",
+    "title": "AtlasFirstPedroAuto.java",
+    "lines": 141,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2303,
+    "node_id": 999591,
+    "language": "java",
+    "title": "AtlasFirstRoadRunnerAuto.java",
+    "lines": 144,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2304,
+    "node_id": 999591,
+    "language": "java",
+    "title": "AtlasFirstAutoMeepMeep.java",
+    "lines": 27,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2317,
+    "node_id": 999690,
+    "language": "java",
+    "title": "Integrator back-calculation în unități de comandă",
+    "lines": 35,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2318,
+    "node_id": 999691,
+    "language": "java",
+    "title": "Limitarea termenului I în unitatea actuatorului",
+    "lines": 18,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2319,
+    "node_id": 999692,
+    "language": "java",
+    "title": "Regulă Java pentru integrarea condiționată",
+    "lines": 25,
+    "exact_duplicate_ids": []
+  },
+  {
+    "id": 2320,
+    "node_id": 999695,
+    "language": "java",
+    "title": "EMA cu coeficient derivat din timpul fizic",
+    "lines": 44,
+    "exact_duplicate_ids": []
+  }
+]

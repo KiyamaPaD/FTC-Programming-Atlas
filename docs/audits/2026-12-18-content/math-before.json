@@ -1,0 +1,43 @@
+{
+  "documents": 360,
+  "formulas": 4010,
+  "errors": [
+    {
+      "kind": "node",
+      "id": 999521,
+      "node": 999521,
+      "language": "ro",
+      "title": "Flywheel Physics — inerție, energie și forța asupra bilei",
+      "index": 99,
+      "tex": "\\tfrac12 J_m(3\\omega_{\\mathrm{ieșire}})^2",
+      "error": "KaTeX parse error: LaTeX-incompatible input and strict mode is set to 'error': Unicode text character \"ș\" used in math mode [unicodeTextInMathMode] at position 33: …ega_{\\mathrm{ieș̲ire}})^2"
+    }
+  ],
+  "warnings": [
+    {
+      "kind": "node",
+      "id": 999484,
+      "node": 999484,
+      "type": "delimiter-across-text-nodes-or-incomplete",
+      "index": 452,
+      "sample": "\n\\[\nm_j=\\max\\{y_k:t_{j-1}"
+    },
+    {
+      "kind": "translation",
+      "id": 2289,
+      "node": 999518,
+      "type": "delimiter-across-text-nodes-or-incomplete",
+      "index": 5,
+      "sample": "With error \\(e=r-y\\) and hysteresis half-width \\(h\\), set high if \\(e>h\\), low if \\(e"
+    },
+    {
+      "kind": "translation",
+      "id": 2289,
+      "node": 999518,
+      "type": "delimiter-across-text-nodes-or-incomplete",
+      "index": 7,
+      "sample": "-h\\), and retain the prior level between the thresholds. For 1,500 TPS, \\(h=20\\), high=1 and low=0.55, observations of 1,470, 1,500 and 1,530 TPS produce 1, 1 and 0.55. A wider band reduces chatter and can increase speed variation. In FLOAT, zero power permits coast. Positive low power can maintain overspeed. This example assumes one-direction rota"
+    }
+  ],
+  "controls": []
+}

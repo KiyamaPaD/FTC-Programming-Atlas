@@ -1,0 +1,113 @@
+[
+  {
+    "kind": "node",
+    "id": 999469,
+    "validation_notes": [
+      "Stare editorială: CSE-08 RO, 15 decembrie 2026. Procedurile sunt documentate; comenzile nu au fost executate pe un robot în acest audit. Capturile și defaulturile pentru OS-ul efectiv rămân DEVICE VALIDATION PENDING / MEDIA REQUIRED. Exemplele sunt neutre și fictive. EN urmează după etapa RO. Urmează CSE-09 — Apps, Storage & Permissions.",
+      "Stare editorială: CSE-21 RO, 16 decembrie 2026. Proceduri documentate pentru stația ADB; validarea pe CMD/PowerShell, autorizarea, detectarea USB și capturile proprii rămân DEVICE VALIDATION PENDING / MEDIA REQUIRED. Nu sunt revendicate instalări, modificări de PATH sau conexiuni executate. EN după RO. Urmează CSE-22 — Logcat & Stack Trace Analysis."
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999474,
+    "validation_notes": [
+      "Stare editorială: CSE-27 RO, 17 decembrie 2026. Principii și contracte documentate; calibrarea, parametrii pe firmware identificat, protecțiile și probele mecanice rămân DEVICE VALIDATION PENDING / MEDIA REQUIRED. EN ulterior. Urmează CSE-28 — REV Servo Hub & Servo Ecosystem.",
+      "Stare editorială: CSE-28 RO, 18 decembrie 2026. Integrare documentată; compatibilitatea pe builduri, cablarea, alimentarea și Disable Behavior pe mecanism rămân DEVICE VALIDATION PENDING / MEDIA REQUIRED. EN ulterior."
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999484,
+    "validation_notes": [
+      "Stare editorială: ghid RO și exemple cu API verificat în sursă; nu este o certificare de compilare Android sau de testare pe Control Hub. Traducerea EN a acestei extensii, capturile reale și integrarea completă cu localizatoare/vision rămân separate de acest laborator. Imaginile de sezon se procură separat din sursele catalogate."
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999490,
+    "validation_notes": [
+      "Stare editorială: CSE-30 RO, 18 decembrie 2026. Protocol de izolare documentat; măsurătorile, probele electrice și confirmarea pe dispozitive rămân DEVICE VALIDATION PENDING / MEDIA REQUIRED. EN ulterior.",
+      "Stare editorială: CSE-05 RO. Scenariile sunt fictive; laboratorul este pasiv. Validarea pe hardware nu este executată. Fotografii suplimentare ale traseului real și exemple măsurate: MEDIA REQUIRED. Extensia EN urmează după etapa RO."
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999493,
+    "validation_notes": [
+      "Stare editorială: CSE-07 RO, nucleu documentat publicat la 15 decembrie 2026. Turul vizual complet rămâne DEVICE AUDIT PENDING; fotografiile și capturile proprii rămân MEDIA REQUIRED. Nu sunt revendicate defaulturi universale, teste hardware sau o matrice completă pentru toate OS-urile. Extensia EN urmează după etapa RO. Continuarea tehnică: CSE-08 — Developer Options & USB Debugging.",
+      "Stare editorială: CSE-09 RO, 15 decembrie 2026. Documentație neutră, scenarii și calcule ipotetice; operațiile nu au fost executate pe hardware. Capturile și validarea pentru OS-ul identificat rămân MEDIA REQUIRED / DEVICE VALIDATION PENDING. EN urmează după RO. Continuarea: CSE-10 — Android Boot, Services & Crash Loops.",
+      "Stare editorială: CSE-12 RO, workflow legacy documentat la 15 decembrie 2026. Capturile oficiale sunt accesibile prin sursele legate; nu sunt reproduse ca imagini proprii. Turul vizual complet pe build identificat și probele de instalare/update/restore rămân VISUAL AUDIT PENDING / MEDIA REQUIRED / DEVICE VALIDATION PENDING. Nu se revendică testare hardware. EN urmează după RO. Continuarea: CSE-13 — REV Hardware Client 2.",
+      "Stare editorială: CSE-13 RO, verificare documentară la 15 decembrie 2026. Referință de distribuție RHC2 1.5.0, nu instalare executată. Capturile oficiale sunt legate prin surse; turul propriu pe build identificat rămâne VISUAL AUDIT PENDING / MEDIA REQUIRED. Instalările și validarea dispozitivelor rămân DEVICE VALIDATION PENDING. EN după RO. Continuarea: CSE-14 — Firmware Updates & Recovery.",
+      "Stare editorială: CSE-14 RO, surse verificate la 15 decembrie 2026. Proceduri documentate și dosare fictive; fără update întrerupt, reflash sau recovery executat. Capturile și validarea pe produsul real rămân MEDIA REQUIRED / DEVICE VALIDATION PENDING. EN după RO. Continuarea: CSE-15 — Backup, Restore & Version Management.",
+      "Stare editorială: CSE-15 RO, 15 decembrie 2026. Șablon generic și laborator pe fișiere; restaurarea și probele funcționale pe robot rămân DEVICE VALIDATION PENDING, capturile suplimentare MEDIA REQUIRED. EN după RO. Continuarea: CSE-16 — TCP/IP & Networking Fundamentals."
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999511,
+    "validation_notes": [
+      "Stare editorială: CSE-25 RO, 17 decembrie 2026. Matrice și protocol documentate; compatibilitatea pe unități fizice, cablarea, alimentarea și funcțiile standalone rămân DEVICE VALIDATION PENDING / MEDIA REQUIRED. EN ulterior.",
+      "Stare editorială: CSE-26 RO, 17 decembrie 2026. Workflow documentat; instalarea, citirea/scrierea, UPF, testarea și turul vizual complet rămân DEVICE VALIDATION PENDING / VISUAL AUDIT PENDING / MEDIA REQUIRED. EN ulterior."
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999514,
+    "validation_notes": [
+      "Stare editorială: CSE-34 RO, 18 decembrie 2026. Proces și FMEA simplificat documentate; aplicarea pe robot, istoricul de utilizare și validarea măsurilor rămân DEVICE VALIDATION PENDING / MEDIA REQUIRED. EN ulterior.",
+      "Stare editorială: CSE-35 RO, 18 decembrie 2026. Protocol propus și delimitat de regulile oficiale; validarea duratei, acoperirii și stării reale de meci rămâne DEVICE VALIDATION PENDING / MEDIA REQUIRED. EN ulterior."
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999529,
+    "validation_notes": [
+      "Stare editorială. CSE-03 RO; exemple neutre. Hardware nevalidat și capturi suplimentare MEDIA REQUIRED. Sursele sunt legate lângă afirmații. Conținutul avansat și resursele existente sunt păstrate. Urmează Driver Hub ."
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999530,
+    "validation_notes": [
+      "Stare editorială: CSE-10 RO, 15 decembrie 2026. Model conceptual și dosare fictive, fără incidente private. Capturile OS, măsurătorile și validarea pe hardware rămân MEDIA REQUIRED / DEVICE VALIDATION PENDING. Nu se revendică mecanisme sau timpi identici pe toate versiunile. EN urmează după RO. Continuarea CSE: CSE-11 — Firmware vs OS vs Software vs SDK.",
+      "Stare editorială: CSE-19 RO, 16 decembrie 2026. Documentație și laborator local; integrarea bibliotecilor, inventarul porturilor pe Android și probele de pornire/oprire pe robot rămân DEVICE VALIDATION PENDING / MEDIA REQUIRED. EN după RO. Urmează CSE-20 — Wireless Diagnostics.",
+      "Stare editorială: CSE-22 RO, 17 decembrie 2026. Documentație și exerciții sintetice; exporturile ADB, filtrele IDE pe versiunea instalată și capturile proprii rămân DEVICE VALIDATION PENDING / MEDIA REQUIRED. EN după RO. Urmează CSE-23 — Processes, Threads, CPU & Memory.",
+      "Stare editorială: CSE-31 RO, 18 decembrie 2026. Flux de decizie documentat; reinstalarea, rollback-ul, recovery-ul oficial pe produs și validarea funcțională rămân DEVICE VALIDATION PENDING / MEDIA REQUIRED. EN ulterior.",
+      "Stare editorială: CSE-33 RO, 18 decembrie 2026. Cazuri publice și scenarii delimitate; reproducerea, colecția de cazuri observate și media proprie rămân DEVICE VALIDATION PENDING / MEDIA REQUIRED. EN ulterior."
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999531,
+    "validation_notes": [
+      "Stare editorială: CSE-24 RO, 17 decembrie 2026. Graful, manifestul, certificatele și probele pe un proiect de robot rămân DEVICE VALIDATION PENDING / MEDIA REQUIRED. EN ulterior."
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999547,
+    "validation_notes": [
+      "Stare editorială: CSE-23 RO, 17 decembrie 2026. Profilarea, interpretarea ieșirilor pe OS identificat și capturile proprii rămân DEVICE VALIDATION PENDING / MEDIA REQUIRED. EN ulterior."
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999574,
+    "validation_notes": [
+      "Stare editorială: CSE-16 RO, 15 decembrie 2026. Nucleu documentat și laborator local pasiv; probele pe dispozitive rămân DEVICE VALIDATION PENDING, capturile suplimentare MEDIA REQUIRED. EN după etapa RO. Urmează CSE-17 — Control Hub Access Point.",
+      "Stare editorială: CSE-17 RO, 15 decembrie 2026. Proceduri documentate; conectarea, schimbarea setărilor și resetarea nu au fost executate pe hardware. DEVICE VALIDATION PENDING / MEDIA REQUIRED pentru probele și capturile proprii. EN după RO. Urmează CSE-18 — 2,4 GHz versus 5 GHz, interferență, latență și pierderi.",
+      "Stare editorială: CSE-18 RO, 16 decembrie 2026. Explicații și laborator sintetic local; măsurătorile radio, confirmarea indicatorilor pe versiuni și capturile proprii rămân DEVICE VALIDATION PENDING / MEDIA REQUIRED. EN după RO. Urmează CSE-19 — servere HTTP, porturi și conflicte de bind.",
+      "Stare editorială: CSE-20 RO, 16 decembrie 2026. Protocol, șablon și dosare fictive; măsurătorile radio/electrice, capturile și verificările pe dispozitive rămân DEVICE VALIDATION PENDING / MEDIA REQUIRED. Închiderea editorială a Modulului IV nu certifică validarea lui hardware. EN după RO. Urmează CSE-21 — Android Debug Bridge Masterclass.",
+      "Stare editorială: CSE-32 RO, 18 decembrie 2026. Protocol integrat documentar; reconectarea, identificatorii, prospețimea datelor și validarea end-to-end rămân DEVICE VALIDATION PENDING / MEDIA REQUIRED. EN ulterior. Ultimul lot: CSE-33–36."
+    ]
+  },
+  {
+    "kind": "node",
+    "id": 999586,
+    "validation_notes": [
+      "Stare editorială: CSE-11 RO, 15 decembrie 2026. Surse primare și scenarii fictive; fără updateuri sau validare hardware executate. Capturile și matricea pentru dispozitivul efectiv rămân MEDIA REQUIRED / DEVICE VALIDATION PENDING. Nu se revendică o versiune instalată sau compatibilitate universală. EN urmează după RO. Continuarea: CSE-12 — REV Hardware Client 1 Masterclass.",
+      "Stare editorială: CSE-29 RO, 18 decembrie 2026. Catalog documentar condiționat de versiune; acoperirea tuturor produselor, confirmarea pe firmware identificat și media proprie rămân DEVICE VALIDATION PENDING / MEDIA REQUIRED. EN ulterior.",
+      "Stare editorială: CSE-36 RO, 18 decembrie 2026. Challenge și rubrică publicate; EXAM NOT ADMINISTERED / DEVICE VALIDATION PENDING. Nu este emisă certificare și nu este pretinsă o recuperare fizică executată. EN ulterior."
+    ]
+  }
+]

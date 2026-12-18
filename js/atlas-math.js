@@ -14,6 +14,15 @@ function isEscaped(text, index) {
   return precedingBackslashes % 2 === 1
 }
 
+// HTML must see literal comparison signs as text, before it can mistake a
+// formula such as e<-h or t<t_k for a tag and discard the rest of the formula.
+export function protectAtlasMathHtml(value) {
+  const html = String(value || '')
+  return html.replace(/\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]|\$\$[\s\S]*?\$\$/g, (formula, index) =>
+    isEscaped(html, index) ? formula : formula.replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+  )
+}
+
 export function splitAtlasMath(text) {
   const parts = []
   let textStart = 0

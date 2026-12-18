@@ -36,7 +36,7 @@ function plainText(value) {
     .trim()
 }
 
-function truncate(value, maxLength = 158) {
+function truncate(value, maxLength = 159) {
   const text = plainText(value)
 
   if (text.length <= maxLength) {

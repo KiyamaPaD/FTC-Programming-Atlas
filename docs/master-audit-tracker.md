@@ -1856,3 +1856,12 @@ Rollback SQL cu rol anon confirmă toate cele patru secțiuni. Aplicarea și cit
 - Sezoanele istorice fără raster confirmat sunt marcate separat și nu sunt numărate ca imagini disponibile. Arhiva FIRST nu este substitutul unui link de descărcare.
 - Numele din exemplul Java sunt sincronizate: biobuzz.jpg, decode.png, centerstage.png. HTML echilibrat și fragmentul Java identic cu fișierul după decodarea entităților HTML.
 - Migrare cu gardă MD5, probă rollback/anon, apoi publicare; marker unic și restul lecției păstrat verificat prin hash. Nu sunt pretinse compilare FTC, calibrare geometrică sau test Control Hub.
+
+
+## Audit transversal — formule și încărcare editorială (18 decembrie 2026)
+- [Raport, inventar și revenire](audits/2026-12-18-content/README.md): 168 documente Global RO, 168 EN, 24 atașamente text scanate; 443 atașamente de cod inventariate.
+- 127 RO și 104 EN curățate; 238 paragrafe Practice/Exersează, 36 mini-recapitulări și întrebări/provocări repetitive eliminate. Sursele, exemplele rezolvate, laboratoarele cu metodă și listele operaționale rămân.
+- 33 note editoriale condensate și notificări EN reunite; limita de validare este păstrată. Nicio nouă afirmație de testare hardware.
+- Cauze KaTeX corectate: text românesc în modul matematic și comparații interpretate ca HTML. Protecție pre-parser pentru formule viitoare, fără dezactivarea sanitizării sau trust:false.
+- Corpus după curățare: 3.941 formule, zero erori de parsare/delimitatori/caractere de control. Separat: 161/161 teste, release v159 și mobile build trecute.
+- SQL în patru loturi, cu garde MD5; 231 hash-uri finale confirmate. Revenirea integrală a fost testată cu rollback. Inventarul de cod nu certifică toate compilările FTC.

@@ -1,0 +1,18 @@
+{
+  "nodes_scanned": 168,
+  "english_documents_scanned": 168,
+  "changed_nodes": 127,
+  "changed_translations": 104,
+  "characters_removed": 78122,
+  "counts": {
+    "standalone_prompts_removed": 238,
+    "master_prompts_removed": 10,
+    "mini_recaps_removed": 36,
+    "evaluation_prompt_paragraphs_removed": 6,
+    "evaluation_question_lists_removed": 8,
+    "editorial_status_paragraphs_consolidated": 33,
+    "escaped_math_expressions": 20,
+    "redundant_inline_text_cards_removed": 1,
+    "english_notices_consolidated": 31
+  }
+}

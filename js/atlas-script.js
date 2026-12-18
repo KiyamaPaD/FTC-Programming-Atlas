@@ -3,16 +3,17 @@ import { createPersonalLayoutStore, createPersonalLayoutSync, personalLayoutKey,
 import { createAtlasCodeLibrary } from './atlas-code-library.js?v=149'
 import { createLessonHighlighter } from './atlas-search-highlight.js?v=130'
 import { atlasSearchGroups, matchesAtlasTerms, rankAtlasResults } from './atlas-search.js?v=130'
-import { hydrateAtlasMath, isAtlasMathSnippet } from './atlas-math.js?v=127'
+import { hydrateAtlasMath, isAtlasMathSnippet, protectAtlasMathHtml } from './atlas-math.js?v=159'
+import { inlineSnippetLabels } from './atlas-code-presentation.mjs?v=159'
 import { installMathPanel } from './atlas-math-panel.js?v=127'
-import { loadGlobalIndex, loadGlobalDetail, loadSourceComparison } from './atlas-global.js?v=158'
+import { loadGlobalIndex, loadGlobalDetail, loadSourceComparison } from './atlas-global.js?v=159'
 import { readAtlasRows } from './atlas-paged-rows.mjs?v=153'
 import { loadDirectoryAccess, loadDirectoryRecords, loadDirectoryInvites, loadDirectoryCounts } from './atlas-team-directory.mjs?v=154'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.112.3'
 
 import { createNodeReadStore } from './atlas-node-reads.js?v=122'
 
-console.log('ATLAS SCRIPT LOADED v158 · TEAM WORKSPACE')
+console.log('ATLAS SCRIPT LOADED v159 · TEAM WORKSPACE')
 
 // Project configuration and application limits
 const SUPABASE_URL = 'https://sznohntrlyynbhdigdgb.supabase.co'
@@ -1836,7 +1837,7 @@ function nodeSeoDescription(node) {
   }
 
   const prefix = `${node.title} — `
-  const maxLength = 158
+  const maxLength = 159
   const available = Math.max(40, maxLength - prefix.length)
   const excerpt = plain.length > available ? `${plain.slice(0, available - 1).trimEnd()}…` : plain
   return `${prefix}${excerpt}`
@@ -8301,7 +8302,7 @@ const RICH_TEXT_REMOVE_WITH_CONTENT = new Set([
 
 function sanitizeRichHtml(rawHtml) {
   const template = document.createElement('template')
-  template.innerHTML = String(rawHtml || '')
+  template.innerHTML = protectAtlasMathHtml(rawHtml)
 
   const cleanNode = (node) => {
     if (node.nodeType === Node.TEXT_NODE) return
@@ -8446,7 +8447,7 @@ function renderSnippetBody(snippet) {
   return `<div class="code-block-shell"><pre tabindex="0"><code>${source}</code></pre></div>`
 }
 
-function renderInlineEmbed(node, type, id) {
+function renderInlineEmbed(node, type, id, context = {}) {
   const item = inlineEmbedItem(node, type, id)
 
   if (!item) {
@@ -8454,16 +8455,17 @@ function renderInlineEmbed(node, type, id) {
   }
 
   if (type === 'code') {
+    const labels = inlineSnippetLabels(item, context)
     return `
       <article class="code-snippet-card atlas-inline-embed">
         <div class="code-snippet-header">
           <div class="code-snippet-title-wrap">
             <span class="code-language-badge">${escapeHtml(codeLanguageLabel(item.language))}</span>
-            ${item.title ? `<h4 class="code-snippet-title">${escapeHtml(item.title)}</h4>` : ''}
+            ${labels.title ? `<h4 class="code-snippet-title">${escapeHtml(labels.title)}</h4>` : ''}
           </div>
           <button class="btn code-copy-btn" type="button" data-copy-code-id="${Number(item.id)}">Copiază</button>
         </div>
-        ${item.description ? `<p class="code-snippet-description">${escapeHtml(item.description)}</p>` : ''}
+        ${labels.description ? `<p class="code-snippet-description">${escapeHtml(labels.description)}</p>` : ''}
         ${renderSnippetBody(item)}
       </article>
     `
@@ -8500,8 +8502,15 @@ function renderRichDocumentationWithEmbeds(node) {
   template.content.querySelectorAll('[data-atlas-embed][data-atlas-id]').forEach((placeholder) => {
     const type = placeholder.getAttribute('data-atlas-embed')
     const id = Number(placeholder.getAttribute('data-atlas-id'))
+    const previous = placeholder.previousElementSibling
+    const paragraph = previous?.tagName === 'P' ? previous : null
+    const heading = paragraph ? paragraph.previousElementSibling : previous
+    const context = {
+      paragraph: paragraph?.textContent,
+      heading: /^H[2-4]$/.test(heading?.tagName || '') ? heading.textContent : ''
+    }
     const shell = document.createElement('template')
-    shell.innerHTML = renderInlineEmbed(node, type, id).trim()
+    shell.innerHTML = renderInlineEmbed(node, type, id, context).trim()
     placeholder.replaceWith(shell.content.cloneNode(true))
   })
 
