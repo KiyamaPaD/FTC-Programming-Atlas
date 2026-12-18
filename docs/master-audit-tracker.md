@@ -1847,3 +1847,12 @@ Rollback SQL cu rol anon confirmă toate cele patru secțiuni. Aplicarea și cit
 - API verificat în sursa Dashboard v0.6.0. Migrare hash-guarded; dry-run cu rollback și citire anon; verificare post-publicare a păstrării conținutului anterior și a markerului unic.
 - 156/156 teste site; release checks v158 și mobile build trecute; HTML și geometrie numerică verificate. Compilarea FTC/Java și testul Control Hub/browser nu sunt executate.
 - EN anterior păstrat cu notice pentru extensia RO. Planul amplu de 12 teme Field View nu este declarat complet; integrarea localizatoarelor, vision, widgeturile și testele hardware sunt în continuare separate.
+
+
+## Corecție resurse Field View — 18 decembrie 2026
+- Clarificarea utilizatorului: resursele cerute sunt imagini top-down PNG/JPG de descărcat și pus în assets/images, nu CAD sau instrucțiuni de export.
+- Lecția FV-DRAW-01 și catalogul principal oferă acum 8 sezoane cu linkuri directe la imagini. BIOBUZZ: JPG DCS Robotics și variantă cu axe; originalul 1564×862 include zone exterioare, deci necesită decuparea pătratului terenului. Celelalte 7 imagini principale sunt pătrate; DECODE și CENTERSTAGE au variante PNG comunitare juice-dark.
+- Verificare efectivă prin descărcare HTTP 200, MIME, decodare raster și rezoluții; BIOBUZZ inspectat vizual. Metadate în docs/field-view/resource-verification.json. Nicio imagine de sezon redistribuită.
+- Sezoanele istorice fără raster confirmat sunt marcate separat și nu sunt numărate ca imagini disponibile. Arhiva FIRST nu este substitutul unui link de descărcare.
+- Numele din exemplul Java sunt sincronizate: biobuzz.jpg, decode.png, centerstage.png. HTML echilibrat și fragmentul Java identic cu fișierul după decodarea entităților HTML.
+- Migrare cu gardă MD5, probă rollback/anon, apoi publicare; marker unic și restul lecției păstrat verificat prin hash. Nu sunt pretinse compilare FTC, calibrare geometrică sau test Control Hub.

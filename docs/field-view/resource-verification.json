@@ -1,0 +1,145 @@
+[
+  {
+    "name": "SKYSTONE",
+    "url": "https://raw.githubusercontent.com/NoahBres/MeepMeep/d95047785f54cf3974828c1e3ab0cd371a0df372/src/main/resources/background/season-2019-skystone/field-2019-skystone-official.png",
+    "status": 200,
+    "mime": "image/png",
+    "size": [
+      600,
+      600
+    ],
+    "bytes": 76728
+  },
+  {
+    "name": "ULTIMATE GOAL",
+    "url": "https://raw.githubusercontent.com/NoahBres/MeepMeep/d95047785f54cf3974828c1e3ab0cd371a0df372/src/main/resources/background/season-2020-ultimategoal/field-2020-innov8rz-dark.jpg",
+    "status": 200,
+    "mime": "image/jpeg",
+    "size": [
+      4980,
+      4980
+    ],
+    "bytes": 2369599
+  },
+  {
+    "name": "FREIGHT FRENZY",
+    "url": "https://raw.githubusercontent.com/NoahBres/MeepMeep/d95047785f54cf3974828c1e3ab0cd371a0df372/src/main/resources/background/season-2021-freightfrenzy/field-2021-official.png",
+    "status": 200,
+    "mime": "image/png",
+    "size": [
+      906,
+      906
+    ],
+    "bytes": 289071
+  },
+  {
+    "name": "POWERPLAY",
+    "url": "https://raw.githubusercontent.com/acmerobotics/ftc-dashboard/v0.4.17/client/public/powerplay.png",
+    "status": 200,
+    "mime": "image/png",
+    "size": [
+      2270,
+      2270
+    ],
+    "bytes": 542672
+  },
+  {
+    "name": "CENTERSTAGE",
+    "url": "https://raw.githubusercontent.com/acmerobotics/ftc-dashboard/v0.4.17/client/public/centerstage.webp",
+    "status": 200,
+    "mime": "image/webp",
+    "size": [
+      4096,
+      4096
+    ],
+    "bytes": 80810
+  },
+  {
+    "name": "INTO THE DEEP",
+    "url": "https://raw.githubusercontent.com/acmerobotics/ftc-dashboard/v0.4.17/client/public/into-the-deep.png",
+    "status": 200,
+    "mime": "image/png",
+    "size": [
+      4096,
+      4096
+    ],
+    "bytes": 696716
+  },
+  {
+    "name": "DECODE",
+    "url": "https://raw.githubusercontent.com/acmerobotics/ftc-dashboard/v0.6.0/client/public/decode.webp",
+    "status": 200,
+    "mime": "image/webp",
+    "size": [
+      4096,
+      4096
+    ],
+    "bytes": 73098
+  },
+  {
+    "name": "decode PNG",
+    "url": "https://raw.githubusercontent.com/rh-robotics/MeepMeep/6f45a1189e74d2618c8e9c7714f096ba9c9e9574/src/main/resources/background/season-2025-decode/field-2025-official.png",
+    "status": 200,
+    "mime": "image/png",
+    "size": [
+      1092,
+      1090
+    ],
+    "bytes": 383429
+  },
+  {
+    "name": "intothedeep PNG",
+    "url": "https://raw.githubusercontent.com/rh-robotics/MeepMeep/6f45a1189e74d2618c8e9c7714f096ba9c9e9574/src/main/resources/background/season-2024-intothedeep/field-2024-official.png",
+    "status": 200,
+    "mime": "image/png",
+    "size": [
+      840,
+      840
+    ],
+    "bytes": 580359
+  },
+  {
+    "name": "centerstage PNG",
+    "url": "https://raw.githubusercontent.com/rh-robotics/MeepMeep/6f45a1189e74d2618c8e9c7714f096ba9c9e9574/src/main/resources/background/season-2023-centerstage/field-2023-official.png",
+    "status": 200,
+    "mime": "image/png",
+    "size": [
+      4039,
+      4011
+    ],
+    "bytes": 1687287
+  },
+  {
+    "name": "BIOBUZZ",
+    "url": "https://dcsrobotics.club/images/biobuzz_field_topdown.jpg",
+    "status": 200,
+    "mime": "image/jpeg",
+    "size": [
+      1564,
+      862
+    ],
+    "bytes": 189376
+  },
+  {
+    "name": "decode PNG dark",
+    "url": "https://raw.githubusercontent.com/rh-robotics/MeepMeep/6f45a1189e74d2618c8e9c7714f096ba9c9e9574/src/main/resources/background/season-2025-decode/field-2025-juice-dark.png",
+    "status": 200,
+    "mime": "image/png",
+    "size": [
+      640,
+      640
+    ],
+    "bytes": 111364
+  },
+  {
+    "name": "centerstage PNG dark",
+    "url": "https://raw.githubusercontent.com/rh-robotics/MeepMeep/6f45a1189e74d2618c8e9c7714f096ba9c9e9574/src/main/resources/background/season-2023-centerstage/field-2023-juice-dark.png",
+    "status": 200,
+    "mime": "image/png",
+    "size": [
+      4096,
+      4096
+    ],
+    "bytes": 147509
+  }
+]

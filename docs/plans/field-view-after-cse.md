@@ -371,3 +371,7 @@ Obiectivul final: utilizatorul Atlas să poată porni de la un FTC Dashboard cu 
 Cererea explicită de desenare în Field View, schimbare de fundal și surse pentru sezoane este livrată RO ca extensie **FV-DRAW-01** în nodul existent **999484 FTC Dashboard**. Vezi [inventarul livrării](../field-view/README.md). Sunt incluse drawer pentru robot, exemplu sintetic cu selector numeric, transformări introductive, laborator/depanare și catalogul de surse pentru 22 sezoane (7 rastere identificate). BIOBUZZ trimite la CAD oficial, cu pregătirea imaginii declarată în așteptare.
 
 Acest checkpoint suprascrie doar ordinea de priorități: cererea utilizatorului a devansat separarea inițială în 12 noduri. Nu reprezintă realizarea tuturor cerințelor de mai sus, a celor 12 teme sau a widgeturilor. Rămân EN, compilarea FTC și proba pe dispozitiv, verificarea geometriei imaginilor și modulele complete de integrare/localizare/path/vision/performance.
+
+
+## Clarificare resurse — 18 decembrie 2026
+Pentru livrarea curentă, prioritatea este catalogul de imagini efective PNG/JPG cu link direct. Referința anterioară la pregătirea BIOBUZZ din CAD este înlocuită de [imaginea top-down DCS Robotics](https://dcsrobotics.club/images/biobuzz_field_topdown.jpg) și varianta cu axe. Sunt 8 sezoane cu imagini legate direct; originalul BIOBUZZ are margini exterioare și trebuie decupat la pătratul terenului. Cele 22 pagini de sezon nu sunt 22 imagini disponibile. Cerințele avansate rămân planificate separat.

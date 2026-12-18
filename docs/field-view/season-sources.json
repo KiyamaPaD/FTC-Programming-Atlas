@@ -1,6 +1,6 @@
 {
   "verified": "2026-12-18",
-  "policy": "Source links only; image geometry and redistribution rights require verification. No season images bundled.",
+  "policy": "Direct raster image links; HTTP, image decoding and dimensions verified. BIOBUZZ source contains exterior annotations and needs field-only cropping. No CAD required; no images redistributed.",
   "seasons": [
     {
       "season": "2005–2006",
@@ -109,9 +109,17 @@
         "ref": "d95047785f54cf3974828c1e3ab0cd371a0df372",
         "path": "src/main/resources/background/season-2019-skystone/field-2019-skystone-official.png",
         "url": "https://github.com/NoahBres/MeepMeep/blob/d95047785f54cf3974828c1e3ab0cd371a0df372/src/main/resources/background/season-2019-skystone/field-2019-skystone-official.png",
-        "raw": "https://raw.githubusercontent.com/NoahBres/MeepMeep/d95047785f54cf3974828c1e3ab0cd371a0df372/src/main/resources/background/season-2019-skystone/field-2019-skystone-official.png"
+        "raw": "https://raw.githubusercontent.com/NoahBres/MeepMeep/d95047785f54cf3974828c1e3ab0cd371a0df372/src/main/resources/background/season-2019-skystone/field-2019-skystone-official.png",
+        "width": 600,
+        "height": 600,
+        "mime": "image/png",
+        "bytes": 76728,
+        "httpStatus": 200,
+        "verified": "2026-12-18",
+        "localFilename": "skystone.png",
+        "requiresCrop": false
       },
-      "status": "Fișier raster identificat; verifică orientarea și crop-ul"
+      "status": "Imagine raster pătrată; descărcare directă, orientare de verificat"
     },
     {
       "season": "2020–2021",
@@ -122,9 +130,17 @@
         "ref": "d95047785f54cf3974828c1e3ab0cd371a0df372",
         "path": "src/main/resources/background/season-2020-ultimategoal/field-2020-innov8rz-dark.jpg",
         "url": "https://github.com/NoahBres/MeepMeep/blob/d95047785f54cf3974828c1e3ab0cd371a0df372/src/main/resources/background/season-2020-ultimategoal/field-2020-innov8rz-dark.jpg",
-        "raw": "https://raw.githubusercontent.com/NoahBres/MeepMeep/d95047785f54cf3974828c1e3ab0cd371a0df372/src/main/resources/background/season-2020-ultimategoal/field-2020-innov8rz-dark.jpg"
+        "raw": "https://raw.githubusercontent.com/NoahBres/MeepMeep/d95047785f54cf3974828c1e3ab0cd371a0df372/src/main/resources/background/season-2020-ultimategoal/field-2020-innov8rz-dark.jpg",
+        "width": 4980,
+        "height": 4980,
+        "mime": "image/jpeg",
+        "bytes": 2369599,
+        "httpStatus": 200,
+        "verified": "2026-12-18",
+        "localFilename": "ultimate-goal.jpg",
+        "requiresCrop": false
       },
-      "status": "Fișier raster identificat; verifică orientarea și crop-ul"
+      "status": "Imagine raster pătrată; descărcare directă, orientare de verificat"
     },
     {
       "season": "2021–2022",
@@ -135,9 +151,17 @@
         "ref": "d95047785f54cf3974828c1e3ab0cd371a0df372",
         "path": "src/main/resources/background/season-2021-freightfrenzy/field-2021-official.png",
         "url": "https://github.com/NoahBres/MeepMeep/blob/d95047785f54cf3974828c1e3ab0cd371a0df372/src/main/resources/background/season-2021-freightfrenzy/field-2021-official.png",
-        "raw": "https://raw.githubusercontent.com/NoahBres/MeepMeep/d95047785f54cf3974828c1e3ab0cd371a0df372/src/main/resources/background/season-2021-freightfrenzy/field-2021-official.png"
+        "raw": "https://raw.githubusercontent.com/NoahBres/MeepMeep/d95047785f54cf3974828c1e3ab0cd371a0df372/src/main/resources/background/season-2021-freightfrenzy/field-2021-official.png",
+        "width": 906,
+        "height": 906,
+        "mime": "image/png",
+        "bytes": 289071,
+        "httpStatus": 200,
+        "verified": "2026-12-18",
+        "localFilename": "freight-frenzy.png",
+        "requiresCrop": false
       },
-      "status": "Fișier raster identificat; verifică orientarea și crop-ul"
+      "status": "Imagine raster pătrată; descărcare directă, orientare de verificat"
     },
     {
       "season": "2022–2023",
@@ -148,22 +172,43 @@
         "ref": "v0.4.17",
         "path": "client/public/powerplay.png",
         "url": "https://github.com/acmerobotics/ftc-dashboard/blob/v0.4.17/client/public/powerplay.png",
-        "raw": "https://raw.githubusercontent.com/acmerobotics/ftc-dashboard/v0.4.17/client/public/powerplay.png"
+        "raw": "https://raw.githubusercontent.com/acmerobotics/ftc-dashboard/v0.4.17/client/public/powerplay.png",
+        "width": 2270,
+        "height": 2270,
+        "mime": "image/png",
+        "bytes": 542672,
+        "httpStatus": 200,
+        "verified": "2026-12-18",
+        "localFilename": "powerplay.png",
+        "requiresCrop": false
       },
-      "status": "Fișier raster identificat; verifică orientarea și crop-ul"
+      "status": "Imagine raster pătrată; descărcare directă, orientare de verificat"
     },
     {
       "season": "2023–2024",
       "name": "CENTERSTAGE",
       "source": "https://ftc-resources.firstinspires.org/ftc/archive/2024",
       "asset": {
-        "repo": "acmerobotics/ftc-dashboard",
-        "ref": "v0.4.17",
-        "path": "client/public/centerstage.webp",
-        "url": "https://github.com/acmerobotics/ftc-dashboard/blob/v0.4.17/client/public/centerstage.webp",
-        "raw": "https://raw.githubusercontent.com/acmerobotics/ftc-dashboard/v0.4.17/client/public/centerstage.webp"
+        "url": "https://github.com/rh-robotics/MeepMeep/blob/6f45a1189e74d2618c8e9c7714f096ba9c9e9574/src/main/resources/background/season-2023-centerstage/field-2023-juice-dark.png",
+        "raw": "https://raw.githubusercontent.com/rh-robotics/MeepMeep/6f45a1189e74d2618c8e9c7714f096ba9c9e9574/src/main/resources/background/season-2023-centerstage/field-2023-juice-dark.png",
+        "author": "MeepMeep community artwork; upstream filename juice-dark",
+        "width": 4096,
+        "height": 4096,
+        "mime": "image/png",
+        "bytes": 147509,
+        "httpStatus": 200,
+        "verified": "2026-12-18",
+        "localFilename": "centerstage.png",
+        "requiresCrop": false,
+        "previousAlternative": {
+          "repo": "acmerobotics/ftc-dashboard",
+          "ref": "v0.4.17",
+          "path": "client/public/centerstage.webp",
+          "url": "https://github.com/acmerobotics/ftc-dashboard/blob/v0.4.17/client/public/centerstage.webp",
+          "raw": "https://raw.githubusercontent.com/acmerobotics/ftc-dashboard/v0.4.17/client/public/centerstage.webp"
+        }
       },
-      "status": "Fișier raster identificat; verifică orientarea și crop-ul"
+      "status": "Imagine raster pătrată; descărcare directă, orientare de verificat"
     },
     {
       "season": "2024–2025",
@@ -174,29 +219,63 @@
         "ref": "v0.4.17",
         "path": "client/public/into-the-deep.png",
         "url": "https://github.com/acmerobotics/ftc-dashboard/blob/v0.4.17/client/public/into-the-deep.png",
-        "raw": "https://raw.githubusercontent.com/acmerobotics/ftc-dashboard/v0.4.17/client/public/into-the-deep.png"
+        "raw": "https://raw.githubusercontent.com/acmerobotics/ftc-dashboard/v0.4.17/client/public/into-the-deep.png",
+        "width": 4096,
+        "height": 4096,
+        "mime": "image/png",
+        "bytes": 696716,
+        "httpStatus": 200,
+        "verified": "2026-12-18",
+        "localFilename": "into-the-deep.png",
+        "requiresCrop": false
       },
-      "status": "Fișier raster identificat; verifică orientarea și crop-ul"
+      "status": "Imagine raster pătrată; descărcare directă, orientare de verificat"
     },
     {
       "season": "2025–2026",
       "name": "DECODE",
       "source": "https://ftc-resources.firstinspires.org/ftc/archive/2026",
       "asset": {
-        "repo": "acmerobotics/ftc-dashboard",
-        "ref": "v0.6.0",
-        "path": "client/public/decode.webp",
-        "url": "https://github.com/acmerobotics/ftc-dashboard/blob/v0.6.0/client/public/decode.webp",
-        "raw": "https://raw.githubusercontent.com/acmerobotics/ftc-dashboard/v0.6.0/client/public/decode.webp"
+        "url": "https://github.com/rh-robotics/MeepMeep/blob/6f45a1189e74d2618c8e9c7714f096ba9c9e9574/src/main/resources/background/season-2025-decode/field-2025-juice-dark.png",
+        "raw": "https://raw.githubusercontent.com/rh-robotics/MeepMeep/6f45a1189e74d2618c8e9c7714f096ba9c9e9574/src/main/resources/background/season-2025-decode/field-2025-juice-dark.png",
+        "author": "MeepMeep community artwork; upstream filename juice-dark",
+        "width": 640,
+        "height": 640,
+        "mime": "image/png",
+        "bytes": 111364,
+        "httpStatus": 200,
+        "verified": "2026-12-18",
+        "localFilename": "decode.png",
+        "requiresCrop": false,
+        "previousAlternative": {
+          "repo": "acmerobotics/ftc-dashboard",
+          "ref": "v0.6.0",
+          "path": "client/public/decode.webp",
+          "url": "https://github.com/acmerobotics/ftc-dashboard/blob/v0.6.0/client/public/decode.webp",
+          "raw": "https://raw.githubusercontent.com/acmerobotics/ftc-dashboard/v0.6.0/client/public/decode.webp"
+        }
       },
-      "status": "Fișier raster identificat; verifică orientarea și crop-ul"
+      "status": "Imagine raster pătrată; descărcare directă, orientare de verificat"
     },
     {
       "season": "2026–2027",
       "name": "BIOBUZZ",
       "source": "https://ftc-resources.firstinspires.org/ftc/archive/2027",
-      "asset": null,
-      "status": "CAD oficial; export top-down de pregătit"
+      "asset": {
+        "url": "https://dcsrobotics.club/2026-2027/",
+        "raw": "https://dcsrobotics.club/images/biobuzz_field_topdown.jpg",
+        "author": "DCS Defender Robotics #15815",
+        "coordinateVariant": "https://dcsrobotics.club/images/biobuzz_field_coordinates.jpg",
+        "width": 1564,
+        "height": 862,
+        "mime": "image/jpeg",
+        "bytes": 189376,
+        "httpStatus": 200,
+        "verified": "2026-12-18",
+        "localFilename": "biobuzz.jpg",
+        "requiresCrop": true
+      },
+      "status": "Imagine top-down JPG verificată; decupează la pătratul terenului, fără zonele exterioare"
     }
   ]
 }

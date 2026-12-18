@@ -27,17 +27,17 @@ FtcDashboard.getInstance().sendTelemetryPacket(packet);</code></pre>
 <h3>3. Cum înlocuiești DECODE cu BIOBUZZ sau cu alt teren</h3>
 <p>Sursa <a href="https://github.com/acmerobotics/ftc-dashboard/blob/v0.6.0/DashboardCore/src/main/java/com/acmerobotics/dashboard/telemetry/TelemetryPacket.java">TelemetryPacket din 0.6.0</a> include DECODE în desenarea implicită. Poți furniza propriul fundal în packet. Nu trebuie să modifici biblioteca pentru acest exemplu.</p>
 <ol>
-<li>Alege o sursă din catalog. Pentru BIOBUZZ pornește de la <a href="https://ftc-resources.firstinspires.org/ftc/archive/2027/field">Playing Field Resources FIRST</a>, unde sunt listate CAD Onshape și STEP. Aici nu este confirmat un PNG top-down gata de încărcat.</li>
-<li>Pregătește o vedere ortografică de sus, fără perspectivă. Orientează-o după reperele terenului. Decupează aceeași suprafață pe care o reprezinți numeric; marginile cu spectatori, titluri sau stațiile de alianță nu trebuie întinse peste saltea.</li>
-<li>Exportă un fișier pătrat. 1024×1024 este un punct de pornire practic, nu o cerință oficială. Păstrează detalii lizibile și verifică dimensiunea fișierului. Un render 3D oblic nu devine top-down prin simpla schimbare a raportului de aspect.</li>
-<li>Salvează fișierul în <code>TeamCode/src/main/assets/images/biobuzz.png</code>. Directorul assets este sub main, separat de java și res.</li>
-<li>Construiește și instalează aplicația Robot Controller actualizată. Verifică imaginea direct la <code>http://192.168.43.1:8080/images/biobuzz.png</code> pentru configurația obișnuită Control Hub; folosește hostul propriei conexiuni dacă diferă.</li>
+<li>Descarcă o imagine top-down din tabelul de mai jos. Pentru BIOBUZZ folosește <a href="https://dcsrobotics.club/images/biobuzz_field_topdown.jpg">JPG-ul DCS Robotics</a>; pentru celelalte sezoane există linkuri directe PNG/JPG, cu numele locale indicate.</li>
+<li>Folosește imaginea top-down descărcată și verifică orientarea după reperele terenului. Decupează aceeași suprafață pe care o reprezinți numeric; marginile cu spectatori, titluri sau stațiile de alianță nu trebuie întinse peste saltea.</li>
+<li>Dacă imaginea are margini exterioare, decupează copia locală la pătratul terenului. 1024×1024 este un punct de pornire practic, nu o cerință oficială. Păstrează detalii lizibile și verifică dimensiunea fișierului. Un render 3D oblic nu devine top-down prin simpla schimbare a raportului de aspect.</li>
+<li>Salvează fișierul în <code>TeamCode/src/main/assets/images/biobuzz.jpg</code>. Directorul assets este sub main, separat de java și res.</li>
+<li>Construiește și instalează aplicația Robot Controller actualizată. Verifică imaginea direct la <code>http://192.168.43.1:8080/images/biobuzz.jpg</code> pentru configurația obișnuită Control Hub; folosește hostul propriei conexiuni dacă diferă.</li>
 <li>Creează <code>new TelemetryPacket(false)</code>, apoi desenează imaginea și elementele scenei în acel packet.</li>
 </ol>
 <pre><code class="language-java">TelemetryPacket packet = new TelemetryPacket(false);
 packet.fieldOverlay()
         .setAlpha(0.5)
-        .drawImage("/images/biobuzz.png", 0, 0, 144, 144)
+        .drawImage("/images/biobuzz.jpg", 0, 0, 144, 144)
         .setAlpha(1.0)
         .drawGrid(0, 0, 144, 144, 7, 7);</code></pre>
 <p>În apelul imaginii, primele două numere fixează colțul, iar ultimele două dimensiunea desenată în inches de scenă. Șapte linii pe fiecare direcție formează șase intervale. Valoarea 144 descrie scena nominală Dashboard din acest exemplu; nu certifică dimensiunile măsurate ale oricărui teren.</p>
@@ -96,8 +96,8 @@ public class AtlasFieldDrawing extends OpMode {
     public static volatile double HEADING_DEG = 0;
 
     private static final String[] IMAGES = {
-        "", "biobuzz.png", "decode.webp", "into-the-deep.png",
-        "centerstage.webp", "powerplay.png", "freight-frenzy.png",
+        "", "biobuzz.jpg", "decode.png", "into-the-deep.png",
+        "centerstage.png", "powerplay.png", "freight-frenzy.png",
         "ultimate-goal.jpg", "skystone.png", "custom.png"
     };
     private long lastSendNs;
@@ -147,10 +147,10 @@ public class AtlasFieldDrawing extends OpMode {
 </code></pre>
 <table><thead><tr><th>FIELD_INDEX</th><th>Fundal / fișier local</th></tr></thead><tbody>
 <tr><td>0</td><td>Grilă, fără imagine</td></tr>
-<tr><td>1</td><td>BIOBUZZ: biobuzz.png, pregătit separat din sursă</td></tr>
-<tr><td>2</td><td>DECODE: decode.webp</td></tr>
+<tr><td>1</td><td>BIOBUZZ: biobuzz.jpg, descărcat din catalog; decupează marginile exterioare</td></tr>
+<tr><td>2</td><td>DECODE: decode.png</td></tr>
 <tr><td>3</td><td>INTO THE DEEP: into-the-deep.png</td></tr>
-<tr><td>4</td><td>CENTERSTAGE: centerstage.webp</td></tr>
+<tr><td>4</td><td>CENTERSTAGE: centerstage.png</td></tr>
 <tr><td>5</td><td>POWERPLAY: powerplay.png</td></tr>
 <tr><td>6</td><td>FREIGHT FRENZY: freight-frenzy.png</td></tr>
 <tr><td>7</td><td>ULTIMATE GOAL: ultimate-goal.jpg</td></tr>
@@ -158,42 +158,30 @@ public class AtlasFieldDrawing extends OpMode {
 <tr><td>9</td><td>Orice sezon / teren propriu: custom.png</td></tr>
 </tbody></table>
 <p>Descarcă numai imaginile pe care le folosești și redenumește-le conform tabelului. Fișierele nu sunt incluse automat în exemplul Java. Un index invalid alege explicit grila; un index valid cu fișier lipsă nu are detecție HTTP automată în Java. Pentru acest caz revino manual la 0 și verifică ruta. FIELD_INDEX alege doar fundalul, nu mută pose-ul. Valorile finite și poziția în intervalul demonstrativ sunt verificate înainte de desenarea robotului; acestea nu reprezintă limite de siguranță pentru control.</p>
-<h3>6. Catalog de surse pentru sezoane</h3>
-<p>Verificat la 18 decembrie 2026. „Fișier” deschide asset-ul identificat în repository; „Raw” duce la conținutul imaginii. Existența fișierului este verificată în inventarul sursei, dar crop-ul, orientarea și calibrarea pentru robotul tău rămân de validat. Sufixul „official” din unele nume upstream nu înseamnă certificare geometrică suplimentară de către Atlas.</p>
-<table><thead><tr><th>Sezon</th><th>Joc</th><th>Surse</th><th>Disponibilitate</th></tr></thead><tbody>
-<tr><td>2026–2027</td><td>BIOBUZZ</td><td><a href="https://ftc-resources.firstinspires.org/ftc/archive/2027">FIRST — sezon</a></td><td>CAD oficial; export top-down de pregătit</td></tr>
-<tr><td>2025–2026</td><td>DECODE</td><td><a href="https://ftc-resources.firstinspires.org/ftc/archive/2026">FIRST — sezon</a> · <a href="https://github.com/acmerobotics/ftc-dashboard/blob/v0.6.0/client/public/decode.webp">fișier</a> · <a href="https://raw.githubusercontent.com/acmerobotics/ftc-dashboard/v0.6.0/client/public/decode.webp">Raw</a></td><td>Fișier raster identificat; verifică orientarea și crop-ul</td></tr>
-<tr><td>2024–2025</td><td>INTO THE DEEP</td><td><a href="https://ftc-resources.firstinspires.org/ftc/archive/2025">FIRST — sezon</a> · <a href="https://github.com/acmerobotics/ftc-dashboard/blob/v0.4.17/client/public/into-the-deep.png">fișier</a> · <a href="https://raw.githubusercontent.com/acmerobotics/ftc-dashboard/v0.4.17/client/public/into-the-deep.png">Raw</a></td><td>Fișier raster identificat; verifică orientarea și crop-ul</td></tr>
-<tr><td>2023–2024</td><td>CENTERSTAGE</td><td><a href="https://ftc-resources.firstinspires.org/ftc/archive/2024">FIRST — sezon</a> · <a href="https://github.com/acmerobotics/ftc-dashboard/blob/v0.4.17/client/public/centerstage.webp">fișier</a> · <a href="https://raw.githubusercontent.com/acmerobotics/ftc-dashboard/v0.4.17/client/public/centerstage.webp">Raw</a></td><td>Fișier raster identificat; verifică orientarea și crop-ul</td></tr>
-<tr><td>2022–2023</td><td>POWERPLAY</td><td><a href="https://ftc-resources.firstinspires.org/ftc/archive/2023">FIRST — sezon</a> · <a href="https://github.com/acmerobotics/ftc-dashboard/blob/v0.4.17/client/public/powerplay.png">fișier</a> · <a href="https://raw.githubusercontent.com/acmerobotics/ftc-dashboard/v0.4.17/client/public/powerplay.png">Raw</a></td><td>Fișier raster identificat; verifică orientarea și crop-ul</td></tr>
-<tr><td>2021–2022</td><td>FREIGHT FRENZY</td><td><a href="https://ftc-resources.firstinspires.org/ftc/archive/2022">FIRST — sezon</a> · <a href="https://github.com/NoahBres/MeepMeep/blob/d95047785f54cf3974828c1e3ab0cd371a0df372/src/main/resources/background/season-2021-freightfrenzy/field-2021-official.png">fișier</a> · <a href="https://raw.githubusercontent.com/NoahBres/MeepMeep/d95047785f54cf3974828c1e3ab0cd371a0df372/src/main/resources/background/season-2021-freightfrenzy/field-2021-official.png">Raw</a></td><td>Fișier raster identificat; verifică orientarea și crop-ul</td></tr>
-<tr><td>2020–2021</td><td>ULTIMATE GOAL</td><td><a href="https://ftc-resources.firstinspires.org/ftc/archive/2021">FIRST — sezon</a> · <a href="https://github.com/NoahBres/MeepMeep/blob/d95047785f54cf3974828c1e3ab0cd371a0df372/src/main/resources/background/season-2020-ultimategoal/field-2020-innov8rz-dark.jpg">fișier</a> · <a href="https://raw.githubusercontent.com/NoahBres/MeepMeep/d95047785f54cf3974828c1e3ab0cd371a0df372/src/main/resources/background/season-2020-ultimategoal/field-2020-innov8rz-dark.jpg">Raw</a></td><td>Fișier raster identificat; verifică orientarea și crop-ul</td></tr>
-<tr><td>2019–2020</td><td>SKYSTONE</td><td><a href="https://ftc-resources.firstinspires.org/ftc/archive/2020">FIRST — sezon</a> · <a href="https://github.com/NoahBres/MeepMeep/blob/d95047785f54cf3974828c1e3ab0cd371a0df372/src/main/resources/background/season-2019-skystone/field-2019-skystone-official.png">fișier</a> · <a href="https://raw.githubusercontent.com/NoahBres/MeepMeep/d95047785f54cf3974828c1e3ab0cd371a0df372/src/main/resources/background/season-2019-skystone/field-2019-skystone-official.png">Raw</a></td><td>Fișier raster identificat; verifică orientarea și crop-ul</td></tr>
-<tr><td>2018–2019</td><td>ROVER RUCKUS</td><td><a href="https://ftc-resources.firstinspires.org/ftc/archive/2019">FIRST — sezon</a></td><td>Arhivă oficială; raster top-down neconfirmat</td></tr>
-<tr><td>2017–2018</td><td>RELIC RECOVERY</td><td><a href="https://ftc-resources.firstinspires.org/ftc/archive/2018">FIRST — sezon</a></td><td>Arhivă oficială; raster top-down neconfirmat</td></tr>
-<tr><td>2016–2017</td><td>VELOCITY VORTEX</td><td><a href="https://ftc-resources.firstinspires.org/ftc/archive/2017">FIRST — sezon</a></td><td>Arhivă oficială; raster top-down neconfirmat</td></tr>
-<tr><td>2015–2016</td><td>RES-Q</td><td><a href="https://ftc-resources.firstinspires.org/ftc/archive/2016">FIRST — sezon</a></td><td>Arhivă oficială; raster top-down neconfirmat</td></tr>
-<tr><td>2014–2015</td><td>CASCADE EFFECT</td><td><a href="https://ftc-resources.firstinspires.org/ftc/archive/2015">FIRST — sezon</a></td><td>Arhivă oficială; raster top-down neconfirmat</td></tr>
-<tr><td>2013–2014</td><td>BLOCK PARTY!</td><td><a href="https://ftc-resources.firstinspires.org/ftc/archive/2014">FIRST — sezon</a></td><td>Arhivă oficială; raster top-down neconfirmat</td></tr>
-<tr><td>2012–2013</td><td>RING IT UP!</td><td><a href="https://ftc-resources.firstinspires.org/ftc/archive/2013">FIRST — sezon</a></td><td>Arhivă oficială; raster top-down neconfirmat</td></tr>
-<tr><td>2011–2012</td><td>BOWLED OVER!</td><td><a href="https://ftc-resources.firstinspires.org/ftc/archive/2012">FIRST — sezon</a></td><td>Arhivă oficială; raster top-down neconfirmat</td></tr>
-<tr><td>2010–2011</td><td>GET OVER IT!</td><td><a href="https://ftc-resources.firstinspires.org/ftc/archive/2011">FIRST — sezon</a></td><td>Arhivă oficială; raster top-down neconfirmat</td></tr>
-<tr><td>2009–2010</td><td>HOT SHOT!</td><td><a href="https://ftc-resources.firstinspires.org/ftc/archive/2010">FIRST — sezon</a></td><td>Arhivă oficială; raster top-down neconfirmat</td></tr>
-<tr><td>2008–2009</td><td>FACE OFF!</td><td><a href="https://ftc-resources.firstinspires.org/ftc/archive/2009">FIRST — sezon</a></td><td>Arhivă oficială; raster top-down neconfirmat</td></tr>
-<tr><td>2007–2008</td><td>QUAD QUANDARY</td><td><a href="https://ftc-resources.firstinspires.org/ftc/archive/2008">FIRST — sezon</a></td><td>Arhivă oficială; raster top-down neconfirmat</td></tr>
-<tr><td>2006–2007</td><td>HANGIN'-A-ROUND</td><td><a href="https://ftc-resources.firstinspires.org/ftc/archive/2007">FIRST — sezon</a></td><td>Pagină de arhivă fără resurse de joc listate</td></tr>
-<tr><td>2005–2006</td><td>HALF-PIPE HUSTLE</td><td><a href="https://ftc-resources.firstinspires.org/ftc/archive/2006">FIRST — sezon</a></td><td>Arhivă oficială; raster top-down neconfirmat</td></tr>
+<h3>6. Imagini de teren de descărcat: PNG / JPG</h3>
+<p>Acestea sunt <strong>fișiere imagine efective</strong>, cu link direct de descărcare, pentru a fi puse în <code>TeamCode/src/main/assets/images/</code>. Nu ai nevoie de modele CAD. La 18 decembrie 2026 au fost verificate răspunsul HTTP 200, tipul raster, decodarea fișierului și dimensiunile imaginilor de mai jos.</p>
+<p><strong>BIOBUZZ:</strong> <a href="https://dcsrobotics.club/images/biobuzz_field_topdown.jpg">descarcă imaginea top-down JPG</a> · <a href="https://dcsrobotics.club/images/biobuzz_field_coordinates.jpg">varianta cu axe, pentru referință</a> · <a href="https://dcsrobotics.club/2026-2027/">pagina autorului, DCS Robotics #15815</a>. JPG este acceptat pentru acest exemplu la fel ca PNG. Originalul de 1564×862 include zonele de alianță și etichete în afara terenului; decupează copia locală la pătratul terenului înainte de a o întinde pe scena 144×144. Nu prezenta întregul dreptunghi ca un fundal deja calibrat.</p>
+<table><thead><tr><th>Sezon / joc</th><th>Descarcă imaginea</th><th>Rezoluție</th><th>Nume în assets/images</th><th>Pregătire</th></tr></thead><tbody>
+<tr><td>2026–2027 BIOBUZZ</td><td><a href="https://dcsrobotics.club/images/biobuzz_field_topdown.jpg">Descarcă JPG</a> · <a href="https://dcsrobotics.club/2026-2027/">sursă</a></td><td>1564×862</td><td><code>biobuzz.jpg</code></td><td>Decupează zonele exterioare; păstrează orientarea documentată</td></tr>
+<tr><td>2025–2026 DECODE</td><td><a href="https://raw.githubusercontent.com/rh-robotics/MeepMeep/6f45a1189e74d2618c8e9c7714f096ba9c9e9574/src/main/resources/background/season-2025-decode/field-2025-juice-dark.png">Descarcă PNG</a> · <a href="https://github.com/rh-robotics/MeepMeep/blob/6f45a1189e74d2618c8e9c7714f096ba9c9e9574/src/main/resources/background/season-2025-decode/field-2025-juice-dark.png">sursă</a></td><td>640×640</td><td><code>decode.png</code></td><td>Pătrată; verifică orientarea pe repere</td></tr>
+<tr><td>2024–2025 INTO THE DEEP</td><td><a href="https://raw.githubusercontent.com/acmerobotics/ftc-dashboard/v0.4.17/client/public/into-the-deep.png">Descarcă PNG</a> · <a href="https://github.com/acmerobotics/ftc-dashboard/blob/v0.4.17/client/public/into-the-deep.png">sursă</a></td><td>4096×4096</td><td><code>into-the-deep.png</code></td><td>Pătrată; verifică orientarea pe repere</td></tr>
+<tr><td>2023–2024 CENTERSTAGE</td><td><a href="https://raw.githubusercontent.com/rh-robotics/MeepMeep/6f45a1189e74d2618c8e9c7714f096ba9c9e9574/src/main/resources/background/season-2023-centerstage/field-2023-juice-dark.png">Descarcă PNG</a> · <a href="https://github.com/rh-robotics/MeepMeep/blob/6f45a1189e74d2618c8e9c7714f096ba9c9e9574/src/main/resources/background/season-2023-centerstage/field-2023-juice-dark.png">sursă</a></td><td>4096×4096</td><td><code>centerstage.png</code></td><td>Pătrată; verifică orientarea pe repere</td></tr>
+<tr><td>2022–2023 POWERPLAY</td><td><a href="https://raw.githubusercontent.com/acmerobotics/ftc-dashboard/v0.4.17/client/public/powerplay.png">Descarcă PNG</a> · <a href="https://github.com/acmerobotics/ftc-dashboard/blob/v0.4.17/client/public/powerplay.png">sursă</a></td><td>2270×2270</td><td><code>powerplay.png</code></td><td>Pătrată; verifică orientarea pe repere</td></tr>
+<tr><td>2021–2022 FREIGHT FRENZY</td><td><a href="https://raw.githubusercontent.com/NoahBres/MeepMeep/d95047785f54cf3974828c1e3ab0cd371a0df372/src/main/resources/background/season-2021-freightfrenzy/field-2021-official.png">Descarcă PNG</a> · <a href="https://github.com/NoahBres/MeepMeep/blob/d95047785f54cf3974828c1e3ab0cd371a0df372/src/main/resources/background/season-2021-freightfrenzy/field-2021-official.png">sursă</a></td><td>906×906</td><td><code>freight-frenzy.png</code></td><td>Pătrată; verifică orientarea pe repere</td></tr>
+<tr><td>2020–2021 ULTIMATE GOAL</td><td><a href="https://raw.githubusercontent.com/NoahBres/MeepMeep/d95047785f54cf3974828c1e3ab0cd371a0df372/src/main/resources/background/season-2020-ultimategoal/field-2020-innov8rz-dark.jpg">Descarcă JPG</a> · <a href="https://github.com/NoahBres/MeepMeep/blob/d95047785f54cf3974828c1e3ab0cd371a0df372/src/main/resources/background/season-2020-ultimategoal/field-2020-innov8rz-dark.jpg">sursă</a></td><td>4980×4980</td><td><code>ultimate-goal.jpg</code></td><td>Pătrată; verifică orientarea pe repere</td></tr>
+<tr><td>2019–2020 SKYSTONE</td><td><a href="https://raw.githubusercontent.com/NoahBres/MeepMeep/d95047785f54cf3974828c1e3ab0cd371a0df372/src/main/resources/background/season-2019-skystone/field-2019-skystone-official.png">Descarcă PNG</a> · <a href="https://github.com/NoahBres/MeepMeep/blob/d95047785f54cf3974828c1e3ab0cd371a0df372/src/main/resources/background/season-2019-skystone/field-2019-skystone-official.png">sursă</a></td><td>600×600</td><td><code>skystone.png</code></td><td>Pătrată; verifică orientarea pe repere</td></tr>
 </tbody></table>
-<p>Asset-urile DECODE, INTO THE DEEP, CENTERSTAGE și POWERPLAY sunt legate de tag-uri Dashboard identificate. Pentru SKYSTONE, ULTIMATE GOAL și FREIGHT FRENZY folosim linkuri la un commit al arhivei MeepMeep a autorului. Repository-ul NoahBres anunță mutarea proiectului; aceste linkuri sunt referințe istorice de fișiere, nu instrucțiuni de instalare a versiunii vechi. Nu retrograda Dashboard ca să obții un fundal.</p>
-<p>Pentru sezoanele fără raster confirmat, linkul conduce la arhiva FIRST a sezonului, nu la o imagine presupusă. Caută Game and Season Materials, manualul și resursele de teren disponibile. O diagramă poate conține cote și margini care cer pregătire; pentru 2006–2007 pagina verificată nu listează materiale de joc. <a href="https://ftc-resources.firstinspires.org/ftc/archive">Indexul oficial complet</a> rămâne punctul de pornire pentru resurse suplimentare.</p>
-<p>Catalogul oferă linkuri, fără a republica imaginile. Verifică termenii sursei și atribuirea autorilor înainte de redistribuire. O licență pentru cod nu dovedește automat aceleași drepturi pentru fiecare asset de joc. În fișa terenului notează sursa, versiunea, data descărcării, autorul, crop-ul, orientarea și suprafața mapată. Păstrează originalul separat de copia pregătită.</p>
+<p>Pentru DECODE și CENTERSTAGE sunt oferite variantele PNG comunitare <code>juice-dark</code> din MeepMeep; restul provenienței este păstrat în catalogul JSON. Linkurile GitHub sunt fixate la tag-uri sau commit-uri. Deschide linkul direct și folosește Save image as / Salvează imaginea ca, apoi copiază fișierul în assets/images cu numele din tabel. Nu salva pagina GitHub HTML ca și cum ar fi imagine și nu schimba numai extensia .jpg în .png: păstrează formatul real sau convertește fișierul într-un editor.</p>
+<p>Dashboard 0.6.0 include DECODE în format WebP; poți păstra și acel format, dacă folosești numele și extensia corespunzătoare. PNG-urile din acest tabel sunt o alegere comodă pentru descărcare, nu o obligație de format. Nu instala versiuni vechi Dashboard ca să obții un fundal.</p>
+<details><summary>Sezoane mai vechi: index de căutare, fără imagini directe confirmate</summary><p>Catalogul de proveniență păstrează și paginile FIRST pentru 2005–2019. Aceste pagini sunt puncte de căutare istorice; nu le numărăm drept imagini gata de descărcat. Pentru un sezon fără fișier verificat este afișată explicit lipsa imaginii, fără a înlocui resursa cerută cu un model CAD.</p></details>
+<p>Resursele sunt legate la autorii lor, fără republicarea imaginilor în Atlas. Păstrează atribuirea și verifică termenii sursei înainte de redistribuire. Dimensiunile raster și încărcarea HTTP nu certifică orientarea sau precizia geometrică pe robot. Testează trei repere asimetrice după ce adaugi imaginea.</p>
 <h3>7. Laborator: de la grilă la terenul ales</h3>
 <ol>
 <li>Pornește cu FIELD_INDEX=0. Confirmă că vezi grila, polilinia albastră, ținta galbenă și robotul verde în centru.</li>
 <li>Setează X_IN=24, Y_IN=−12, HEADING_DEG=0. Fața trebuie să arate spre dreapta în convenția laboratorului. La 90° trebuie să arate în sus. Verifică și 180° și 270°.</li>
 <li>Testează centru și colțurile cu cercuri de reper. Un robot centrat chiar pe margine va ieși parțial din teren, deoarece are dimensiuni; aceasta nu este automat o eroare de coordonate.</li>
 <li>Adaugă o imagine, verifică ruta HTTP direct și selectează indexul ei. Confirmă că obiectele desenate nu se deplasează când schimbi numai fundalul.</li>
-<li>Alege trei repere asimetrice și necoliniare din teren. Compară cu imaginea; o grilă simetrică poate ascunde o rotație sau oglindire. Revizuiește orientarea exportului dacă reperele nu corespund.</li>
+<li>Alege trei repere asimetrice și necoliniare din teren. Compară cu imaginea; o grilă simetrică poate ascunde o rotație sau oglindire. Revizuiește orientarea imaginii dacă reperele nu corespund.</li>
 <li>Abia după verificarea scenei sintetice înlocuiește valorile X/Y/heading cu un snapshot al localizatorului. Actualizează localizatorul conform contractului bibliotecii, o singură dată pe ciclu dacă așa cere integrarea. Adaugă unitățile și timpul probei.</li>
 </ol>
 <p>În raport separă observațiile: „imaginea s-a încărcat”, „reperele grafice sunt aliniate” și „localizarea urmărește robotul real” sunt trei verificări diferite. O simulare reușită nu demonstrează precizia odometriei. Pentru istoric folosește un buffer limitat și o politică de eșantionare; nu adăuga puncte într-o listă fără limită.</p>
@@ -204,22 +192,23 @@ public class AtlasFieldDrawing extends OpMode {
 <tr><td>Imagine veche după înlocuire</td><td>Compară fișierul servit cu originalul și build-ul</td><td>Folosește un nume nou sau reîncărcare fără cache după ce ai confirmat deploy-ul</td></tr>
 <tr><td>Robot deplasat constant</td><td>Testează pose sintetic și inventariază conversiile</td><td>Aplică adaptorul de cadru o singură dată</td></tr>
 <tr><td>Poziție corectă, orientare greșită</td><td>Testează heading cardinal și reper asimetric</td><td>Verifică radianii, axa înainte, rotația și reflexia</td></tr>
-<tr><td>Fundal întins / repere nealiniate</td><td>Inspectează crop-ul și modul ortografic</td><td>Reexportă aceeași suprafață pătrată, fără margini exterioare</td></tr>
+<tr><td>Fundal întins / repere nealiniate</td><td>Inspectează crop-ul și raportul de aspect</td><td>Decupează aceeași suprafață pătrată, fără margini exterioare</td></tr>
 <tr><td>Desenul îngheață</td><td>Compară timestamp-ul și numerele pose-ului</td><td>Separă blocarea sursei de date de lipsa transmiterii</td></tr>
 </tbody></table>
 <p>Nu modifica firmware-ul sau calibrarea odometriei pentru un 404 al imaginii. Dacă datele sintetice funcționează, iar pose-ul real nu, continuă diagnosticul în adaptor/localizator. Pentru o problemă de performanță măsoară timpul buclei cu și fără vizualizare; numărul ales de 10 Hz nu reprezintă un benchmark hardware.</p>
 <h3>9. Verificare de înțelegere</h3>
 <details><summary>De ce folosim (0,0) pentru imagine și tot (0,0) pentru robotul din centru?</summary><p>Metodele din exemplu au cadre implicite diferite: imaginea folosește page frame, conturul field frame. Valorile egale nu indică aceeași poziție fizică între cadre.</p></details>
 <details><summary>Dacă aleg BIOBUZZ în Config, am actualizat și harta AprilTag?</summary><p>Nu. Indexul schimbă calea imaginii. Harta de tag-uri și localizarea au configurații și surse separate.</p></details>
-<details><summary>Pot folosi pentru toate sezoanele o fotografie făcută din tribune?</summary><p>Perspectiva și porțiunile ascunse fac maparea geometrică dificilă. Alege un raster top-down verificat sau exportă ortografic CAD-ul; testează reperele înainte de integrare.</p></details>
+<details><summary>Pot folosi pentru toate sezoanele o fotografie făcută din tribune?</summary><p>Perspectiva și porțiunile ascunse fac maparea geometrică dificilă. Alege o imagine top-down din sursele de mai sus; testează reperele înainte de integrare.</p></details>
 <h3>Surse și limitele validării</h3>
 <ul>
 <li><a href="https://github.com/acmerobotics/ftc-dashboard/blob/v0.6.0/DashboardCore/src/main/java/com/acmerobotics/dashboard/canvas/Canvas.java">Canvas.java, Dashboard 0.6.0 — semnăturile operațiilor folosite</a></li>
 <li><a href="https://github.com/acmerobotics/ftc-dashboard/blob/v0.6.0/DashboardCore/src/main/java/com/acmerobotics/dashboard/telemetry/TelemetryPacket.java">TelemetryPacket.java, Dashboard 0.6.0 — fundal implicit și constructor</a></li>
 <li><a href="https://acmerobotics.github.io/ftc-dashboard/fieldview.html">Field View — cadre, assets, imagini și grilă</a></li>
-<li><a href="https://ftc-resources.firstinspires.org/ftc/archive/2027/field">FIRST BIOBUZZ — resurse de teren și CAD</a></li>
+<li><a href="https://dcsrobotics.club/2026-2027/">DCS Robotics — imaginile top-down BIOBUZZ, cu și fără axe</a></li>
 <li><a href="https://ftc-resources.firstinspires.org/ftc/archive">FIRST — arhiva sezoanelor</a></li>
 <li><a href="https://ftcprogrammingatlas.com/node/999566">Continuare: cinematică și transformări de coordonate</a></li>
 </ul>
 <p><strong>Stare editorială:</strong> ghid RO și exemple cu API verificat în sursă; nu este o certificare de compilare Android sau de testare pe Control Hub. Traducerea EN a acestei extensii, capturile reale și integrarea completă cu localizatoare/vision rămân separate de acest laborator. Imaginile de sezon se procură separat din sursele catalogate.</p>
 </section>
+

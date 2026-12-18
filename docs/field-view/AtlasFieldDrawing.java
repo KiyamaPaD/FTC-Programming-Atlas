@@ -19,8 +19,8 @@ public class AtlasFieldDrawing extends OpMode {
     public static volatile double HEADING_DEG = 0;
 
     private static final String[] IMAGES = {
-        "", "biobuzz.png", "decode.webp", "into-the-deep.png",
-        "centerstage.webp", "powerplay.png", "freight-frenzy.png",
+        "", "biobuzz.jpg", "decode.png", "into-the-deep.png",
+        "centerstage.png", "powerplay.png", "freight-frenzy.png",
         "ultimate-goal.jpg", "skystone.png", "custom.png"
     };
     private long lastSendNs;
@@ -67,3 +67,4 @@ public class AtlasFieldDrawing extends OpMode {
         FtcDashboard.getInstance().sendTelemetryPacket(packet);
     }
 }
+
