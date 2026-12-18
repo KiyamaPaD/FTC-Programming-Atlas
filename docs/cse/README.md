@@ -1,3 +1,5 @@
+> Checkpoint 19 decembrie 2026: extensiile tehnice CSE-01–35 și Field View sunt publicate în EN în cele 15 lecții existente. CSE-36 este arhivat din fluxul de lectură pentru a respecta eliminarea exercițiilor. Inventarul de mai jos păstrează istoricul ramurii; starea curentă și următorul departament sunt în [raportul EN](../audits/2026-12-19-english/README.md) și [planul de etape](../plans/department-sequence.md).
+
 # CSE — RO înainte de EN
 
 **Stare curentă, 18 decembrie 2026:** toate cele 36 de teme au secțiuni RO în nodurile existente; inventar automat 36/36, fără duplicate. Acoperirea parțială și verificările restante sunt păstrate în [closure-ro.md](closure-ro.md). Nu mai sunt teme RO noi din acest roadmap. Auditul aprofundat, EN și probele hardware/media rămân separate. [robot-recovery-challenge-ro.md](robot-recovery-challenge-ro.md) este fișă de evaluare neadministrată.

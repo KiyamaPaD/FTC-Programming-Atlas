@@ -1,0 +1,41 @@
+<section data-cse-module="CSE-34" data-atlas-language="en">
+<h2>CSE-34 — Preventive maintenance and reliability</h2>
+<p>Reliability is built by identifying the configuration, repeatable checks and tracking the problems that reappear. A long mechanical note list does not compensate for the lack of a relevant evidence. The purpose of the chapter is to read each check of a faulty mode and observable evidence.</p>
+<p><strong>Pre-requisites:</strong> CSE-15 for baselines, CSE-30 for isolation and CSE-33 for case analysis. This is a working process adapted for the team, not an official FIRST or NASA certification requirement.</p>
+<h3>1. Inventory as a starting point</h3>
+<p>Identify modules, critical cables, ports, addresses, active configuration and installed versions. A physical substitute may have another address or other firmware. If the inventory is not updated, a simple change may introduce a hard-to-observed difference.</p>
+<p>Link each known configuration of sources and artifacts: commit, APK, configuration files and persistent device parameters. Do not just keep the name of the version in the code. An internal configured actuator otherwise can change behavior without any Git modification.</p>
+<h3>2. Event-related verifications</h3>
+<table><thead><tr><th>Time</th><th>What is the rationale for the revision</th><th>Evidence</th></tr></thead><tbody>
+<tr><td>After mechanical intervention</td><td>Modified connectors, strokes and heads</td><td>Relevant inspection and limited evidence</td></tr>
+<tr><td>After changing software</td><td>Build, configuration and functions affected</td><td>Identity of the artifact and results</td></tr>
+<tr><td>After impact or failure</td><td>Condition which may be re-emerged</td><td>Chronology and targeted verifications</td></tr>
+<tr><td>Before the event</td><td>Final assembly and return</td><td>Repeat and baseline stored</td></tr>
+</tbody></table>
+<p>The intervals are chosen after use and the manufacturer's recommendations. Do not invent a universal number of matches after which any cable changes. A piece with unknown history and one with an observed deterioration require different decisions.</p>
+<h3>3. Connectors, Battery and Operator Console</h3>
+<p><a href="https://ftc-docs.firstinspires.org/en/latest/robot_building/best_practices/robot-best-practices.html">FIRST — Robot Best Practices</a> treats battery fixation, protection of tracks and foreign relief, as well as compatibility of RC/DS versions. These principles must be related to the actual assembly, not just ticked because the scheme looks right.</p>
+<p>The physical inspection is done under the right conditions, with the power supply stopped where it intervenes at connections. Check if the normal movement of the mechanism can stretch or catch the cable. A connector fully introduced into the resting position can become vulnerable at the end of the race.</p>
+<p>At the operator station, keep the inventory of gamepads and ports. Confirms the logical association and power state after replacement. A gamepad recognized as a USB device does not prove that it has been assigned to the correct role in the application.</p>
+<h3>4. Simplified FMEA</h3>
+<p><a href="https://swehb.nasa.gov/spaces/SWEHBVD/pages/140640400/8.5+-+SW+Failure+Modes+and+Effects+Analysis">NASA Software Engineering Handbook — FMEA</a> describes the analysis from defecting a component to higher-level effects, detection methods and control measures. We use this idea for a simplified file; we do not declare compliance with the NASA process.</p>
+<table><thead><tr><th>Function</th><th>Mode of defect</th><th>Effect</th><th>Detection</th><th>Prevention/response</th></tr></thead><tbody>
+<tr><td>Position sensor</td><td>Remaining old data</td><td>Decision based on outdated state</td><td>Age and validity</td><td>Definitive expiry and cessation policy</td></tr>
+<tr><td>Worker</td><td>Unlimited queue</td><td>Latency and growing consumption</td><td>Size/tail and age of result</td><td>Capacity contract and shutdown</td></tr>
+<tr><td>Connection</td><td>Intermittent contact</td><td>Loss of associated function</td><td>Inspection and Chronology</td><td>Documented fixing and replacement</td></tr>
+</tbody></table>
+<p>Lines are didactic examples, not defects measured on a robot. For each way, add severity, plausibility under your conditions and how easy you observe it. An ordinal assessment must be explained, without being presented as statistical probability.</p>
+<h3>5. Prioritization without magic numbers</h3>
+<p>A score can order the discussion, but it does not have to hide a critical effect with unknown probability. Two risks with the same numerical product may have very different consequences. It uses the description of the effect and the barriers available, not just a total column.</p>
+<p>Separates measures that prevent the defect from those that detect it and those that limit the effect. An error message does not repair a cable. A timeout can limit the sequence, without preventing the loss of power. Checks every measure for the function it claims.</p>
+<h3>6. Controlled change and return</h3>
+<p>At each intervention, note the reason, the modified components and the necessary tests. A late change must be evaluated after the time available for verification. It does not present "newer" as a synonym with "safer for the final configuration".</p>
+<p>Keep the known functional configuration and the return method. The return of the source does not automatically restore the parameters written in a servo or the identity of a module. The baseline must also include these external states.</p>
+<h3>7. Recurrence and closure of actions</h3>
+<p>A repeated defect requires connection to the previous file. Compares the conditions, not just the text of the error. If the same temporary action is repeated at each session, it is a ongoing workaround, not a definitive remedy demonstrated.</p>
+<p>Each action has responsibility, condition of completion and proof. "We check the cables . . is too vague. "We inspect the affected route, correct the fixation and repeat the proof under documented conditions . . can be evaluated by a colleague.</p>
+<h3>Laboratory and teaching</h3>
+<p>Choose a subsystem and complete three fault modes. For each one, separate the local effect from the effect on the robot and propose a check that can rate the defect. Then show what additional information would reduce that limit.</p>
+<p><strong>Hardware execution:</strong> Not performed. No physical inspections or measurements have been carried out in this batch. The result of the exercise is a verifiable plan, without invented check marks.</p>
+
+</section>

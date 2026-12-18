@@ -1,0 +1,39 @@
+<section data-cse-module="CSE-33" data-atlas-language="en">
+<h2>CSE-33 — Public case studies and cause analysis</h2>
+<p>A case study is useful if you can see the connection between symptoms, evidence, intervention and outcome. It is not enough a story that ends with I changed the piece and went. The chapter uses a public experiment reported by FIRST and technical scenarios documented by FIRST/REV. These categories are labeled separately; they are not incidents observed by the authors of this lesson.</p>
+<p><strong>Pre-requisites:</strong> CSE-20 for the evidence sheet, CSE-22 for logs and CSE-30–32 for isolation and recovery. No team names, private logs or internal data are entered. The purpose is the method of reasoning, not the attribution of wine.</p>
+<h3>1. Public experiment: metal support for Driver Station</h3>
+<p><a href="https://ftc-docs.firstinspires.org/en/latest/control_system_troubleshooting/troubleshooting_wireless_at_events/troubleshooting-wireless-at-events.html">FIRST — Troubleshooting Wireless Issues at an Event</a> report a comparison with a DS phone on a metal static and a wooden table. In the reported experiment, the rate of transmissions was approximately double on the static, although the operator did not perceive the difference in response.</p>
+<p><strong>Published proof:</strong> the comparison of traffic, not merely the operator's impression. <strong>Interpretation of source:</strong> the nearby metal attenuated and reflected the signal. <strong>Limit:</strong> that result does not set a universal factor twice for any support, phone or room.</p>
+<p>For a local reproduction, define the devices, orientation, channel, duration and instrument. Change the support by keeping the other conditions as close as possible. If you don't measure the retransmissions, report what metric you actually measured. Don't pretend to repeat the FIRST experiment just because you compared two pins.</p>
+<h3>2. Documented Problem: USB Peripheral and ESD</h3>
+<p><a href="https://ftc-docs.firstinspires.org/en/latest/hardware_and_software_configuration/configuring/managing_esd/managing-esd.html">FIRST — Managing ESD</a> warns that an ESD event associated with the USB 2.0 port of the Control Hub can affect Wi-Fi and recommends USB 3.0 for devices like camera. This is a problem publicly described, not capturing a new incident produced in this audit.</p>
+<p>A disconnection symptom is also compatible with other causes. Invent the port, the cable, the assembly and the moment; check the logs and the power supply. The transfer of the camera can also change the cable path or the request of the connector. If you have changed these elements simultaneously, the conclusion must keep the ambiguity.</p>
+<p><strong>Possible prevention:</strong> mounting and routing according to the guide, with post-intervention verification. <strong>What we don't do:</strong> caused discharges, electric shocks or cable damage to generate a case. Reducing the frequency of a problem is a useful result, without automatically demonstrating the mechanism of each previous incident.</p>
+<h3>3. Configuration scenario: Servo Hub identity</h3>
+<p><a href="https://docs.revrobotics.com/rev-crossover-products/servo/servo-hub/configuring-the-servo-hub-with-a-control-hub">REV — Configuring Servo Hub</a> requires unique IDs in the FTC configuration and describes the preparation of the change through the client. <a href="https://docs.revrobotics.com/rev-crossover-products/servo/servo-hub/troubleshooting">Troubleshooting</a> treats the difference between the device ID and the one expected to be configured.</p>
+
+<p>This is a didactic scenario based on the documented contract. We do not have here the log of a team, the number of tests or a repair performed. A real report must include the result of reciting the ID and functional evidence, not just the intention to change it.</p>
+<h3>4. Software Scenario: Standard Application and TeamCode</h3>
+<p><a href="https://ftc-docs.firstinspires.org/en/latest/ftc_sdk/updating/rc_app/Updating-the-RC-App.html">FIRST — Update RC App</a> explains that Android Studio builds the RC app with included TeamCode. Its replacement with the standard APK replaces that artifact. Blocks/OnBot Java have a different pattern of program retention.</p>
+
+<p>Prevention is a baseline inventory: commit, APK, versions, configuration and proof of installation. An APK called "final" does not identify the source, signature and conditions in which it was verified.</p>
+<h3>5. Common file of a case</h3>
+<table><thead><tr><th>Field</th><th>Required content</th></tr></thead><tbody>
+<tr><td>Status</td><td>Public experiment, documented problem, scenario or observed incident</td></tr>
+<tr><td>Conditions</td><td>Product, build, assembly, load and interval</td></tr>
+<tr><td>Facts</td><td>Gross data and observations with sources</td></tr>
+<tr><td>Assumptions</td><td>Compatible explanations and missing information</td></tr>
+<tr><td>Intervention</td><td>What has actually changed</td></tr>
+<tr><td>Result</td><td>Recovery, sustained cause and separate validation</td></tr>
+<tr><td>Prevention</td><td>Verifiable and responsible amendment</td></tr>
+</tbody></table>
+<p>It does not complete the result of the description of a solution recommended by the manufacturer. Procedure available and Procedure performed with result are different states. A case with missing information remains useful if the limits are visible.</p>
+<h3>6. RCA without artificial certainty</h3>
+<p>Root causes analysis is looking for a sustained explanation to prevent recurrence. Repeated questions why can they organize the investigation, but it does not create evidence. A coherent story can be wrong if it jumps over an unmeasured variable.</p>
+<p>Separate the trigger from the favorable conditions and the barrier that did not work. For example, a mechanical request may expose a vulnerable connection, and the lack of a post-assembly test may allow recurrence. It does not reduce the analysis to the operator has erred if the system and checks have allowed the same error.</p>
+<h3>Laboratory and evaluation</h3>
+<p>Choose two of the cases and complete the file. Mark explicitly what comes from the public source and what your proposal is for a local test. For the FIRST experiment, explain the difference between the operator's impression and the meter measured. For the APK scenario, separate the recovery of the application from the recovery of the source code.</p>
+<p><strong>Local execution:</strong> the cases have not been reproduced on the hardware. No captures, measurements or certificates of remedy are invented. The teaching must allow another colleague to identify the source of each claim and the remaining questions.</p>
+
+</section>

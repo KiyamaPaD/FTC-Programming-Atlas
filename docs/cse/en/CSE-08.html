@@ -1,0 +1,69 @@
+<section data-cse-module="CSE-08" data-atlas-language="en">
+<h2>CSE-08 — Developer Options, USB debugging and ADB authorization</h2>
+<p>In a troubleshooting, the question "sees the robot laptop?" hides several checks. The terminal must find the tool, the computer must detect the device, the connection must allow communication, and the order must be addressed to the correct target. Then you barely investigate the application. If you mix the steps, you can manage to modify TeamCode for a path error or reinstall RC for a missing authorization.</p>
+<p>This chapter deepens the connection in the lesson, with emphasis on observation and collection of evidence. It does not install APKs and does not start OpModes. <strong>Control Hub OS version is unknown for working device</strong>; does not declare a universal default for Developer Options or USB debugging. Menu captures and physical verification remain to be completed. For the local interface return to <a href="https://ftcprogrammingatlas.com/node/999493">CSE-06 and CSE-07</a>.</p>
+<h3>1. What does each component do</h3>
+<p><a href="https://developer.android.com/tools/adb">Android ADB Documentation</a> describes three components: the client who receives the command on the computer, the server on the computer that manages the communication and the adbd daemon on Android. Android Studio uses this ecosystem, but a terminal can use another copy of the executable. It identifies the actual tool before concluding that the IDE and the terminal sees the same status.</p>
+<p>Separate and name: Developer Options is a family of Android settings; USB debugging allows the USB debugging path; authorization approves computer access when the mechanism asks for it; app debugging investigates the RC process. There are not four names for the same button. A hub can appear in the list before the application wants to be ready.</p>
+<h3>2. Platform-Tools: Start with executable</h3>
+<p><a href="https://developer.android.com/tools/releases/platform-tools">Android SDK Platform-Tools</a> includes ADB and can be managed by SDK Manager or downloaded separately from Google. For a station with Android Studio, first identify the SDK copy used by IDE. Note the path and result of the release order. Do not download a random executable from a forum just because it has the same name.</p>
+<p>The following examples assume that you have extracted or identified the Platform-Tools folder on the demonstration path. Replace the path with the real one. Do not copy prompt symbols such as "$- or "-&gt;- at the beginning of the order. Examples are not obtained on a robot.</p>
+<p><strong>Windows CMD</strong>, with a demonstration folder:</p>
+<pre><code>cd /d "C:\Android\platform-tools"
+adb.exe version
+adb.exe devices -l</code></pre>
+<p><strong>Windows PowerShell</strong>the same demonstration folder:</p>
+<pre><code>Set-Location "C:\Android\platform-tools"
+.\adb.exe version
+.\adb.exe devices -l</code></pre>
+<p><strong>macOS/Linux</strong>: Opens the terminal in the real Platform-Tools folder and uses:</p>
+<pre><code>./adb version
+./adb devices -l</code></pre>
+<p>The prefix .. / . . . indicates the executable of the current directory. If the message says that the executable is not found, check the folder and name before reaching the hub. When you choose later to configure PATH, record the change; it is not necessary for the first test with an explicit path.</p>
+<h3>3. Preparing the USB connection</h3>
+<p>Ensures the robot and stops the operation of the mechanisms. Control Hub must have normal power and data cable to the laptop. <a href="https://docs.revrobotics.com/rev-hardware-client/gs/troubleshooting">REV Troubleshooting</a> Asks USB-C for this connection, not Mini-USB. Does not interpret LED lighting as evidence that cable transmits data.</p>
+<p>Record the laptop port, cable and any intermediate adapter. Start with a simple connection and a known-good cable. Adding a dock or changing the adapter introduces another variable. When nothing appears, the first investigation must distinguish power, physical detection and software access.</p>
+<p><a href="https://developer.android.com/studio/run/device">Android Run apps on a hardware device</a> describe and prepare the computer: on Windows appropriate ADB drivers may be required; on Linux it counts the permissions and access rules. A computer permission error is not equivalent to the refusal of Android authorization. It does not apply instructions for a phone from another manufacturer without checking the product and source.</p>
+<h3>4. Build Number and USB Debugging: Conditional Procedure</h3>
+<p><a href="https://developer.android.com/studio/debug/dev-options">Android Developer Options Guide</a> document activation by pressing the Build Number seven times when the menu is hidden. Location differs between products and versions. This is generic Android procedure, not proof that a new Control Hub requires this step. If debugging already works, do not switch settings as ritual.</p>
+<ol><li>Identify the product and version, if you can, without changing anything.</li><li>Note whether Developer Options exists and whether USB debugging status can be read. Note the actual location, not one assumed from a phone tutorial.</li><li>If the necessary access is missing, check the manufacturer's procedure and use the generic method only where it applies.</li><li>Before activation, note the initial status and the reason. After changing check the link; do not change other options simultaneously.</li><li>If the interface does not match the documentation, keep the unknown and return to diagnosis by the methods supported.</li></ol>
+<p>A valid screenshot for the manual must indicate the model, OS observed and date. A generic Google menu does not prove the availability of all options on the hub. <strong>MEDIA REQUIRED / DEVICE VALIDATION PENDING</strong>.</p>
+<h3>5. Computer authorization</h3>
+<p>Android documents an RSA key acceptance dialog for USB troubleshooting access on devices using that mechanism. Checks if the dialog appears and only approves the service computer you identify. We do not promise the same dialog on each connection or for any Control Hub configuration. If it does not, record the result instead of inventing an executed step.</p>
+<p>In a workshop, the name of the laptop is not enough for a repeatable procedure: note the station, the ADB copy and the observed target. Revocation of permissions may interrupt service access and request re-authorisation; it is not the first step for an empty list. It does not delete keys and does not reset the system just to force the appearance of a window.</p>
+<h3>6. Read status before next command</h3>
+<table><thead><tr><th>Result</th><th>Interpretation for investigation</th><th>Next check</th></tr></thead><tbody>
+<tr><td>Executable not found</td><td>The command didn't make it to ADB.</td><td>Platform-Tools path and shell syntax.</td></tr>
+<tr><td>Only header, no targets</td><td>You don't have a target listed in that evidence.</td><td>Power, data cable, USB-C and computer detection.</td></tr>
+<tr><td>Unused</td><td>Access requires an investigation of the authorization.</td><td>Local screen and computer approval, where applicable.</td></tr>
+<tr><td>offline</td><td>ADB does not communicate normally with the target.</td><td>The transport and condition of the device; then repeat the list.</td></tr>
+<tr><td>device</td><td>ADB transport is available; does not certify full boot or RC.</td><td>The identity of the target and the specific proof of the desired function.</td></tr>
+<tr><td>Multiple rows</td><td>There are more transports or devices.</td><td>explicitly select the correct identifier.</td></tr>
+</tbody></table>
+<p>Use the detailed list and record the identifier. In the following examples, <code>SERIAL</code> is a placeholder to replace with the actual identifier, without angle brackets. In CMD, use <code>adb.exe</code>In PowerShell <code>.\adb.exe</code>and in the Platform-Tools folder on macOS/Linux <code>./adb</code>.</p>
+<pre><code>adb.exe -s SERIAL get-state</code></pre>
+<p>The command checks the state of the selected transport; does not test engines, hardware configuration or DS pair. If you have the same hub connected via USB and network, explain in the chosen transport file. Two rows does not necessarily mean two physical robots. Do not use the first identifier in the list just because it appears above.</p>
+<h3>7. Wireless ADB specific FTC</h3>
+<p><a href="https://docs.revrobotics.com/duo-control/managing-the-control-system/android-studio-using-wireless-adb">REV Wireless ADB</a> Document Control Hub configuration for port 5555. <a href="https://ftc-docs.firstinspires.org/en/latest/programming_resources/shared/managing_control_hub/Managing-a-Control-Hub.html">FIRST Managing a Control Hub</a> describe the connection from the hub network. Follow the FTC method from the previous section of the lesson, checking the network and target.</p>
+<p>Do not confuse this stream with the modern Android code or QR pair. Do not activate network services and do not run commands that change transport just because they appear in a phone tutorial. For troubleshooting access, USB is a separate useful way; for robot performance, the success of an ADB session does not measure the latency of DS commands.</p>
+<h3>8. Collection of evidence: Logcat and bug report</h3>
+<p><a href="https://developer.android.com/tools/logcat">Logcat</a> allows you to read Android messages. The CMD example below requires a snapshot of the available buffers and saves it on the computer. Uses a new name for each sample: redirecting "&gt;" can overwrite an existing file. Check before the current destination and the available space.</p>
+<pre><code>adb.exe -s SERIAL logcat -b all -d -v threadtime &gt; cse08-proba01-logcat.txt</code></pre>
+<p>Availability of options and access to buffers depends on the device. If you receive an error, keep the message and consult the target's help, without seeking root access. Snapshot contains only what is available; a file without exception does not show that there was a crash. Do not empty the buffers before keeping the evidence.</p>
+<p><a href="https://developer.android.com/studio/debug/bug-report">Android Capture and read bug reports</a> Describe the extended log report and other diagnostic data. With a selected target you can request:</p>
+<pre><code>adb.exe -s SERIAL bugreport</code></pre>
+<p>Without an explicit destination, the documentation indicates the local rescue in the current directory. Checks the output of the tool and the resulting file; the generation does not have a guaranteed time in this guide. Do not request the report during the robot operation. The collection is diagnostic, not remedy, and may include data that should not be published in full.</p>
+<p>Keep the private original and a copy written for documentation. Note the event range, device time, transport, tool version and actions made. A large file without context can be more difficult to use than a relevant extract with clear source. <a href="https://ftcprogrammingatlas.com/node/999530">RobotLog &amp; Match Diagnostics</a>.</p>
+<h3>9. Options that change the experiment</h3>
+<p>Don't keep activities, the limitations of the background processes and waiting for a debugger are development controls, not an FTC acceleration recipe. They can change the life cycle or start the application. Do not modify the GPU parameters, network or security to repair everything. A good experiment has a hypothesis, a single change and a check of the effect.</p>
+<p>Rebooting the ADB server on the computer may also affect other development sessions. If it is justified by diagnosis, it records the effect on colleagues and connected apps; do not confuse it with Android rebooting. Do not offer as an implicit step the installation, uninstallation, clear date, root or flashing for a simple access error.</p>
+<h3>10. Passive laboratory: locate faulty stage</h3>
+<p><strong>Entry:</strong> four fictitious transcripts, without connecting a robot. A: PowerShell says ab is not recognized. B: the executable runs, the list contains unuthhorized. C: list shows device, but RC does not remain open. D: two targets are listed, and the saved log belongs to another than the investigated robot.</p>
+<ol><li>Indicates the last step demonstrated for each file.</li><li>Write a following check that does not delete data and does not install applications.</li><li>Marks the conclusion that it would exceed the evidence available.</li><li>Not performed. Complete the expected result, the observed result or "unexecuted" and return.</li></ol>
+<p><strong>Note:</strong> Require the resolution of the path/syntax; B requires the investigation of authorisation; C separates ADB access from RC status; D requires explicit selection and identification. <strong>Observed result:</strong> Not performed. Unexecuted lab on hardware. <strong>Rollback:</strong> there are no modified settings in the passive analysis; for a subsequent physical test restores only the documented changes and checks the affected service functions.</p>
+
+
+<p>When teaching, note the tool, the target, the status, the connection method, the files produced and what you have changed. "ADB works by USB; unverified RC and DS is a precise result. "Repaired robot requires additional application, hardware and operation checks. Keep the OS version as unknown until you have a real source for it.</p>
+<p><strong>Glossary:</strong> client — tool sending the request; ADB server — computer component; abd — Android component; transport — communication path; authorisation — approval of access to the applicable mechanism; snapshot — collection at the time of request; bug report — extended diagnostic report.</p>
+
+</section>

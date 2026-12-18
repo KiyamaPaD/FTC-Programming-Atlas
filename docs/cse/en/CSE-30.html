@@ -1,0 +1,42 @@
+<section data-cse-module="CSE-30" data-atlas-language="en">
+<h2>CSE-30 — Hardware and electrical fault isolation</h2>
+<p>The replacement of several components until the robot starts can recover the function, but may lose the explanation of the defect. Isolation follows a more precise question: what condition must be present to reproduce the problem and what check a separate alternative?</p>
+<p><strong>Pre-requisites:</strong> CSE-05 of this lesson, <a href="https://ftcprogrammingatlas.com/node/999586">CSE-29 — LEDs</a> and <a href="https://ftcprogrammingatlas.com/node/999574">CSE-20 — Wireless evidence</a>. The Protocol does not replace the electrical measurement procedures and manufacturer's limits. Exercises are passive, without causing a short circuit, stall or ESD event.</p>
+<h3>1. Define the border of the problem</h3>
+<p>Separate the robot into power supply, Android controller, I/O, communications between modules and peripherals. Note what works next. If DS communicates, but a module does not respond, the investigation does not automatically start with the Wi-Fi password. If a single channel falls, it does not declare the entire source defective without verification.</p>
+<p><a href="https://docs.revrobotics.com/duo-control/troubleshooting-the-control-system/troubleshooting-the-control-system">REV — General Troubleshooting</a> treats indicators as starting points and requires a flow that restricts possibilities. A status code can target a category without identifying the exact component. This distinction is the basis of the protocol.</p>
+<h3>2. Keep status and configuration</h3>
+<p>Photograph the relevant wiring, label the cables and keep the robot configuration before modification. Record the battery, devices and versions, ports and active load. A new error after removal of a module can be the consequence of the configuration that still awaits it.</p>
+<p>Saves messages and logs from the initial range. After an intervention, a new line in chronology begins. Do not combine the voltage read after recovery with the time of fall as if it were the same measurements.</p>
+<h3>3. Inspection without operation of the mechanism</h3>
+<p>With the power off, check the connector fixing, insulation, cables and tracks required mechanically. Uses the pin markings and the product scheme. A cable with the same housing is not automatically electrically correct or functional for another port.</p>
+<p>Do not confuse a favorable visual inspection with a test under load. An intermittent connection may seem good at rest. At the same time, it does not reproduce the problem by moving cables next to active mechanisms; it prepares a controlled test that complies with the service procedure and mechanical conditions.</p>
+<h3>4. Isolation matrix</h3>
+<table><thead><tr><th>Observation</th><th>Separate variable</th><th>Evidence required</th></tr></thead><tbody>
+<tr><td>The defect follows the changed cable</td><td>Cable versus port</td><td>The same load and the same device</td></tr>
+<tr><td>The defect remains on a port</td><td>Port versus configuration</td><td>Confirmed name/parameters and peripheral</td></tr>
+<tr><td>Appears at start of mechanism</td><td>Power, vibration, software</td><td>Chronology and separate measurements</td></tr>
+<tr><td>Shoots at the removal of a peripheral</td><td>Peripheral, cable, traffic, food</td><td>Repeat with documented variables</td></tr>
+</tbody></table>
+<p>Following the cable is a sustained conclusion only if the move has not changed the port, adapter or pregnancy in an uncontrolled way. It writes exactly what you kept. It does not attribute the effect of the first component changed in a group of three.</p>
+<h3>5. Minimum configuration</h3>
+<p>Prepares a service configuration that contains only the necessary functions of the question. For a module detection problem, you do not need automatic full autonomy routine. For a problem under load, simple non-peripheral start can test only part of the chain.</p>
+<p>The removal of some components can produce expected hardwareMap errors. It documents the difference between a test-induced error and the initial defect. It does not interpret the disappearance of the application due to a missing name as proof that the module removed was defective.</p>
+<p>If you separate a large group into two, keep the supply and communication dependencies. Removing a knot from a chain may affect the devices behind it. A half-system test must have a known functional topology.</p>
+<h3>6. Expansion and peripheral</h3>
+<p><a href="https://docs.revrobotics.com/duo-control/troubleshooting-the-control-system/expansion-hub-troubleshooting">REV — Expansion Hub Disordershooting</a> starts from power supply, LED, messages and communication between hubs. Uses CSE-03 for RS485 topology and module identification. Address, cable and power supply are separate checks.</p>
+<p>On a USB device, keep the port and adapter in the inventory. On a sensor, keep the bus and the type of driver configured. We changed the sensor doesn't fully describe the experiment if you changed the cable, power or port.</p>
+<h3>7. Separate brownout, ESD and software flaw</h3>
+<p><a href="https://docs.revrobotics.com/duo-control/troubleshooting-the-control-system/control-hub-troubleshooting">REV — Control Hub Disordersshooting</a> recommends looking for patterns, including problems associated with starting mechanisms, and warns of confusion between correlation and cause. Uses power, LED and process data together; does not complete a voltage drop that has not been observed.</p>
+<p>The CSE-20 explains the specific ESD/USB warning and the limits of a disconnection. A change that reduces the frequency of the problem is useful, but should not be reported as a complete demonstration of the cause. It also keeps the alternatives compatible with the data.</p>
+<h3>8. Controlled replacement</h3>
+<ol><li>Identify the original piece and the replacement compatibility.</li><li>Write down the condition before the change.</li><li>Modify a single item or a justified group.</li><li>Repeat the same test and record the result.</li><li>Return to the previous configuration only where proof can be made under appropriate conditions.</li><li>Separates the recovery of the conclusion function on the play.</li></ol>
+<p>Do not move a piece suspected of electrical failure onto a well-known system just to see if it affects it. The replacement should not be exposed to a power supply or a short yet unclear. Climbing to the service is a legitimate result when the proof cannot be made controlled.</p>
+<h3>9. Closing criterion</h3>
+<p>A successful first start is a test, not a full validation. It defines the relevant cycles: start, function, stop, reconnect and repeat under documented conditions. It does not declare compatibility with the task of the match on the basis of a test without mechanism.</p>
+<p>The report shall state what has been repaired, what checks have been carried out and what remains unnoticed. It shall retain the final configuration and the reason for each change, so that another member does not accidentally redo the original assembly.</p>
+<h3>Passive laboratory</h3>
+<p>Fictitious file: problem disappears after simultaneous change of battery, cable and port. Writes the permitted conclusion and three evidences that would separate the factors. Additional file: removal of a mode immediately generates a configuration error. Explains why the new message does not automatically identify the initial defect.</p>
+<p><strong>Hardware execution:</strong> Not performed. No peripheral disconnection or change of source. Plans must include initial condition, test conditions and documented return.</p>
+
+</section>

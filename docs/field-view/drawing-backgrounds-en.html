@@ -1,0 +1,208 @@
+<section data-field-view-module="FV-DRAW-01" data-atlas-language="en">
+<h2>Field View: drawing the robot and choosing a seasonal field image</h2>
+<p><strong>Level:</strong> After TelemetryPacket and @Config. <strong>Objective:</strong> build a scene with background, grid, path, target and robot, then change only the image of the field. Example uses the FTC Dashboard APIs <strong>0.6.0</strong>, checked in the source of the tag; compiling in an FTC project and testing on Control Hub remains to be performed. Examples are synthetic data, not localization results.</p>
+<p>In Field View, drawer is usually the name of a helper class in a team project. The graphic object offered by Dashboard is <code>Canvas</code>, obtained from <code>packet.fieldOverlay()</code>. You can write your own drawing helper to reuse the drawing. Canvas records operations; the packet is sent to the browser. To see the robot moving, you need to provide an updated pose. The background alone doesn't know where the robot is.</p>
+<h3>1. First scene: a point and direction ahead</h3>
+<p>First build a controlled scene. Draw the circle at the origin, then move it to x=24, y=12. The direction for example is the local axis +x of the robot. A line from the center to a front point shows the header. Send together numerical values with units: if the drawing looks wrong, you can check the numbers that produced it.</p>
+<pre><code class="language-java">TelemetryPacket packet = new TelemetryPacket();
+packet.fieldOverlay()
+        .setFill("#FFAB00").fillCircle(24, 12, 2)
+        .setStroke("#00C853").setStrokeWidth(1)
+        .strokeLine(24, 12, 34, 12);
+packet.put("x_in", 24);
+packet.put("y_in", 12);
+FtcDashboard.getInstance().sendTelemetryPacket(packet);</code></pre>
+<p>The fragment involves Dashboard imports. The full example below is included. <code>fillCircle</code> and <code>strokeLine</code> They use the coordinates of the scene; the color and thickness apply to the following operations. Do not put an opaque image after the robot, because it can cover it. The order used here is background, grid, path, target, robot.</p>
+<h3>2. Two coordination frameworks that need special attention</h3>
+<p>Use the following convention for the laboratory: a nominal square scene of 144 inches, x-axis to right and y-y up. Forms use a centered frame. In the simple version, the image and grid use the frame of the page: the top left, x-axis to right, y-y down. That's why the image starts at (0,0), although the robot drawn at (0,0) appears in the center. <a href="https://acmerobotics.github.io/ftc-dashboard/fieldview.html">Field View Documentation</a> describe these frameworks and the orientation towards the field.</p>
+<table><thead><tr><th>Check</th><th>Form: field (x,y)</th><th>Picture: page (u,v)</th></tr></thead><tbody>
+<tr><td>Center</td><td>(0,0)</td><td>(72,72)</td></tr>
+<tr><td>Left-up</td><td>(−72,72)</td><td>(0,0)</td></tr>
+<tr><td>Right-down</td><td>(72,−72)</td><td>(144,144)</td></tr>
+<tr><td>Asymmetrical point</td><td>(24,−12)</td><td>(96,84)</td></tr>
+</tbody></table>
+<p>In this Convention, <code>u=x+72</code> and <code>v=72-y</code>; vice versa, <code>x=u-72</code>, <code>y=72-v</code>. For a W×H image pixels that cover exactly the scene, the continuous margins are <code>px=W*u/144</code> and <code>py=H*v/144</code>. A pixel is not an inch. It does not send coordinates in pixels to the robot drawing method.</p>
+<p>For a locator with origin in the left-down corner and aligned axes, on a square of 144 inches, the conversion would be <code>xD=xL-72</code>, <code>yD=yL-72</code>. It is a working hypothesis, not a universal rule Pedro or Road Runner. Check the version, configuration, units and location orientation. If the library adaptor has already converted the coordinates, another decrease of 72 moves the drawing again. Do not change the pose used by the control only to correct a representation.</p>
+<h3>3. How to replace DECODE with BIOBUZZ or other field</h3>
+<p>Source <a href="https://github.com/acmerobotics/ftc-dashboard/blob/v0.6.0/DashboardCore/src/main/java/com/acmerobotics/dashboard/telemetry/TelemetryPacket.java">TelemetryPacket from 0.6.0</a> includes DECODE in the default drawing. You can provide your own background in the packet. You do not need to modify the library for this example.</p>
+<ol>
+<li>Download a top-down image from the table below. For BIOBUZZ uses <a href="https://dcsrobotics.club/images/biobuzz_field_topdown.jpg">JPG DCS Robotics</a>; for other seasons there are direct links PNG/JPG, with local names indicated.</li>
+<li>Use the top-down image downloaded and check the orientation after the field. Grab the same surface that you represent numerically; the edges with spectators, headlines or alliance stations should not be stretched over the mattress.</li>
+<li>If the image has outer margins, take the local copy to the square of the field. 1024×1024 is a practical starting point, not an official requirement. Keep readable details and check the size of the file. An oblique 3D renderer does not become top-down by simply changing the aspect ratio.</li>
+<li>Save the file in <code>TeamCode/src/main/assets/images/biobuzz.jpg</code>. The asset manager is under hand, separated from java and res.</li>
+<li>Build and install the updated Robot Controller app. Check the image directly at <code>http://192.168.43.1:8080/images/biobuzz.jpg</code> for the usual Control Hub configuration; use the host of your own connection if different.</li>
+<li>Create <code>new TelemetryPacket(false)</code>, then draw the image and elements of the scene in that packet.</li>
+</ol>
+<pre><code class="language-java">TelemetryPacket packet = new TelemetryPacket(false);
+packet.fieldOverlay()
+        .setAlpha(0.5)
+        .drawImage("/images/biobuzz.jpg", 0, 0, 144, 144)
+        .setAlpha(1.0)
+        .drawGrid(0, 0, 144, 144, 7, 7);</code></pre>
+<p>In the call of the image, the first two numbers fix the corner, and the last two dimensions drawn in inch of the scene. Seven lines on each direction form six intervals. The value 144 describes the nominal scene Dashboard from this example; it does not certify the measured dimensions of any field.</p>
+<p>The Android Studio path and HTTP route are distinct things. A Windows path, a file on the laptop or <code>/assets/images/...</code> does not replace route <code>/images/...</code>. The package asset is served by the robot; the browser does not need to download the image from GitHub at every start. It uses identical names and extensions, including capitals.</p>
+<p><code>false</code> apply to the created packet. Another manufacturer who sends implicit packets can again introduce the implicit drawing. Centralize the scene into a visual producer and investigate separately the additional traffic in MultipleTelemetry. Changing the background does not update the AprilTag map, game rules, tracks or calibrating odometry.</p>
+<h3>4. A reusable drager for robot contour</h3>
+<p>The next class accepts x/y in inches, header in radians and contour dimensions. The origin of the drawing is the center of the rectangle. If the real origin of the localizer is at another point, it explicitly transforms the offset before the call. Do not hide this difference by changing the image.</p>
+<pre><code class="language-java">package org.firstinspires.ftc.teamcode;
+
+import com.acmerobotics.dashboard.canvas.Canvas;
+
+/** Drawing only. Inputs: Dashboard field inches, radians, robot +x forward. */
+public final class FieldDrawing {
+    private FieldDrawing() { }
+
+    public static void robot(Canvas c, double x, double y, double heading,
+                             double length, double width) {
+        double[] lx = {length / 2, length / 2, -length / 2, -length / 2};
+        double[] ly = {width / 2, -width / 2, -width / 2, width / 2};
+        double[] gx = new double[4];
+        double[] gy = new double[4];
+        double cos = Math.cos(heading);
+        double sin = Math.sin(heading);
+        for (int i = 0; i &lt; 4; i++) {
+            gx[i] = x + lx[i] * cos - ly[i] * sin;
+            gy[i] = y + lx[i] * sin + ly[i] * cos;
+        }
+        c.setAlpha(1.0).setStroke("#00C853").setStrokeWidth(1);
+        c.strokePolygon(gx, gy);
+        c.strokeLine(x, y, x + length / 2 * cos, y + length / 2 * sin);
+    }
+}
+</code></pre>
+<p>Each local corner (a,b) is rotated and translated: <code>gx=x+a*cos(h)-b*sin(h)</code>, <code>gy=y+a*sin(h)+b*cos(h)</code>. At heading zero, the face is towards +x; at 90° it is towards +y. The 18×16 contour of the laboratory is illustrative. In the real project uses the dimensions and origin of your robot. A line for direction is sufficient to detect a degree/radian confusion.</p>
+<p>For points use circles; for a list of ordered points, <code>strokePolyline(xs,ys)</code>; for a closed contour, <code>strokePolygon(xs,ys)</code>. The two tables must have the appropriate points. A polyliny binds samples and does not automatically calculate a Bézier curve or an executable trajectory. The target position, estimated pose and history may have different colors, explained in a legend.</p>
+<h3>5. Full example: Field selector and synthetic pose</h3>
+<p>Copy the two Java files into the specified package or adapt the package declaration. <a href="https://github.com/KiyamaPaD/FTC-Programming-Atlas/tree/main/docs/field-view">Source files and catalogue</a> are available in the repository. The example does not read sensors and does not command engines. The chosen publishing rate is about 10 Hz; the schedule uses nanoTime differences without sleep in the loop. In a real robot you run the control at each cycle and limit only the viewing block.</p>
+<pre><code class="language-java">package org.firstinspires.ftc.teamcode;
+
+import com.acmerobotics.dashboard.FtcDashboard;
+import com.acmerobotics.dashboard.canvas.Canvas;
+import com.acmerobotics.dashboard.config.Config;
+import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
+import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+
+/** Synthetic demonstration; no hardware is read or commanded. Dashboard 0.6.0 API. */
+@Config
+@TeleOp(name = "Atlas Field Drawing", group = "Atlas")
+public class AtlasFieldDrawing extends OpMode {
+    // 0 grid, 1 BIOBUZZ, 2 DECODE, 3 ITD, 4 CENTERSTAGE, 5 POWERPLAY,
+    // 6 FREIGHT FRENZY, 7 ULTIMATE GOAL, 8 SKYSTONE, 9 custom.
+    public static volatile int FIELD_INDEX = 0;
+    public static volatile double X_IN = 0;
+    public static volatile double Y_IN = 0;
+    public static volatile double HEADING_DEG = 0;
+
+    private static final String[] IMAGES = {
+        "", "biobuzz.jpg", "decode.png", "into-the-deep.png",
+        "centerstage.png", "powerplay.png", "freight-frenzy.png",
+        "ultimate-goal.jpg", "skystone.png", "custom.png"
+    };
+    private long lastSendNs;
+    private boolean sent;
+
+    @Override public void init() {
+        sent = false;
+        telemetry.addLine("Synthetic pose only. Add chosen images to assets/images.");
+        telemetry.update();
+    }
+
+    @Override public void loop() {
+        long now = System.nanoTime();
+        if (sent &amp;&amp; now - lastSendNs &lt; 100_000_000L) return;
+        sent = true;
+        lastSendNs = now;
+
+        int requested = FIELD_INDEX;
+        int selected = requested &gt;= 0 &amp;&amp; requested &lt; IMAGES.length ? requested : 0;
+        double x = X_IN;
+        double y = Y_IN;
+        double headingDeg = HEADING_DEG;
+        boolean valid = Double.isFinite(x) &amp;&amp; Double.isFinite(y)
+                &amp;&amp; Double.isFinite(headingDeg)
+                &amp;&amp; Math.abs(x) &lt;= 72 &amp;&amp; Math.abs(y) &lt;= 72;
+        TelemetryPacket packet = new TelemetryPacket(false);
+        Canvas c = packet.fieldOverlay();
+        if (selected != 0) {
+            c.setAlpha(0.5).drawImage("/images/" + IMAGES[selected], 0, 0, 144, 144);
+        }
+        c.setAlpha(1.0).setStroke("#808080").setStrokeWidth(1);
+        c.drawGrid(0, 0, 144, 144, 7, 7);
+        c.setStroke("#448AFF").strokePolyline(
+                new double[] {-48, -12, 24}, new double[] {-24, 24, 12});
+        c.setFill("#FFAB00").fillCircle(24, 12, 2);
+        if (valid) FieldDrawing.robot(c, x, y, Math.toRadians(headingDeg), 18, 16);
+        packet.put("source", "synthetic pose; no localizer");
+        packet.put("field_index_requested", requested);
+        packet.put("field_index_used", selected);
+        packet.put("pose_valid", valid);
+        packet.put("x_in", x);
+        packet.put("y_in", y);
+        packet.put("heading_deg", headingDeg);
+        FtcDashboard.getInstance().sendTelemetryPacket(packet);
+    }
+}
+</code></pre>
+<table><thead><tr><th>FIELD_INDEX</th><th>Background / local file</th></tr></thead><tbody>
+<tr><td>0</td><td>Grid, no image</td></tr>
+<tr><td>1</td><td>BIOBUZZ: biobuzz.jpg, downloaded from catalog; removes external margins</td></tr>
+<tr><td>2</td><td>DECODE: decode.png</td></tr>
+<tr><td>3</td><td>INTO THE DEEP: into-the-deep.png</td></tr>
+<tr><td>4</td><td>CENTERSTAGE: centerstage.png</td></tr>
+<tr><td>5</td><td>POWERPLAY: powerplay.png</td></tr>
+<tr><td>6</td><td>FREIGHT FRENZY: freight-frenzy.png</td></tr>
+<tr><td>7</td><td>ULTIMATE GOAL: ultimate-goal.jpg</td></tr>
+<tr><td>8</td><td>SKYSTONE: skystone.png</td></tr>
+<tr><td>9</td><td>Any season / own land: custom.png</td></tr>
+</tbody></table>
+<p>Download only the images you use and rename them according to the table. Files are not automatically included in the Java example. An invalid index chooses the grid explicitly; a valid index with missing file does not have automatic HTTP detection in Java. For this case it returns manually to 0 and checks the route. FIELD_INDEX only chooses the background, does not change the pose. The finished values and position in the demonstration range are checked before drawing the robot; they do not represent safety limits for control.</p>
+<h3>6. Land images to download: PNG / JPG</h3>
+<p>These are <strong>actual image files</strong>, with direct download link, to be put in <code>TeamCode/src/main/assets/images/</code>. You don't need CAD models. On December 18, 2026, the HTTP 200 response, raster type, file decoding and image sizes were verified below.</p>
+<p><strong>BIOBUZZ:</strong> <a href="https://dcsrobotics.club/images/biobuzz_field_topdown.jpg">download the top-down JPG image</a> · <a href="https://dcsrobotics.club/images/biobuzz_field_coordinates.jpg">axle variant, for reference</a> · <a href="https://dcsrobotics.club/2026-2027/">author's page, DCS Robotics #15815</a>. JPG is accepted for this example as PNG. The original of 1564×862 includes the alliance zones and labels outside the field; it takes the local copy to the square of the field before it spreads on scene 144×144. It does not present the entire rectangle as an already calibrated background.</p>
+<table><thead><tr><th>Season / game</th><th>Download the image</th><th>Resolution</th><th>Asset/image names</th><th>Preparation</th></tr></thead><tbody>
+<tr><td>2026–2027 BIOBUZZ</td><td><a href="https://dcsrobotics.club/images/biobuzz_field_topdown.jpg">Download JPG</a> · <a href="https://dcsrobotics.club/2026-2027/">source</a></td><td>1564×862</td><td><code>biobuzz.jpg</code></td><td>Detach the outer areas; keep the orientation documented</td></tr>
+<tr><td>2025–2026 DECODE</td><td><a href="https://raw.githubusercontent.com/rh-robotics/MeepMeep/6f45a1189e74d2618c8e9c7714f096ba9c9e9574/src/main/resources/background/season-2025-decode/field-2025-juice-dark.png">Download PNG</a> · <a href="https://github.com/rh-robotics/MeepMeep/blob/6f45a1189e74d2618c8e9c7714f096ba9c9e9574/src/main/resources/background/season-2025-decode/field-2025-juice-dark.png">source</a></td><td>640×640</td><td><code>decode.png</code></td><td>Square; check frame orientation</td></tr>
+<tr><td>2024–2025 INTO THE DEEP</td><td><a href="https://raw.githubusercontent.com/acmerobotics/ftc-dashboard/v0.4.17/client/public/into-the-deep.png">Download PNG</a> · <a href="https://github.com/acmerobotics/ftc-dashboard/blob/v0.4.17/client/public/into-the-deep.png">source</a></td><td>4096×4096</td><td><code>into-the-deep.png</code></td><td>Square; check frame orientation</td></tr>
+<tr><td>2023–2024 CENTERSTAGE</td><td><a href="https://raw.githubusercontent.com/rh-robotics/MeepMeep/6f45a1189e74d2618c8e9c7714f096ba9c9e9574/src/main/resources/background/season-2023-centerstage/field-2023-juice-dark.png">Download PNG</a> · <a href="https://github.com/rh-robotics/MeepMeep/blob/6f45a1189e74d2618c8e9c7714f096ba9c9e9574/src/main/resources/background/season-2023-centerstage/field-2023-juice-dark.png">source</a></td><td>4096×4096</td><td><code>centerstage.png</code></td><td>Square; check frame orientation</td></tr>
+<tr><td>2022–2023 POWERPLAY</td><td><a href="https://raw.githubusercontent.com/acmerobotics/ftc-dashboard/v0.4.17/client/public/powerplay.png">Download PNG</a> · <a href="https://github.com/acmerobotics/ftc-dashboard/blob/v0.4.17/client/public/powerplay.png">source</a></td><td>2270×2270</td><td><code>powerplay.png</code></td><td>Square; check frame orientation</td></tr>
+<tr><td>2021–2022 FREIGHT FRENZY</td><td><a href="https://raw.githubusercontent.com/NoahBres/MeepMeep/d95047785f54cf3974828c1e3ab0cd371a0df372/src/main/resources/background/season-2021-freightfrenzy/field-2021-official.png">Download PNG</a> · <a href="https://github.com/NoahBres/MeepMeep/blob/d95047785f54cf3974828c1e3ab0cd371a0df372/src/main/resources/background/season-2021-freightfrenzy/field-2021-official.png">source</a></td><td>906×906</td><td><code>freight-frenzy.png</code></td><td>Square; check frame orientation</td></tr>
+<tr><td>2020–2021 ULTIMATE GOAL</td><td><a href="https://raw.githubusercontent.com/NoahBres/MeepMeep/d95047785f54cf3974828c1e3ab0cd371a0df372/src/main/resources/background/season-2020-ultimategoal/field-2020-innov8rz-dark.jpg">Download JPG</a> · <a href="https://github.com/NoahBres/MeepMeep/blob/d95047785f54cf3974828c1e3ab0cd371a0df372/src/main/resources/background/season-2020-ultimategoal/field-2020-innov8rz-dark.jpg">source</a></td><td>4980×4980</td><td><code>ultimate-goal.jpg</code></td><td>Square; check frame orientation</td></tr>
+<tr><td>2019–2020 SKYSTONE</td><td><a href="https://raw.githubusercontent.com/NoahBres/MeepMeep/d95047785f54cf3974828c1e3ab0cd371a0df372/src/main/resources/background/season-2019-skystone/field-2019-skystone-official.png">Download PNG</a> · <a href="https://github.com/NoahBres/MeepMeep/blob/d95047785f54cf3974828c1e3ab0cd371a0df372/src/main/resources/background/season-2019-skystone/field-2019-skystone-official.png">source</a></td><td>600×600</td><td><code>skystone.png</code></td><td>Square; check frame orientation</td></tr>
+</tbody></table>
+<p>Community PNG variants are offered for DECODE and CENTERSTAGE <code>juice-dark</code> from MeepMeep; the rest of the source is stored in the JSON catalog. GitHub links are attached to tags or commits. Open the link directly and use Save image as / Save image as, then copy the file to assets/images with the name of the table. Do not save the GitHub HTML page as if it were image and do not just change the .jpg extension to .png: keep the actual format or convert the file to an editor.</p>
+<p>Dashboard 0.6.0 includes DECODE in WebP format; you can also keep that format if you use the appropriate name and extension. PNGs in this table are a convenient choice for downloading, not a format obligation. Do not install old Dashboard versions to get a background.</p>
+<details><summary>Older seasons: search index, no direct images confirmed</summary><p>The source catalog also keeps the FIRST pages for 2005–2019. These pages are historical search points; we don't count them as ready-to-download images. For a season without verified file the missing image is explicitly displayed, without replacing the required resource with a CAD model.</p></details>
+<p>Resources are linked to their authors, without republishing images in Atlas. Keep assigning and checking source terms before redistribution. Raster dimensions and HTTP loading do not certify the orientation or geometric accuracy on the robot. Test three asymmetrical landmarks after adding the image.</p>
+<h3>7. Laboratory: from grid to chosen field</h3>
+<ol>
+<li>Start with FIELD_INDEX=0. Confirm that you see the grid, the blue polyline, the yellow target and the green robot in the center.</li>
+<li>Set X_IN=24, Y_IN=−12, HEADING_DEG=0. The face must show to the right in the laboratory convention. At 90° it must show up. Check and 180° and 270°.</li>
+<li>Test the center and corners with landmark circles. A robot centered right on the edge will partially exit the field because it has dimensions; this is not automatically a coordinate error.</li>
+<li>Add an image, check the HTTP route directly and select its index. Confirm that the designed objects do not move when you only change the background.</li>
+<li>Choose three asymmetrical and non-collinic marks from the field. Compare with the image; a symmetrical grid can hide a rotation or mirror. Review the image orientation if the marks do not match.</li>
+<li>Only after checking the synthetic scene replaces the X/Y/heading values with a snapshot of the location. Update the location according to the library contract, once per cycle if so requested. Add the units and time of the test.</li>
+</ol>
+<p>The report separates the observations: the image has loaded, the graphic surfaces are aligned, and the location is tracking the real robot are three different checks. A successful simulation does not demonstrate the accuracy of the odometry. Historically, it uses a limited buffer and a sampling policy; it does not add points to a limitless list.</p>
+<h3>8. Troubleshooting by Evidence</h3>
+<table><thead><tr><th>Symptom</th><th>Test</th><th>Action</th></tr></thead><tbody>
+<tr><td>DECODE remains</td><td>Just run the example and search for packets created without fakes</td><td>Check the built installed and visual manufacturers</td></tr>
+<tr><td>Missing image</td><td>Open /images/names-ext.ext and check the status in Network</td><td>Correct route, capitals, packaging and deployment</td></tr>
+<tr><td>Old image after replacement</td><td>Compare the file served with the original and build</td><td>Use a new filename or reload without using the cache after confirming that the updated build is deployed.</td></tr>
+<tr><td>Constant Moved Robot</td><td>Test synthetic pose and inventory conversions</td><td>Apply the frame adapter only once</td></tr>
+<tr><td>Right position, wrong orientation</td><td>Test cardinal heading and asymmetrical landmark</td><td>Check radians, forward axis, rotation and reflection</td></tr>
+<tr><td>Opened background / unaligned landmarks</td><td>Inspect crop and aspect report</td><td>Cuts the same square surface without outer edges</td></tr>
+<tr><td>Drawing freezes</td><td>Compare the timestamp and pose numbers</td><td>Separates the source lock from the missing transmission</td></tr>
+</tbody></table>
+<p>Do not modify the firmware or calibrate the odometry for a 404 of the image. If the synthetic data works, and the actual pose does not, continue the diagnosis in the adapter/localizer. For a performance problem measure the time of the loop with and without viewing; the chosen number of 10 Hz does not represent a hardware benchmark.</p>
+<h3>Sources and limits of validity</h3>
+<ul>
+<li><a href="https://github.com/acmerobotics/ftc-dashboard/blob/v0.6.0/DashboardCore/src/main/java/com/acmerobotics/dashboard/canvas/Canvas.java">Canvas.java, Dashboard 0.6.0 — Signatures of the operations used</a></li>
+<li><a href="https://github.com/acmerobotics/ftc-dashboard/blob/v0.6.0/DashboardCore/src/main/java/com/acmerobotics/dashboard/telemetry/TelemetryPacket.java">TelemetryPacket.java, Dashboard 0.6.0 — implicit background and constructor</a></li>
+<li><a href="https://acmerobotics.github.io/ftc-dashboard/fieldview.html">Field View — frames, assets, images and grid</a></li>
+<li><a href="https://dcsrobotics.club/2026-2027/">DCS Robotics — BIOBUZZ top-down images, with and without axes</a></li>
+<li><a href="https://ftc-resources.firstinspires.org/ftc/archive">FIRST — archive of seasons</a></li>
+<li><a href="https://ftcprogrammingatlas.com/node/999566">Continuation: kinematics and coordinate transformations</a></li>
+</ul>
+
+</section>

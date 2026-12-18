@@ -1,0 +1,56 @@
+<section data-cse-module="CSE-29" data-atlas-language="en">
+<h2>CSE-29 — LED status catalog: product, version and sequence</h2>
+<p>A color without the identity of the LED and the moment of observation is an incomplete description. The catalogue here covers the documented landmarks for Control Hub, Expansion Hub, Driver Hub and Servo Hub. A fully validated visual encyclopedia is not declared for all existing products and versions.</p>
+<p><strong>Objective:</strong> passing from ‘light is blue' to an observation that another colleague can interpret: product, LED, color, continuous/intermittent, sequence, context and version. <a href="https://ftcprogrammingatlas.com/node/999490">CSE-30</a>, without choosing a remedy only by color.</p>
+<h3>1. Conditions of the DUO table</h3>
+<p><a href="https://docs.revrobotics.com/duo-control/troubleshooting-the-control-system/led-blink-codes">REV — LED status Blink Codes</a> conditions the RC 6.0+ Control Hub table and the current OS of the guide; for RC 5.5 or older it sends to the Expansion Hub model. The EH section is for firmware 1.7.0+. The Hub Driver counts the LED A, B or battery.</p>
+<table><thead><tr><th>Device / LED</th><th>Observation</th><th>Documented review</th></tr></thead><tbody>
+<tr><td>CH</td><td>Continuous blue</td><td>Initialisation or expected communication, after context</td></tr>
+<tr><td>CH</td><td>Continued green</td><td>Active communication with Android platform</td></tr>
+<tr><td>CH / EH</td><td>intermittent blue</td><td>Timeout keep-alive</td></tr>
+<tr><td>CH / EH</td><td>Intermittent orange</td><td>Low power supply; can only include USB power</td></tr>
+<tr><td>CH, band procedure</td><td>Magnetic / intermittent yellow</td><td>Transfer to 5 GHz / 2.4 GHz</td></tr>
+<tr><td>EH</td><td>Continuous blue</td><td>Initialisation/expectation RC</td></tr>
+<tr><td>EH</td><td>Green with blue flashes</td><td>Communication; number of flashes indicates address</td></tr>
+<tr><td>DH, LED A</td><td>Flashing white</td><td>Boot OS</td></tr>
+<tr><td>DH, LED B</td><td>Continued green</td><td>Device switched on</td></tr>
+<tr><td>DH, battery</td><td>Intermittent/continuous red</td><td>Loading/loading completed</td></tr>
+</tbody></table>
+<p>This is an indicative summary of the source conditioned by the version. Page includes thresholds and images for exact verification. It does not transform a power indication into a precise voltage measurement. It does not attribute the same significance to all red LEDs.</p>
+<h3>2. Blue Control Hub Asks Context</h3>
+<p><a href="https://docs.revrobotics.com/duo-control/troubleshooting-the-control-system/control-hub-troubleshooting">REV — Control Hub Disordersshooting</a> explains the continuous blue as a lack of RC-I/O communication and warns that it does not identify the cause alone. The general table also uses formulas about waiting for the communication to boot/in operation. Keeps the formulation and context of the source consulted; does not automatically turn it into a Wi-Fi verdict.</p>
+<p>A photo immediately after power supply and the same persistent color after start are not equivalent situations. Note the observed duration, which has remained accessible and the log events. If the version cannot be identified, mark the match with the table as conditioned.</p>
+<h3>3. Hub Servo: Main LED</h3>
+<p><a href="https://docs.revrobotics.com/rev-crossover-products/servo/servo-hub/servo-hub-status-led-patterns">REV — Hub Server Status LED Patterns</a> declare applicability to firmware 24.0.0+. The summary follows the open page, not older search fragments.</p>
+<table><thead><tr><th>Model observed</th><th>Main LED Mirror</th></tr></thead><tbody>
+<tr><td>Intermittent magenta</td><td>Powered without controller/RHC</td></tr>
+<tr><td>Cyan continues</td><td>Connected to RHC</td></tr>
+<tr><td>Green with blue flashes</td><td>Connected to controller; address flashes</td></tr>
+<tr><td>Orange/Cyan</td><td>Low blood pressure</td></tr>
+<tr><td>Orange/yellow</td><td>Fault CAN</td></tr>
+<tr><td>Orange/magenta</td><td>Surplus</td></tr>
+</tbody></table>
+<p>The source notes that faults are not reported in logs by RS485. Absence of a message does not cancel a valid LED observation. Conversely, without identification of transport and firmware does not assume that you have the same visibility as in RHC or in a CAN example.</p>
+<h3>4. Hub Servo: Channel LED</h3>
+<table><thead><tr><th>Model</th><th>Positional Channel/CR</th></tr></thead><tbody>
+<tr><td>Amber continues</td><td>Center / neutral</td></tr>
+<tr><td>Intermittent/continuous green</td><td>To maximum / maximum order</td></tr>
+<tr><td>Intermittent/continuous red</td><td>Minimum/minimum order</td></tr>
+<tr><td>Amber intermittent</td><td>Channel disabled, without PWM</td></tr>
+<tr><td>Amber fast</td><td>Fault; requires separation of causes</td></tr>
+</tbody></table>
+<p>For the CR, the interpretation concerns rotation command, not a confirmed angle. For both modes, the table describes the condition of the channel and signal. It is not an encoder of the mechanism. CSE-27 and CSE-28 explain why the power, signal and motion should be evaluated separately.</p>
+<h3>5. How to record a sequence</h3>
+<p>First note the product and the physical LED. Describe the color order, if there is continuous background and how many pulses appear in a cycle. For a model with address flashes, count several cycles. If the observation is interrupted, keep the number unknown instead of guessing.</p>
+<p>A short clip can keep the rhythm better than a photo. Exposure, white balance and compression can change the appearance of the color. It also keeps the description of the observer, environmental light and the time frame. It does not generate an image as if it were a real capture of a tested device.</p>
+<h3>6. The same symptoms, different checks</h3>
+<p>Factual file A: a continuous red LED on the Hub Driver during charging. His identification as a battery LED changes the interpretation of a Servo Hub channel. File B: a Servo Hub has green, but a channel blinks amber fast. The state of the main communication and the fault of the channel can be observed simultaneously.</p>
+<p>Do not compress these remarks in the hub is green, so everything is fine. Identify the level at which the problem appears. A good table does not replace the power scheme, configuration or logs; it helps you choose the next check.</p>
+<h3>7. What remains for the complete catalogue</h3>
+<p>We do not import ION codes, Axon programmers or other reviews as if they were universal. The roadmap label Complete LED Status Encyclopedia is the coverage objective; this stage publicizes the documented core and its limits.</p>
+<p>Updating a producer page may modify formulations or tables. Keep the consultation date and check the page before an intervention. A contradiction between an indexed fragment and the current page must be documented, without the convenient choice of the color that supports the initial hypothesis.</p>
+<h3>Laboratory and evaluation</h3>
+<p>Complete a file for files A and B, then for a Blue Hub Control with unknown version. Write: fact, possible table, missing condition, next check. Do not perform resets just to produce color from a manual.</p>
+<p><strong>Hardware execution:</strong> Not performed. No actual LEDs have been observed or photographed in this lot. The tables are summary of the documentation and the original materials are accessible through links.</p>
+
+</section>

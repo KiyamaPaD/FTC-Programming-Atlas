@@ -1,0 +1,65 @@
+<section data-cse-module="CSE-21" data-atlas-language="en">
+<h2>CSE-21 — Android Debug Bridge: service computer and USB connection</h2>
+<p>Before investigating the robot application, you need to know which tool the computer runs and which target the command sends. A message command is not recognized and an offline listed device are problems in different stages. The chapter develops the service station part; CSE-08 above remains the benchmark for Developer Options and device conditioned procedures.</p>
+<p><strong>Objectives:</strong> identify the ADB package and executable, verify the resolution of the name in the shell, prepare PATH without losing the existing configuration, choose USB transport and document the authorization. <strong>Stage limit:</strong> The documented core of the roadmap theme, not the certification of a complete hardware lab. Unspecified OS Control Hub version remains unknown.</p>
+<h3>1. The three components and two conceptual computers</h3>
+<p><a href="https://developer.android.com/tools/adb">Android — ADB</a> describes the client and server running on the computer, i.e. the adbd daemon on Android. The local server manages the communication, and the client sends the requests. The usual local port 5037 of the ADB server is not the port of the HTTP console of the robot.</p>
+<p>When you say I restarted ADB , specify the component. Rebooting the server on the laptop is not Android reboot and is not the restart of the RC application. A local server boot error is investigated on the station; it does not automatically justify changing the TeamCode code. For good and endpoint property, see <a href="https://ftcprogrammingatlas.com/node/999530">CSE-19</a>.</p>
+<h3>2. Installation and provenance of the package</h3>
+<p><a href="https://developer.android.com/tools/releases/platform-tools">SDK Platform Tools</a> is the package that includes ADB. Google recommends management through SDK Manager for Android development and offers separate archives for Windows, macOS and Linux. On a station with Android Studio, first identify the SDK used by IDE and Android SDK Platform-Tools component before adding a new copy.</p>
+<ol><li>Choose the official source and package of the station operating system.</li><li>Install the component via the SDK manager or extract the complete archive into a known directory.</li><li>Identify the executable in the platform-tools; do not move ab.exe isolated from the package.</li><li>Run the version through the explicit path and record the result.</li></ol>
+<p>Google page includes reviews and distribution channels. The appearance of a Canary build in the list does not turn it into a stable build tested on the robot. Note the version observed on the station, not the number you first saw in the release notes. The Platform-Tools package is not the same component with Android SDK Build-Tools, Android platform or hub firmware.</p>
+<p><a href="https://developer.android.com/tools">Android — Command-line tools</a> organize tools on SDK packages. Use this map when another colleague says only I installed SDK: for ADB, the concrete question is whether there is the Platform-Tools component and where the copy is used.</p>
+<h3>3. First explicit path, then short name</h3>
+<p>The following paths are demonstrative and need to be replaced. They do not include copyable prompts. The space in the folder name is intended: it shows why the path of the executable should be kept as one argument.</p>
+<p><strong>CMD:</strong></p>
+<pre><code class="language-batch">"C:\FTC Tools\platform-tools\adb.exe" version
+"C:\FTC Tools\platform-tools\adb.exe" devices -l
+</code></pre>
+<p><strong>PowerShell:</strong></p>
+<pre><code class="language-powershell">$AdbPath = "C:\FTC Tools\platform-tools\adb.exe"
+&amp; $AdbPath version
+&amp; $AdbPath devices -l
+</code></pre>
+<p><a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_operators">Microsoft — about_Operators</a> explain the caller <code>&amp;</code>. In PowerShell, a path between the strings is a string; the operator invokes it. Arguments such as version are written separately, not inside the string with the executable name. No Invoke-Expression is required for this example.</p>
+<p>In macOS/Linux you use the executable of the right package, for example <code>./adb version</code> The change of the shell does not change the purpose of the ADB command, but changes the rules by which you reach the executable.</p>
+<h3>4. Current Director and Shell Differences</h3>
+<p><a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_command_precedence">Microsoft — Command Prev</a> document the use of an explicit path or prefix <code>.\</code> for the executable of the current directory in PowerShell. When the name does not include a path, aliases, functions and cmdlets may intervene before executables.</p>
+<p>CMD has other rules. <a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/cd">Command cd</a> document the /d parameter to change the unit and the directory. If you were on another disk, simply assuming that you are in the desired folder can ruin the first check. Read the actual location before you conclude that the package is missing.</p>
+<p>Do not copy into the terminal strings such as PS&gt; or C:\&gt; from a capture. They can describe the prompt, not the instruction. For a syntax error, keep the exact command and shell name; photo of a window without the inserted text can even miss the relevant difference.</p>
+<h3>5. PATH: solving the name without reinstalling</h3>
+<p>PATH is the directory list used to search for executables. Entry for ADB is the platform-tools directory, not the path completed in abb.exe. <a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/path">Microsoft — path</a> explains the order of the CMD search and keeping existing entries. An explicit way around this search for the chosen executable.</p>
+<p>For a persistent configuration, record the initial list, add the confirmed directory to the user's environment variables and check in a new terminal. Keep the other entries; do not replace the entire list with the Android folder. No need to change global PATH for the first test.</p>
+<p>Optional example, only for the current CMD session, with a return to the value saved at the same session:</p>
+<pre><code class="language-batch">set "FTC_ADB_OLD_PATH=%PATH%"
+set "PATH=C:\FTC Tools\platform-tools;%PATH%"
+where.exe adb.exe
+adb.exe version
+set "PATH=%FTC_ADB_OLD_PATH%"
+set "FTC_ADB_OLD_PATH="
+</code></pre>
+<p>The example assumes that the directory exists and that the name of the temporary variable is not already used. Do not change the register. If you close the terminal, the temporary variable is not a persistent backup. For a diagnosis that requires a certain copy, continue to use the explicit path and check the result.</p>
+<h3>6. More ADB and Android Studio copies</h3>
+<p><a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/where">where.exe</a> search the current directory and PATH. In PowerShell, <code>Get-Command adb -All</code> helps to observe visible commands, and the full name where.exe avoids the alias where for Where-Object. Compares the result with the SDK configured in the IDE.</p>
+<p>Do not assume that the built-in terminal automatically uses the desired copy only because it is in Android Studio. It runs a shell, with its environment. Two paths found do not prove only two active servers; there are two executables available. Note separately the client's path, version and observed server status.</p>
+<p>A compatibility problem between children is not solved by deleting all SDKs. Choose the documented copy, save the proof and repeat the check. If the IDE and the terminal report differently, the first task is to demonstrate which copy each uses.</p>
+<h3>7. USB connection and authorization</h3>
+<p><a href="https://developer.android.com/studio/run/device">Android — Run apps on a hardware device</a> Separate computer detection device preparation: USB debugging where it applies, Windows driver where it is needed and permissions/configuration on Linux. These steps are not replaced by PATH. An executable found correctly may still have zero targets.</p>
+<p>For Control Hub, the guide <a href="https://docs.revrobotics.com/duo-control/menu/control-hub-gs/connect-to-the-control-hub-robot-control-console">REV — Connect to the Robot Controller Console</a> shows normal power supply and USB-C connection to the computer. Invents data cable, port and adapters. The I/O mini-USB service is not the Android USB-C path from this procedure.</p>
+<p><a href="https://developer.android.com/studio/debug/dev-options">Developer Options</a> is the generic guide for Android settings. CSE-08 already explains menu variation and conditional authorization. We do not declare USB debugging disabled from the factory and do not ask for its reactivation if access works. Where the RSA dialog appears, only approves the identified station; the absence of the dialogue is not a step that you can imagine.</p>
+<h3>8. Minimum catalogue: command, result, limit</h3>
+<p><a href="https://android.googlesource.com/platform/packages/modules/adb/+/refs/heads/main/docs/user/adb.1.md">ADB manual from AOSP</a> describe version, devices, serial selection and get-state. In the table, ab is the name already solved; replace it with the proper shape of the shell and your path. SERIAL is marking to be replaced with the read identifier, without angle brackets.</p>
+<table><thead><tr><th>Command</th><th>What do you see?</th><th>What they don't show</th></tr></thead><tbody>
+<tr><td>ab version</td><td>client's version invoked</td><td>Android version or APK installed</td></tr>
+<tr><td>adb help</td><td>client orders and options</td><td>Support for all functions on any device</td></tr>
+<tr><td>adb devices -l</td><td>Listed transports and their descriptions</td><td>Safe number of physical robots</td></tr>
+<tr><td>ab -s SERIAL get-state</td><td>State of transport selected</td><td>Operation of RC, DS or mechanisms</td></tr>
+</tbody></table>
+<p>Android documents that the device status does not guarantee the completion of the boot; offline requests the investigation of the communication. A list without targets is interpreted in the context of that test. If there are more transports, choose the target explicitly and check the identity before the following commands.</p>
+<h3>9. Recovery of the local server</h3>
+<p>The ADB manual provides start-server and kill-server. They look at the server on the development computer, in the usual local configuration. Its shutdown can also affect the sessions of other clients on the same station. Do not use the sequence at the beginning of each order as a ritual and do not call it a robot reboot.</p>
+<p>If the server does not respond, keep the message, path and version, then document the reason for restarting. Repeat the list after recovery and re-select the required target. Do not simultaneously change the cable, driver and executable if you want to find out what solved the problem.</p>
+<h3>Passive laboratory — identify stage</h3>
+<ol><li><strong>Functional explicit path, short name not found:</strong> investigate the name and PATH resolution, not the APK.</li><li><strong>version responds, devices do not list targets:</strong> check the USB path and computer/device preparation.</li><li><strong>Unauthorized target:</strong> investigate the applicable authorisation, without deletions or automatic resets.</li><li><strong>Two shipments, command is ambiguous:</strong> identify the target and use the explicit selection.</li></ol>
+<p><strong>Expected result:</strong> for each case, write the observation, verification and limitation of the conclusion. <strong>Execution at this stage:</strong> documented examples; no ADB, CMD or PowerShell commands were run on devices. <strong>Rollback:</strong> The passive exercise does not change systems; the temporary example PATH includes restoring the saved value.</p>
+</section>

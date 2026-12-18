@@ -1,0 +1,40 @@
+<section data-cse-module="CSE-25" data-atlas-language="en">
+<h2>CSE-25 — Axon Programmer: legacy generation and MK2</h2>
+<p>The servo programmer is a service tool, not the replacement Hub Control in the robot. For a repeatable flow you must identify the servo, the programmer, the software and the power supply together. A connector that physically enters does not prove the compatibility of the protocol or firmware.</p>
+<p><strong>Objectives:</strong> choose the right family, prepare the bench, separate the detection programmer from the servo detection and document what you checked. CSE-26 from the same lesson continues with the software operations. The term "MK1" encountered in the discussions is treated here by the archived documentation of the old generation, without inventing a universal hardware label.</p>
+<h3>1. Manufacturer's Matrix</h3>
+<table><thead><tr><th>Tool</th><th>Family compatible documented</th><th>Excluded family</th></tr></thead><tbody>
+<tr><td>Servo Archive Programmer</td><td>MAX+, MINI+, MICRO+</td><td>MAX MK2, MINI MK2</td></tr>
+<tr><td>Programmer MK2</td><td>MAX MK2, MINI MK2</td><td>MAX+, MINI+, MICRO+</td></tr>
+</tbody></table>
+<p>Source: <a href="https://docs.axon-robotics.com/archive/programmer">Axon — Servo Programmer, archive</a> and <a href="https://docs.axon-robotics.com/servos/programmer">Axon — Programmer MK2</a>. The matrix does not certify products that are not listed. It keeps the complete suffix of the model; MAX and MAX MK2 should not be used as interchangeable names in a technical file.</p>
+<p>In the inventory, the photo of the label and the identification of the generation are more useful than "large black servo". If the model is not legible, stop selecting the firmware and mark the identification as incomplete. It does not turn the likeness of the carcass into proof of compatibility.</p>
+<h3>2. What is the role of each piece?</h3>
+<p>The computer runs the configuration application. The programmer connects with the servo and can have testing functions. The server keeps its configuration after the supported operations. The robot then sends the command signal through its controller. The test must specify which of these links was successful.</p>
+<p>Connected programmer and detected server are different observations. A functional data cable to the computer does not certify the power supply of the servo. A movement on the bench does not validate the cable and the source on the robot. This separation explains why a favorable result in one place does not complete the entire diagnosis.</p>
+<h3>3. The feed is checked on each component</h3>
+<p>MK2 page documents USB-C at 5 V, with 3 A source recommendation, and the XT60 input up to 9 V. These limits belong to the programmer. <a href="https://docs.axon-robotics.com/servos/max">MAX MK2</a> and <a href="https://docs.axon-robotics.com/servos/mini">MINI MK2</a> have their own specifications, including the working interval up to 8.4 V. The limit of one box does not cancel the other.</p>
+<p>Do not automatically power the programmer in the robot battery just because you have a mechanical adapter between connectors. Identify the actual voltage and the power path. If there are more sources or an injector, use the product supported scheme, without improvising the connection of the power outputs between them.</p>
+<p><a href="https://docs.axon-robotics.com/servos/quickstart">Axon Quickstart</a> warns that the stall load can exceed the capacity of the Control/Expansion Hub ports. A servo that operates freely does not certify the same regime with the locked mechanism. The current budget and the protections remain part of the final installation.</p>
+<h3>4. Signal, power and connector</h3>
+<p>Identify the signal, positive and mass of the markings and diagram of the generation used. Do not use only the colour of the cable or a mirror image. MK2 documentation distinguishes the connections for the servo command from those for measuring the input signal; the same shape of the pines does not make them equivalent.</p>
+<p>Before connecting, prepare the photograph of your own orientation, the port label and the cable route. Instructions such as right-wing demand the perspective of the guide. If this cannot be verified, do not replace the lack by guess. The manufacturer's page has the reference images; here we do not claim that we have validated the orientation on a physical unit.</p>
+<h3>5. Bank before the first move</h3>
+<ol><li>Identify the models and compatibility in the matrix.</li><li>Document the source, voltage and data cable.</li><li>Prepare the servo without a load that can hit mechanical heads.</li><li>Separate the connection with the servo connection computer.</li><li>Read the configuration before changing it.</li><li>Define the stop of the test and what result should be kept.</li></ol>
+<p>This is the chapter's work plan, not an executed proof. A joystick programmer can produce motion; it treats activation of the output as a separate action, after checking the assembly. Do not use swep completely to discover where the mechanical limit of the set is.</p>
+<h3>6. Standalone testing and PWM measurement</h3>
+<p>The MK2 guide includes standalone mode and measurement of the PWM signal. There are different functions: in one case the programmer commands the servo, in the other observe an input. For the exact sequence and the ports used, follow the appropriate section of the manufacturer, not the instructions for the archived generation.</p>
+<p>A PWM measurement can help you separate the controller from what the actuator does. It does not automatically read the actual angle of the mechanism. In the file it keeps the unit: microseconds, frequency or other indicator displayed. Good sign without value and method is hard to verify by another colleague.</p>
+<h3>7. Isolate the defective stage</h3>
+<table><thead><tr><th>Symptom</th><th>First level of verification</th><th>Premature conclusion</th></tr></thead><tbody>
+<tr><td>Programmer absent in application</td><td>Software, data cable, computer detection</td><td>Servo ars</td></tr>
+<tr><td>Programmer detected, servant absent</td><td>Family, connection, food</td><td>Must change the firmware</td></tr>
+<tr><td>Settings read, move missing</td><td>output status and test conditions</td><td>Reading failed</td></tr>
+<tr><td>It goes on the bench, different on the robot</td><td>Differences in power, signal and load</td><td>Java Library is sure cause</td></tr>
+</tbody></table>
+<p>Keep the result before changing the cable and the software simultaneously. If you have changed two elements and the problem disappears, you have regained access, but you have not isolated the cause. Note this in the report instead of turning successful into a certainty about the defective component.</p>
+<h3>Passive laboratory and teaching</h3>
+<p>Fictitious file: servo MINI+ and Programmer MK2. Completes the matrix, identifies the compatibility lock and explains why installing the MINI MK2 firmware is not a remedy. Additional file: MAX MK2 works freely on the bench and gives way under load on the robot. Lists the differences that need to be documented before adjustments.</p>
+<p><strong>Expected result:</strong> two separate plans, with unknown data explicitly retained. <strong>Hardware output:</strong> Not performed. Unexecuted. No programmers, servo commands or signal measurements have been fed. Upon handover, a colleague must be able to identify the tools and scheme without assuming generation.</p>
+
+</section>

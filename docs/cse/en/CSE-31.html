@@ -1,0 +1,41 @@
+<section data-cse-module="CSE-31" data-atlas-language="en">
+<h2>CSE-31 — RC application recovery and startup loops</h2>
+<p>Recovery must tell you which layer is affected. Relaunching the application, returning to a previous APK and recovering the operating system have different effects. A good protocol tries to restore the function without losing the identity of the building, configurations or evidence of the initial problem.</p>
+<p><strong>Pre-requisites:</strong> CSE-10, CSE-19 and CSE-22 of this lesson; <a href="https://ftcprogrammingatlas.com/node/999493">CSE-14–15</a> for recovery and baselines; <a href="https://ftcprogrammingatlas.com/node/999531">CSE-24</a> for APK and signature. No universal sequence of Android keys is published for any REV product.</p>
+<h3>1. Choose the level of investigation</h3>
+<table><thead><tr><th>What do you see?</th><th>What you're investigating first</th><th>What does not automatically result</th></tr></thead><tbody>
+<tr><td>ADB available, RC drops</td><td>Process, except RC building</td><td>Corrupt OS</td></tr>
+<tr><td>Consola responds, a web service does not start</td><td>Local Service and Endpoint</td><td>Wi-Fi malfunction</td></tr>
+<tr><td>The RC PID changes</td><td>Process restart</td><td>Full Reboot</td></tr>
+<tr><td>No normal way of service</td><td>Food, product and official procedure</td><td>Need for a randomly selected firmware</td></tr>
+</tbody></table>
+<p>A functional access path is a diagnostic resource. Keep it and use it for collection. Do not close it through a reset before you notice what you might lose.</p>
+<h3>2. Minimum package before intervention</h3>
+<p>Save the complete exception, the messages before, the interval and the identity of the process. Keep the relevant APK, the committee and the active configuration. If you do not have an information, mark it unknown; do not complete the installed version of the release notes.</p>
+<p><a href="https://developer.android.com/tools/adb">Android — ADB</a> Provides access to the selected target; CSE-21 separates the client, server and daemon. A command that restarts the ADB server from the computer does not restart RC. CSE-22 describes the export of logs without cleaning them as a first step.</p>
+<h3>3. The development mode changes the plan</h3>
+<p><a href="https://ftc-docs.firstinspires.org/en/latest/ftc_sdk/updating/rc_app/Updating-the-RC-App.html">FIRST — Updating the RC App</a> distinguishes Android Studio from Blocks/OnBot Java. At Android Studio, TeamCode is included in the built application. Its replacement with the standard APK through an update client also replaces the included code; the project update is done in the Android Studio stream.</p>
+<p>At Blocks/OnBot Java, the programs are managed separately by APK in the model described by FIRST. Neither this distinction nullifies the need for copy and inventory. Choose the procedure for the real environment, without applying the same instructions to reinstall all teams.</p>
+<p>Fictitious file: after installing a standard APK, the application starts, but the team's OpMode is missing. This may be a consequence of the installed artifact, not proof that Git sources have been deleted. Check the correct source and APK before another intervention.</p>
+<h3>4. Restart, reinstall and restart</h3>
+<p>A restart attempts a new instance. Reinstall replaces or reinstalls an artifact according to the platform’s rules. Restore applies a backup with defined coverage. None of these means the underlying cause has been fixed. A reproducible crash may recur immediately after restarting if the build and triggering condition remain unchanged.</p>
+<p><a href="https://docs.revrobotics.com/rev-hardware-client/duo/control-hub/restore">REV — Returning Control Hub Data</a> document copying and restoring files in that client's flow. It is not a complete Android image and does not automatically replace the Android Studio source. It identifies the client's generation and checks the actual archive before use.</p>
+<p>The deletion of application data and uninstallation may change the state you want to investigate or restore. Do not use it to force a start without a plan for data and configurations. CSE-09 and CSE-15 explain the differences in coverage.</p>
+<h3>5. Controlled Rollback</h3>
+<ol><li>Identify the functionally known version and artifact.</li><li>Check the provenance, signature and installation conditions.</li><li>Keep the current state and copy the required return.</li><li>Apply the appropriate procedure to the development environment.</li><li>Confirm the actual installed version and active configuration.</li><li>Repeat the evidence that exposed the problem under defined conditions.</li></ol>
+<p>An old APK with new data is not automatically a valid combination. If data compatibility is not known, mark it and use the supported procedure. Do not promise full return just because you have kept an executable file.</p>
+<h3>6. RC, OS and firmware remain separate</h3>
+<p><a href="https://docs.revrobotics.com/duo-control/managing-the-control-system/updating-robot-controller-application">REV — Updating RC</a> requires coordination of RC/DS versions. <a href="https://docs.revrobotics.com/duo-control/managing-the-control-system/updating-operating-system">Update OS</a> describe a different process, with the target product and food stored. <a href="https://docs.revrobotics.com/duo-control/managing-the-control-system/updating-firmware">Updating Firmware</a> treat the I/O plate, including the one integrated into the Control Hub.</p>
+<p>Do not install an OS image as an implicit remedy for a service that tries twice the same bin. Do not apply recovery ION to the DUO. An old product or an uncovered revision of the guide requires its procedure, not an extrapolation from the captures of a new model.</p>
+<p>If an update is in progress, follow the official completion instructions. Recovery of an interrupted installation is a product-specific problem. Do not cause the interruption as a laboratory and do not invent a combination of buttons to prove that recovery is emerging.</p>
+<h3>7. When the Problem Returns</h3>
+<p>Compare the initial startup and subsequent relaunches: are the build, operation and data the same? A new PID indicates a new process instance in the observed context. The relaunch frequency alone does not identify the monitoring mechanism.</p>
+<p>For a failed bin, CSE-19 requires endpoint and owner. For memory or ANR, CSE-23 requires the context of resources. Do not compress all these branches into reinstall RC. Choose the next test according to the evidence.</p>
+<h3>8. Validation after recovery</h3>
+<p>Confirm stable start, service access, DS communication, hardware configuration and required functions. Checks the repeat of the relevant start and stop cycle. A main screen without error does not certify all OpModes or all peripherals.</p>
+<p>The report must separate: recovered access, sustained cause, applied remedy and past evidence. If you have only the first result, say so. Keep the remaining problems to continue.</p>
+<h3>Passive laboratory</h3>
+<p>Analyzes three fictitious files: RC falls with stack trace, RC starts after a standard APK but lacks OpMode, and OS does not reach a normal service path. For each choose the required layer, copy and search procedure. Explains why they do not have the same remedy.</p>
+<p><strong>Hardware execution:</strong> Not performed. No devices have been restarted, APKs installed or restoration/recovery applied. The exercise keeps the unknown and requires a successful criterion for each proposed intervention.</p>
+
+</section>

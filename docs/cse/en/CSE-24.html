@@ -1,0 +1,48 @@
+<section data-cse-module="CSE-24" data-atlas-language="en">
+<h2>CSE-24 — APK, Gradle, manifests and dependency conflicts</h2>
+<p>The building, installation and operation on the robot are three different checks. A problem solved in the source can remain on the device if the new APK did not get there. An APK installed successfully can still have a configuration or a misbehaviour. The chapter links the graph of dependencies to the final artifact and the plan of return.</p>
+<p><strong>Pre-requisites:</strong> Maven coordinates and the graph in this lesson, <a href="https://ftcprogrammingatlas.com/node/999493">CSE-15 — baseline</a> and <a href="https://ftcprogrammingatlas.com/node/999530">CSE-19 — runtime conflict</a>. We do not update libraries in a robot project for this example; we prepare the diagnostic method.</p>
+<h3>1. Separate the failure steps</h3>
+<table><thead><tr><th>Step</th><th>Example of question</th><th>Evidence required</th></tr></thead><tbody>
+<tr><td>Resolve</td><td>Where did the artifact come from?</td><td>Repository, coordinates and Gradle report</td></tr>
+<tr><td>Compilation</td><td>Does the used API exist?</td><td>First error and variant classpath</td></tr>
+<tr><td>Packaging</td><td>Are there duplicate classes or incompatible manifests?</td><td>Task report and the artifacts involved</td></tr>
+<tr><td>Install</td><td>Is the identity and signature up to date?</td><td>Installation message and the identified APK</td></tr>
+<tr><td>Runtime</td><td>Does the component start and function?</td><td>Logs and functional test</td></tr>
+</tbody></table>
+<p>It uses the first relevant failure of the stage. An exception after start is not the same problem with a duplicate class in build. A failed download is not a logical error in TeamCode. Separation reduces the number of unnecessary changes.</p>
+<h3>2. The required version and the chosen version</h3>
+<p><a href="https://docs.gradle.org/current/userguide/viewing_debugging_dependencies.html">Gradle — Viewing Dependencies</a> shows dependencies and dependencyInsight for artifact provenance and selection. Direct and transitive declarations can request different versions. Read the report for the relevant configuration; a build-file line is not a complete runtime inventory.</p>
+<pre><code class="language-text">Exemple pentru un proiect care are modulul și configurația indicate:
+./gradlew :TeamCode:dependencies --configuration debugRuntimeClasspath
+./gradlew :TeamCode:dependencyInsight --configuration debugRuntimeClasspath --dependency GROUP:ARTIFACT
+</code></pre>
+<p>GROUP:ARTIFACT is a mark to replace, not a real library. On Windows it uses the available wrapper. Confirms the name of the configuration in the project. A report for another variant may be correct and however irrelevant for the APK investigated.</p>
+<p>Factual example: The code requires library A, and A brings B. The direct addition of another version B can change the selection. It does not automatically result in two active copies of the same library. Neither the choice of a single version demonstrates binary compatibility with all components.</p>
+<h3>3. An exclusion must have a reason</h3>
+<p>Removing a transitional dependency can eliminate a necessary implementation. Before deleting, document the unwanted artifact, the path through which it enters and the component that replaces it. If there is no compatible replacement, you can move the failure from packaging to runtime.</p>
+<p>Don't solve a conflict just by putting the latest version everywhere. Changing Gradle, Android Gradle Plugin, JDK, SDK FTC and libraries in the same intervention produces many variables. For a real migration, read the requirements of each component and keep a rebuildable reference configuration.</p>
+<h3>4. The final manifesto is the result of the combination</h3>
+<p><a href="https://developer.android.com/build/manage-manifests">Android — Manage manifest files</a> explains the combination of application manifests, variants and libraries. The file you edit is not necessarily the only source of the result manifest. A service or permission may come from a library.</p>
+<p>Inspect the outcome of the variant and the matching report. If an unexpected component appears, track the origin. Do not delete statements randomly only because their name does not appear in TeamCode. A matching rule must be linked to the concrete conflict and the library contract.</p>
+<p>In the diagnostic file separates the app identifier from the visible name and source namespace. Two projects with different names can produce artifacts with the same installation identity. Folder name is not a sufficient check.</p>
+<h3>5. Inspect the APK</h3>
+<p><a href="https://developer.android.com/tools/apkanalyzer">Android — apkanalyzer</a> document the inspection of the identity, version, manifest and APK content. These commands look at a file, not what automatically runs on the robot.</p>
+<pre><code class="language-text">apkanalyzer apk summary "app-demo.apk"
+apkanalyzer manifest print "app-demo.apk"
+</code></pre>
+<p>Keep the file exactly analyzed, track and print it, then link it to the build and proof of installation. A readable versionName can be repeated between builds. A file print identifies that content, without demonstrating only the functional correctness.</p>
+<h3>6. Signature and updating</h3>
+<p><a href="https://developer.android.com/studio/publish/app-signing">Android — Sign your app</a> explains the role of the certificate in updating the application. Compatible signature is a relevant condition, along with identity and other rules of installation. An APK compiled on another station can use a different key; check the message exactly before conclusions.</p>
+<p><a href="https://developer.android.com/tools/apksigner">apksign</a> allows verification of the signature. An example of inspection is <code>apksigner verify --print-certs "app-demo.apk"</code>. We do not publish private keys or passwords. Verification of the certificate does not start the application and does not test the mechanisms.</p>
+<p>Uninstallation to overcome an incompatibility may affect the application data. It is not a neutral operation equivalent to recompilation. Link any actual copying intervention and CSE-15 restoration procedure. In this lot no robot applications have been installed, uninstalled or signed.</p>
+<h3>7. Upgrading and rollback plan</h3>
+<ol><li>Saves the known committee, versions, configurations and artifact.</li><li>Define the problem that change solves.</li><li>Check the requirements and APIs affected.</li><li>Change a justified group of components into a working copy.</li><li>Compare graph, manifest and build.</li><li>Only then do they check the installation and the functional samples on the confirmed target.</li></ol>
+<p>The rollback of the source and rollback of the installed application are different actions. The changed data or configurations may require your own plan. If you do not know the compatibility of an old version with the new data, you do not promise full return only by copying an APK.</p>
+<p>A build cache can speed up reconstruction; it is not the project history. It does not erase all caches before saving messages and reports. An intervention on the cache must test a concrete hypothesis, without replacing the analysis of dependencies.</p>
+<h3>Passive laboratory — three files</h3>
+<p><strong>A:</strong> The synchronisation of dependencies fails before compilation. <strong>B:</strong> The APK is produced, but the update is refused because of the certificate. <strong>C:</strong> installation succeeds and then a service falls on start. For each, identify the stage, missing evidence and a modification that would be premature.</p>
+<p>No invented version numbers are needed to solve the exercise. <strong>Expected result:</strong> Three separate plans. <strong>Actual execution:</strong> Not performed. Not done; the commands are examples and require a real project or APK. The exercise does not change SDK, keys or devices.</p>
+
+
+</section>

@@ -1,0 +1,46 @@
+<section data-cse-module="CSE-26" data-atlas-language="en">
+<h2>CSE-26 — Axon Software MK2: reading, editing, writing and verification</h2>
+<p>In a configuration application, the displayed values can represent an open file, a local editing or the configuration read from the device. These states need to be differentiated. The objective is to demonstrate what you read, what you changed and what remained saved, without considering any click a confirmed modification of the servo.</p>
+<p><strong>Pre-requisites:</strong> CSE-25 for generations and bench. This chapter provides documented workflow, not a certified visual tour on an installed build. <a href="https://docs.axon-robotics.com/servos/programmer">Page Axon Programmer MK2</a> consulted indicates Axon Software MK2 v1.1.2 and describes it as beta; these are documentary landmarks, not the version tested at this stage.</p>
+<h3>1. Installation Inventory</h3>
+<p>Note the station system, the source of the package, the file name and the version of the open application. Do not assume that an application with the same logo is the option for your servo generation. Archived page of the old generation is a separate source and does not certify the MK2 menus.</p>
+<p>An available executable file is not a successful installation test. A booted application does not demonstrate programmer detection. It completes each level separately in the CSE-25 file. In this audit, the Axon installer was not downloaded and executed.</p>
+<h3>2. Map of documented operations</h3>
+<table><thead><tr><th>Operation</th><th>Flowsheet</th><th>Evidence to be kept</th></tr></thead><tbody>
+<tr><td>Read</td><td>Reading servo settings</td><td>Target and outcome of the reading</td></tr>
+<tr><td>Write</td><td>Application of edited parameters</td><td>Reported result and subsequent verification</td></tr>
+<tr><td>Save / Open</td><td>Configuration file</td><td>Name, provenance and associated model</td></tr>
+<tr><td>Default</td><td>Implicit application flow settings</td><td>What values have changed and what has actually been written</td></tr>
+<tr><td>UPF</td><td>Load flow firmware/mod</td><td>The exact file and the final message</td></tr>
+</tbody></table>
+<p>The manufacturer documents Read prior to editing, Write with log confirmation, Save/Open for files and UPF for changing Servo/CR. It does not assume from the default name that you have already saved the status on the device. Check the result of each operation in the used build.</p>
+<h3>3. Reading the initial configuration</h3>
+<p>After identifying the programmer and the servo, read the configuration before choosing a new value. Keep the relevant file and capture, with the identity of the servo. If you have more actuators, use a physical inventory that separates them; two servos from the same family are not automatically the same target.</p>
+<p>The question "What was before?" must have answered before Write. If reading fails, does not complete the baseline of the implicit values of the window. A populated form does not prove its origin. It explicitly records whether the values come from Read, Open or Edit.</p>
+<h3>4. Parameters as function groups</h3>
+<p>The MK2 documentation lists limits, neutral, power, sensitivity, soft start, damping, refresh and protections. The catalogue below organizes the investigation; it does not invent units, initial values, intervals or equivalencies between generations.</p>
+<table><thead><tr><th>Group</th><th>What do you want to know?</th><th>What to check</th></tr></thead><tbody>
+<tr><td>Geometry and meaning</td><td>What command produces which direction and useful heads?</td><td>Internal configuration plus mounting</td></tr>
+<tr><td>Dynamics</td><td>How does the transition behave?</td><td>Model, mode, firmware and task</td></tr>
+<tr><td>Power/protection</td><td>What limitation is active?</td><td>Accurate semantics and source of power</td></tr>
+<tr><td>Signal</td><td>What happens at the entrance or at the loss of her?</td><td>Documented function for that mode</td></tr>
+</tbody></table>
+<p>A similar label does not certify the same implementation. For example, a legacy field described in a certain way should not be automatically transformed into a numerical coefficient identical in MK2. If the manufacturer does not publish complete semantics, mark that limit and keep the known setting until verification.</p>
+<h3>5. A change that can be evaluated</h3>
+<ol><li>Save the initial configuration and the reason for the intervention.</li><li>Choose a single justified change.</li><li>Notes the previous and proposed value.</li><li>Apply the supported operation and wait for the reported result.</li><li>Repeat the configuration where the flow allows it.</li><li>Compare and check the function under defined conditions.</li></ol>
+<p>A successful written message is proof of the operation reported, without certifying the mechanical behavior. A recitation confirms what the application can observe; a functional test answers another question. Keep these levels separate in the report.</p>
+<p>Hypothetical example: you want a different useful end, but you change the limits, the reversal and the neutral at the same time. If the mechanism moves otherwise, you don't know what produced the effect. Start with a command-response map and a controlled change, without full swep with the attached mechanism.</p>
+<h3>6. Files are not the servo</h3>
+<p>Open brings information from a file; it does not prove that the connected device has received it. Save keeps a local artifact; does not demonstrate that it matches the current physical configuration. In name and manifest includes the model, unit identity, version and date of reading.</p>
+<p>A useful copy must be able to be attributed to a servo and a state. Do not name all the "final" files. Keep the original and the revisions for the reason of the change. If you have lost your provenance, do not use that file as a confirmed baseline.</p>
+<h3>7. Changing mode is firmware intervention</h3>
+<p>MK2 page offers separate files for MAX/MINI and Servo/CR. Choose the model–mod pair from the manufacturer's source; do not deduce compatibility from the file extension. Swerve is still marked ‘coming soon' on the page consulted and is not taught here as a verified function.</p>
+<p>Changing the firmware and adjusting a parameter have different effects and return plans. Prepare the source of the image, initial configuration and verification method before intervention. Do not test the power outage to find out how the device is recovered. In the absence of a specific published procedure, the request to the manufacturer must contain the model, file and log, without invented recovery steps.</p>
+<h3>8. Deactivated output or missing detection?</h3>
+<p>The MK2 guide distinguishes the Pulse/Signal Output control from the Signal Test. Note which function is active before playing. If the application sees the servo but the output test does not produce motion, this is a different problem from the absence of the programmer in the software.</p>
+<p>Do not conclude from the lack of movement that Write failed. Check the read state and test conditions. If you need to reconnect a device, keep the previous log and record the moment; otherwise the timeline may mix two sessions.</p>
+<h3>Passive laboratory and remaining visual tour</h3>
+<p>Fictitious file: you opened a file, modified a field and pressed Save. Can you say that the servo is configured? Write what evidence is missing. The second file: Write reports success, but the mechanism misses the end. Separates the confirmation of writing from the validation of geometry and power supply.</p>
+<p>For a complete visual tour you must keep actual captures of the installed building, connecting states, reading, editing, writing, files and logs. Official captures of the Axon page are external references. They are not an audit of each menu or behavior.</p>
+
+</section>

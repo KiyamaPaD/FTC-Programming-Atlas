@@ -1,0 +1,43 @@
+<section data-cse-module="CSE-32" data-atlas-language="en">
+<h2>CSE-32 — Communication recovery: Wi-Fi, IP, DS/RC and buses</h2>
+<p>The robot contains several communication networks with different identities and conditions. An IP, a mode address and an I2C address are not replaced between them. Recovery begins by identifying the affected link, then checks the condition before changes.</p>
+<p><strong>Pre-requisites:</strong> CSE-16–20 of this lesson, <a href="https://ftcprogrammingatlas.com/node/999529">CSE-03 — RS485</a> and <a href="https://ftcprogrammingatlas.com/node/999474">CSE-28 — Servo Hub</a>. The Protocol uses official steps for the product; does not scan foreign networks and does not change configurations at this stage.</p>
+<h3>1. Choose the link</h3>
+<table><thead><tr><th>Link</th><th>Relevant identification</th><th>Verification function</th></tr></thead><tbody>
+<tr><td>Client–Control Hub Wi-Fi</td><td>SSID, association, band/channel</td><td>Access to the target network</td></tr>
+<tr><td>IP and service</td><td>IP, route, protocol, port, path</td><td>Operation of the service</td></tr>
+<tr><td>DS–RC</td><td>Selected target and application versions</td><td>Operating Communication</td></tr>
+<tr><td>RS485</td><td>Topology and module IDs</td><td>Answer of the configured module</td></tr>
+<tr><td>I2C</td><td>Bus, address, driver</td><td>Reading the correct sensor</td></tr>
+</tbody></table>
+<p>A responding console can help investigate a local mode, but does not certify RS485. A responding sensor does not demonstrate a DS–RC pairing. Each sample has a border.</p>
+<h3>2. Wi-Fi: Effective target</h3>
+<p><a href="https://docs.revrobotics.com/duo-control/managing-the-control-system/ch-wifi">REV — Managing Wi-Fi</a> document Control Hub point access, console and Wi-Fi reset. Use CSE-17 for full procedure and its conditions. Confirm current and credential network before initiating reset.</p>
+<p>Keep the SSID observed and the moment. If a computer has returned to another memory network, access to the local IP of the robot can be affected without the hub being stopped. Do not call this observation a failure of all services.</p>
+<p>After changing the name or password, client reconnection is a step of the procedure. After the documented reset, the band can return to 2.4 GHz. Check the new configuration instead of implicitly keeping the values before.</p>
+<h3>3. IP, port and URL</h3>
+<p><a href="https://docs.revrobotics.com/duo-control/menu/control-hub-gs/connect-to-the-control-hub-robot-control-console">REV — Connect to the Robot Controller Console</a> indication for Wi-Fi method <code>http://192.168.43.1:8080/</code>. It is local access; the lack of the internet through that network does not in itself prevent console. Other service channels are checked through their documentation.</p>
+<p>If page does not appear, separate association, IP configuration, route and service. Do not use <code>/8080</code> as a port replacement <code>:8080</code>. An HTTP response with a resource error and the inability to establish communication are different observations.</p>
+<p>A bind conflict investigates the host of the service, according to CSE-19. The radio channel change does not automatically release an occupied listener. A page served by an existing instance does not prove that the second instance started correctly.</p>
+<h3>4. DS and RC</h3>
+<p><a href="https://docs.revrobotics.com/duo-control/managing-the-control-system/updating-robot-controller-application">REV — Updating RC</a> request RC/DS version coordination. Read the installed versions, not just the names of the downloaded files. Confirm that DS is connected to the intended robot.</p>
+<p>The access of the laptop to the console and communication of the DS application are separate checks. After recovery, confirm the configuration and the operating state without assuming that a reconnection restores the operator's intention. Routines must ask for the right conditions before resuming the actions.</p>
+<h3>5. RS485: topology and identity</h3>
+<p>Compare the physical scheme with the inventory: module, power supply, cable and ID. Two modules with the same identity can produce configuration ambiguities. For Servo Hub, the integration guide uses the CAN ID label in the client even when the FTC topology is RS485; CSE-28 explains this difference.</p>
+<p><a href="https://docs.revrobotics.com/duo-control/troubleshooting-the-control-system/expansion-hub-troubleshooting">REV — Expansion Hub Disordershooting</a> requires observation of the LED, messages and communication between hubs. Use these observations before changing the firmware. If the physical ID has changed, the old configuration is not updated by simply keeping the name of the device.</p>
+<p>Document the modification of the wiring with the power off and keep the chain track. Removing a module can also affect the nodes connected through it. A test must have a valid topology, not just fewer parts.</p>
+<h3>6. I2C: bus is part of identity</h3>
+<p><a href="https://docs.revrobotics.com/duo-control/sensors/i2c">REV — I2C</a> explains that each I2C port of the hub is a separate bus and asks for unique addresses on the same bus. Two devices with the same address may require different buses. Check the address and driver of the model, without copying the value of another sensor.</p>
+<p>Synthetic example: A and B sensors have the same numerical address. If they are on the same bus of the same mode, the inventory shows a possible conflict. If they are on different buses, simple numerical equality is not the same problem. The address in another hub must be kept in its own context.</p>
+<p>Do not assume that any sensor allows the change of address. An option from a driver does not certify the physical support. Confirm and represent the address in the documentation before comparing numbers written in different conventions. Do not write to unknown logs to "reset the bus".</p>
+<h3>7. Data may be old even if the link returns</h3>
+<p>After reconnection, check sample freshness and source identity. A cache or last result may remain available without a new reading. Do not activate a critical decision from an observation whose age is unknown.</p>
+<p>It separates the value, time of capture and time of use. CSE-18 and CSE-23 explain latency and tail. A local timeout protects the sequence, without automatically diagnosing the network. For orders, it explicitly defines the conditions of replay.</p>
+<h3>8. Recovery Protocol</h3>
+<ol><li>Save messages, topology and configuration.</li><li>Identify the contact and target affected.</li><li>Check the feed and identifiers of that link.</li><li>Apply a single justified change or appropriate official procedure.</li><li>Confirm actual communication and configuration.</li><li>Check new data and the final function, then document the repetition.</li></ol>
+<p>A global reset can change several links and can erase the context of the investigation. Fast recovery should be recorded as such, without an invented cause. If access returns, keep functional verification as a separate step.</p>
+<h3>Passive laboratory</h3>
+<p>Complete four fictitious files: laptop on another SSID, address of the changed mode without updating the configuration, two identical I2C addresses on the same bus and web service with failed bind. For each, choose the correct layer and explain why a Wi-Fi reset is not universal remedy.</p>
+<p><strong>Hardware execution:</strong> Not performed. Not done. Networks, IDs, addresses or drivers have not been scanned. The exercise checks the reasoning on the inventory and prepares the evidence, without claiming physical results.</p>
+
+</section>

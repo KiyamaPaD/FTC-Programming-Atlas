@@ -1,0 +1,49 @@
+<section data-cse-module="CSE-27" data-atlas-language="en">
+<h2>CSE-27 — Servo firmware and internal control</h2>
+<p>The command in Java, the electrical signal and the position of the mechanism are different things. Among them is the configuration of the controller, the firmware of the actuator, the power supply and assembly. The chapter explains this link to avoid the adjustments made in the wrong layer.</p>
+<p><strong>Objectives:</strong> separate width pulses of frequency, positional mode of CR, command of feedback and software limits of mechanical stops. <a href="https://ftcprogrammingatlas.com/node/999511">CSE-25–26</a> treat Axon programmers and operations. The general principles here do not certify the internal parameters of all servos.</p>
+<h3>1. Command chain</h3>
+<table><thead><tr><th>Layer</th><th>Example</th><th>Question</th></tr></thead><tbody>
+<tr><td>Application</td><td>Standard position or CR command</td><td>What did you ask for?</td></tr>
+<tr><td>Controller</td><td>Signal to actuator</td><td>What signal happened?</td></tr>
+<tr><td>Firmware</td><td>Signal interpretation and protection</td><td>What does entering in that way mean?</td></tr>
+<tr><td>Mechanical</td><td>Ax, horn, transmission and load</td><td>What move did you get?</td></tr>
+<tr><td>Feedback</td><td>Position measurement, where it exists</td><td>What did you actually notice?</td></tr>
+</tbody></table>
+<p>If a mechanical end does not match the commands, do not start by assuming an error in the last Java line. Identify the mapping and settings of all relevant layers. An internal change of limits can change the response without changing the robot code.</p>
+<h3>2. Pulse width, period and duty cycle</h3>
+<p>In a pulse control signal, pulse width is pulse duration, period is the interval between beginnings, and duty cycle is the ratio between duration and period. Two signals with the same pulse width may have duty cycle different if period differs. Do not treat these sizes as synonyms.</p>
+<p><a href="https://docs.revrobotics.com/rev-crossover-products/servo/srs-programmer/switching-operating-modes">REV — Switching Operating Modes</a> document for SRS a concrete example of pulse-to-angle mapping and a direction-to-speed mapping in the CR. It shows why it matters; the intervals of that product do not automatically transfer to another servo.</p>
+<p>A fictitious mathematical example: 1500 μs over a period of 20000 μs means 7.5% and over a period of 10000 μs means 15%. This calculation does not declare both frequencies accepted by an actuator. Compatibility is verified in the model documentation, not in the accuracy of the arithmetic ratio.</p>
+<h3>3. Positioning mode</h3>
+<p><a href="https://docs.revrobotics.com/duo-control/hello-robot-java/part-1/programming-servos">REV — Programming Servos</a> Describes the positional servo as an actuator that tracks a target and tries to maintain it. Firmware interprets the command in relation to the internal configuration. 0 and 1 of the code are not universal values in degrees for all models and modes.</p>
+<p>In the closed loop conceptual model, the target and the measured position produce an error that influences the action. This is an explanatory model, not an internal scheme published for any Axon. It does not assign PID coefficients or internal frequencies without a specific source.</p>
+<p>The command setPosition and reading of the last command does not demonstrate that the axis has arrived. The completion criterion of a sequence must say whether it uses an estimated time or validated feedback. A waiting limit is useful for the sequence, without becoming a position sensor.</p>
+<h3>4. Continuous rotation</h3>
+<p>In the CR, the input is interpreted as a rotational command, not as the choice of a final angle. Neutral and direction must be checked for model and configuration. The same physical object configured in another way can respond differently to the signal without the motor being malfunctioned.</p>
+<p>Do not expect the alternation of two CR commands to automatically restore the mechanism to the same two positions. In the absence of an external loop with proper measurement, displacement depends on and time and load. For repeatable positions, define the measurement requirement before using continuous rotation.</p>
+<p>The REV page on mode configuration supports the position–rotation distinction; the REV SRS procedure is not the Axon MK2 procedure. In a mixed project, it keeps the inventory of the actual mode of each actuator, not just the Java type configured in hardwareMap.</p>
+<h3>5. Deadband and sensitivity</h3>
+<p>As a didactic model, it considers a regulator that does not correct a very small error. A larger deadband may reduce some minor corrections, but may allow for a greater deviation. Real implementation and field unity should be read for the product. It does not automatically interpret a level called high . as the number of degrees.</p>
+<p><a href="https://docs.axon-robotics.com/archive/programmer">Documentation Axon archived</a> describe sensitivity and other legacy parameters. This explanation is not proof that MK2 settings have the same scale. In an experiment, note the exact label, reading value and mode before comparing two generations.</p>
+<p>Do not use sensitivity to mask a weakened furnace or a game transmission. Note where the deviation occurs: in the measurement of the axis, between the axis and the mechanism or only under load. A control parameter does not fix all these situations.</p>
+<h3>6. Soft Start and Damping</h3>
+<p><a href="https://docs.axon-robotics.com/servos/max">Axon MAX MK2</a> and <a href="https://docs.axon-robotics.com/servos/mini">MINI MK2</a> The field's availability does not automatically publish the algorithm and its units. It does not transform a legacy description into a guaranteed MK2 formula.</p>
+<p>Conceptually, a gentler start can modify the initial transition, and depreciation relates to the dynamic response. The effect on a mechanism depends on inertia, friction, power supply and load. Compare the same command and mounting before and after a change.</p>
+<p>Do not simultaneously ask for slow start and the same arrival time as before without retrieving the sequence. If an automatic advances after a fixed duration, the change in dynamics may invalidate that duration. Correlate the internal setting with the end of the application criterion.</p>
+<h3>7. Limit, neutral and reversal</h3>
+<p>A programmed limit, scaleRange in the application and a mechanical stopper are different barriers. Do not call them the same protection. If a layer reverses the meaning, check the actual map of the commands before you reverse the second layer.</p>
+<p>Factual example: the lever is mounted in the mirror on the other side. The solution is not chosen after the appearance of the code, but after the mechanical requirement and mapping of each actuator. It documents where the reversal applies so that another colleague does not duplicate it by mistake.</p>
+<p>Neutral is not automatically the safe mechanical position for any robot. A central position of the actuator can push a mechanism into an inappropriate area. Prepare the test without load and with defined useful heads, not by hitting the stoppers.</p>
+<h3>8. Power, Protection and Lost Signal</h3>
+<p>A firmware power limit is not synonymous with source voltage regulation and does not certify a maximum current of the entire robot. Protections can change the behavior in task; the observed response should be analyzed together with the state of power and time.</p>
+<p>Legacy Axon documentation describes protections and behaviors at signal loss and warns about CR differences. Do not automatically transfer the same options to a new firmware. Separately defines signal loss with present power and power loss; results may be different.</p>
+<p>A protective setting is not justification for a deliberate stall test on an unknown mechanism. Validation must comply with the manufacturer's procedure and conditions. For the food budget and the Servo Hub integration, the continuation is CSE-28.</p>
+<h3>9. Internal feedback versus external output</h3>
+<p><a href="https://docs.axon-robotics.com/servos/analog-output">Axon — Analog Output</a> confirm the use of the output to read the position, but the page consulted marks the details as Docs coming soon. It does not publish there a universal calibration voltage-angle. We do not complete the lack with a formula presented as specification.</p>
+<p>A measured calibration must indicate the model, voltage, reference positions, meaning and possible discontinuities. Actuator feedback does not automatically measure the end position of the mechanism after a game transmission or slip. It keeps the distinction between sensor and size of interest.</p>
+<h3>Passive laboratory and evaluation</h3>
+<p>Solve the duty cycle calculation above, then explain why a correct percentage does not prove compatibility. Build two files: Positional servo that does not get under load and servo in the CR used as if it had angle targets. For each identify the layer that needs to be checked before adjustment.</p>
+<p><strong>Hardware output:</strong> Not performed. Unexecuted. No PWM modes, protections or intervals have been changed on devices. The exercise separates command, measurement and interpretation. The teaching must include the arrival criteria, the known internal configuration and the remaining questions.</p>
+
+</section>

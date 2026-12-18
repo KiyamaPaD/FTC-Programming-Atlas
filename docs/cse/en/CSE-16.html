@@ -1,0 +1,69 @@
+<section data-cse-module="CSE-16" data-atlas-language="en">
+<h2>CSE-16 — TCP/IP and networking fundamentals for FTC</h2>
+<p>I'm connected to Wi-Fi, but the page doesn't go. It describes a symptom, not cause. Radio connection, IP configuration, transport and application are different steps. In this chapter you can name each step and formulate a check that answers a precise question. Numerical examples are didactic; real addresses are read from the system used.</p>
+<p><strong>Objectives:</strong> distinguish IP from MAC, explain DHCP, read a URL, identify client/server roles and compare TCP, UDP, HTTP and WebSocket. Prerequisites: architecture from <a href="https://ftcprogrammingatlas.com/node/999586">FTC control system</a>. This extension prepares the configuration of the CSE-17 point access, the CSE-18 radio study and the CSE-19 port conflicts.</p>
+<h3>1. Four questions before troubleshooting</h3>
+<table><thead><tr><th>Practical level</th><th>Question</th><th>What the answer proves</th></tr></thead><tbody>
+<tr><td>Link</td><td>What network is the interface associated with?</td><td>There is a declared association, not guaranteed access to the application.</td></tr>
+<tr><td>IP and routing</td><td>What address, prefix and route are used?</td><td>Identify the configuration by which the system is trying to reach its destination.</td></tr>
+<tr><td>Transport</td><td>What protocol and what port are targeted?</td><td>Identify the service access point.</td></tr>
+<tr><td>Application</td><td>What request gets what answer?</td><td>Separate the availability of the service from the operation required.</td></tr>
+</tbody></table>
+<p>Imagine arriving at a building: entering the grounds, finding the building and finding the office are separate checks. The analogy helps you identify the layers, but a correct building address does not guarantee that every office exists. Keep observations separate by layer and avoid the blanket verdict that the robot’s internet is broken.</p>
+<h3>2. IP, prefix and gateway</h3>
+<p>An IPv4 address identifies an interface in the context of the network. The prefix shows the part of the network. <code>192.168.43.23/24</code>The network is <code>192.168.43.0/24</code>And the equivalent mask is <code>255.255.255.0</code>. Do not deduct the prefix only from the first numbers of the address; record the actual configuration.</p>
+<p>The gateway is the next router used for routes that indicate it. If the destination is considered local, communication does not require a router to the internet. A gateway or a configured DNS does not certify the existence of Internet access. Conversely, the absence of the internet does not in itself prevent a local service from functioning.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc1918">RFC 1918</a> private IPv4 interval reserve, including <code>192.168.0.0/16</code>. These addresses can be reused in separate networks. Two hubs in separate networks can have the same numerical address; this is not the unique number of the robot. Before access, identify and network, not only the stored IP.</p>
+<h3>3. MAC and local resolution</h3>
+<p>MAC is an interface level address, distinct from IP, SSID and network password. In the network family discussed here it usually appears as six hexadecimal bytes. For IPv4 on a compatible link, ARP resolves the correspondence between a protocol address and the link address required for transmission; the basis of the mechanism is <a href="https://www.rfc-editor.org/rfc/rfc826">RFC 826</a>.</p>
+<p>These identities have different purposes: SSID calls the network, MAC identifies the interface at the connection level, and IP participates in the address and route. None is alone proof that you have opened the desired application. Do not copy a MAC address in the URL field and do not treat the recognition of an address as user authentication.</p>
+<h3>4. DHCP and coexisting roles</h3>
+<p><a href="https://www.rfc-editor.org/rfc/rfc2131">DHCP, RFC 2131</a>, allows a client to obtain configuration parameters such as an IP address from a server. In an initial usual flow appear Discover, Offer, Request and ACK. Dynamic attribution can have a validity duration, called lease. An address previously obtained should not be assumed to be current for any future connection.</p>
+<p>Server . describes a role in a protocol. Access point provides access to the radio connection; DHCP server provides configuration; the web server responds to web requests. The same equipment can perform several roles. The fact that DHCP provided an address does not demonstrate that the web server runs. The fact that the browser is HTTP client does not transform it into Driver Station.</p>
+
+<h3>5. Read the console URL</h3>
+<p>Guide <a href="https://docs.revrobotics.com/duo-control/menu/control-hub-gs/connect-to-the-control-hub-robot-control-console">REV — Connect to the Robot Control Console</a> document local Wi-Fi access to <code>192.168.43.1:8080</code>. For explicit reading of the components we use <code>http://192.168.43.1:8080/</code>. It is the pattern of the documented method; another service interface may have another address.</p>
+<table><thead><tr><th>Component</th><th>Example value</th><th>Signification</th></tr></thead><tbody>
+<tr><td>Scheme</td><td>http</td><td>Protocol to the web application</td></tr>
+<tr><td>Host</td><td>192.168.43.1</td><td>Numeric destination</td></tr>
+<tr><td>Port</td><td>8080</td><td>Point of service concerned</td></tr>
+<tr><td>Path</td><td>/</td><td>Resource requested in service</td></tr>
+</tbody></table>
+<p>The port and the route shall not be replaced by: <code>:8080</code> doesn't mean <code>/8080</code>. Enter the address in the address bar. Using a literal IP eliminates the need to resolve a DNS name for that host, but does not fix a wrong route. Do not automatically change the scheme in HTTPS assuming that any HTTP service also offers TLS.</p>
+<h3>6. Port, socket and connection</h3>
+<p>A transport endpoint is described by protocol, address and port. A socket is the object by which the program uses communication. For a TCP connection you follow both heads: the address and port of the client, the address and port of the server. The client frequently uses a temporary local port; he/she must not copy the server port on his/her side.</p>
+<p>Conceptual example: <code>192.168.43.23:53000</code> communicate via TCP with <code>192.168.43.1:8080</code>. The 53000 number is chosen only for illustration. Several clients can access the same service without each receiving a different server port. TCP and UDP ports belong to separate spaces; the same number does not certify the same protocol.</p>
+<p>The consequence for the diagnosis is concrete: it notes the protocol together with the port. Port 8080 is without context does not describe the whole service. Bind mechanisms, services that compete and the interpretation of an exception of occupied address are developed in the CSE-19, after the configuration of the access and the study of the radio connection.</p>
+<h3>7. TCP and UDP: properties, not classification</h3>
+<p><a href="https://www.rfc-editor.org/rfc/rfc9293">TCP, RFC 9293</a>, provides the application with a reliable and orderly flow of bytes, with detection of losses and retransmissions. The flow does not automatically keep the boundaries of the application messages: two writings do not require the recipient to make two proper readings. The application protocol must define the delimitation. Reliability does not promise a maximum delivery time or success of an operation after a definitive fall.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc768">UDP, RFC 768</a>, is the basis of the datagram model; the basic mechanism does not guarantee delivery, order or protection against duplicates. The application can add sequence numbers, confirmations or other mechanisms. The basic RFC is not the inventory of all subsequent extensions. The UDP choice does not automatically produce small latency and does not replace network measurement.</p>
+<p>For robots, the useful question is what late information means. An old command can be useless even if it reaches intact. Therefore, integrity, order and freshness must be separated. The chapter does not assign all FTC channels the same transport: it checks documentation and implementation of the SDK version for the concrete channel analyzed.</p>
+<h3>8. HTTP and WebSocket</h3>
+<p><a href="https://www.rfc-editor.org/rfc/rfc9110">HTTP, RFC 9110</a>, defines the semantics of requests and responses: method, target, status code, previews and content. An HTTP response received shows that an exchange with a service has taken place; the code and content must be interpreted for the requested operation. The version counts: HTTP/3 uses QUICK over UDP, so the statement any HTTP is TCP . . . is too wide.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc6455">WebSocket, RFC 6455</a>, describes the handshake and bidirectional exchange of messages over the TCP connection of the basic protocol. It does not require by definition a port number separate from the web service. A loaded page does not prove that its live data channel has also been established.</p>
+<p>In a telemetry interface, you can have visible HTML and frozen values. Split loading the page, connecting the flow and producing data from the application. This is an investigation hypothesis, not an affirmation about the protocol of each Dashboard or Panels version. Identify the library and building before documenting the concrete channel.</p>
+<h3>9. Passive laboratory: URL and subnet</h3>
+<p>Run in Python 3 next example. He interprets strings and calculates membership in a network; does not open sockets and does not send packages. The laptop address and prefix are fictitious, not values imposed on your device. APIs are documented in <a href="https://docs.python.org/3/library/ipaddress.html">ipaddress</a> and <a href="https://docs.python.org/3/library/urllib.parse.html">Urllib.parse</a>.</p>
+<pre><code class="language-python">from ipaddress import ip_address, ip_interface
+from urllib.parse import urlsplit
+
+url = urlsplit("http://192.168.43.1:8080/")
+laptop = ip_interface("192.168.43.23/24")
+hub = ip_address(url.hostname)
+other = ip_address("192.168.44.23")
+
+assert (url.scheme, url.hostname, url.port, url.path) == (
+    "http", "192.168.43.1", 8080, "/"
+)
+assert str(laptop.network) == "192.168.43.0/24"
+assert hub in laptop.network
+assert other not in laptop.network
+print(url.scheme, url.hostname, url.port, url.path)
+print(laptop.network, hub in laptop.network, other in laptop.network)
+</code></pre>
+<p><strong>Expected result:</strong> the first line shows the URL components; the second shows <code>192.168.43.0/24 True False</code>. This calculation confirms the numerical belonging for the prefix introduced. The same subnet does not guarantee access; a destination from another subnet can be accessed via routing. It does not transform the result into a connectivity test.</p>
+<p><strong>Observation on the robot:</strong> Not performed. <strong>Rollback:</strong> the example does not change configurations. For a real file, read the SSID, interface, IP, prefix and service address; keep unknown fields unobserved. Do not use the demonstration values as justification to manually set the IP of the hub.</p>
+<h3>10. Three diagnostic files</h3>
+<ol><li><strong>SSID correct, address unknown:</strong> check the interface configuration first; do not claim that the web service has fallen.</li><li><strong>URL written with /8080:</strong> correct the separation of host/port/cale and repeat the documented access; a URL error does not prove radio interference.</li><li><strong>Page appears, data remains old:</strong> note the time and channel affected; investigate separately the flow and source of data. Do not use the loading of the page as a certificate of the entire system.</li></ol>
+<p>For each file, write the observation, hypothesis, verification and limitation of the conclusion. Do not invent a response time and do not call a check passed away without recorded result. Compare the measurements and the three times explained above in this lesson.</p>
+<p><strong>Glossary:</strong> endpoint — end of communication; leases — valid allocation; subnet — subnet; gateway — next router; datagram — UDP data unit; flow — TCP byte succession; handshake — initial negotiation; client/server — roles in a protocol.</p></section>

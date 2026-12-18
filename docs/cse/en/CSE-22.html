@@ -1,0 +1,67 @@
+<section data-cse-module="CSE-22" data-atlas-language="en">
+<h2>CSE-22 — Logcat and stack-trace analysis</h2>
+<p>A useful log must keep the context in which the error occurred. A single red line can show the consequence of a problem, and a filter too strict can hide the event that preceded it. The chapter builds a stream of collection, reading and interpretation, with the separation of the observation of explanation.</p>
+<p><strong>Pre-requisites:</strong> <a href="https://ftcprogrammingatlas.com/node/999469">CSE-21 — ADB station</a>; CSE-10 and CSE-19 from this lesson for processes and bind. <strong>Objectives:</strong> select the buffers, keep the timestamp/PID/TID, filter without losing the original and track the chain of an exception. Examples are neutral and synthetic; do not reproduce a private incident.</p>
+<h3>1. Circular buffers, not permanent archive</h3>
+<p><a href="https://developer.android.com/tools/logcat">Android — Logcat command-line tool</a> Describes circular buffers managed by logd. Among them, hand contains most of the application messages, system system messages, and crash information about falls. Availability of options depends on Android; starts with the device and does not involve all of the functions of a recent Android.</p>
+<p>Circular means that old data can be replaced. If you have collected late, the beginning of the problem may be missing. An export without errors does not prove that there was no error; it may cover another interval, another device or other buffers. Note these limits before interpretation.</p>
+<p>Do not clean the buffers as the first step of an investigation. Keep first what exists. A later controlled evidence may have its own method of collection, but do not have to destroy the only trace of the initial event.</p>
+<h3>2. Explicit export on the right target</h3>
+<p>In examples, ab represents the executable already identified in CSE-21, and SERIAL must be replaced by the chosen transport. The commands are documented; they have not been executed on the robot at this stage.</p>
+<pre><code class="language-text">adb -s SERIAL logcat --help
+adb -s SERIAL logcat -b main -b system -b crash -v threadtime -d &gt; "capture_01.txt"
+adb -s SERIAL logcat -b crash -v threadtime -d &gt; "crash_01.txt"
+</code></pre>
+<p><a href="https://android.googlesource.com/platform/system/logging/+/refs/heads/main/logcat/logcat.cpp">Aid from the AOSP Logcat source</a> document the selection of buffers by -b and the finished export by -d. The redirection by &gt; is done by the computer shell; the example file is local. Do not confuse it with the -f option of the tool running on Android.</p>
+<p>Use new names for each capture, so you don't overwrite the original. Check the order result, file existence, size and content. A created file doesn't certify the collection success: it can be empty or command can have a separate error on stderr. It also saves terminal messages.</p>
+<p>Without -d, the collection can continue until you stop it. Set the interval and stop method. Do not let an unlimited session grow just to get more data. For comparison, keep the same buffers, format and conditions.</p>
+<h3>3. Read metadata before message</h3>
+<table><thead><tr><th>Field</th><th>Question</th><th>Limit</th></tr></thead><tbody>
+<tr><td>Timestamp</td><td>When was the message recorded?</td><td>The watch and resolution are not automatically comparable to another device.</td></tr>
+<tr><td>PID</td><td>What process did the message deliver?</td><td>The number alone shall not permanently identify a instance.</td></tr>
+<tr><td>TID</td><td>What thread did the message send?</td><td>It does not alone represent a stable function of the application.</td></tr>
+<tr><td>Tags</td><td>What component did the message label?</td><td>The name of the package is not mandatory.</td></tr>
+<tr><td>Priority</td><td>At what level was it broadcast?</td><td>It's not an automatic verdict on the case.</td></tr>
+</tbody></table>
+<p>The threadtime format keeps date/time, PID, TID, priority, and tag. A fictitious example of the preview is <code>12-17 10:00:00.100 4200 4208 E DemoConfig</code>. The values are invented for reading; does not identify a real robot after them.</p>
+<p>At a process restart, a filter fixed to the previous PID may miss the new instance. Link identifiers to start events and capture interval. For unsynchronized clocks, report intervals and uncertainty, after the CSE-20 method.</p>
+<h3>4. Priorities and filters in the command line</h3>
+<p>Logcat uses levels like Verbose, Debug, Info, Warning, Error and Fatal. A filter tag:Priority keeps the required level and the higher; Silent suppresses display. CLI filter is not the search language in the Android Studio window.</p>
+<pre><code class="language-text">adb -s SERIAL logcat -v threadtime -d "DemoConfig:D" "*:S"
+</code></pre>
+<p>The example selects the demonstrative tag, not all messages in the package. Guides keep the expression with asterisk as an argument for the tool. First saves a larger capture; the selection is an analysis view. An Error filter can just remove the warning or change of condition that explains the problem.</p>
+<p>In the AOSP source, --pid limits the output to a process where the option is available. Check --help on target before use. Do not interpret the absence of a post after filtering as proof that that event did not occur.</p>
+<h3>5. Android Studio: other search language</h3>
+<p><a href="https://developer.android.com/studio/debug/logcat">Android — View logs with Logcat</a> document View → Windows Tool → Log in and search by tag, package, process, message and level. <code>package:mine</code>, <code>is:crash</code> and <code>is:stacktrace</code> they belong to the IDE interface; they are not copied as adb options.</p>
+<p>package:mine refers to the open project packages. Check the selected project and device. A tab or split panel may have another target or query. Before exporting or capturing, record what you are looking at, not only that Logcat was open.</p>
+<p>Documentation also indicates that the filter acts compares time to the computer clock. If the device has another hour, a selection in the last few minutes may lead to error. Keep raw data and check the actual interval before narrowing the search.</p>
+<h3>6. Stack trace is a structure</h3>
+<p><a href="https://docs.oracle.com/javase/8/docs/api/java/lang/Throwable.html">Java Throwable</a> describe the exception, the snapshot of the stack, the cause and the deleted exceptions. The initial line calls the exception and the message; the frames indicate the route of the calls. Caused by introduces a chained cause, and Deleted keeps a separate exception associated with the main one.</p>
+<p>The abbreviation “... N more” can represent stack frames shared with the enclosing exception. It does not necessarily mean the file was accidentally truncated. Read the exception, cause and relevant frames together. Extracting a fragment around a single word can lose this structure.</p>
+<p>The deepest exception available is a technical clue, not automatically the complete cause of the incident. It must also be explained why the program arrived at that operation with those data. A framework in a library does not prove itself that the library is defective.</p>
+<h3>7. A synthetic example of a causal chain</h3>
+<pre><code class="language-text">EXEMPLU FICTIV — nu captură de pe Android
+java.lang.IllegalStateException: Demo configuration rejected
+    at demo.Loader.load(Loader.java:20)
+    at demo.TraceLab.main(TraceLab.java:8)
+    Suppressed: java.lang.RuntimeException: Demo cleanup warning
+        at demo.Loader.cleanup(Loader.java:31)
+Caused by: java.lang.IllegalArgumentException: Demo value outside range
+    at demo.Validator.check(Validator.java:12)
+    at demo.Loader.load(Loader.java:18)
+    ... 1 more
+</code></pre>
+<p>The higher level exception reports rejection of the configuration. The declared cause indicates a value validation, and the Deleted message should not be confused with that cause. The next check concerns the value received and the validation rule in the appropriate building. The example does not allow deduction of the real value.</p>
+<p>The same stack trace can be printed after an exception. Its presence does not alone prove the completion of the process. To claim a crash, it seeks evidence of the fall and life of the process, not just the form of the text. Nor does the absence of a Java trace exclude other types of defect.</p>
+<h3>8. From code line to built-in</h3>
+<p>A Loader.java:20 reference is useful only if the source corresponds to the artifact analyzed. After changes, the same line may have other content. Keep the committee, build, version and identification of the APK, according to the CSE-15. A source that compiles on the laptop does not certify the installed version.</p>
+<p>If the name has been transformed by optimization or obfuscation, the analysis may require the appropriate mapping artifacts. Do not invent a missing method name. Also note the lack of line numbers or symbols as the limit of evidence. Do not change dependencies before saving the state that produced the capture.</p>
+<h3>9. Causal analysis without jumps</h3>
+<ol><li>Identify the affected range and the last valid behaviour observed.</li><li>Finds the first relevant change, not just the last Error displayed.</li><li>Group messages after process, thread and operation, keeping the context.</li><li>Follow the chain of exception and the operation that failed.</li><li>Formulate a hypothesis and a verification that differentiates it from alternatives.</li><li>It shall separately document the recovery of access and the validation of the remedy.</li></ol>
+<p>The temporal order supports an investigation, without automatically demonstrating causality. A timeout can be the consequence of a previously stopped service. Two close messages can come from independent operations. It also keeps the explanations still possible in the CSE-20 file.</p>
+<h3>Passive laboratory and teaching</h3>
+<p>Analyze the fictitious example and two variants: capture contains only the IllegalStateException line; the filter keeps only the PID prior to relaunch. For each, write missing information, permitted conclusion and the next required collection. Not complete from imagination frames, PIDs or missing moments.</p>
+<p><strong>Expected result:</strong> distinguish the stated cause from the top message and the Deleted message, then explain the loss of selection products. <strong>Hardware execution:</strong> Not performed. Not done. <strong>Rollback:</strong> The laboratory is on text and does not change devices. Export orders are examples to be applied to an identified target.</p>
+<p>The teaching includes the original file, command and result of the collection, target, buffers, format, interval and build. The public copy excludes private data; the original kept controlled remains separate from the edited fragments for explanation. Screenshots complete the file, without replacing it.</p>
+
+</section>

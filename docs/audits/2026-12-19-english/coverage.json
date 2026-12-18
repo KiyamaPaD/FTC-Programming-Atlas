@@ -1,0 +1,218 @@
+[
+  {
+    "module": "FV-DRAW-01",
+    "node": 999484,
+    "file": "docs/field-view/drawing-backgrounds-en.html",
+    "characters": 24363
+  },
+  {
+    "module": "CSE-30",
+    "node": 999490,
+    "file": "docs/cse/en/CSE-30.html",
+    "characters": 7699
+  },
+  {
+    "module": "CSE-05",
+    "node": 999490,
+    "file": "docs/cse/en/CSE-05.html",
+    "characters": 11329
+  },
+  {
+    "module": "CSE-16",
+    "node": 999574,
+    "file": "docs/cse/en/CSE-16.html",
+    "characters": 12455
+  },
+  {
+    "module": "CSE-17",
+    "node": 999574,
+    "file": "docs/cse/en/CSE-17.html",
+    "characters": 12848
+  },
+  {
+    "module": "CSE-18",
+    "node": 999574,
+    "file": "docs/cse/en/CSE-18.html",
+    "characters": 12233
+  },
+  {
+    "module": "CSE-20",
+    "node": 999574,
+    "file": "docs/cse/en/CSE-20.html",
+    "characters": 12014
+  },
+  {
+    "module": "CSE-32",
+    "node": 999574,
+    "file": "docs/cse/en/CSE-32.html",
+    "characters": 7682
+  },
+  {
+    "module": "CSE-06",
+    "node": 999493,
+    "file": "docs/cse/en/CSE-06.html",
+    "characters": 12928
+  },
+  {
+    "module": "CSE-07",
+    "node": 999493,
+    "file": "docs/cse/en/CSE-07.html",
+    "characters": 16037
+  },
+  {
+    "module": "CSE-09",
+    "node": 999493,
+    "file": "docs/cse/en/CSE-09.html",
+    "characters": 13474
+  },
+  {
+    "module": "CSE-12",
+    "node": 999493,
+    "file": "docs/cse/en/CSE-12.html",
+    "characters": 13567
+  },
+  {
+    "module": "CSE-13",
+    "node": 999493,
+    "file": "docs/cse/en/CSE-13.html",
+    "characters": 12272
+  },
+  {
+    "module": "CSE-14",
+    "node": 999493,
+    "file": "docs/cse/en/CSE-14.html",
+    "characters": 12758
+  },
+  {
+    "module": "CSE-15",
+    "node": 999493,
+    "file": "docs/cse/en/CSE-15.html",
+    "characters": 12378
+  },
+  {
+    "module": "CSE-34",
+    "node": 999514,
+    "file": "docs/cse/en/CSE-34.html",
+    "characters": 6649
+  },
+  {
+    "module": "CSE-35",
+    "node": 999514,
+    "file": "docs/cse/en/CSE-35.html",
+    "characters": 6843
+  },
+  {
+    "module": "CSE-01",
+    "node": 999586,
+    "file": "docs/cse/en/CSE-01.html",
+    "characters": 6864
+  },
+  {
+    "module": "CSE-11",
+    "node": 999586,
+    "file": "docs/cse/en/CSE-11.html",
+    "characters": 13145
+  },
+  {
+    "module": "CSE-29",
+    "node": 999586,
+    "file": "docs/cse/en/CSE-29.html",
+    "characters": 7453
+  },
+  {
+    "module": "CSE-08",
+    "node": 999469,
+    "file": "docs/cse/en/CSE-08.html",
+    "characters": 13796
+  },
+  {
+    "module": "CSE-21",
+    "node": 999469,
+    "file": "docs/cse/en/CSE-21.html",
+    "characters": 12139
+  },
+  {
+    "module": "CSE-27",
+    "node": 999474,
+    "file": "docs/cse/en/CSE-27.html",
+    "characters": 9481
+  },
+  {
+    "module": "CSE-28",
+    "node": 999474,
+    "file": "docs/cse/en/CSE-28.html",
+    "characters": 6878
+  },
+  {
+    "module": "CSE-02",
+    "node": 999483,
+    "file": "docs/cse/en/CSE-02.html",
+    "characters": 8599
+  },
+  {
+    "module": "CSE-25",
+    "node": 999511,
+    "file": "docs/cse/en/CSE-25.html",
+    "characters": 7516
+  },
+  {
+    "module": "CSE-26",
+    "node": 999511,
+    "file": "docs/cse/en/CSE-26.html",
+    "characters": 7915
+  },
+  {
+    "module": "CSE-23",
+    "node": 999547,
+    "file": "docs/cse/en/CSE-23.html",
+    "characters": 8496
+  },
+  {
+    "module": "CSE-03",
+    "node": 999529,
+    "file": "docs/cse/en/CSE-03.html",
+    "characters": 8100
+  },
+  {
+    "module": "CSE-10",
+    "node": 999530,
+    "file": "docs/cse/en/CSE-10.html",
+    "characters": 12544
+  },
+  {
+    "module": "CSE-19",
+    "node": 999530,
+    "file": "docs/cse/en/CSE-19.html",
+    "characters": 12249
+  },
+  {
+    "module": "CSE-22",
+    "node": 999530,
+    "file": "docs/cse/en/CSE-22.html",
+    "characters": 11049
+  },
+  {
+    "module": "CSE-31",
+    "node": 999530,
+    "file": "docs/cse/en/CSE-31.html",
+    "characters": 7618
+  },
+  {
+    "module": "CSE-33",
+    "node": 999530,
+    "file": "docs/cse/en/CSE-33.html",
+    "characters": 6756
+  },
+  {
+    "module": "CSE-24",
+    "node": 999531,
+    "file": "docs/cse/en/CSE-24.html",
+    "characters": 8035
+  },
+  {
+    "module": "CSE-04",
+    "node": 999573,
+    "file": "docs/cse/en/CSE-04.html",
+    "characters": 8548
+  }
+]

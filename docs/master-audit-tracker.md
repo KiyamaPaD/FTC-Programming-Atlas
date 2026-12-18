@@ -1872,3 +1872,12 @@ Rollback SQL cu rol anon confirmă toate cele patru secțiuni. Aplicarea și cit
 - Copia echipei păstra îndemnurile originale; au fost eliminate și acolo, fără înlocuirea lecțiilor sau a source_snapshot.
 - Eliminate secțiuni/paragrafe de exersare, inclusiv etichete inline în EN. Exemplele rezolvate și termenii tehnici/competiționali rămân.
 - 3.939 formule Global RO/EN: zero erori; migrări și revenire probate cu rollback. Copie privată de revenire păstrată în fișierele utilizatorului, nu în repository-ul public.
+
+
+## Închidere EN tehnic și trecere obligatorie la CAD/mecanică — 19 decembrie 2026
+- [Raport EN](audits/2026-12-19-english/README.md): 15 traduceri existente extinse cu 36 secțiuni tehnice (CSE-01–35 și FV-DRAW-01), fără noduri duplicate. Zero notificări de traducere restantă pentru aceste extensii.
+- Întrebările de evaluare sunt omise în ambele limbi; CSE-36 este arhivat din fluxul de lectură, conform eliminării exercițiilor. Nu este creat un nou examen EN.
+- Codul, formulele, structura HTML și sursele sunt comparate cu RO; două șabloane au ediții EN. Draft local asistat de model, apoi corecții de termeni, identificatori, numere și negații; detaliile și limitele reviziei sunt în raport.
+- 161/161 teste, release v159 și mobile build trecute; 3.939 formule, zero erori. Migrare, corecția terminologiei shaft și revenire probate cu rollback; hash-urile de conținut verificate. Probe hardware/media pe versiuni rămân separate.
+- [Ordine obligatorie](plans/department-sequence.md): EN închis → CAD/mecanică activ → PR/FR după închidere.
+- [Inventar CAD/mecanică](audits/2026-12-19-cad-mechanical-inventory.md): 19 lecții și 48 media; cinci lecții fără ilustrații integrate și lipsa unui pachet CAD propriu de referință. Prioritatea este completarea resurselor, nu extinderea cu o nouă serie de teme de programare.

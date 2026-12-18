@@ -1,3 +1,5 @@
+> Checkpoint 19 decembrie 2026: extensiile tehnice CSE-01–35 și Field View sunt publicate în EN în cele 15 lecții existente. CSE-36 este arhivat din fluxul de lectură pentru a respecta eliminarea exercițiilor. Inventarul de mai jos păstrează istoricul ramurii; starea curentă și următorul departament sunt în [raportul EN](../audits/2026-12-19-english/README.md) și [planul de etape](../plans/department-sequence.md).
+
 # CSE — inventar de închidere RO
 
 Data verificării: 18 decembrie 2026.

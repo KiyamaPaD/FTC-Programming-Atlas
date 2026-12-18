@@ -1,0 +1,46 @@
+<section data-cse-module="CSE-23" data-atlas-language="en">
+<h2>CSE-23 — Processes, threads, CPU and memory</h2>
+<p>A late reacting robot does not necessarily have a Wi-Fi problem. The application can wait for a result, can process too many images or can keep a working queue growing. The purpose of the chapter is to regulate the symptom of the resource and the observed interval, without treating any delay as a lack of computing power.</p>
+<p><strong>Pre-requisites:</strong> the contract of the worker in this lesson, <a href="https://ftcprogrammingatlas.com/node/999530">CSE-10 and CSE-22</a> for processes and logs. In the end you can separate CPU, waiting, memory and storage, then you can prepare a reproducible comparison. No RAM limits or CPU thresholds are assumed for an unspecified hub.</p>
+<h3>1. The process is not the thread</h3>
+<p><a href="https://developer.android.com/guide/components/processes-and-threads">Android — Processes and threads</a> explains the application process and the main thread that usually manages the interface. An Android service does not automatically receive a separate worker just because it is called a service. Long operations on the UI thread can block the interface response.</p>
+<p>In the FTC separately identifies the Android UI thread, the execution of the OpMode and library workers. It does not assume that they are the same thread or that each has its own process. The name of a callback in the code does not demonstrate its execution context. For a concrete problem, keep the thread in the track and check the implementation of the SDK version.</p>
+<p>Two workers in the same process can share objects and compete for resources. A new process after a fall does not automatically inherit the Java status of the old process. When you reconstruct the timeline, link the PID to instance and interval, not to the robot's permanent identity.</p>
+<h3>2. busy CPU versus thread waiting</h3>
+<table><thead><tr><th>Conceptual situation</th><th>What the thread can do</th><th>What you're checking</th></tr></thead><tbody>
+<tr><td>Calculation</td><td>Consume CPU time</td><td>Cost-effectiveness and frequency of calls</td></tr>
+<tr><td>I/O</td><td>Waiting for reading or writing</td><td>Duration of operation and access resource</td></tr>
+<tr><td>Lock</td><td>Wait for another thread</td><td>Who owns the lock and how long</td></tr>
+<tr><td>Code</td><td>Process old data</td><td>Data age and number of remaining tasks</td></tr>
+</tbody></table>
+<p>Low CPU doesn't show fast response: you can expect a lock. High CPU doesn't identify a function alone: it needs to correlate with activity and interval. The percentages of instruments can be normalized differently from cores; it records its tool and definition before comparing two numbers.</p>
+<p>Start with the question "What operation lasted?", not with the solution "I create a thread anymore." An additional worker can move the wait, enter competition or double the production of data. The shutdown contract and hardware access property remain necessary.</p>
+<h3>3. The tail can age information</h3>
+<p>Synthetic model: one sample appears every 10 ms, and one worker needs 25 ms for each sample. If they keep all of them, processing starts are 0, 25, 50, 75 and 100 ms for arrivals 0, 10, 20, 30 and 40 ms. Expectations increase to 0, 15, 30, 45 and 60 ms.</p>
+<p>This is a calculation on paper, not a Hub Control benchmark. It shows that the lack of losses does not guarantee freshness. For a frame of vision can be more useful a result recently than processing all old frames. For events to be kept, policy can be another. Define semantics data before choosing queue policy.</p>
+<p>A limited queue must tell what is happening at filling: refusal, replacement or other documented behavior. Do not delete important commands implicitly. Measure separate calculation time and time spent in queue, otherwise optimization can target the wrong half.</p>
+<h3>4. RAM, heap and storage</h3>
+<p>RAM is working memory; storage space keeps files and applications. Managed Heap is only part of the process memory. Native buffers, stacks and graphical resources can also count. A small APK does not guarantee low consumption during running, and free space on disk does not describe the available heap.</p>
+<p><a href="https://developer.android.com/topic/performance/memory-overview">Android — Memory management overview</a> describe the recovery of inaccessible objects through garbage collection. GC does not release objects that are still accessible from program structures. Frequency of allocations and collections can influence performance, without each observed pause being automatically GC.</p>
+<p>Conceptual example: You keep each frame in a list for troubleshooting and do not limit the list. The fact that the processing of the frame is finished does not remove the reference from the list. The investigation concerns who keeps the data, how long and why. Do not try to resolve through repeated calls for collection without correcting the property of resources.</p>
+<h3>5. Context measurers</h3>
+<p><a href="https://developer.android.com/tools/dumpsys">Android — dumpsys</a> document meminfo as snapshot and procstats for evolution. Format can vary between versions. PSS distributes the cost of shared pages and can help compare process memory; it is not synonymous with Java object memory.</p>
+<pre><code class="language-text">Exemple; SERIAL și PACKAGE se înlocuiesc cu ținta și pachetul confirmat:
+adb -s SERIAL shell ps
+adb -s SERIAL shell top -h
+adb -s SERIAL shell dumpsys meminfo PACKAGE
+</code></pre>
+<p>ps and top have different variants on different Android systems; read the help available before copying options for a Linux desktop. The commands are documented for collection, have not been executed on a robot in this batch. Keep complete output and timing, including permission or option errors.</p>
+<p>Compare the same application step: after starting, after a work interval and after stopping the function. A single large value does not demonstrate memory leak. A persistent increase in repetition of the same sequence justifies the investigation, but must be particular to the cache that stabilizes.</p>
+<h3>6. ANR, crash and control latency</h3>
+<p><a href="https://developer.android.com/topic/performance/issues/anr">Android — NRAs</a> describe the lack of response and causes such as long I/O, calculation or waiting for a lock on the main thread. ANR is not identical to an exception that terminates the process. No slow FTC iteration should be automatically declared Android ANR.</p>
+<p>Keep the diagnosis to the level of evidence. If you have only great periods between tests, you have measured those periods. For ANR look for relevant recording and stacks; for crash, except for native proof and life of the process. It does not matter a single Android timeout as a universal term for any FTC operation.</p>
+<h3>7. Comparison plan</h3>
+<ol><li>Identify the building, device and function analyzed.</li><li>Define the input and the measurement interval.</li><li>Keep the latency of the function, the age of the result and the separately observed consumption.</li><li>Change one policy: e.g. publishing rate or queue capacity.</li><li>Repeat sequence and check worker stop and absence of accumulation.</li></ol>
+<p>Do not conclude in one run that the solution is faster in any condition. The instrumentation itself has a cost; avoid logging each hardware operation just to measure the log. Report what you have activated in addition to the normal configuration.</p>
+<h3>Laboratory and evaluation</h3>
+<p>For the queue model, calculate the time of completion of each piece and its age at publication. Then propose a policy for recent frames and one for events that cannot be omitted. Explain why the same policy is not automatically suitable for both.</p>
+<p>Additional fictitious file: memory grows in the first seconds and then remains approximately constant. Writes two compatible explanations and what repetitions are missing before stating a leak. <strong>Observed result on hardware:</strong> Not performed. Exercises are passive and do not change systems.</p>
+<p><strong>Predation:</strong> the definition of metrics, raw data, build, conditions, comparison and limits. Can you explain why a thread "busy" doesn't always mean busy CPU? Why get-state ADB doesn't validate the application resources? Why an unlimited cache and build-up need to be differentiated?</p>
+
+</section>

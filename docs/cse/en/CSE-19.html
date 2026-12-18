@@ -1,0 +1,78 @@
+<section data-cse-module="CSE-19" data-atlas-language="en">
+<h2>CSE-19 — HTTP servers, ports and bind conflicts</h2>
+<p>An error in starting a server may occur while the Wi-Fi network also exists other functions of the device respond. The purpose of the chapter is to identify the component that tries to occupy a local endpoint, keep the evidence and check a controlled remedy. An exception with the name of a library shows the place of an operation, without automatically identifying the author of the wrong configuration.</p>
+<p><strong>Pre-requisites:</strong> <a href="https://ftcprogrammingatlas.com/node/999574">CSE-16–18 — Networks and metrics</a>, plus CSE-10 from this lesson for processes and restarts. <strong>Objectives:</strong> you distinguish the HTTP route listener, you interpret BindException, you build the inventory of services and dependencies and you reproduce a local conflict. The chapter uses documentation and generic examples, without a private incident.</p>
+<h3>1. Listener, port and route</h3>
+<p>A TCP listener expects connections on a local endpoint. An HTTP request then uses a path such as <code>/</code> or <code>/dash</code>, to select the resource from the service. Several routes can be managed by the same listener. Adding a page does not require by definition a new server that tries to occupy the same port.</p>
+<p>Conceptual example: a service accepts connections on a port and distributes requests to two handlers. This is a different model from two independent server objects that try to listen to the same endpoint. In the first case, you investigate the recording of routes; in the second, ownership and start of listeners. It does not deduce the model only from the appearance of the page.</p>
+<p>The inventory must include the device, protocol, local bind address, port, library and responsible component. In the laboratory example we use loopback: the server is on the computer running the program. The loopback address of the laptop does not designate the hub.</p>
+<h3>2. What BindException Says</h3>
+<p><a href="https://docs.oracle.com/javase/8/docs/api/java/net/BindException.html">Java BindException</a> The documentation lists as typical situations the occupied port or a local address that cannot be attributed. It also reads the concrete message; it does not transform any BindException into the verdict "two children of Dashboard".</p>
+<pre><code class="language-text">EXEMPLU DIDACTIC, nu captură și nu stack trace complet:
+java.net.BindException: Address already in use
+... NanoHTTPD$ServerRunnable.run(...)
+</code></pre>
+<p>This fragment directs the investigation to the blind. It does not offer the port alone, the owner of the existing listener or the number of processes. It completes with complete exception, the messages around, the identification of the building and the time of the start. If the address or port does not appear in evidence, keep them unknown until verification.</p>
+<h3>3. NanoHTTPD is a sign of implementation</h3>
+<p>In <a href="https://android.googlesource.com/platform/external/nanohttpd/+/d06acf2b280ff10d396647e3f0f0efe4a65c74af/core/src/main/java/fi/iki/elonen/NanoHTTPD.java">NanoHTTPD source stored at a fixed revision in Android</a>, ServerRunnable tries bind before the acceptance loop and retains an I/O exception to fail. This explains why a thread name or a server class can appear in the diagnostic.</p>
+<p>The cited review is not declared identical to the libraries of any APK FTC. It identifies the artifact and the version actually solved in the project. A common class name can appear in different components. To assign the cause, it tracks who builds the server, who asks for the start and what endpoint it receives.</p>
+<p>A restart loop can repeat the same error without clarifying the original cause. Link instance, process and build events using the CSE-10 method. The number of thread is not a universal service identifier and should not be used alone for comparisons between runs.</p>
+<h3>4. Dashboard and Panels: inventory per product</h3>
+<table><thead><tr><th>Documented component</th><th>Reper Control Hub</th><th>Interpretation</th></tr></thead><tbody>
+<tr><td>FTC Dashboard</td><td>http://192.168.43.1:8080/dash</td><td>The port and the path are different components.</td></tr>
+<tr><td>Panels</td><td>192.168.43.1:8001</td><td>Product documentation access point; confirms version.</td></tr>
+<tr><td>Own server</td><td>Unknown until inventory</td><td>Don't copy the port of another unplanned service.</td></tr>
+</tbody></table>
+<p><a href="https://acmerobotics.github.io/ftc-dashboard/gettingstarted">Dashboard Getting Started</a> provides the URL above, and <a href="https://acmerobotics.github.io/ftc-dashboard/javadoc/com/acmerobotics/dashboard/FtcDashboard.html">FtcDashboard Javadoc</a> document attachWebServer with a WebHandlerManager. These milestones support the distinction between integrating with the server and starting a separate listener. Do not start a second instance manually just because the page does not appear.</p>
+<p><a href="https://panels.bylazar.com/docs/com.bylazar.docs/Accessing%20Panels/">Panels — Accessing Panels</a> indicate the access point 8001 in the indexed content. <a href="https://ftcontrol.bylazar.com/docs/panels/overview/">Previous FTControl documentation</a> uses the same template and sends it explicitly to Panels 1.0 documentation. We do not treat the old page as a complete inventory of current plugins. A different port does not certify the full compatibility of two libraries.</p>
+<h3>5. Life of a server and repeated start</h3>
+<p>A server of its own must have a clear responsibility for creating, starting, stopping and treating errors. If you build it in several places, two components can consider each one to start it. If you build it in a repeated callback, the frequency of that callback becomes relevant. Check the actual route of calls before changing the port.</p>
+<p>Separates the server managed by the application or library from a server you own in your own code. It does not apply the same mechanical stop rule to both. It documents the required life span: a well-defined activity, service or operation. The chapter does not prescribe a universal FTC hook for all libraries.</p>
+<p>A request to stop, the completion of the thread and the release of the resource are steps that need to be verified. In the concurrent code, a boolean variable without the proper protection does not guarantee a single start. For troubleshooting, log the identity of the instance and the relevant transitions, at a limited rate, without flooding the logs.</p>
+<h3>6. Reuse address and TIME_WAIT</h3>
+<p><a href="https://docs.oracle.com/javase/8/docs/api/java/net/ServerSocket.html">ServerSocket</a> document SO_REUSEADDR and the TCP connection situations that remain temporarily in TIME_WAIT. The option is configured before bind, and the behavior of its modification after bind is not defined by that contract. It does not result that you can arbitrarily start two active owners of the same endpoint.</p>
+<p>Therefore, activate succeeding is not a sufficient diagnosis. First determine whether you have an active listener, an incomplete stop cycle or other documented condition. Do not confuse the condition of a closed connection with a process that continues to listen. The lab below avoids data exchange and does not reproduce TIME_WAIT.</p>
+<h3>7. Gradle dependencies versus active server</h3>
+<p><a href="https://docs.gradle.org/current/userguide/viewing_debugging_dependencies.html">Gradle — Viewing Dependencies</a> documents dependencies and dependencyInsight for the resolved graph, dependency provenance and version selection. A library may arrive transitively, without a direct declaration in the file being inspected. Two requested versions do not automatically mean two server instances are active at runtime.</p>
+<pre><code class="language-text">Exemple pentru un proiect și o variantă care au aceste nume:
+./gradlew :TeamCode:dependencies --configuration debugRuntimeClasspath
+./gradlew :TeamCode:dependencyInsight --configuration debugRuntimeClasspath --dependency dashboard
+</code></pre>
+<p>Windows uses the available wrapper, usually gradew.bat. Confirms the name of the module and the project configuration; the examples were not executed on a robot project at this stage. The Gradle report answers what was solved at the build, not who holds a socket in the installed process.</p>
+<p>Do not block and do not change the SDK to delete a message without understanding the graph. Keep the commit, report, APK and installed version. If the build changes, but the robot runs a previous APK, the comparison does not test the proposed remedy.</p>
+<h3>8. Local laboratory: occupied and released endpoint</h3>
+<p>Python program opens a TCP listener only on <code>127.0.0.1</code>, with a temporary port chosen from the system, then try the same endpoint. It is not HTTP server, does not accept clients and does not contact the robot. <a href="https://docs.python.org/3/library/socket.html">Python socket documentation</a> for APIs and differences between systems.</p>
+<pre><code class="language-python">import errno
+import socket
+
+def local_socket():
+    s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    if hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
+        s.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+    return s
+
+with local_socket() as first:
+    first.bind(("127.0.0.1", 0))
+    first.listen(1)
+    address = first.getsockname()
+    with local_socket() as second:
+        try:
+            second.bind(address)
+        except OSError as exc:
+            assert exc.errno == errno.EADDRINUSE, repr(exc)
+            print("CONFLICT_CONFIRMED")
+        else:
+            raise AssertionError("Expected an occupied endpoint")
+
+with local_socket() as after_close:
+    after_close.bind(address)
+    after_close.listen(1)
+    print("REBIND_AFTER_CLOSE_CONFIRMED")
+</code></pre>
+<p><strong>Expected result:</strong> confirmed conflict while the first listener is active, then successful after closing it. The number of the port is not fixed. The platform's messages and codes may differ; another error should not be reinterpreted as a success. A competing occupation by another process may affect the second stage and requires investigation, not unlimited repetition.</p>
+<p><strong>Limits and returns:</strong> blocks with close sockets on exit; no permanent settings are modified. The local result demonstrates the basic mechanism in the running environment. It does not identify the owner of a port on Android and does not validate the integration of Dashboard/Panels on hardware. It does not use 8080 or 8001 for this demonstration.</p>
+<h3>9. Generic Diagnosis File</h3>
+<ol><li>Keep the track stack complete, the logs before the error and the identity of the build.</li><li>Identify the requested endpoint and the component that tries to bind.</li><li>Invent the listeners and the starting points; keep the unknown explicit.</li><li>Compare the dependency graph to the previously known configuration.</li><li>Apply a justified change in a working copy and check the installed APK.</li><li>Repeat the start and stop provided for by the application; confirm the necessary services and the absence of repeat errors.</li></ol>
+<p>If the port does not appear in the fragment, the next task is to get it from the configuration or additional evidence. Do not guess the port in the name NanoHTTPD. If the same page answers, check which instance served it; the answer may come from the already active listener.</p>
+<p>A restart that temporarily eliminates the symptom does not demonstrate the correctness of the life cycle. It keeps separate criteria for recovering access, reproducing the cause and checking the remedy. Returning to a baseline follows CSE-15, without Android deletions or undifferentiated updates as a first step.</p>
+<p><strong>Glossary:</strong> bind — combination with a local endpoint; listener — socket waiting for connections; handler — component treating a request; route — HTTP path associated with a function; transitional dependence — artifact brought by another artifact; baselines — documented reference configuration.</p></section>

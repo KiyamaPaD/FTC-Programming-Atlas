@@ -1,0 +1,64 @@
+<section data-cse-module="CSE-15" data-atlas-language="en">
+<h2>CSE-15 — Backup, Restore &amp; Version Management</h2>
+<p>A useful copy must allow the reconstruction of a well-known state with explicit limits. A ZIP called "final" may lack the active configuration, and a Git tag can describe the source without identifying the installed APK. The purpose of the chapter is to bind the sources, files, versions and samples in a reference configuration, called the baseline.</p>
+<p><strong>Objectives:</strong> build the copy inventory, verify integrity, document the origin of the building and plan a restoration. Prerequisites: CSE-09 and CSE-12–14 of this lesson, plus <a href="https://ftcprogrammingatlas.com/node/999586">CSE-11 — software components</a>. <a href="https://github.com/KiyamaPaD/FTC-Programming-Atlas/blob/main/docs/cse/robot-baseline-template-en.md">Baseline Markdown Shaft</a> is a worksheet; its fields do not represent actual measurements.</p>
+<h3>1. Backup, history and baselines</h3>
+<p>Backup is a copy with defined coverage. Version keeps the relationship between reviews. Baseline adds system identity and evidence that the declared functions have passed the tests. These three things are completed. If you keep only the files, you lose the context; if you keep only the report, you can lose the necessary artifacts.</p>
+<p>A "good known" state must say what good conditions it is for: what robot, what configuration, what tasks and what results. There is no universal validation obtained by a folder name. A test on the stand may be relevant for starting, but it does not demonstrate all behaviors with the task in the game.</p>
+<h3>2. What goes into the package</h3>
+<table><thead><tr><th>Category</th><th>What you keep</th><th>What do you check separately?</th></tr></thead><tbody>
+<tr><td>Source</td><td>Commit, project, build configuration and relevant resources</td><td>Local changes, ignored files and dependencies</td></tr>
+<tr><td>Application</td><td>APK own, built identifier and provenance</td><td>Target and version of installation</td></tr>
+<tr><td>Hardware</td><td>Active configuration and module/port/name mapping</td><td>Actual physical topology</td></tr>
+<tr><td>Versions</td><td>OS, firmware for module, RC/DS, SDK, client and libraries</td><td>Source of each value</td></tr>
+<tr><td>Calibrations and assets</td><td>Files and parameters required for function</td><td>Units, product and version</td></tr>
+<tr><td>Evidence</td><td>Logs, conditions and test results</td><td>Unverified coverage and functions</td></tr>
+</tbody></table>
+<p>Includes Dashboard, the exact Panels version if there are any other libraries used. Do not complete a version available online instead of the installed one. An "unknown" field keeps the correctness of the report and shows the next necessary check.</p>
+<h3>3. RHC copy and Android Studio source</h3>
+<p><a href="https://docs.revrobotics.com/rev-hardware-client/duo/control-hub/restore">REV Restoring Control Hub Data</a> document the backup and restore the files in the RHC1 stream. <a href="https://docs.revrobotics.com/rev-professional-development-technical-path/gs/setup/managing-settings">REV Managing Settings</a> describe and route RHC2 through Backup, Backup Files and Open Backup Folder. Identify the generation and check the list included in the actual archive.</p>
+<p>The client's completion message does not demonstrate that you have a complete Android image or all private data. Keep Android Studio sources in the repository and identify resources that are not covered by it. A copy of client-managed configurations and programs does not automatically replace the development project on the laptop.</p>
+<p><a href="https://ftc-docs.firstinspires.org/en/latest/ftc_sdk/updating/rc_app/Updating-the-RC-App.html">FIRST Update RC App</a> explains the difference between Android Studio and Blocks/OnBot Java. In Android Studio, TeamCode is included in the built-in application; for the other media, the programs are managed differently. The copy plan and the return plan must specify the environment, not just "Java-code".</p>
+<h3>4. Blocks and OnBot Java</h3>
+<p><a href="https://ftc-docs.firstinspires.org/en/latest/tech_tips/tech-tips/tech-tip-protecting-robot-code/tech-tip-protecting-robot-code.html">FIRST Protecting and Backing Up Your Robot Code</a> recommends the regular export of Blocks and OnBot Java programs. The page also describes OnBot Java automatic copies associated with the compilation, in FIRST/java/srcBackups, with a limited history window. Checks the actual availability on the version used.</p>
+<p>An automatic history on the same device is not an independent copy. If the device can no longer be read, the existence of an archive only there does not give you access. Export by the supported method and confirm that the copied files can be opened on the computer. It does not assume that a recent compilation includes a change that had not been saved.</p>
+<h3>5. Committee and tag</h3>
+<p><a href="https://git-scm.com/docs/git-status">status git</a> report the status of the files in the repository, and <a href="https://git-scm.com/docs/git-rev-parse">git rev-parse</a> allows the identification of the commit. In the root of the project, for inventory you can use:</p>
+<pre><code>git status --short
+git rev-parse --verify HEAD</code></pre>
+<p>A commit does not automatically include unsaved changes in it, unsaved files or ignored files. A short status without output does not prove that any necessary resource to build is archived. It explicitly checks external files and availability of dependencies.</p>
+<p><a href="https://git-scm.com/book/en/v2/Git-Basics-Tagging">Git Taging</a> describe the lightweight and annotated tags. For a validated revision, an annotated tag can link the commit name and a message. Example for an exercise repository, after checking the commit and free name:</p>
+<pre><code>git tag -a atlas-baseline-01 -m "Baseline documentat; vezi manifestul"
+git show atlas-baseline-01</code></pre>
+<p>Creating the tag does not include local changes in the commit and does not prove that that code runs on the robot. Note also the full commit, the APK and installation proof. In the team, keep the release tags stable and check their availability in the shared copy; a local tag is not automatically published.</p>
+<h3>6. File identity and archive integrity</h3>
+<p>The size and name of the file are weak clues to identity. A SHA-256 print calculated before and after copying allows the comparison of content. Keeps the value in the manifest and compares the same files. The equality of the prints is proof of the integrity of the copy for this purpose, not a certificate that the image is suitable or that the program is working.</p>
+<p>A ZIP archive must open, pass the available integrity check and contain the expected files. A valid archive may be incomplete from the point of view of the robot. Therefore, the waiting list and the present list are compared separately from the technical check of the container.</p>
+<p>Fictitious example: the archive passes the check, but does not include the calibration used by the vision. The integrity of the archive is good; the coverage of the baseline remains insufficient. It does not transform a single result "OK" into a validation of all categories.</p>
+<h3>7. Independent storage and offline access</h3>
+<p>Keep a copy accessible outside the device and check its reading on the service station. The copies of two folders of the same disk do not cover the unavailability of that disk. Choose the storage places and access according to the actual working mode of the team.</p>
+<p>Check offline what you claim to be available offline. A cloned repository does not guarantee that all building dependencies are already local. A preserved APK can help a return, but needs to be identified and there is a proper installation method. Do not promise to build or restore without internet only on the basis of a folder with sources.</p>
+<p>Keep passwords, tokens and keys in an appropriate private place, not in the public manifest. Logs and captures may contain access data or identifiers; keep the private original and a copy written for documentation. A public database must explain the origin without publishing secrets.</p>
+<h3>8. Restoration is an intervention</h3>
+<ol><li>Identify the target robot and save its current status before overwriting.</li><li>Choose the baseline, check the manifest and confirm the required copies.</li><li>Check procedure and compatibility for product, application and versions.</li><li>Sets exactly the files or components that will be restored.</li><li>Apply the procedure supported with the system ready for service.</li><li>Repeat the versions and configuration, then run the planned tests.</li></ol>
+<p>Do not restore an old backup just to test if the archive opens. Restore can replace useful data from current state. For exercise use synthetic files or an appropriate test target, with its documented procedure and field. On the operating robot, the intervention must have a reason and a success criterion.</p>
+<p>The restored configuration must be correlated with the current wiring. An XML valid for another installation can produce an inappropriate mapping. Do not change the code name at random just so that INIT no longer reports error; check the physical device and its role.</p>
+<h3>9. Rollback covers the whole set declared</h3>
+<p>If you have only modified the source, the return can start from a previous commit and a verified build. If you have changed OS, firmware, configuration or peripheral profiles, each requires a supported path. Git does not automatically modify the software installed on the devices.</p>
+<p>Downgrade is not guaranteed, and a configuration created by a new version may require verification before using with an old one. Do not force it back just to get the numbers in the manifest. If a component cannot be returned by a supported procedure, document the new combination and validate it as a separate set.</p>
+<h3>10. Three levels of proof</h3>
+<table><thead><tr><th>Level</th><th>What can you say?</th><th>What remains open</th></tr></thead><tbody>
+<tr><td>Verified copy</td><td>The selected files are present and intact.</td><td>Compatibility of the restoration and operation</td></tr>
+<tr><td>Executed restoration</td><td>The procedure was applied to the documented target.</td><td>Functions that have not been proven</td></tr>
+<tr><td>Functional validation</td><td>The evidence listed has passed under recorded conditions.</td><td>Untested conditions and functions</td></tr>
+</tbody></table>
+<p>Not performed. Mark each level separately in the template. Unexecuted restoration is a legitimate limit for an inspected copy. Do not validate hardware after a simulation or verification of files on the laptop. Keep the remaining problems, not only the favorable result.</p>
+<h3>Passive laboratory — manifest and repetition on synthetic files</h3>
+<p><strong>Entry:</strong> Markdown template and a small set of demo files, without robot data. Creates an archive, checks the list and integrity, extracts into a new folder and compares the prints. Then modifies an extracted file and notes that its identity differs from the original. Do not use the actual robot directories for this demonstration.</p>
+<p>Additional fictitious file: ZIP opens, tag exists, but APK is not identified and active configuration is missing. Completes the manifest with unknown and explains why the whole is not yet a complete reference configuration. Proposes checks that do not overwrite the device.</p>
+<p><strong>Expected result:</strong> Unmodified copy has the same fingerprints; changed file differs; coverage is evaluated separately. <strong>Results observed on the robot:</strong> Not executed. <strong>Rollback:</strong> the demonstration works only in separate temporary folds; there is no hardware restoration. For real intervention, keep the previous state and supported procedure.</p>
+
+
+<p><strong>Glossary:</strong> baseline — documented reference configuration; manifest — package inventory and provenance; artifact — preserved result, such as APK or archive; integrity — content correspondence; coverage — categories included; restoration — copy application; rollback — controlled return; retention — retention policy.</p>
+
+</section>

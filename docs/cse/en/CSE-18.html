@@ -1,0 +1,71 @@
+<section data-cse-module="CSE-18" data-atlas-language="en">
+<h2>CSE-18 — 2.4 GHz versus 5 GHz: interference, latency and packet loss</h2>
+<p>A useful connection to the robot must transport the information in time, under the conditions in which the robot will work. The number of bars or a high value in Mbps does not describe this behavior alone. The chapter links the choice of the band of measurable observations and shows how you compare two configurations without confusing a good average with a constant connection.</p>
+<p><strong>Objectives:</strong> you distinguish channel band and channel width; you separate the signal power from the bond rate; you explain latency, delay variation and lack of answers; you design a repeat comparison. Prerequisites: CSE-16 and CSE-17 from this lesson. No universal channels, official ping thresholds or changes are prescribed on a device with unknown version.</p>
+<h3>1. Band, channel and channel width</h3>
+<p>The band is the frequency region, e.g. 2.4 GHz or 5 GHz. The channel is an allocation in that region. The channel width describes how far the spectrum is occupied; it is not the same as the transfer rate in Mbps. Two configurations that have different channel numbers can still use the overlapping spectrum, depending on the width and the channel plan.</p>
+<p><a href="https://ftc-docs.firstinspires.org/en/latest/control_system_troubleshooting/monitoring_wireless_environment/monitoring-wireless-environment.html">FIRST — Monitoring the Wireless Environment</a> It illustrates the overlap of 2.4 GHz channels and uses the American example 1/6/11. It does not transform the scheme into a universal list of channels allowed: the region, the device and the configuration matter. The page describes non-Wi-Fi traffic as a possible degradation factor.</p>
+<p><a href="https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/technical-reference/c9800-best-practices.html">Cisco — Catalyst 9800 Best Practices</a> explains the aggregation of 20 MHz channels for larger widths and compromises in dense environments. We use the source for the concept, not for Control Hub configuration commands. 5 GHz never overlaps is too general if you ignore aggregate widths. A Cisco menu does not certify the existence of the same options on the hub.</p>
+<h3>2. Choosing the band for the real set</h3>
+<p><a href="https://docs.revrobotics.com/duo-control/menu/control-hub-gs/updating-wifi-settings">REV — Updating Wi-Fi Settings</a> document the two bands of the Control Hub and recommend 5 GHz for the communication of the robot in competition, with the driver station compatibility check. This recommendation does not mean that any client can use any channel or 5 GHz eliminates interference.</p>
+<p>FIRST describes the more limited radius of the 5 GHz band as a possible advantage in a crowded room. For your project, the question remains concrete: does the whole work in the necessary positions and orientations? A test with the hub on the table and the client next to it does not automatically represent the complete robot, with panels, mechanisms and operator at work distance.</p>
+<p>Build a matrix with each required client, available tape and the observed result. If a client does not see the network after changing, do not immediately deduce that the password is wrong. Return to identification and compatibility using CSE-17. Do not copy the historical phone tables as certification for all current devices.</p>
+<h3>3. Strong signal and channel available are different questions</h3>
+<p><a href="https://ftc-docs.firstinspires.org/en/latest/tech_tips/tech-tips/tech-tip-wifi-monitoring/tech-tip-wifi-monitoring.html">FIRST — Monitoring Your Robots Wi-Fi Connection</a> separate Signal Strength from Link Speed. The first describes the signal level, the second negotiated bond rate. The page explains the effects of distance, noise and congestion, as well as the influence of the orientation of the robot and metal nearby.</p>
+<p>Think of a room where you hear the speaker clearly, but you have to wait for others to finish. This analogy explains why a strong signal does not guarantee immediate access to the environment. Two current networks do not automatically mean two sources with the same load: one can rarely transmit the other much. Numbering SSIDs is an incomplete observation.</p>
+<p>The displayed connection rate is not the useful volume of data delivered to the application per second. Keep in the indicator label report exactly as it appears in the instrument and explain what it measures. Do not convert a value into Mbps in milliseconds of response without an additional model and data.</p>
+<h3>4. Driver Station indicator limits</h3>
+<p>The FIRST Monitoring Guide describes the switching of the display by reaching the network/ping area. It also warns about a Hub Driver bug: Link Speed can stay at the initial negotiated value, affecting also the bars. Before concluding, record the version and check if the observation is updated on your device; we do not declare here a tested or repaired build.</p>
+<p>A catch is useful if you know when and under what conditions it was made. A value that remained fixed does not prove that the environment remained the same. It keeps logs, interval and actions from the same period. This allows another member to compare behavior without guessing the order of events.</p>
+<h3>5. Latency, RTT and data privacy</h3>
+<p>The latency shall be defined by the head of the measurement. <a href="https://www.rfc-editor.org/rfc/rfc2681">RFC 2681</a> define a back-up metric; an RTT includes both directions and response conditions. Do not automatically divide RTT to two to require one-way measurement: directions may have different behaviors. The method and processing time of the response influences interpretation.</p>
+<p>For robots, there are separate questions: how long does the network exchange last, how long does the local iteration last, and how old is the observation used by control? A package arrived now can contain an image produced earlier. Resize the section of the three clocks in this lesson and document the source of every time.</p>
+<p>Hypothetical example: the operator sees a delay, but the measurement of the network does not change in the same interval. The next step is the correlation with the processing time and the data source, not the declaration of the perfect network. A single metric reduces the uncertainty for a question, without explaining the whole chain.</p>
+<h3>6. Jitter: write formula, not just name</h3>
+<p><a href="https://www.rfc-editor.org/rfc/rfc3393">RFC 3393</a> warns that the term jitter has different uses and defines IP Packet Delay Variation by differences between single-way delays for selected pairs. A standard deviation of pings or a difference between RTTs should not be presented automatically as the same metric.</p>
+<p>In the laboratory below we explicitly report the average absolute differences between consecutive RTTs available and joined in the original list. It is a didactic indicator of the RTT variation, not the implementation of the one-way metric of RFC. When there is a lack of evidence, we do not arbitrarily unite the neighbours on one side and on the other.</p>
+<p>Compare and median, percentile and maximum. The average may hide rare large delays; the maximum depends on the length of the sample and the number of observations. A percentile calculated on a small sample may vary greatly. Define the calculation method for two reports to be comparable.</p>
+<h3>7. Losses, missing answers and limit of observation</h3>
+<p><a href="https://www.rfc-editor.org/rfc/rfc7680">RFC 7680</a>, which replaces RFC 2680, includes in the definition of loss a threshold of waiting and asks for its reporting. Absence of a return response does not locate the loss alone: the request, the answer or its production may be affected. In a practical report first writes what you have noticed.</p>
+<p>A jump in the number of a displayed sample may also occur if the application omitted to publish or display. Do not label it without evidence as a lost radio package. Similarly, retransmissions from lower levels may modify the delay without appearing as losses in the result of the application. Chapter CSE-20 develops the diagnosis, after separating services and ports in CSE-19.</p>
+<h3>8. Local laboratory with synthetic data</h3>
+<p>Two fictitious sets contain 20 samples. A has constant answers; B has a peak and an unanswered sample in the 500 ms didactic window. <code>None</code> It's not the official FTC threshold, and the data doesn't come from a robot.</p>
+<pre><code class="language-python">from math import ceil, isclose
+from statistics import mean, median
+
+def summary(samples):
+    valid = [x for x in samples if x is not None]
+    ordered = sorted(valid)
+    pairs = [(a, b) for a, b in zip(samples, samples[1:])
+             if a is not None and b is not None]
+    return {
+        "mean_ms": round(mean(valid), 2),
+        "median_ms": median(valid),
+        "p95_nearest_rank_ms": ordered[ceil(0.95 * len(ordered)) - 1],
+        "max_ms": max(valid),
+        "unanswered_pct": 100 * (len(samples) - len(valid)) / len(samples),
+        "adjacent_rtt_absdiff_ms": round(
+            mean(abs(b - a) for a, b in pairs), 2),
+    }
+
+a = summary([30] * 20)
+b = summary([20] * 18 + [220, None])
+assert a["mean_ms"] == 30
+assert b["median_ms"] == 20
+assert b["p95_nearest_rank_ms"] == 220
+assert b["unanswered_pct"] == 5
+assert isclose(b["adjacent_rtt_absdiff_ms"], 11.11)
+print("A", a)
+print("B", b)
+</code></pre>
+<table><thead><tr><th>Factual series</th><th>Average response</th><th>Median</th><th>p95 nearest-rank</th><th>Maximum</th><th>No response</th></tr></thead><tbody>
+<tr><td>A</td><td>30 ms</td><td>30 ms</td><td>30 ms</td><td>30 ms</td><td>0%</td></tr>
+<tr><td>B</td><td>30.53 ms</td><td>20 ms</td><td>220 ms</td><td>220 ms</td><td>5%</td></tr>
+</tbody></table>
+<p><strong>Interpretation:</strong> the response mediums are close, but the series have different behaviors. The absent test is not replaced by zero and does not enter the average of the responses; its percentage is reported separately. p95 is defined here by the rounded ranking up and, for only 19 responses in B, select even the maximum.</p>
+<p><strong>Limit:</strong> The function assumes non-negative data and at least two joined responses; it is not a general log parser. It does not assign the series to bands of 2.4 or 5 GHz and does not establish a radio cause. <strong>Observation on the robot:</strong> Not performed. <strong>Rollback:</strong> the example does not modify equipment or settings.</p>
+<h3>9. Comparison of configurations in the workshop</h3>
+<p>Prepare a file with devices/versions, tape/channel, position, orientation, duration, application load and measurement method. Change a well-defined variable, then repeat the order A–B–A to see if the difference persists when you come back. This reduces some ambiguities, without turning the variable radio environment into a perfectly controlled experiment.</p>
+<p>It keeps the duration and number of comparable samples. It also records unfavorable results. If you did the measurement only with the mechanisms stopped, it writes this. If you changed the position of the hub and the channel simultaneously, it does not attribute the entire effect of the channel. A verification in the workshop does not certify the performance in another room.</p>
+<p>Define acceptance criteria for robot function and test conditions; does not invent a universal limit of milliseconds. At one event, coordinates the modifications with the technical staff. The change and reconnection procedure is in CSE-17; does not carry out loading traffic on other networks for this laboratory.</p>
+<p>FIRST Monitoring the Wireless Environment spectrum diagrams and display examples of the FIRST Monitoring Your Robots Wi-Fi Connection are official resources linked above. There are no captures of the devices tested at this stage. <strong>Glossary:</strong> RTT — time spent; throughput — useful flow; link speed — connection rate; percentile — determined threshold of data distribution; congestion — competition for available resources.</p></section>
