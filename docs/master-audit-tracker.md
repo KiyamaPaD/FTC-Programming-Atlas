@@ -1823,3 +1823,18 @@ Verificări sintetice locale: bugete 12 A și 16 A față de reperul total 15 A;
 Rollback SQL cu rol anon a confirmat cinci secțiuni. Citirea post-publicare confirmă secțiunile, marcajele EN și păstrarea exactă a conținutului anterior (hash reconstituit după eliminarea extensiei, inclusiv delimitarea liniilor). 156 de teste și release/build mobil trecute; logurile sunt păstrate local pentru lot. Migrarea a fost aplicată înaintea finalizării commitului, apoi verificată fără reaplicare.
 
 DEVICE VALIDATION PENDING / MEDIA REQUIRED pentru toate probele fizice; catalogul CSE-29 rămâne incomplet vizual și ca acoperire universală. CSE-07 rămâne parțial. EN ulterior. Rămâne lotul final CSE-33–36; auditul complet și validările sunt distincte de publicarea nucleelor RO.
+
+
+## Lot CSE-33–36 și inventarul RO — 18 decembrie 2026
+
+Patru extensii publicate: CSE-33 în 999530, CSE-34–35 în 999514, CSE-36 în 999586. Aproximativ 3333 de cuvinte noi, migrare 20261218110000_cse_33_36_reliability_capstone_ro.sql. Fișa docs/cse/robot-recovery-challenge-ro.md și inventarul docs/cse/closure-ro.md sunt adăugate și legate.
+
+CSE-33 separă experimentul public FIRST privind suportul metalic de problemele documentate ESD și scenariile didactice Servo Hub/APK. Nu sunt adăugate incidente private, măsurători proprii sau echipe nominalizate. CSE-34 include inventar, verificări legate de evenimente și FMEA simplificat, fără conformitate NASA pretinsă. CSE-35 separă pregătirea din pit, controlul orientativ de 90 s și post-match, fără a înlocui inspecția/regulile oficiale. CSE-36 oferă rubrică educațională, cazuri sintetice și două niveluri de probă; EXAM NOT ADMINISTERED, fără certificat emis.
+
+Surse primare consultate: FIRST Troubleshooting Wireless at an Event, Robot Best Practices, Managing ESD și Updating RC App; REV General Troubleshooting și documentația Servo Hub; NASA Software Engineering Handbook Ver D, secțiunea FMEA. Valorile experimentului FIRST sunt atribuite sursei, fără generalizare universală. Rubrica și protocolul de 90 s sunt propuneri Atlas, nu standarde FIRST/NASA.
+
+Verificări locale sintetice: vârsta 2500−100=2400 ms depășește pragul didactic 1000 ms, iar cinci categorii a câte 20 însumează 100. Aceste calcule nu sunt examen administrat. Nu s-au rulat comenzi ADB ori probe hardware, inițializat mecanisme sau făcut intervenții de mentenanță.
+
+Rollback SQL cu rol anon confirmă toate cele patru secțiuni. Aplicarea și citirea ulterioară confirmă secțiunile, marcajele EN și păstrarea exactă a conținutului anterior pe cele trei noduri. 156 de teste și release/build mobil trecute. Inventarul întregii ramuri confirmă CSE-01–36 în 14 noduri, fiecare o singură dată, zero lipsuri/duplicate. Această verificare nu este audit complet de conținut sau randare browser.
+
+**Nu mai sunt teme RO noi din cele 36.** Rămân auditul aprofundat final, EN și validările hardware/media, cu limitele CSE-07/CSE-26/CSE-29 explicite. CSE-33 rămâne colecție publică/scenarii, nu reproducere locală; CSE-36 rămâne neadministrat. Field View nu este implementat și rămâne după ramura CSE/închiderea ei.

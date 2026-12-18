@@ -1,5 +1,9 @@
 # CSE — RO înainte de EN
 
+**Stare curentă, 18 decembrie 2026:** toate cele 36 de teme au secțiuni RO în nodurile existente; inventar automat 36/36, fără duplicate. Acoperirea parțială și verificările restante sunt păstrate în [closure-ro.md](closure-ro.md). Nu mai sunt teme RO noi din acest roadmap. Auditul aprofundat, EN și probele hardware/media rămân separate. [robot-recovery-challenge-ro.md](robot-recovery-challenge-ro.md) este fișă de evaluare neadministrată.
+
+## Istoricul integrărilor
+
 Primele șase teme sunt integrate în nodurile Global existente, cu păstrarea textului și resurselor anterioare:
 
 | Temă | Nod | Migrare |
@@ -38,3 +42,8 @@ Nucleele documentate nu certifică validarea fizică sau turul vizual complet MK
 Publicat prin 20261218001000_cse_28_32_servo_hub_recovery_ro.sql: Servo Hub în 999474, catalog LED în 999586, izolare în 999490, software recovery în 999530, comunicații în 999574. Aproximativ 4600 de cuvinte noi. 156 de teste și release/build mobil trecute. Catalogul LED este condiționat de versiune; probele fizice și media rămân deschise.
 
 Urmează ultimul lot: **CSE-33–36, patru teme RO**. EN și verificările restante sunt etape separate.
+
+
+## Ultimul lot, CSE-33–36
+
+Integrat prin 20261218110000_cse_33_36_reliability_capstone_ro.sql: cazuri publice/scenarii în 999530, mentenanță și protocoale de meci în 999514, challenge în 999586. Aproximativ 3333 de cuvinte noi. Nu sunt revendicate incidente private, validare fizică sau promovarea unui examen. Lista de 36 este închisă ca inventar de teme; vezi [closure-ro.md](closure-ro.md) pentru stările și limitele efective.
