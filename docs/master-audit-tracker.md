@@ -1865,3 +1865,10 @@ Rollback SQL cu rol anon confirmă toate cele patru secțiuni. Aplicarea și cit
 - Cauze KaTeX corectate: text românesc în modul matematic și comparații interpretate ca HTML. Protecție pre-parser pentru formule viitoare, fără dezactivarea sanitizării sau trust:false.
 - Corpus după curățare: 3.941 formule, zero erori de parsare/delimitatori/caractere de control. Separat: 161/161 teste, release v159 și mobile build trecute.
 - SQL în patru loturi, cu garde MD5; 231 hash-uri finale confirmate. Revenirea integrală a fost testată cu rollback. Inventarul de cod nu certifică toate compilările FTC.
+
+
+## Eliminare completă îndemnuri Exersează / Consolidează — 18 decembrie 2026
+- [Raport](audits/2026-12-18-practice-prompts.md): 52 Global RO, 44 EN și 135 Team Atlas actualizate; 231 hash-uri finale verificate.
+- Copia echipei păstra îndemnurile originale; au fost eliminate și acolo, fără înlocuirea lecțiilor sau a source_snapshot.
+- Eliminate secțiuni/paragrafe de exersare, inclusiv etichete inline în EN. Exemplele rezolvate și termenii tehnici/competiționali rămân.
+- 3.939 formule Global RO/EN: zero erori; migrări și revenire probate cu rollback. Copie privată de revenire păstrată în fișierele utilizatorului, nu în repository-ul public.
