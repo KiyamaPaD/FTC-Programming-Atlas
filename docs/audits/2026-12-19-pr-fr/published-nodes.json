@@ -1,0 +1,134 @@
+[
+  {
+    "key": "pr01",
+    "id": 999764,
+    "title": "PR în FTC — roluri, calendar și legătura cu departamentele",
+    "md5": "5389b8d6f39644a4b4a8db13cddc98a0",
+    "departments": [
+      5
+    ]
+  },
+  {
+    "key": "pr02",
+    "id": 999765,
+    "title": "Caietul echipei și portofoliul FTC — structură, dovezi și awards",
+    "md5": "4c8886ad7631a62896199c93ca354d28",
+    "departments": [
+      1,
+      5
+    ]
+  },
+  {
+    "key": "pr03",
+    "id": 999766,
+    "title": "Comunicare clară — dicție, conversație, prezentare și interviu",
+    "md5": "ec84202f076240313d67bc949dc9af66",
+    "departments": [
+      4,
+      5
+    ]
+  },
+  {
+    "key": "pr04",
+    "id": 999767,
+    "title": "Design PR — identitate, caiet, stand, tricouri și stickere",
+    "md5": "5aeb01e6c24147cfda8d9baf414f68cb",
+    "departments": [
+      5
+    ]
+  },
+  {
+    "key": "pr05",
+    "id": 999768,
+    "title": "Foto și video FTC — filmare, montaj, subtitrări și export",
+    "md5": "949c4c9a5804e68e7bd711a2f847fabd",
+    "departments": [
+      5
+    ]
+  },
+  {
+    "key": "pr06",
+    "id": 999769,
+    "title": "Social media și outreach — hashtag-uri, trenduri, meme-uri și impact",
+    "md5": "8940035f90cc57d53bebf798d92b1ba8",
+    "departments": [
+      5
+    ]
+  },
+  {
+    "key": "fr01",
+    "id": 999770,
+    "title": "Fundraising FTC — nevoi, sponsori și tipuri de colaborare",
+    "md5": "45708ae6a2970f8d296612a91e531322",
+    "departments": [
+      4
+    ]
+  },
+  {
+    "key": "fr02",
+    "id": 999771,
+    "title": "Apeluri și emailuri către sponsori — script, revenire și refuz",
+    "md5": "139f703564f295216292298e0fec8e22",
+    "departments": [
+      4,
+      5
+    ]
+  },
+  {
+    "key": "fr03",
+    "id": 999772,
+    "title": "CRM pentru sponsori — Excel, statusuri și următoarea acțiune",
+    "md5": "73b7ff0fce9cd5bec3f59a867b63b245",
+    "departments": [
+      4
+    ]
+  },
+  {
+    "key": "fr04",
+    "id": 999773,
+    "title": "Contracte și relația cu sponsorii — clauze, obligații și raportare",
+    "md5": "4af5a6134eff5ea76030aca94c608d2e",
+    "departments": [
+      4
+    ]
+  },
+  {
+    "key": "jprog",
+    "id": 999774,
+    "title": "Jurnal de programare — revizii, teste și decizii",
+    "md5": "879c2f653119bba0b2171569e3802ca2",
+    "departments": [
+      2,
+      5
+    ]
+  },
+  {
+    "key": "jcad",
+    "id": 999775,
+    "title": "Jurnal CAD și mecanică — prototipuri, cote și fabricație",
+    "md5": "9f461b24aa2dc3e4bb02987d52ddd891",
+    "departments": [
+      3,
+      5
+    ]
+  },
+  {
+    "key": "jpr",
+    "id": 999776,
+    "title": "Jurnal PR — materiale, evenimente și dovezi de impact",
+    "md5": "369d41719361809e219556c107034a03",
+    "departments": [
+      5
+    ]
+  },
+  {
+    "key": "jfr",
+    "id": 999777,
+    "title": "Jurnal FR — discuții, decizii și predarea relațiilor",
+    "md5": "22fa8633d8cf6ae55752d6a9c7d2e414",
+    "departments": [
+      4,
+      5
+    ]
+  }
+]

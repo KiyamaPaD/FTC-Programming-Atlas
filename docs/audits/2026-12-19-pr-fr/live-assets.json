@@ -1,0 +1,106 @@
+[
+  {
+    "file": "Macheta-Pagina-RO.png",
+    "status": 200,
+    "bytes": 87658,
+    "sha256": "3f738d90e0b4866aa088add9620c63a06d4b6ef2fa96ab6ac51c1f21ba65d2e1",
+    "verification": "exact-bytes",
+    "final_url": "https://ftcprogrammingatlas.com/downloads/pr-fr/Macheta-Pagina-RO.png"
+  },
+  {
+    "file": "Jurnal-CAD-Mecanica-RO.md",
+    "status": 200,
+    "bytes": 579,
+    "sha256": "3aaff7e73b16ae74713cf3a441d267004e0dbd072667f0dbc4322586681593dc",
+    "verification": "exact-bytes",
+    "final_url": "https://ftcprogrammingatlas.com/downloads/pr-fr/Jurnal-CAD-Mecanica-RO.md"
+  },
+  {
+    "file": "Jurnal-FR-RO.md",
+    "status": 200,
+    "bytes": 592,
+    "sha256": "734633f1cd48da4c8afc1658b827db6f65c03ee47c9314e875ec60c40f2701e0",
+    "verification": "exact-bytes",
+    "final_url": "https://ftcprogrammingatlas.com/downloads/pr-fr/Jurnal-FR-RO.md"
+  },
+  {
+    "file": "README-RO.md",
+    "status": 200,
+    "bytes": 844,
+    "sha256": "57be6806337ec201eae4bd4fd39ee1166c713ea2b752c091fe52b3c3589c3002",
+    "verification": "exact-bytes",
+    "final_url": "https://ftcprogrammingatlas.com/downloads/pr-fr/README-RO.md"
+  },
+  {
+    "file": "FTC-Atlas-Kit-PR-FR-RO.zip",
+    "status": 200,
+    "bytes": 118414,
+    "sha256": "2fc1602f4adc30ae020d024fb9e7f054dcb1b572843b62571285237785d43cc3",
+    "verification": "exact-bytes",
+    "final_url": "https://ftcprogrammingatlas.com/downloads/pr-fr/FTC-Atlas-Kit-PR-FR-RO.zip"
+  },
+  {
+    "file": "Jurnal-PR-RO.md",
+    "status": 200,
+    "bytes": 627,
+    "sha256": "f1faa886c6a7c9877fe387d9f2fbed0a863fd717b0c2cd6e307a986ad8da5453",
+    "verification": "exact-bytes",
+    "final_url": "https://ftcprogrammingatlas.com/downloads/pr-fr/Jurnal-PR-RO.md"
+  },
+  {
+    "file": "SHA256SUMS.txt",
+    "status": 200,
+    "bytes": 972,
+    "sha256": "80c1a96b444c76711809d8d1fade067dda6737e50d12a9e6179c9d234f969223",
+    "verification": "exact-bytes",
+    "final_url": "https://ftcprogrammingatlas.com/downloads/pr-fr/SHA256SUMS.txt"
+  },
+  {
+    "file": "Brief-Design-RO.md",
+    "status": 200,
+    "bytes": 472,
+    "sha256": "009e7f8daab2308f1938584d94a0470f0dd986eee899ce2097fa0bc98d20620a",
+    "verification": "exact-bytes",
+    "final_url": "https://ftcprogrammingatlas.com/downloads/pr-fr/Brief-Design-RO.md"
+  },
+  {
+    "file": "Jurnal-Programare-RO.md",
+    "status": 200,
+    "bytes": 540,
+    "sha256": "1b3d9627930e0b1b96be337c77a601ecd96e7b497e541eba2c87071afa6231be",
+    "verification": "exact-bytes",
+    "final_url": "https://ftcprogrammingatlas.com/downloads/pr-fr/Jurnal-Programare-RO.md"
+  },
+  {
+    "file": "Macheta-Pagina-RO.svg",
+    "status": 200,
+    "bytes": 1757,
+    "sha256": "e2fb1f9b4c7f139eb24147e2555fbe9b08e330c00153187d64ff09ee88640ec6",
+    "verification": "exact-bytes",
+    "final_url": "https://ftcprogrammingatlas.com/downloads/pr-fr/Macheta-Pagina-RO.svg"
+  },
+  {
+    "file": "FTC-Atlas-CRM-Sponsori-RO.xlsx",
+    "status": 200,
+    "bytes": 41201,
+    "sha256": "304b08ad76f63f11f994e8d66e899c89e4147e651331b29a9e2242c102b30881",
+    "verification": "exact-bytes",
+    "final_url": "https://ftcprogrammingatlas.com/downloads/pr-fr/FTC-Atlas-CRM-Sponsori-RO.xlsx"
+  },
+  {
+    "file": "Colaborare-Fisa-Discutie-RO.md",
+    "status": 200,
+    "bytes": 970,
+    "sha256": "4b75eefa97974d9f717c95867ad96ed486322bd0a4ab6af4b2f2339aa51bb649",
+    "verification": "exact-bytes",
+    "final_url": "https://ftcprogrammingatlas.com/downloads/pr-fr/Colaborare-Fisa-Discutie-RO.md"
+  },
+  {
+    "file": "Script-Apel-Email-RO.html",
+    "status": 200,
+    "bytes": 5352,
+    "sha256": "2b8fc3958337973ca24b715e4a4f0096f42b1a07332f4583251da0fb2d4df550",
+    "verification": "matching-text-and-links; Netlify Pretty URLs rewrites HTML href",
+    "final_url": "https://ftcprogrammingatlas.com/downloads/pr-fr/script-apel-email-ro"
+  }
+]
