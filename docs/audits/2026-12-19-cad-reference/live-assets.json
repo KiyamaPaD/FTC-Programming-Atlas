@@ -1,0 +1,226 @@
+[
+  {
+    "path": "downloads/cad-mechanical/FTC-Atlas-CAD-Reference-v1.zip",
+    "status": 200,
+    "bytes": 199931,
+    "sha256": "15117014679d1b4a6944e9b3c710d68ead3bad4ddee13b5580aaca9f25d8e2fa",
+    "mime": "application/zip"
+  },
+  {
+    "path": "downloads/cad-mechanical/reference-v1/README.en.md",
+    "status": 200,
+    "bytes": 4083,
+    "sha256": "9fb763e6a7844dc11f6da911dc4b1f22f36e89d5839e3572d7a1f7a61b47e3b7",
+    "mime": "text/markdown; charset=UTF-8"
+  },
+  {
+    "path": "downloads/cad-mechanical/reference-v1/README.ro.md",
+    "status": 200,
+    "bytes": 4242,
+    "sha256": "4491690dc810a7685b6711c3c89a5b8e3ebd8f3b3e530fe8daa9202efce5dfdc",
+    "mime": "text/markdown; charset=UTF-8"
+  },
+  {
+    "path": "downloads/cad-mechanical/reference-v1/SHA256SUMS.txt",
+    "status": 200,
+    "bytes": 1584,
+    "sha256": "9bcb9c639444aeb5011f85f6d0122375360d4351e1f7634f8dcb2f5cef3031ad",
+    "mime": "text/plain; charset=UTF-8"
+  },
+  {
+    "path": "downloads/cad-mechanical/reference-v1/bom.csv",
+    "status": 200,
+    "bytes": 290,
+    "sha256": "93b5963fa359aae5110ee2aec1c6e64703630580230dd4da117efc0dec8e6975",
+    "mime": "text/csv; charset=UTF-8"
+  },
+  {
+    "path": "downloads/cad-mechanical/reference-v1/build_reference.py",
+    "status": 200,
+    "bytes": 6473,
+    "sha256": "5a48df70e14a5f97df4a2acc31a683bb6b6f7a54ea2a1f14e6312e407443ae3a",
+    "mime": "text/x-python; charset=UTF-8"
+  },
+  {
+    "path": "downloads/cad-mechanical/reference-v1/interop-validation.json",
+    "status": 200,
+    "bytes": 972,
+    "sha256": "53f4a7e139dad96eb3ab4a4346e314eb0ab72c8062a3eb93e3b3195498924c3e",
+    "mime": "application/json"
+  },
+  {
+    "path": "downloads/cad-mechanical/reference-v1/nominal-drawing.pdf",
+    "status": 200,
+    "bytes": 30589,
+    "sha256": "3728993c318939c67e25fa350da30b427fde1cb61b1affbddf9e396fd3f56ea9",
+    "mime": "application/pdf"
+  },
+  {
+    "path": "downloads/cad-mechanical/reference-v1/nominal-drawing.png",
+    "status": 200,
+    "bytes": 111525,
+    "sha256": "36bd0bfcc65e4e23bb67702832d30a0aa3718186387c4a943683565858bceac5",
+    "mime": "image/png"
+  },
+  {
+    "path": "downloads/cad-mechanical/reference-v1/nominal-drawing.svg",
+    "status": 200,
+    "bytes": 4567,
+    "sha256": "3a6e4ece5ebd29f86dfc229107f73969399458875ec66d14c1406dd5a033c44e",
+    "mime": "image/svg+xml"
+  },
+  {
+    "path": "downloads/cad-mechanical/reference-v1/plate-60x28.FCStd",
+    "status": 200,
+    "bytes": 13231,
+    "sha256": "3268e6483408c2ce9e2b9077862d661f9b647731840e076769ecbde44185f4e0",
+    "mime": "application/octet-stream"
+  },
+  {
+    "path": "downloads/cad-mechanical/reference-v1/plate-60x28.step",
+    "status": 200,
+    "bytes": 9771,
+    "sha256": "95c80ab4e53258b3c2749dff7feddf983758ee346070d360512bfb3125ebc622",
+    "mime": "application/octet-stream"
+  },
+  {
+    "path": "downloads/cad-mechanical/reference-v1/plate-60x28.stl",
+    "status": 200,
+    "bytes": 51484,
+    "sha256": "add7336d0bfb862877a051a6ec817be1d708699be7c61ad89f7285cb5cf8d26c",
+    "mime": "application/vnd.ms-pki.stl"
+  },
+  {
+    "path": "downloads/cad-mechanical/reference-v1/plate-profile-mm.dxf",
+    "status": 200,
+    "bytes": 364,
+    "sha256": "83c28ccc1ee9cd5967a1d00e0f789fccc28b2e7f1dcfb183a886dd294f841845",
+    "mime": "image/vnd.dxf"
+  },
+  {
+    "path": "downloads/cad-mechanical/reference-v1/spacer-8x8.FCStd",
+    "status": 200,
+    "bytes": 8072,
+    "sha256": "46d6a3ae11eda35a320c40204309e5bed3bdd4d15af2c01fe52684674f5ca96c",
+    "mime": "application/octet-stream"
+  },
+  {
+    "path": "downloads/cad-mechanical/reference-v1/spacer-8x8.step",
+    "status": 200,
+    "bytes": 4919,
+    "sha256": "dcd2c7d8ecf8bb62022622a0bc2027093139d2fe4881eb919d60327d76a38630",
+    "mime": "application/octet-stream"
+  },
+  {
+    "path": "downloads/cad-mechanical/reference-v1/spacer-8x8.stl",
+    "status": 200,
+    "bytes": 50484,
+    "sha256": "c51e4a8344442d8cee37f7c947338c7a4e452bb146c1e064398e6ed0441d5094",
+    "mime": "application/vnd.ms-pki.stl"
+  },
+  {
+    "path": "downloads/cad-mechanical/reference-v1/static-layout.FCStd",
+    "status": 200,
+    "bytes": 8873,
+    "sha256": "b9f735a8ffe9671cd71bcb5a17388cd07db3957f6dadb7b55c31db145598ee64",
+    "mime": "application/octet-stream"
+  },
+  {
+    "path": "downloads/cad-mechanical/reference-v1/static-layout.step",
+    "status": 200,
+    "bytes": 24900,
+    "sha256": "0a2783228b6d3a95c5e6d1c14d44f27f73b4a2242ac3621240607f64608bd02b",
+    "mime": "application/octet-stream"
+  },
+  {
+    "path": "downloads/cad-mechanical/reference-v1/validation.json",
+    "status": 200,
+    "bytes": 765,
+    "sha256": "67a2d39c214af15633acc851dc003b9d20bd9afabacb9f1f3b095dcf8a40eefa",
+    "mime": "application/json"
+  },
+  {
+    "path": "downloads/cad-mechanical/reference-v1/verify_exports.py",
+    "status": 200,
+    "bytes": 2047,
+    "sha256": "a309322e1a6899eba631c87a83925a94b71faa4be9ffed9b2bfbd4ff4d0e5c0a",
+    "mime": "text/x-python; charset=UTF-8"
+  },
+  {
+    "path": "img/tutorials/cad-mechanical/cable-routing-en.png",
+    "status": 200,
+    "bytes": 83766,
+    "sha256": "d727da317cc912cfabe21e2591e171d331d4a99cddab316b5a27f04b94633541",
+    "mime": "image/png"
+  },
+  {
+    "path": "img/tutorials/cad-mechanical/cable-routing-ro.png",
+    "status": 200,
+    "bytes": 87074,
+    "sha256": "9d9d6b581a21838c690722e1c43bf745511e47555f659f722c5bc6148ffb05da",
+    "mime": "image/png"
+  },
+  {
+    "path": "img/tutorials/cad-mechanical/crimp-zones-en.png",
+    "status": 200,
+    "bytes": 87052,
+    "sha256": "969579e3c0e796f1d706f7557d4b1eafa1c8d9e97aec9480adc95c4e71694a97",
+    "mime": "image/png"
+  },
+  {
+    "path": "img/tutorials/cad-mechanical/crimp-zones-ro.png",
+    "status": 200,
+    "bytes": 92539,
+    "sha256": "b643ab140f0c10d2d1aee2fdbed4339886d833edfc90b33aba5edbc5d00a355a",
+    "mime": "image/png"
+  },
+  {
+    "path": "img/tutorials/cad-mechanical/field-clearance-en.png",
+    "status": 200,
+    "bytes": 80603,
+    "sha256": "7a1e50b8d2c6113165ebb5bfb534a26a27bf0c77d411f2fb877bf850642f4395",
+    "mime": "image/png"
+  },
+  {
+    "path": "img/tutorials/cad-mechanical/field-clearance-ro.png",
+    "status": 200,
+    "bytes": 81908,
+    "sha256": "512ef9c894fe060cb7d528947752b2cdc0143820673fb5ebb0f1b02c4d005d72",
+    "mime": "image/png"
+  },
+  {
+    "path": "img/tutorials/cad-mechanical/h-frame-en.png",
+    "status": 200,
+    "bytes": 80108,
+    "sha256": "89657ea905be5c871e80843db8dc4f59efc45783ea51714e34cba00ac12425a5",
+    "mime": "image/png"
+  },
+  {
+    "path": "img/tutorials/cad-mechanical/h-frame-ro.png",
+    "status": 200,
+    "bytes": 78913,
+    "sha256": "c97e1a2dc50fd7278ece07a6d242459f97c926dfb6f98477f18f2a0edee384ea",
+    "mime": "image/png"
+  },
+  {
+    "path": "img/tutorials/cad-mechanical/material-sections-en.png",
+    "status": 200,
+    "bytes": 84825,
+    "sha256": "e35e3fbf67ef148b3b60d7f54fb40f4dde94f4df8c9d52dff7b85c9290242b73",
+    "mime": "image/png"
+  },
+  {
+    "path": "img/tutorials/cad-mechanical/material-sections-ro.png",
+    "status": 200,
+    "bytes": 81922,
+    "sha256": "2f0281af6b8ff886122eb0a1c8d73561836f7c0666e5a45f43005f49001aa88c",
+    "mime": "image/png"
+  },
+  {
+    "path": "img/tutorials/cad-mechanical/reference-drawing.png",
+    "status": 200,
+    "bytes": 111525,
+    "sha256": "36bd0bfcc65e4e23bb67702832d30a0aa3718186387c4a943683565858bceac5",
+    "mime": "image/png"
+  }
+]

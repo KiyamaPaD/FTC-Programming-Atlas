@@ -14,3 +14,9 @@ The native documents are FCStd, not Fusion or SOLIDWORKS native files. The layou
 The data migration inserts 13 media rows (10 language editions plus three shared bilingual drawing previews), with English title/caption translations, and updates 8 RO + 8 EN documents. Generated media IDs are captured dynamically. All 16 document mutations have before-hash guards. The complete SQL transaction passed a rollback dry run before publication. Archived rollback contains the original public documents; it must only be used after checking that no subsequent editor changes would be overwritten.
 
 Source and SVG generation: `scripts/cad/`. Public files: `downloads/cad-mechanical/reference-v1/` and `downloads/cad-mechanical/FTC-Atlas-CAD-Reference-v1.zip`. Original illustrations: `img/tutorials/cad-mechanical/`. Geometry and artwork are CC0-1.0. No third-party image was republished.
+
+## Publication evidence
+
+Published commit `7f6dd31dddf867d929ca582203248c345a8f8195`, Netlify production deploy `6b26588a49d73c81a648ece4` ready; GitHub Actions run `50474859135` succeeded. Applied Supabase migration `cad_reference_and_localized_mechanical_visuals`. Post-read comparison matched all 16 intended documents exactly after generated media-ID substitution; see `published-hashes.json`.
+
+All 32 unique public download/image files returned matching byte content and SHA-256; see `live-assets.json`. ZIP CRC and every internal manifest checksum passed. Browser verified the new crimp diagram in Romanian, switched to English and confirmed the English artwork, then verified the parametric CAD lesson's package links and loaded drawing preview. These inspected pages had no horizontal document overflow and zero `.katex-error` elements. This is representative browser inspection, not an exhaustive mobile or CAD-application interoperability certification.
