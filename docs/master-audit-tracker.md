@@ -1898,3 +1898,11 @@ Rollback SQL cu rol anon confirmă toate cele patru secțiuni. Aplicarea și cit
 - Rules/source checks distinguish current FTC portfolio limits, DOOM3 pronunciation, internal call etiquette, platform trend discovery and Romanian legal/fiscal review. No guaranteed hashtag reach or tax percentage.
 - Additive SQL passed rollback dry run; workbook live input/status tests, formula/style and OOXML checks passed. Details: [PR/FR foundation](../docs/pr-fr/README.md).
 - Remaining stage: English lesson bodies and working templates. English navigation titles alone do not mark the English edition complete.
+
+
+## 19 December 2026 — Physical PR displays and print preparation
+
+- Added dedicated PR07 after design lesson 999767: banners, roll-up, X-banner, spider/pop-up, posters, physical versus visible/assembled dimensions, layout density, vectorization, effective ppi/scaling, QR quiet zone/destination/print verification and printer handoff.
+- Added original editable A3 and 850×2000 mm layout grids, normalized preview and production brief in a separate print mini-kit. QR regions are explicit placeholders; supplier finishing is not invented.
+- Checked primary catalogue/manual sources, SVG nominal dimensions, worked arithmetic, ZIP manifest and visual previews. Incremental SQL passed a rollback dry run with a before-hash guard on the existing design lesson.
+- PR/FR English body queue now includes 15 lessons. Details: [PR print extension](audits/2026-12-19-pr-print/README.md).

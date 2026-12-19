@@ -1,0 +1,16 @@
+{
+  "Afis-A3-Grila-RO.svg": {
+    "width_mm": 297,
+    "height_mm": 420,
+    "viewBox_matches_mm": true,
+    "printer_finishing_included": false,
+    "qr_placeholder_only": true
+  },
+  "Rollup-850x2000-Grila-RO.svg": {
+    "width_mm": 850,
+    "height_mm": 2000,
+    "viewBox_matches_mm": true,
+    "printer_finishing_included": false,
+    "qr_placeholder_only": true
+  }
+}

@@ -36,3 +36,7 @@ FIRST Awards TU06 and current season resources were checked on 19 December 2026.
 3. Review the generated additive SQL migration before applying it. Database-generated identifiers are resolved at runtime. A complete rollback dry run passed before publishing. Do not rerun an already applied migration; its duplicate checks deliberately stop accidental duplication.
 
 Next: English body translation, keeping the Romanian pronunciation section clearly marked as language-specific and Romanian contract guidance explicitly jurisdiction-specific.
+
+## Extensie pentru materiale fizice
+
+PR07 completează lecția de design cu bannere, afișe, roll-up-uri, spider, vectorizare, dimensiuni fizice și QR pentru print. Include un [mini-kit separat](../../downloads/pr-fr/print/FTC-Atlas-Print-PR-RO.zip), fără modificarea kitului inițial. Lotul are acum 15 lecții RO de tradus în EN. Generare: `build_print_kit.py` și `extend_print_curriculum.py`; publicarea incrementală are propria migrare și propria verificare a lecției de bază.
