@@ -1,0 +1,80 @@
+import fs from 'node:fs/promises';
+import {Workbook,SpreadsheetFile} from '@oai/artifact-tool';
+const out=process.env.ATLAS_PR_FR_OUTPUT || 'outputs/pr-fr';
+await fs.mkdir(out,{recursive:true});
+const wb=Workbook.create({defaultFont:'Helvetica Neue'});
+const sheets=['Ghid','Sponsori','Apeluri','Obligatii'].map(n=>wb.worksheets.add(n));
+const [g,s,a,o]=sheets;
+function base(sh,title,last){
+ sh.showGridLines=false;
+ sh.getRange(`A1:${last}210`).format.font={name:'Helvetica Neue',size:10,color:'#172b3a'};
+ sh.getRange(`A1:${last}210`).format.verticalAlignment='center';
+ sh.getRange('A1:A210').format.columnWidth=2.83203125;
+ sh.getRange(`B2:${last}2`).format.borders={bottom:{style:'thin',color:'#afc5d2'}};
+ sh.getRange('B2').values=[[title]];sh.getRange('B2').format.font.size=14;
+ sh.getRange('B3').values=[[sh.name]];
+ sh.getRange(`B5:${last}210`).format.columnWidth=21;
+}
+function table(sh,headers,end,name){
+ sh.getRangeByIndexes(5,1,1,headers.length).values=[headers];
+ const t=sh.tables.add(`B6:${end}206`,true,name);t.showFilterButton=true;
+ sh.getRange(`B6:${end}6`).format={fill:'#f2f2f2',font:{name:'Helvetica Neue',size:10,bold:true,color:'#233B50'},horizontalAlignment:'center',verticalAlignment:'center',wrapText:true,rowHeight:14};
+ sh.getRange(`B7:${end}206`).format.rowHeight=14;
+ sh.freezePanes.freezeRows(6);sh.freezePanes.freezeColumns(3);
+}
+base(g,'Registrul de sponsori al echipei','F');
+base(s,'Sponsori si urmatoarea actiune','S');
+base(a,'Istoricul contactelor','K');
+base(o,'Obligatii asumate si dovezi','J');
+const statuses=['De cercetat','De sunat','Nu raspunde','De revenit','Materiale trimise','Discutie programata','Negociere','Contract in verificare','Contract semnat','Sprijin primit','Respins','Nu mai contacta','Inchis'];
+g.getRange('B5:C5').values=[['Status','Numar de firme']];
+g.getRange('B5:C5').format.fill='#f2f2f2';g.getRange('B5:C5').format.font.bold=true;
+statuses.forEach((v,i)=>{g.getCell(i+5,1).values=[[v]];g.getCell(i+5,2).formulas=[[`=COUNTIFS(Sponsori!$B$7:$B$206,"<>",Sponsori!$J$7:$J$206,B${i+6})`]];});
+g.getRange('B5:C18').format.rowHeight=14;
+g.getRange('B20').values=[['Firme in registru']];g.getRange('C20').formulas=[['=COUNTIFS(Sponsori!$B$7:$B$206,"<>")']];
+g.getRange('B22:F22').values=[['Folosire','','','','']];
+g.getRange('B23:F23').values=[['Un ID unic pe firma. Un responsabil pe relatie.','','','','']];
+g.getRange('B24:F24').values=[['Completeaza statusul, actiunea si data revenirii.','','','','']];
+g.getRange('B25:F25').values=[['Apeluri pastreaza istoricul. Sponsori arata starea curenta.','','','','']];
+g.getRange('B26:F26').values=[['Obligatii separa promisiunea, termenul si dovada livrarii.','','','','']];
+g.getRange('B27:F27').values=[['Nu incarca datele reale in Atlas sau in fisiere publice.','','','','']];
+g.getRange('B28:F28').values=[['Model gol. Nu contine firme, telefoane sau sume reale.','','','','']];
+g.getRange('B29:F29').values=[['Capacitate: 200 firme, contacte si obligatii. Extinde tabelul si formulele impreuna.','','','','']];
+g.getRange('B31').values=[['Exemplu de apel']];
+g.getRange('B32').values=[['Buna ziua, sunt [prenume] din echipa [nume], [institutie].']];
+g.getRange('B33').values=[['Aveti doua minute pentru a vedea daca exista o posibilitate de sprijin?']];
+g.getRange('B34').values=[['Daca nu este momentul potrivit, cand si pe ce canal putem reveni?']];
+g.getRange('B36').values=[['Model educational Atlas. Statusurile si intervalele sunt reguli interne, nu cerinte legale.']];
+g.getRange('B5:B20').format.columnWidth=30;g.getRange('C5:C20').format.columnWidth=21;
+g.getRange('B22:F36').format.columnWidth=22;g.getRange('B22:F36').format.rowHeight=17;
+table(s,['ID firma','Firma','Domeniu','Localitate','Sursa publica URL','Contact profesional','Responsabil','Tip sprijin','Status','Ultimul contact','Urmatoarea data','Urmatoarea actiune','Cerut RON','Confirmat RON','Primit RON','Referinta document','Atentie','Nu contacta motiv'],'S','Sponsors');
+// J is status, L is next date, M is action; cash fields N:P contain cash only.
+s.getRange('B5').values=[['Sume N:P: exclusiv bani RON. Bunurile si serviciile se descriu la Tip sprijin si Referinta document.']];
+s.getRange('J7:J206').dataValidation={rule:{type:'list',values:statuses}};
+s.getRange('I7:I206').dataValidation={rule:{type:'list',values:['Financiar','Bunuri','Servicii','Mentorat','Transport','Spatiu','Mixt']}};
+s.getRange('K7:L206').setNumberFormat('dd.mm.yyyy');s.getRange('N7:P206').setNumberFormat('#,##0.00');
+s.getRange('K7:P206').format.horizontalAlignment='right';
+s.getRange('B7:Q206').format.fill='#fff8e6';
+for(let r=7;r<=206;r++)s.getRange(`R${r}`).formulas=[[`=IF(B${r}="","",IF(OR(J${r}="Respins",J${r}="Nu mai contacta",J${r}="Inchis"),"Oprit",IF(OR(L${r}="",M${r}=""),"Lipseste pasul urmator",IF(L${r}<TODAY(),"Scadent","Planificat"))))`]];
+s.getRange('R7:R206').conditionalFormats.add('containsText',{text:'Scadent',format:{fill:'#fee2e2',font:{color:'#9f1239'}}});
+s.getRange('F5:F206').format.columnWidth=30;s.getRange('G5:G206').format.columnWidth=29;s.getRange('M5:M206').format.columnWidth=35;s.getRange('R5:S206').format.columnWidth=28;
+table(a,['ID contact','ID firma','Data','Canal','Rezultat','Rezumat factual','Pas urmator','Data revenire','Responsabil','Document URL'],'K','Contacts');
+a.getRange('D7:D206').setNumberFormat('dd.mm.yyyy hh:mm');a.getRange('I7:I206').setNumberFormat('dd.mm.yyyy');
+a.getRange('E7:E206').dataValidation={rule:{type:'list',values:['Telefon','Email','Intalnire','Formular','Mesaj acceptat']}};
+a.getRange('G5:H206').format.columnWidth=40;a.getRange('B7:K206').format.fill='#fff8e6';
+table(o,['ID obligatie','ID firma','Angajament','Termen','Responsabil','Status','Dovada URL','Livrat la','Observatii'],'J','Commitments');
+o.getRange('E7:E206').setNumberFormat('dd.mm.yyyy');o.getRange('I7:I206').setNumberFormat('dd.mm.yyyy');
+o.getRange('G7:G206').dataValidation={rule:{type:'list',values:['De confirmat','Asumat','In lucru','Livrat','Anulat prin acord']}};
+o.getRange('D5:D206').format.columnWidth=45;o.getRange('H5:H206').format.columnWidth=35;o.getRange('B7:J206').format.fill='#fff8e6';
+o.getRange('G7:G206').conditionalFormats.addCustom('=AND($B7<>"",$G7="Livrat",OR($H7="",$I7=""))',{fill:'#fee2e2',font:{color:'#9f1239'}});
+wb.recalculate();
+// Meaningful live test, then restore the empty template.
+s.getRange('B7').values=[['TEST']];s.getRange('J7').values=[['De revenit']];s.getRange('L7').values=[[new Date('2020-01-01T00:00:00Z')]];s.getRange('M7').values=[['Confirma ora']];wb.recalculate();
+if(g.getRange('C20').values[0][0]!==1||s.getRange('R7').values[0][0]!=='Scadent')throw new Error('Live counter/action test failed');
+s.getRange('J7').values=[['Nu mai contacta']];wb.recalculate();if(s.getRange('R7').values[0][0]!=='Oprit')throw new Error('Stop rule failed');
+s.getRange('B7:Q7').clear({applyTo:'contents'});wb.recalculate();
+if(g.getRange('C20').values[0][0]!==0)throw new Error('Template restoration failed');
+console.log((await wb.inspect({kind:'match',searchTerm:'#REF!|#DIV/0!|#VALUE!|#NAME\\?|#N/A|#NUM!',options:{useRegex:true,maxResults:10},summary:'Formula scan'})).ndjson);
+for(const sh of sheets){const range=sh===g?'B2:F36':sh===s?'B2:J11':sh===a?'B2:K11':'B2:J11';const blob=await wb.render({sheetName:sh.name,range,scale:1.5,format:'png'});await fs.writeFile(`${out}/${sh.name}.png`,new Uint8Array(await blob.arrayBuffer()));}
+await (await SpreadsheetFile.exportXlsx(wb)).save(`${out}/FTC-Atlas-CRM-Sponsori-RO.xlsx`);
+console.log('Created CRM with 3 filterable registers, dropdowns, frozen identifiers and a live status summary.');

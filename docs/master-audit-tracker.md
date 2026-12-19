@@ -1889,3 +1889,12 @@ Rollback SQL cu rol anon confirmă toate cele patru secțiuni. Aplicarea și cit
 - Published original 60×28×4 mm parametric FreeCAD reference, STEP/STL/DXF, static layout, bilingual nominal drawing, BOM and reproducible validation in 999712/999714/999716.
 - Geometry checks and rollback dry run passed; manufacturing/fit/load validation is not claimed. Public file links are repository-hosted, without fictitious Storage records.
 - Details: [CAD reference closure](audits/2026-12-19-cad-reference/README.md). CAD scoped gaps closed; PR/FR follows according to the approved queue.
+
+
+## 19 December 2026 — PR/FR Romanian foundation
+
+- Added six PR lessons, four FR lessons and four separate department journal lessons from the user's expanded brief. Approximately 7,000 words in Romanian, with linked department branches.
+- Added blank sponsor Excel CRM with status/follow-up tracking, four journal templates, original editable page layout, design brief and collaboration discussion sheet. No real sponsor contacts or outreach.
+- Rules/source checks distinguish current FTC portfolio limits, DOOM3 pronunciation, internal call etiquette, platform trend discovery and Romanian legal/fiscal review. No guaranteed hashtag reach or tax percentage.
+- Additive SQL passed rollback dry run; workbook live input/status tests, formula/style and OOXML checks passed. Details: [PR/FR foundation](../docs/pr-fr/README.md).
+- Remaining stage: English lesson bodies and working templates. English navigation titles alone do not mark the English edition complete.
