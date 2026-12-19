@@ -1,0 +1,56 @@
+[
+  {
+    "file": "FTC-Atlas-Print-PR-RO.zip",
+    "bytes": 100622,
+    "status": 200,
+    "sha256": "60e0be615fe664d709aff2a7878bc7ebfedff07cf4e1a3268c6efbafcc63f691"
+  },
+  {
+    "file": "Afis-A3-Grila-RO.svg",
+    "bytes": 1878,
+    "status": 200,
+    "sha256": "7b954596ddb52ced174e3f2a5cd51a977c1431680179a18ca029d881c657eec4"
+  },
+  {
+    "file": "Previzualizare-Afis-Rollup-RO.png",
+    "bytes": 103167,
+    "status": 200,
+    "sha256": "2b6b412e525641649bef48e1e136672fed3356f52ed2876317059ec2bee150c6"
+  },
+  {
+    "file": "Previzualizare-Afis-Rollup-RO.svg",
+    "bytes": 2915,
+    "status": 200,
+    "sha256": "ebe956d5ae8b9431099af5a3fb7a04c4fd342df7c4b12d1a2474d1617afb6621"
+  },
+  {
+    "file": "README-RO.md",
+    "bytes": 920,
+    "status": 200,
+    "sha256": "1d9e8f544fafd09095366cca93dd8750d2b69778e7e628620e8bbd07dcdbe208"
+  },
+  {
+    "file": "Rollup-850x2000-Grila-RO.svg",
+    "bytes": 2108,
+    "status": 200,
+    "sha256": "e4c3c1a898f20f25b438c032cab7673e6a7bb7fb61be0ee72940c80189d703f3"
+  },
+  {
+    "file": "SHA256SUMS.txt",
+    "bytes": 636,
+    "status": 200,
+    "sha256": "af42cc224a6b954cbe0f1f7032d75abacdc502ac5f3b76a688485f67e81f4e52"
+  },
+  {
+    "file": "Fisa-Productie-Print-RO.md",
+    "bytes": 1052,
+    "status": 200,
+    "sha256": "223c36f7a94957113b51d7122d7ca06bf3ebf688263ead168076cb3fc3e28541"
+  },
+  {
+    "file": "validation.json",
+    "bytes": 374,
+    "status": 200,
+    "sha256": "8a6ea600dd1911a9e76cc78d24658f6a47f266a6f9736a39cde112f6f5763297"
+  }
+]
