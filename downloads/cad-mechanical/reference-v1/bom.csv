@@ -1,0 +1,3 @@
+part,revision,description_ro,description_en,quantity,nominal_mm,material,manufacturing_tolerances
+ATLAS-P01,A,Placa cu doua gauri,Two-hole plate,2,60x28x4; hole 4.5; pitch 32,unspecified,unspecified
+ATLAS-S01,A,Distantier tubular,Hollow spacer,2,OD8; ID4.5; height8,unspecified,unspecified

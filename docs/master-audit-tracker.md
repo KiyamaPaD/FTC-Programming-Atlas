@@ -1881,3 +1881,11 @@ Rollback SQL cu rol anon confirmă toate cele patru secțiuni. Aplicarea și cit
 - 161/161 teste, release v159 și mobile build trecute; 3.939 formule, zero erori. Migrare, corecția terminologiei shaft și revenire probate cu rollback; hash-urile de conținut verificate. Probe hardware/media pe versiuni rămân separate.
 - [Ordine obligatorie](plans/department-sequence.md): EN închis → CAD/mecanică activ → PR/FR după închidere.
 - [Inventar CAD/mecanică](audits/2026-12-19-cad-mechanical-inventory.md): 19 lecții și 48 media; cinci lecții fără ilustrații integrate și lipsa unui pachet CAD propriu de referință. Prioritatea este completarea resurselor, nu extinderea cu o nouă serie de teme de programare.
+
+
+## 19 December 2026 — CAD/mechanics deliverable closure
+
+- Completed five original illustrations in separate RO/EN editions for 999726/999727/999728/999732/999733.
+- Published original 60×28×4 mm parametric FreeCAD reference, STEP/STL/DXF, static layout, bilingual nominal drawing, BOM and reproducible validation in 999712/999714/999716.
+- Geometry checks and rollback dry run passed; manufacturing/fit/load validation is not claimed. Public file links are repository-hosted, without fictitious Storage records.
+- Details: [CAD reference closure](audits/2026-12-19-cad-reference/README.md). CAD scoped gaps closed; PR/FR follows according to the approved queue.

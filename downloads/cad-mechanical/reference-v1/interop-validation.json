@@ -1,0 +1,45 @@
+{
+  "plate-60x28": {
+    "step_valid": true,
+    "solid_count": 1,
+    "analytic_volume_mm3": 6592.765497529614,
+    "measured_volume_mm3": 6592.765497529614,
+    "stl_edge_manifold": true,
+    "stl_positive_volume_mm3": 6592.818188117575,
+    "stl_triangles": 1028
+  },
+  "spacer-8x8": {
+    "step_valid": true,
+    "solid_count": 1,
+    "analytic_volume_mm3": 274.8893571891069,
+    "measured_volume_mm3": 274.88935718910693,
+    "stl_edge_manifold": true,
+    "stl_positive_volume_mm3": 274.7754704399994,
+    "stl_triangles": 1008
+  },
+  "static-layout": {
+    "step_valid": true,
+    "solid_count": 4,
+    "analytic_volume_mm3": 13735.30970943744,
+    "measured_volume_mm3": 13735.309709437443
+  },
+  "dxf": {
+    "parsed": true,
+    "closed_rectangle_lines": 4,
+    "hole_centres_mm": [
+      [
+        14,
+        14
+      ],
+      [
+        46,
+        14
+      ]
+    ],
+    "diameter_mm": 4.5
+  },
+  "tools": {
+    "cadquery": "2.7.0",
+    "ezdxf": "1.4.5"
+  }
+}

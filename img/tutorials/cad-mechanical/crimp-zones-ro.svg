@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720"><rect width="1200" height="720" fill="#f5f8fc"/>
+<text x="42" y="52" font-family="DejaVu Sans,sans-serif" font-size="30" fill="#142840" font-weight="bold">Terminal deschis: două zone de prindere</text>
+<text x="42" y="88" font-family="DejaVu Sans,sans-serif" font-size="19" fill="#64748b">Principiu de identificare; profilul real depinde de contact și matriță.</text>
+<rect x="42" y="120" width="1116" height="510" rx="9" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="110" y="280" width="295" height="75" rx="2" fill="#1e3a8a" stroke="#2563eb" stroke-width="2"/>
+<line x1="405" y1="293" x2="650" y2="293" stroke="#b7791f" stroke-width="5"/>
+<line x1="405" y1="302" x2="650" y2="302" stroke="#b7791f" stroke-width="5"/>
+<line x1="405" y1="311" x2="650" y2="311" stroke="#b7791f" stroke-width="5"/>
+<line x1="405" y1="320" x2="650" y2="320" stroke="#b7791f" stroke-width="5"/>
+<line x1="405" y1="329" x2="650" y2="329" stroke="#b7791f" stroke-width="5"/>
+<line x1="405" y1="338" x2="650" y2="338" stroke="#b7791f" stroke-width="5"/>
+<line x1="405" y1="347" x2="650" y2="347" stroke="#b7791f" stroke-width="5"/>
+<path d="M 335,255 L 335,380 L 485,380 L 485,255" stroke="#64748b" stroke-width="10" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 535,270 L 535,365 L 685,365 L 685,270" stroke="#b45309" stroke-width="10" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="685" y="296" width="300" height="45" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+<line x1="410" y1="245" x2="410" y2="190" stroke="#64748b" stroke-width="3"/>
+<text x="105" y="170" font-family="DejaVu Sans,sans-serif" font-size="21" fill="#142840">Aripi pe izolație: suport mecanic</text>
+<line x1="610" y1="385" x2="610" y2="440" stroke="#b45309" stroke-width="3"/>
+<text x="400" y="480" font-family="DejaVu Sans,sans-serif" font-size="21" fill="#b45309">Aripi pe conductor: contact electric</text>
+<text x="770" y="270" font-family="DejaVu Sans,sans-serif" font-size="19" fill="#142840">Contact de împerechere</text>
+<text x="90" y="550" font-family="DejaVu Sans,sans-serif" font-size="21" fill="#142840">Lungimea dezizolată și înălțimea sertizării vin din fișa terminalului.</text>
+<text x="90" y="590" font-family="DejaVu Sans,sans-serif" font-size="20" fill="#142840">Nu aplica această geometrie unui XT30: acesta are cupe pentru lipire.</text>
+<text x="42" y="690" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#64748b">FTC Programming Atlas • diagramă originală • schematic, fără scară</text>
+</svg>

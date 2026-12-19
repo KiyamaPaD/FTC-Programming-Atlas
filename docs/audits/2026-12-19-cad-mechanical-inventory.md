@@ -27,3 +27,7 @@ Lecția CAD include deja trasee distincte pentru Fusion, SOLIDWORKS, Onshape, Bl
 - Verifică randarea și accesul la resurse pe desktop/mobil. Extinde textul numai dacă un gol real persistă după completarea resurselor.
 
 **Decizie:** rămânem la CAD/mecanică pentru aceste completări țintite. PR/FR urmează după închiderea lor. Inventarul nu justifică încă o serie amplă de noduri teoretice.
+
+## Închidere după completări
+
+Cele două goluri sunt rezolvate în [raportul de livrare](2026-12-19-cad-reference/README.md): cinci diagrame originale în RO/EN și pachetul CAD de referință cu surse FreeCAD și exporturi verificate. Descărcările sunt legături publice din documentație; tabelul de atașamente Storage nu a fost populat cu căi fictive. Inventarul de mai sus descrie starea de intrare. PR/FR este etapa următoare.

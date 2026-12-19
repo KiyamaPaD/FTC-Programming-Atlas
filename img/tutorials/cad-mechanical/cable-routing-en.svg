@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720"><rect width="1200" height="720" fill="#f5f8fc"/>
+<text x="42" y="52" font-family="DejaVu Sans,sans-serif" font-size="30" fill="#142840" font-weight="bold">Cable routing: transfer the load to the frame</text>
+<text x="42" y="88" font-family="DejaVu Sans,sans-serif" font-size="19" fill="#64748b">Connector, service loop and restraint have different roles.</text>
+<rect x="42" y="120" width="1116" height="510" rx="9" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="90" y="180" width="200" height="200" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="120" y="225" font-family="DejaVu Sans,sans-serif" font-size="21" fill="#142840">Controller</text>
+<rect x="270" y="250" width="45" height="58" rx="9" fill="#334155" stroke="#cbd5e1" stroke-width="2"/>
+<text x="100" y="420" font-family="DejaVu Sans,sans-serif" font-size="19" fill="#142840">Accessible connector</text>
+<path d="M 315,280 C 415,280 355,395 440,395 C 520,395 465,280 565,280 L 1030,280" stroke="#2563eb" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="565" y="235" width="30" height="90" rx="9" fill="#a7f3d0" stroke="#13775f" stroke-width="2"/>
+<rect x="850" y="235" width="30" height="90" rx="9" fill="#a7f3d0" stroke="#13775f" stroke-width="2"/>
+<line x1="575" y1="330" x2="575" y2="470" stroke="#13775f" stroke-width="3"/>
+<text x="470" y="510" font-family="DejaVu Sans,sans-serif" font-size="22" fill="#13775f" font-weight="bold">Frame restraint</text>
+<text x="335" y="455" font-family="DejaVu Sans,sans-serif" font-size="20" fill="#2563eb">Service loop</text>
+<rect x="715" y="370" width="350" height="90" rx="9" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="2"/>
+<text x="745" y="408" font-family="DejaVu Sans,sans-serif" font-size="20" fill="#142840">Protected edge</text>
+<text x="745" y="438" font-family="DejaVu Sans,sans-serif" font-size="18" fill="#142840">Fixed route, no abrasion</text>
+<text x="95" y="575" font-family="DejaVu Sans,sans-serif" font-size="22" fill="#142840">Leave slack for unplugging; keep tension off the pins.</text>
+<text x="42" y="690" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#64748b">FTC Programming Atlas • original diagram • schematic, not to scale</text>
+</svg>

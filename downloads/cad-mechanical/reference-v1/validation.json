@@ -1,0 +1,44 @@
+{
+  "plate-60x28": {
+    "volume_mm3": 6592.765497529614,
+    "bbox_mm": [
+      60.0,
+      28.0,
+      4.0
+    ],
+    "step_roundtrip_valid": true,
+    "stl_closed": true,
+    "stl_facets": 1028,
+    "hole_x_mm": [
+      14.0,
+      46.0
+    ],
+    "pitch_48_regenerated": true
+  },
+  "spacer-8x8": {
+    "volume_mm3": 274.88935718910693,
+    "bbox_mm": [
+      8.0,
+      7.997513456006531,
+      8.0
+    ],
+    "step_roundtrip_valid": true,
+    "stl_closed": true,
+    "stl_facets": 1008
+  },
+  "static-layout": {
+    "solids": 4,
+    "bbox_mm": [
+      60,
+      28,
+      16
+    ],
+    "positive_volume_interference_mm3": 0,
+    "motion_constraints": false,
+    "fasteners_included": false
+  },
+  "tool": {
+    "name": "FreeCAD",
+    "version": "1.0.0"
+  }
+}

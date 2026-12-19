@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720"><rect width="1200" height="720" fill="#f5f8fc"/>
+<text x="42" y="52" font-family="DejaVu Sans,sans-serif" font-size="30" fill="#142840" font-weight="bold">Materialul și forma se aleg împreună</text>
+<text x="42" y="88" font-family="DejaVu Sans,sans-serif" font-size="19" fill="#64748b">Secțiuni conceptuale, fără comparație numerică de rezistență.</text>
+<rect x="42" y="130" width="356" height="470" rx="9" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="64" y="175" font-family="DejaVu Sans,sans-serif" font-size="23" fill="#142840" font-weight="bold">Placă / tablă</text>
+<rect x="422" y="130" width="356" height="470" rx="9" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="444" y="175" font-family="DejaVu Sans,sans-serif" font-size="23" fill="#142840" font-weight="bold">Profil cu pereți</text>
+<rect x="802" y="130" width="356" height="470" rx="9" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="824" y="175" font-family="DejaVu Sans,sans-serif" font-size="23" fill="#142840" font-weight="bold">Panou + fixări</text>
+<rect x="80" y="320" width="280" height="20" rx="0" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/>
+<line x1="220" y1="225" x2="220" y2="300" stroke="#b45309" stroke-width="4"/>
+<path d="M 207,284 L 220,304 L 233,284" stroke="#b45309" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="65" y="470" font-family="DejaVu Sans,sans-serif" font-size="19" fill="#142840">Grosime, deschidere liberă</text>
+<text x="65" y="510" font-family="DejaVu Sans,sans-serif" font-size="19" fill="#142840">și direcția încărcării</text>
+<path d="M 465,270 L 465,380 L 735,380 L 735,270" stroke="#2563eb" stroke-width="18" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="445" y="470" font-family="DejaVu Sans,sans-serif" font-size="19" fill="#142840">Înălțimea secțiunii și</text>
+<text x="445" y="510" font-family="DejaVu Sans,sans-serif" font-size="18" fill="#142840">prinderile schimbă rigiditatea</text>
+<rect x="850" y="270" width="260" height="120" rx="2" fill="#bbf7d0" stroke="#13775f" stroke-width="2"/>
+<circle cx="875" cy="295" r="9" fill="#fff" stroke="#13775f" stroke-width="3"/>
+<circle cx="875" cy="365" r="9" fill="#fff" stroke="#13775f" stroke-width="3"/>
+<circle cx="1085" cy="295" r="9" fill="#fff" stroke="#13775f" stroke-width="3"/>
+<circle cx="1085" cy="365" r="9" fill="#fff" stroke="#13775f" stroke-width="3"/>
+<text x="825" y="470" font-family="DejaVu Sans,sans-serif" font-size="19" fill="#142840">Material, muchii și găuri</text>
+<text x="825" y="510" font-family="DejaVu Sans,sans-serif" font-size="19" fill="#142840">compatibile cu procesul</text>
+<text x="42" y="690" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#64748b">FTC Programming Atlas • diagramă originală • schematic, fără scară</text>
+</svg>

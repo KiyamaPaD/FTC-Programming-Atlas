@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720"><rect width="1200" height="720" fill="#f5f8fc"/>
+<text x="42" y="52" font-family="DejaVu Sans,sans-serif" font-size="30" fill="#142840" font-weight="bold">Cadru în H: volum liber și reazeme</text>
+<text x="42" y="88" font-family="DejaVu Sans,sans-serif" font-size="19" fill="#64748b">Vedere de sus. Forma cadrului nu definește tipul de transmisie.</text>
+<rect x="42" y="120" width="1116" height="510" rx="9" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="140" y="215" width="30" height="310" rx="1" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/>
+<rect x="410" y="215" width="30" height="310" rx="1" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/>
+<rect x="115" y="245" width="25" height="60" rx="2" fill="#334155" stroke="#142840" stroke-width="2"/>
+<rect x="115" y="440" width="25" height="60" rx="2" fill="#334155" stroke="#142840" stroke-width="2"/>
+<rect x="440" y="245" width="25" height="60" rx="2" fill="#334155" stroke="#142840" stroke-width="2"/>
+<rect x="440" y="440" width="25" height="60" rx="2" fill="#334155" stroke="#142840" stroke-width="2"/>
+<rect x="640" y="215" width="30" height="310" rx="1" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/>
+<rect x="910" y="215" width="30" height="310" rx="1" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/>
+<rect x="615" y="245" width="25" height="60" rx="2" fill="#334155" stroke="#142840" stroke-width="2"/>
+<rect x="615" y="440" width="25" height="60" rx="2" fill="#334155" stroke="#142840" stroke-width="2"/>
+<rect x="940" y="245" width="25" height="60" rx="2" fill="#334155" stroke="#142840" stroke-width="2"/>
+<rect x="940" y="440" width="25" height="60" rx="2" fill="#334155" stroke="#142840" stroke-width="2"/>
+<rect x="170" y="215" width="240" height="30" rx="1" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/>
+<rect x="170" y="495" width="240" height="30" rx="1" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/>
+<line x1="170" y1="245" x2="410" y2="495" stroke="#b45309" stroke-width="2" stroke-dasharray="8 7"/>
+<line x1="410" y1="245" x2="170" y2="495" stroke="#b45309" stroke-width="2" stroke-dasharray="8 7"/>
+<text x="125" y="170" font-family="DejaVu Sans,sans-serif" font-size="23" fill="#142840" font-weight="bold">Cadru perimetral</text>
+<rect x="670" y="375" width="240" height="30" rx="1" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/>
+<rect x="720" y="455" width="140" height="50" rx="9" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+<text x="738" y="487" font-family="DejaVu Sans,sans-serif" font-size="19" fill="#142840">Baterie</text>
+<text x="630" y="170" font-family="DejaVu Sans,sans-serif" font-size="23" fill="#142840" font-weight="bold">Lonjeroane + traversă</text>
+<path d="M 790,260 L 790,325" stroke="#13775f" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 777,306 L 790,330 L 803,306" stroke="#13775f" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="720" y="245" font-family="DejaVu Sans,sans-serif" font-size="20" fill="#13775f">Intake liber</text>
+<text x="100" y="580" font-family="DejaVu Sans,sans-serif" font-size="21" fill="#142840">Diagonale pentru echer; probă separată de răsucire sub aceeași sarcină.</text>
+<text x="42" y="690" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#64748b">FTC Programming Atlas • diagramă originală • schematic, fără scară</text>
+</svg>
