@@ -10,4 +10,6 @@ Sources: https://ftc-resources.firstinspires.org/ftc/archive/2027/game and its t
 
 The 183 existing Global English bodies were not overwritten. A structural screening found substantial parity gaps; exact counts are in parity-screening.json. Offline machine translation drafts were rejected after producing incorrect engineering terms, changed numbers and hallucinated prose. They are not committed or published. Complete semantic parity and full study-content localization are pending editorial translation. No claim of full EN/RO equivalence is made by this release.
 
-Validation: 172 repository tests and v162 release/mobile build checks. The announcement migration passed a rollback dry run before application. Existing private table policies, team content, read markers and InfotronX Romanian documentation are unchanged.
+Validation: 172 repository tests and v163 release/mobile build checks. The announcement migration passed a rollback dry run before application. Existing private table policies, team content, read markers and InfotronX Romanian documentation are unchanged.
+
+Live review confirmed v162 English default, English announcements for all 15 entries, EN/RO selector order and manual Romanian preference surviving navigation without a lang query. EN was restored after the test. A follow-up removes summary duplication in announcement bodies and supplies missing navigation/accessibility labels; runtime v163.

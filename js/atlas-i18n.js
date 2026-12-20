@@ -1,7 +1,7 @@
-import { fetchPublicTranslations } from './atlas-translations.mjs?v=162'
-import { readAtlasLanguage, saveAtlasLanguage } from './atlas-language.mjs?v=162'
+import { fetchPublicTranslations } from './atlas-translations.mjs?v=163'
+import { readAtlasLanguage, saveAtlasLanguage } from './atlas-language.mjs?v=163'
 // FTC Programming Atlas
-// v162 · English FTC Android Studio workflow
+// v163 · English FTC Android Studio workflow
 //
 // Source language: Romanian
 // Secondary language: English
@@ -1326,6 +1326,8 @@ function translateRuntimeText(value) {
   const text = normalizeUiText(value)
   if (!text) return text
 
+  const openDocument = text.match(/^Deschide documentația:\s*(.+)$/)
+  if (openDocument) return `Open documentation: ${openDocument[1]}`
   const exact = UI_EN.get(text)
   if (exact) return exact
 
@@ -2055,6 +2057,22 @@ function installEnglishDialogTranslation() {
 
 ATTRIBUTE_EN.set('Arată navigarea', 'Show navigation')
 ATTRIBUTE_EN.set('Ascunde navigarea', 'Hide navigation')
+
+// Navigation and accessible names share the same locale as the visible reader.
+[
+ ['Biblioteci','Libraries'],['Bibliotecă','Library'],['Anunțuri','Announcements'],
+ ['Deschide navigarea','Open navigation'],['Închide navigarea','Close navigation'],
+ ['Deschide Quick Panel','Open Quick Panel'],['Ascunde Quick Panel','Hide Quick Panel'],
+ ['Închide meniurile','Close menus'],['Comenzi Atlas','Atlas controls'],
+ ['Navigare Atlas','Atlas navigation'],['Deschide autentificarea','Open sign in'],
+ ['Spațiu Atlas','Atlas workspace'],['Atlas Global','Global Atlas'],['Secțiuni globale','Global sections'],
+ ['Filtrează nodurile de pe hartă','Filter map nodes'],['continuă cu','continues with'],
+ ['materiale fizice și print','physical media and print'],
+ ['Se încarcă documentația acestui nod...','Loading this document...'],
+ ['Uploading documentația acestui nod...','Loading this document...'],
+ ['Se încarcă exemplele de cod și media acestui nod...','Loading code and media...'],
+ ['Uploading exemplele de cod și media acestui nod...','Loading code and media...']
+].forEach(([source,target])=>{ UI_EN.set(source,target); ATTRIBUTE_EN.set(source,target) })
 
 const CONTENT_SKIP_SELECTOR = [
   'script',
