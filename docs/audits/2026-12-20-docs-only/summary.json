@@ -1,0 +1,17 @@
+{
+  "scanned": {
+    "global": 183,
+    "en": 176,
+    "team": 168
+  },
+  "changed": {
+    "global": 125,
+    "en": 110,
+    "team": 120
+  },
+  "actions": {
+    "assignment_sections": 500,
+    "documentary_headings": 127,
+    "assignment_or_status_paragraphs": 114
+  }
+}

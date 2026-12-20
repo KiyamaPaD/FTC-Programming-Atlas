@@ -1906,3 +1906,10 @@ Rollback SQL cu rol anon confirmă toate cele patru secțiuni. Aplicarea și cit
 - Added original editable A3 and 850×2000 mm layout grids, normalized preview and production brief in a separate print mini-kit. QR regions are explicit placeholders; supplier finishing is not invented.
 - Checked primary catalogue/manual sources, SVG nominal dimensions, worked arithmetic, ZIP manifest and visual previews. Incremental SQL passed a rollback dry run with a before-hash guard on the existing design lesson.
 - PR/FR English body queue now includes 15 lessons. Details: [PR print extension](audits/2026-12-19-pr-print/README.md).
+
+
+## 20 December 2026 — Documentation-only cleanup and English completion
+
+Scanned 183 public lessons, 176 EN body/overview rows and 168 team lessons. Removed learner-assigned labs/questions/checklists and editorial pending-work paragraphs; retained explanatory procedures and worked examples. Guarded live cleanup changed 125 public, 110 EN and 120 team rows; all 355 post-write hashes matched. Private restoration backup is retained outside the public repository. Two old team math rendering issues were separately corrected. Final 527-document / 6124-formula scan has no errors or warnings; 161/161 repository tests and release checks pass.
+
+Added full English bodies for the remaining 15 PR/FR lessons: resulting Global coverage is 183/183. English CRM, four journal templates, briefs, call/email script, original page layout and print grids accompany the lessons. English body migration resolves new media IDs at runtime; source references and tables are preserved. Romanian legal/pronunciation context remains explicit. See `docs/audits/2026-12-20-docs-only/` for evidence. No physical hardware, print or QR scan validation is claimed.

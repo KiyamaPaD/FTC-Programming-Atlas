@@ -276,11 +276,10 @@ add('jfr','Jurnal FR — discuții, decizii și predarea relațiilor','Fundraisi
 <p><a href="https://ftcprogrammingatlas.com/downloads/pr-fr/Jurnal-FR-RO.md">Descarcă șablonul jurnalului FR</a>. Registrul operațional se găsește în {{node:fr03}}, iar noțiunile contractuale în {{node:fr04}}.</p>
 ''')
 # Replace readable cross-links after generated IDs have been assigned by the migration.
-for l in lessons:
- def label(m):
-  key=m.group(1);return '<a href="{{node:'+key+'}}">'+next(x['title'] for x in lessons if x['key']==key)+'</a>'
- # Existing placeholders in text become readable links; placeholders already inside href remain untouched.
- l['content']=re.sub(r'(?<!href=")\{\{node:([a-z0-9]+)\}\}',label,l['content'])
- (DOC/(l['key']+'.html')).write_text(l['content']+'\n')
-(ROOT/'docs/pr-fr/curriculum-ro.json').write_text(json.dumps(lessons,ensure_ascii=False,indent=2)+'\n')
-print('Lessons:',len(lessons),'words:',sum(len(re.sub('<[^>]+>',' ',l['content']).split()) for l in lessons))
+# Current canonical source takes precedence over this historical seed.
+canonical=ROOT/'docs/pr-fr/curriculum-ro.json'
+if canonical.exists():
+ lessons=json.loads(canonical.read_text())
+for d in lessons:
+ (DOC/(d['key']+'.html')).write_text(d['content']+'\n')
+canonical.write_text(json.dumps(lessons,ensure_ascii=False,indent=2)+'\n')
