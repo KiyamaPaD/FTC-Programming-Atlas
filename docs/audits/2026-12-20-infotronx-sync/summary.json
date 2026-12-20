@@ -1,0 +1,42 @@
+{
+  "project": "ftc-main",
+  "team_id": 1,
+  "before": {
+    "nodes": 168,
+    "code": 443,
+    "media": 137,
+    "references": 599,
+    "edges": 178
+  },
+  "after": {
+    "nodes": 183,
+    "code": 443,
+    "media": 154,
+    "references": 600,
+    "edges": 194
+  },
+  "added": {
+    "nodes": 15,
+    "media": 17,
+    "references": 1,
+    "edges": 16
+  },
+  "exact_mapped_document_hash_matches": 183,
+  "all_public_source_baselines_current": true,
+  "public_documentation_unchanged": true,
+  "read_markers_before": 6,
+  "read_markers_after": 6,
+  "roadmap_progress_unchanged": true,
+  "empty_documents": 0,
+  "exercise_headings": 0,
+  "math": {
+    "documents": 183,
+    "formulas": 2213,
+    "errors": 0,
+    "warnings": 0
+  },
+  "remaining_navigation_gap": {
+    "global_pr_fr_roadmaps": 0,
+    "team_pr_fr_roadmaps": 0
+  }
+}

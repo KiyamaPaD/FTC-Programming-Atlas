@@ -1,0 +1,13 @@
+# Global documentation synchronized into InfotronX
+
+All 183 public Romanian lessons are now represented in InfotronX Team Atlas. Fifteen PR/FR/journal/print lessons were missing; older team documents also lacked recent technical extensions and original CAD visuals. The 168 existing team node identifiers, coordinates and all read/progress records were preserved. New lessons retain the public layout and are assigned to their appropriate team departments.
+
+Every source document was reviewed against the former team copy after normalizing team links and asset IDs. Differences were older generic summaries, older wording and missing public extensions; no team-specific operational notes were promoted to Global. The latest Global documentation was copied into Team only. Global content, all 183 Global English bodies, membership and permissions were not changed.
+
+All 443 code records already matched and were reused. The operation added 17 missing media resources, one reference and 16 graph connections. Existing attachments were not deleted. All HTML embeds point to matching team assets; inter-lesson links point to the corresponding team nodes, and interactive study-library links retain the team context. Public download resources stay at their existing URLs. All 183 exact expected content hashes matched after this mapping; source snapshots were refreshed.
+
+The complete before-state of team nodes, attachments, taxonomy, edges and references was saved privately in Library before applying the migration. Private source bodies and backup are not committed here. The migration is guarded by before hashes and node counts, validates all copied embeds and preserves the exact read/progress fingerprints. A full rollback dry run passed before application. It must not be rerun after publication.
+
+Post-validation: 183 team lessons, 443 code records, 154 media records, 600 references, 194 edges; zero missing public lessons, zero missing source edges, zero empty documents and zero assigned-exercise headings. Six read markers remain intact. Math audit: 183 documents, 2213 formulas, no errors or warnings.
+
+The two atlas spaces remain independently editable. This is a completed synchronization, not automatic publication of later team edits to Global. Team documentation remains in its existing Romanian presentation; full English documentation remains available in Global. Departmental PR and fundraising roadmaps have not yet been authored in either space, although their lessons are present and linked on the map. A future navigation/reader pass can cover these roadmaps, team-language presentation and mobile layout without requiring more curriculum expansion.

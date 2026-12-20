@@ -1913,3 +1913,10 @@ Rollback SQL cu rol anon confirmă toate cele patru secțiuni. Aplicarea și cit
 Scanned 183 public lessons, 176 EN body/overview rows and 168 team lessons. Removed learner-assigned labs/questions/checklists and editorial pending-work paragraphs; retained explanatory procedures and worked examples. Guarded live cleanup changed 125 public, 110 EN and 120 team rows; all 355 post-write hashes matched. Private restoration backup is retained outside the public repository. Two old team math rendering issues were separately corrected. Final 527-document / 6124-formula scan has no errors or warnings; 161/161 repository tests and release checks pass.
 
 Added full English bodies for the remaining 15 PR/FR lessons: resulting Global coverage is 183/183. English CRM, four journal templates, briefs, call/email script, original page layout and print grids accompany the lessons. English body migration resolves new media IDs at runtime; source references and tables are preserved. Romanian legal/pronunciation context remains explicit. See `docs/audits/2026-12-20-docs-only/` for evidence. No physical hardware, print or QR scan validation is claimed.
+
+
+## 20 December 2026 — InfotronX aligned with Global documentation
+
+Team Atlas now includes all 183 current Global lessons, adding the 15 PR/FR/journal/print lessons and refreshing existing documents. All 443 exact code records were reused; 17 media records, one reference and 16 edges were added. Final totals: 183 lessons, 154 media, 600 references, 194 edges. The 168 existing node IDs/positions and all six read markers were preserved. All 183 mapped document hashes and source baselines verified; Global content was unchanged. Team math audit: 2213 formulas, no errors/warnings. Private backup remains outside Git.
+
+No new curriculum batch is required to close this synchronization. Remaining reader/navigation opportunities: PR and FR have no dedicated roadmaps yet; Team keeps its current Romanian presentation while Global offers all 183 English bodies; mobile presentation has not received a real-device validation in this synchronization. Evidence: `docs/audits/2026-12-20-infotronx-sync/`.
