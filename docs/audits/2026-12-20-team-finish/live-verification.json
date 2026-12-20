@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-20",
+  "runtime": 161,
+  "commit": "b3559eaa1b2a95ae12c35f0653dd9e73bbf2dec7",
+  "ci": {
+    "run": 50636867437,
+    "status": "success",
+    "tests": 164
+  },
+  "live": {
+    "public_pr_route": {
+      "steps": 8,
+      "english_title": "FTC PR — Documentation, Design and Communication"
+    },
+    "public_fr_route": {
+      "steps": 5,
+      "english_title": "FTC Fundraising — Sponsors and Partnerships"
+    },
+    "route_to_print_lesson": {
+      "node": 999779,
+      "rendered": true,
+      "tables": 2
+    },
+    "runtime_confirmed": 161
+  },
+  "responsive": {
+    "method": "Production CSS in isolated iframe fixtures; no physical-device or authenticated browser test",
+    "reader": [
+      {
+        "width": 320,
+        "body_scroll_width": 320,
+        "horizontal_document_overflow": false
+      },
+      {
+        "width": 390,
+        "body_scroll_width": 390,
+        "horizontal_document_overflow": false
+      },
+      {
+        "width": 768,
+        "body_scroll_width": 768,
+        "horizontal_document_overflow": false
+      }
+    ],
+    "english_editor": [
+      {
+        "width": 320,
+        "body_scroll_width": 320,
+        "horizontal_document_overflow": false
+      },
+      {
+        "width": 390,
+        "body_scroll_width": 390,
+        "horizontal_document_overflow": false
+      },
+      {
+        "width": 768,
+        "body_scroll_width": 768,
+        "horizontal_document_overflow": false
+      }
+    ],
+    "limitations": [
+      "Keyboard, phone safe areas and touch input were not tested on physical hardware.",
+      "Private save/access behavior was verified in rolled-back database tests, not an authenticated browser session."
+    ]
+  },
+  "database": {
+    "infotronx_language": "ro",
+    "infotronx_english_documents": 0,
+    "public_roadmap_ids": [
+      135,
+      136
+    ],
+    "infotronx_roadmap_ids": [
+      47,
+      48
+    ],
+    "test_teams_persisted": 0
+  }
+}
