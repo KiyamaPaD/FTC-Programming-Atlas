@@ -1,7 +1,7 @@
-import { fetchPublicTranslations } from './atlas-translations.mjs?v=163'
-import { readAtlasLanguage, saveAtlasLanguage } from './atlas-language.mjs?v=163'
+import { fetchPublicTranslations } from './atlas-translations.mjs?v=164'
+import { readAtlasLanguage, saveAtlasLanguage } from './atlas-language.mjs?v=164'
 // FTC Programming Atlas
-// v163 · English FTC Android Studio workflow
+// v164 · English FTC Android Studio workflow
 //
 // Source language: Romanian
 // Secondary language: English
@@ -2059,7 +2059,7 @@ ATTRIBUTE_EN.set('Arată navigarea', 'Show navigation')
 ATTRIBUTE_EN.set('Ascunde navigarea', 'Hide navigation')
 
 // Navigation and accessible names share the same locale as the visible reader.
-[
+;[
  ['Biblioteci','Libraries'],['Bibliotecă','Library'],['Anunțuri','Announcements'],
  ['Deschide navigarea','Open navigation'],['Închide navigarea','Close navigation'],
  ['Deschide Quick Panel','Open Quick Panel'],['Ascunde Quick Panel','Hide Quick Panel'],

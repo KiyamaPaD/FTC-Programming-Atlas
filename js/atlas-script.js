@@ -1,5 +1,5 @@
-import { readAtlasLanguage, atlasLanguageScope } from './atlas-language.mjs?v=163'
-import { teamEnglishEnabled, teamUsesEnglish, teamDisplayTitle, teamEnglishDocument } from './atlas-team-language.mjs?v=163'
+import { readAtlasLanguage, atlasLanguageScope } from './atlas-language.mjs?v=164'
+import { teamEnglishEnabled, teamUsesEnglish, teamDisplayTitle, teamEnglishDocument } from './atlas-team-language.mjs?v=164'
 import { cameraStorageKey, captureAtlasCamera, restoreAtlasCamera, matchesReaderEntry, readerScrollPosition } from './atlas-resume.js?v=135'
 import { createPersonalLayoutStore, createPersonalLayoutSync, personalLayoutKey, PERSONAL_LAYOUT_LIMIT } from './atlas-personal-layout.js?v=134'
 import { createAtlasCodeLibrary } from './atlas-code-library.js?v=149'
@@ -10,12 +10,12 @@ import { inlineSnippetLabels } from './atlas-code-presentation.mjs?v=159'
 import { installMathPanel } from './atlas-math-panel.js?v=127'
 import { loadGlobalIndex, loadGlobalDetail, loadSourceComparison } from './atlas-global.js?v=159'
 import { readAtlasRows } from './atlas-paged-rows.mjs?v=153'
-import { loadDirectoryAccess, loadDirectoryRecords, loadDirectoryInvites, loadDirectoryCounts } from './atlas-team-directory.mjs?v=163'
+import { loadDirectoryAccess, loadDirectoryRecords, loadDirectoryInvites, loadDirectoryCounts } from './atlas-team-directory.mjs?v=164'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.112.3'
 
 import { createNodeReadStore } from './atlas-node-reads.js?v=122'
 
-console.log('ATLAS SCRIPT LOADED v163 · TEAM WORKSPACE')
+console.log('ATLAS SCRIPT LOADED v164 · TEAM WORKSPACE')
 
 // Project configuration and application limits
 const SUPABASE_URL = 'https://sznohntrlyynbhdigdgb.supabase.co'

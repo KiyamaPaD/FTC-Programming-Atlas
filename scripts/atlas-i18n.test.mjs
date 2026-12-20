@@ -53,3 +53,16 @@ for (const language of ['ro', 'en']) {
     assert.equal(writes, 3)
   })
 }
+
+const primaryScript=readFileSync(new URL('../js/atlas-i18n.js',import.meta.url),'utf8').replace(/^import .*\n/gm,'')
+for(const selectedLanguage of ['en','ro']) {
+ test(`primary translation registry initializes before DOM ready in ${selectedLanguage}`,()=>{
+  let registered=false
+  runInNewContext(primaryScript,{
+   readAtlasLanguage:()=>selectedLanguage,
+   document:{readyState:'loading',addEventListener:(event)=>{if(event==='DOMContentLoaded')registered=true}},
+   window:{},URL,URLSearchParams
+  })
+  assert.equal(registered,true)
+ })
+}
