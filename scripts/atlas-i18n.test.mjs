@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { runInNewContext } from 'node:vm'
 
-const coverageScript = readFileSync(new URL('../js/atlas-i18n-v56.js', import.meta.url), 'utf8')
+const coverageScript = readFileSync(new URL('../js/atlas-i18n-v56.js', import.meta.url), 'utf8').replace(/^import .*\n/, '')
 
 for (const language of ['ro', 'en']) {
   test(`reapplying UI translations leaves an unchanged ${language} viewer untouched`, () => {
@@ -32,6 +32,7 @@ for (const language of ['ro', 'en']) {
       modalBackdrop: { classList: { contains: () => true } }
     }
     const sandbox = {
+      readAtlasLanguage: () => language,
       Element: class {},
       localStorage: { getItem: () => language },
       NodeFilter: { SHOW_ELEMENT: 1, SHOW_TEXT: 4 },

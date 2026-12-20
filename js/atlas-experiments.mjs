@@ -1,4 +1,4 @@
-import { curveCurvature, fitLine, makeCurve, makeHermiteShift, makeQuadraticBezier } from './atlas-autonomy-lab.mjs?v=217'
+import { curveCurvature, fitLine, makeCurve, makeHermiteShift, makeQuadraticBezier } from './atlas-autonomy-lab.mjs?v=218'
 import { geometryExperiments } from './atlas-geometry-experiments.mjs?v=225'
 
 const slider = (key, label, min, max, step, initial) => ({ key, label, min, max, step, initial })

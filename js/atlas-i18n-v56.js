@@ -1,3 +1,4 @@
+import { readAtlasLanguage } from './atlas-language.mjs?v=162'
 // FTC Programming Atlas
 // v56 · Dynamic count English cleanup
 //
@@ -172,8 +173,7 @@ const ADMIN_HINTS = new Set([
 let applyQueued = false
 
 function currentLanguage() {
-  const stored = localStorage.getItem(LANGUAGE_STORAGE_KEY)
-  return stored === 'ro' ? 'ro' : 'en'
+  return document.documentElement?.dataset?.atlasLanguage || readAtlasLanguage()
 }
 
 function isEnglish() {

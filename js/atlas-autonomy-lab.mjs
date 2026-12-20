@@ -1,7 +1,8 @@
+import { readAtlasLanguage } from './atlas-language.mjs?v=162'
 const subdivisions = 512
 const measurements = [[10, 0.8], [20, 1.5], [30, 1.8], [40, 2.5]]
 const svgNamespace = 'http://www.w3.org/2000/svg'
-const format = new Intl.NumberFormat('ro-RO', { maximumFractionDigits: 3 })
+const format = new Intl.NumberFormat(readAtlasLanguage() === 'en' ? 'en-GB' : 'ro-RO', { maximumFractionDigits: 3 })
 
 function lerp(start, end, fraction) {
   return start + (end - start) * fraction

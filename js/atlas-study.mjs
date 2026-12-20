@@ -1,3 +1,4 @@
+import { readAtlasLanguage } from './atlas-language.mjs?v=162'
 import { hydrateAtlasMath } from './atlas-math.js?v=148'
 import { formulas } from './atlas-formulas.mjs?v=225'
 import { experiments } from './atlas-experiments.mjs?v=227'
@@ -21,8 +22,8 @@ const context = {
   category: categories.includes(params.get('category')) ? params.get('category') : '',
   page: params.get('page')
 }
-const format = new Intl.NumberFormat('ro-RO', { maximumSignificantDigits: 5 })
-const ticks = new Intl.NumberFormat('ro-RO', { maximumSignificantDigits: 3 })
+const format = new Intl.NumberFormat(readAtlasLanguage() === 'en' ? 'en-GB' : 'ro-RO', { maximumSignificantDigits: 5 })
+const ticks = new Intl.NumberFormat(readAtlasLanguage() === 'en' ? 'en-GB' : 'ro-RO', { maximumSignificantDigits: 3 })
 const colors = ['#d3b1fa', '#6ee7d9', '#fdad76', '#f691ba', '#9abaff']
 const dashes = ['', '9 4', '3 3', '11 4 2 4', '2 5']
 const svgNamespace = 'http://www.w3.org/2000/svg'

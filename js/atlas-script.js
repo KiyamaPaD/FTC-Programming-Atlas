@@ -1,4 +1,5 @@
-import { teamEnglishEnabled, teamUsesEnglish, teamDisplayTitle, teamEnglishDocument } from './atlas-team-language.mjs?v=161'
+import { readAtlasLanguage, atlasLanguageScope } from './atlas-language.mjs?v=162'
+import { teamEnglishEnabled, teamUsesEnglish, teamDisplayTitle, teamEnglishDocument } from './atlas-team-language.mjs?v=162'
 import { cameraStorageKey, captureAtlasCamera, restoreAtlasCamera, matchesReaderEntry, readerScrollPosition } from './atlas-resume.js?v=135'
 import { createPersonalLayoutStore, createPersonalLayoutSync, personalLayoutKey, PERSONAL_LAYOUT_LIMIT } from './atlas-personal-layout.js?v=134'
 import { createAtlasCodeLibrary } from './atlas-code-library.js?v=149'
@@ -9,23 +10,37 @@ import { inlineSnippetLabels } from './atlas-code-presentation.mjs?v=159'
 import { installMathPanel } from './atlas-math-panel.js?v=127'
 import { loadGlobalIndex, loadGlobalDetail, loadSourceComparison } from './atlas-global.js?v=159'
 import { readAtlasRows } from './atlas-paged-rows.mjs?v=153'
-import { loadDirectoryAccess, loadDirectoryRecords, loadDirectoryInvites, loadDirectoryCounts } from './atlas-team-directory.mjs?v=161'
+import { loadDirectoryAccess, loadDirectoryRecords, loadDirectoryInvites, loadDirectoryCounts } from './atlas-team-directory.mjs?v=162'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.112.3'
 
 import { createNodeReadStore } from './atlas-node-reads.js?v=122'
 
-console.log('ATLAS SCRIPT LOADED v161 · TEAM WORKSPACE')
+console.log('ATLAS SCRIPT LOADED v162 · TEAM WORKSPACE')
 
 // Project configuration and application limits
 const SUPABASE_URL = 'https://sznohntrlyynbhdigdgb.supabase.co'
 const SUPABASE_KEY = 'sb_publishable_Qv7L9k8PD2zN1LKuXXHzMQ_FfGDR_e4'
-const atlasEnglish = (() => {
-  const choice = new URLSearchParams(window.location.search).get('lang')
-  if (choice === 'en' || choice === 'ro') return choice === 'en'
-  const saved = localStorage.getItem('ftc_atlas_language_v1')
-  if (saved === 'en' || saved === 'ro') return saved === 'en'
-  return !(navigator.languages || [navigator.language]).some(value => String(value || '').toLowerCase().startsWith('ro'))
-})()
+const atlasEnglish = readAtlasLanguage() === 'en'
+let currentLanguageScope = atlasLanguageScope(window.location, localStorage)
+let languageContextReady = false
+function syncAtlasLanguageContext() {
+  const route = teamNodeRouteFromLocation()
+  const scope = route ? `team:${Number(route.teamId)}` : currentUser && activeTeamId && ['team', 'team-roadmaps'].includes(activePublicSection) ? `team:${Number(activeTeamId)}` : 'global'
+  if (scope === 'global' && !currentUser && ['team', 'team-roadmaps'].includes(activePublicSection)) activePublicSection = 'global'
+  const changed = scope !== currentLanguageScope
+  if (changed) {
+    localStorage.setItem(CACHE_KEYS.publicSection, activePublicSection)
+    const url = new URL(window.location.href)
+    url.searchParams.delete('lang')
+    window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash)
+    currentLanguageScope = scope
+  }
+  if ((readAtlasLanguage({ scope, allowQuery: !changed }) === 'en') !== atlasEnglish) {
+    window.location.reload()
+    return true
+  }
+  return false
+}
 
 const PROJECT_ID = 'ftc-main'
 const SITE_ORIGIN = 'https://ftcprogrammingatlas.com'
@@ -5200,6 +5215,7 @@ async function selectActiveTeam(teamId) {
 }
 
 async function loadTeamContext({ rerender = false } = {}) {
+  languageContextReady = false
   document.querySelectorAll('.team-english-backdrop').forEach(e => e.remove())
   const sequence = ++teamContextLoadSequence
   teamAtlasLoadSequence++
@@ -5225,6 +5241,7 @@ async function loadTeamContext({ rerender = false } = {}) {
   if (!currentUser) {
     activeTeamId = null
     syncActiveNodeCollection({ forceReset: true })
+    languageContextReady = true
 
     if (rerender) renderAll()
     return
@@ -5292,6 +5309,7 @@ async function loadTeamContext({ rerender = false } = {}) {
 
   if (teamIds.length === 0) {
     normalizeActiveTeam()
+    languageContextReady = true
     renderTeamInvites()
     maybeOpenPendingTeamInvite()
 
@@ -5392,6 +5410,7 @@ async function loadTeamContext({ rerender = false } = {}) {
     if (!['global', 'global-roadmaps', 'announcements'].includes(activePublicSection)) activePublicSection = 'global'
   }
 
+  languageContextReady = true
   renderTeamInvites()
   maybeOpenPendingTeamInvite()
 
@@ -18417,6 +18436,7 @@ function renderMapNavigationState({ normalize = true } = {}) {
 }
 
 function renderAll() {
+  if (languageContextReady && syncAtlasLanguageContext()) return
   const perfStartedAt = atlasPerfNow()
   syncActiveNodeCollection()
   normalizeDepartmentState()
@@ -21225,6 +21245,7 @@ supabase.auth.onAuthStateChange((event, session) => {
     teamManagerInvites = []
     teamNodes = []
     activeTeamId = null
+    languageContextReady = true
     teamImportSourceNodeId = null
 
     if (teamImportBackdrop?.classList.contains('open')) {

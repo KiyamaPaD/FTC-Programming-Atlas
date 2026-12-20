@@ -1925,3 +1925,10 @@ No new curriculum batch is required to close this synchronization. Remaining rea
 ## 20 December 2026 — PR/FR routes and private Team English
 
 Published documentation routes for PR (8 lessons) and fundraising (5 lessons) in Global and InfotronX, with public English route metadata. New Team Atlases default to private, independently editable RO/EN documentation; Global copy seeds English and remaps resources. Department permissions, existing RLS and optimistic concurrency are preserved. Romanian source changes invalidate stale English. InfotronX is explicitly Romanian-only, with zero English document rows. Editor context changes clear pending UI. Validation: 164/164 tests, v161 release checks/mobile build and rollback database authorization/copy/concurrency tests passed. Responsive fixture and scope: `docs/audits/2026-12-20-team-finish/`.
+
+
+## 20 December 2026 — stable English defaults and FIRST update archive
+
+v162 uses one scoped language resolver across the main UI, both translation layers and interactive pages: English by default; Romanian by default in InfotronX. Legacy browser/one-global-preference logic no longer causes conflicting languages. New choices persist per workspace, EN precedes RO, and context reconciliation avoids unavailable-team reload loops. Translation metadata pagination fixes newer announcements missing beyond the first 1000 rows; full lesson bodies remain lazy.
+
+Added manually reviewed bilingual Announcements entries for the 15 season-specific FIRST documents TU00–TU14, with historical dates and TU14 pinned. Direct season-neutral URLs were rejected where they returned old-season files. All 172 tests and v162 release/mobile checks passed. The 183 Global English bodies remain unchanged: 74 have fewer headings than RO, 103 have less than 80% of source length; these are screening indicators, not a semantic audit. Automated translation candidates failed technical/number QA and were not applied. Full semantic EN/RO parity and study text localization remain unfinished. Evidence and sources: `docs/audits/2026-12-20-language-parity/`.

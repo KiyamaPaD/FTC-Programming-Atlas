@@ -1,5 +1,7 @@
+import { fetchPublicTranslations } from './atlas-translations.mjs?v=162'
+import { readAtlasLanguage, saveAtlasLanguage } from './atlas-language.mjs?v=162'
 // FTC Programming Atlas
-// v161 · English FTC Android Studio workflow
+// v162 · English FTC Android Studio workflow
 //
 // Source language: Romanian
 // Secondary language: English
@@ -2075,23 +2077,7 @@ let scanQueued = false
 let translationLoadFinished = false
 
 function detectLanguage() {
-  const override = new URLSearchParams(window.location.search).get('lang')
-  if (SUPPORTED_LANGUAGES.has(override)) return override
-  const stored = localStorage.getItem(LANGUAGE_STORAGE_KEY)
-
-  if (SUPPORTED_LANGUAGES.has(stored)) {
-    return stored
-  }
-
-  const browserLanguages = Array.isArray(navigator.languages)
-    ? navigator.languages
-    : [navigator.language]
-
-  const isRomanian = browserLanguages.some((value) =>
-    String(value || '').toLowerCase().startsWith('ro')
-  )
-
-  return isRomanian ? 'ro' : 'en'
+  return readAtlasLanguage()
 }
 
 function normalizeUiText(value) {
@@ -2130,14 +2116,10 @@ function setLanguage(nextLanguage) {
   if (!SUPPORTED_LANGUAGES.has(nextLanguage)) return
   if (nextLanguage === language) return
 
-  localStorage.setItem(LANGUAGE_STORAGE_KEY, nextLanguage)
+  saveAtlasLanguage(nextLanguage)
   const url = new URL(window.location.href)
-  if (url.searchParams.has('lang')) {
-    url.searchParams.set('lang', nextLanguage)
-    window.location.replace(url)
-  } else {
-    window.location.reload()
-  }
+  url.searchParams.set('lang', nextLanguage)
+  window.location.replace(url)
 }
 
 function translateTextNode(node) {
@@ -3371,7 +3353,7 @@ function injectLanguageSwitcher() {
 
   const host =
     document.querySelector('.tools-header-right') ||
-    document.querySelector('.tools-header')
+    document.querySelector('.tools-header') || document.querySelector('.study-header nav') || document.querySelector('main')
 
   if (!host) return
 
@@ -3385,8 +3367,8 @@ function injectLanguageSwitcher() {
   )
 
   switcher.innerHTML = `
-    <button type="button" data-atlas-language="ro">RO</button>
     <button type="button" data-atlas-language="en">EN</button>
+    <button type="button" data-atlas-language="ro">RO</button>
   `
 
   const collapseButton = document.getElementById('collapseBtn')
@@ -3613,38 +3595,7 @@ function injectStyles() {
 
 async function loadTranslations() {
   try {
-    const url = new URL(
-      `${SUPABASE_URL}/rest/v1/atlas_translations`
-    )
-
-    url.searchParams.set(
-      'select',
-      'entity_type,entity_id,field_name,language,value,content_format'
-    )
-    url.searchParams.set(
-      'project_id',
-      `eq.${PROJECT_ID}`
-    )
-    url.searchParams.set(
-      'language',
-      `eq.${SECONDARY_LANGUAGE}`
-    )
-
-    const response = await fetch(url, {
-      headers: {
-        apikey: SUPABASE_KEY,
-        accept: 'application/json'
-      }
-    })
-
-    if (!response.ok) {
-      throw new Error(
-        `Translation lookup failed with HTTP ${response.status}`
-      )
-    }
-
-    const rows = await response.json()
-    translationRows = Array.isArray(rows) ? rows : []
+    translationRows = await fetchPublicTranslations({ origin: SUPABASE_URL, projectId: PROJECT_ID, key: SUPABASE_KEY })
     rebuildTranslationMap()
   } catch (error) {
     console.warn(
@@ -4333,6 +4284,11 @@ async function openTranslationManager() {
     )
     return
   }
+
+  try {
+    const rows = await fetchPublicTranslations({ origin: SUPABASE_URL, projectId: PROJECT_ID, key: SUPABASE_KEY, nodeId })
+    rows.forEach(row => translationMap.set(translationKey(row.entity_type,row.entity_id,row.field_name,row.language),row))
+  } catch (error) { window.alert(error.message); return }
 
   const titleTranslation = getTranslation(
     'node',

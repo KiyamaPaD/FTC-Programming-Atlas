@@ -1,0 +1,1474 @@
+{
+  "lessons_with_english": 183,
+  "source_lessons": 183,
+  "fewer_english_headings": 74,
+  "english_under_80_percent_source_length": 103,
+  "meaning_of_metrics": "Screening indicators only; equal length or heading counts do not prove semantic equivalence.",
+  "translation_status": "Full source-equivalent translations still require editorial review. Automated drafts failed technical QA and were not applied.",
+  "metrics": [
+    {
+      "id": 999030,
+      "title": "Introducere în FIRST",
+      "ro_characters": 33610,
+      "en_characters": 19546,
+      "ro_headings": 31,
+      "en_headings": 18
+    },
+    {
+      "id": 999032,
+      "title": "Introducere în programarea FTC",
+      "ro_characters": 22081,
+      "en_characters": 20239,
+      "ro_headings": 33,
+      "en_headings": 33
+    },
+    {
+      "id": 999469,
+      "title": "Android Studio în FTC — interfață și workflow",
+      "ro_characters": 48850,
+      "en_characters": 44591,
+      "ro_headings": 52,
+      "en_headings": 52
+    },
+    {
+      "id": 999470,
+      "title": "Bazele Java pentru FTC",
+      "ro_characters": 21846,
+      "en_characters": 20849,
+      "ro_headings": 36,
+      "en_headings": 36
+    },
+    {
+      "id": 999471,
+      "title": "OpModes în FTC",
+      "ro_characters": 21694,
+      "en_characters": 13397,
+      "ro_headings": 31,
+      "en_headings": 31
+    },
+    {
+      "id": 999472,
+      "title": "HardwareMap și configurarea hardware",
+      "ro_characters": 17351,
+      "en_characters": 10728,
+      "ro_headings": 28,
+      "en_headings": 28
+    },
+    {
+      "id": 999473,
+      "title": "DC Motors în FTC",
+      "ro_characters": 20491,
+      "en_characters": 12863,
+      "ro_headings": 35,
+      "en_headings": 35
+    },
+    {
+      "id": 999474,
+      "title": "Servos în FTC",
+      "ro_characters": 28785,
+      "en_characters": 24385,
+      "ro_headings": 47,
+      "en_headings": 47
+    },
+    {
+      "id": 999475,
+      "title": "Gamepad în FTC",
+      "ro_characters": 17066,
+      "en_characters": 10587,
+      "ro_headings": 29,
+      "en_headings": 29
+    },
+    {
+      "id": 999476,
+      "title": "Telemetry și debugging în FTC",
+      "ro_characters": 16576,
+      "en_characters": 9140,
+      "ro_headings": 28,
+      "en_headings": 28
+    },
+    {
+      "id": 999477,
+      "title": "Senzori în FTC",
+      "ro_characters": 20144,
+      "en_characters": 12792,
+      "ro_headings": 28,
+      "en_headings": 27
+    },
+    {
+      "id": 999478,
+      "title": "IMU și orientarea robotului",
+      "ro_characters": 16016,
+      "en_characters": 9166,
+      "ro_headings": 28,
+      "en_headings": 28
+    },
+    {
+      "id": 999479,
+      "title": "Mecanum drive în FTC",
+      "ro_characters": 13810,
+      "en_characters": 8082,
+      "ro_headings": 29,
+      "en_headings": 29
+    },
+    {
+      "id": 999480,
+      "title": "Arhitectura codului FTC — hardware classes și subsystems",
+      "ro_characters": 17887,
+      "en_characters": 11815,
+      "ro_headings": 39,
+      "en_headings": 39
+    },
+    {
+      "id": 999481,
+      "title": "State machines în FTC",
+      "ro_characters": 16059,
+      "en_characters": 9687,
+      "ro_headings": 33,
+      "en_headings": 33
+    },
+    {
+      "id": 999482,
+      "title": "PID în FTC — feedback, eroare și P/I/D",
+      "ro_characters": 20759,
+      "en_characters": 12910,
+      "ro_headings": 24,
+      "en_headings": 24
+    },
+    {
+      "id": 999483,
+      "title": "Cablarea și conectarea hardware-ului FTC",
+      "ro_characters": 29725,
+      "en_characters": 19978,
+      "ro_headings": 32,
+      "en_headings": 28
+    },
+    {
+      "id": 999484,
+      "title": "FTC Dashboard",
+      "ro_characters": 42688,
+      "en_characters": 32744,
+      "ro_headings": 45,
+      "en_headings": 45
+    },
+    {
+      "id": 999485,
+      "title": "Encodere în FTC — ticks, RPM, gear ratio și distanță",
+      "ro_characters": 13118,
+      "en_characters": 9954,
+      "ro_headings": 25,
+      "en_headings": 26
+    },
+    {
+      "id": 999486,
+      "title": "Feedforward în FTC — kS, kV, kA și kG",
+      "ro_characters": 23675,
+      "en_characters": 11076,
+      "ro_headings": 19,
+      "en_headings": 17
+    },
+    {
+      "id": 999487,
+      "title": "PID robust — saturare, anti-windup și derivative filtering",
+      "ro_characters": 17823,
+      "en_characters": 10046,
+      "ro_headings": 28,
+      "en_headings": 29
+    },
+    {
+      "id": 999488,
+      "title": "FTC Motor Velocity — setVelocity(), REV PIDF și controller custom",
+      "ro_characters": 12945,
+      "en_characters": 7895,
+      "ro_headings": 24,
+      "en_headings": 25
+    },
+    {
+      "id": 999489,
+      "title": "Odometrie în FTC — dead wheels, pose și coordinate frames",
+      "ro_characters": 8740,
+      "en_characters": 6024,
+      "ro_headings": 15,
+      "en_headings": 15
+    },
+    {
+      "id": 999490,
+      "title": "Power Diagnostics — battery sag, current și brownout",
+      "ro_characters": 24763,
+      "en_characters": 21976,
+      "ro_headings": 40,
+      "en_headings": 41
+    },
+    {
+      "id": 999491,
+      "title": "REV Lynx — Bulk Caching AUTO vs MANUAL",
+      "ro_characters": 11389,
+      "en_characters": 7947,
+      "ro_headings": 23,
+      "en_headings": 15
+    },
+    {
+      "id": 999492,
+      "title": "Data Validity & Freshness — null, NaN și stale data",
+      "ro_characters": 9431,
+      "en_characters": 6656,
+      "ro_headings": 23,
+      "en_headings": 14
+    },
+    {
+      "id": 999493,
+      "title": "REV Hardware Client — firmware, logs, backup și diagnostic",
+      "ro_characters": 86359,
+      "en_characters": 85698,
+      "ro_headings": 92,
+      "en_headings": 85
+    },
+    {
+      "id": 999494,
+      "title": "Experimentation & Reproducibility — CSV, A/B/A și Utility OpModes",
+      "ro_characters": 8622,
+      "en_characters": 5570,
+      "ro_headings": 21,
+      "en_headings": 10
+    },
+    {
+      "id": 999495,
+      "title": "Step Response & Tuning Lab — rise time, overshoot și settling",
+      "ro_characters": 11112,
+      "en_characters": 8444,
+      "ro_headings": 24,
+      "en_headings": 17
+    },
+    {
+      "id": 999496,
+      "title": "goBILDA Pinpoint V2 — setup, Pose2D și diagnostics",
+      "ro_characters": 11046,
+      "en_characters": 7567,
+      "ro_headings": 15,
+      "en_headings": 14
+    },
+    {
+      "id": 999497,
+      "title": "Pedro Pathing — Follower, Foresight și tuning",
+      "ro_characters": 10555,
+      "en_characters": 8049,
+      "ro_headings": 16,
+      "en_headings": 15
+    },
+    {
+      "id": 999498,
+      "title": "Autonomous → TeleOp Pose Handoff",
+      "ro_characters": 10201,
+      "en_characters": 6388,
+      "ro_headings": 15,
+      "en_headings": 13
+    },
+    {
+      "id": 999499,
+      "title": "HuskyLens în FTC — I²C, algorithms și Color Recognition",
+      "ro_characters": 8622,
+      "en_characters": 5856,
+      "ro_headings": 13,
+      "en_headings": 12
+    },
+    {
+      "id": 999500,
+      "title": "Robust HuskyLens Detection — filtering, confirmation și fallback",
+      "ro_characters": 8522,
+      "en_characters": 6046,
+      "ro_headings": 12,
+      "en_headings": 11
+    },
+    {
+      "id": 999501,
+      "title": "Limelight 3A în FTC — setup, pipelines și status",
+      "ro_characters": 9147,
+      "en_characters": 5750,
+      "ro_headings": 14,
+      "en_headings": 12
+    },
+    {
+      "id": 999502,
+      "title": "Limelight Result Validity — staleness, latency și botpose gating",
+      "ro_characters": 9100,
+      "en_characters": 5551,
+      "ro_headings": 14,
+      "en_headings": 12
+    },
+    {
+      "id": 999503,
+      "title": "AprilTag Geometry — camera pose, ftcPose și robotPose",
+      "ro_characters": 9627,
+      "en_characters": 5777,
+      "ro_headings": 13,
+      "en_headings": 11
+    },
+    {
+      "id": 999504,
+      "title": "VisionPortal & OpenCV Color Processing",
+      "ro_characters": 9881,
+      "en_characters": 5665,
+      "ro_headings": 13,
+      "en_headings": 11
+    },
+    {
+      "id": 999505,
+      "title": "Vision + Odometry Fusion — gating, latency și relocalization",
+      "ro_characters": 9614,
+      "en_characters": 5901,
+      "ro_headings": 12,
+      "en_headings": 11
+    },
+    {
+      "id": 999506,
+      "title": "Dual Independent Shooter & Backspin",
+      "ro_characters": 8087,
+      "en_characters": 4865,
+      "ro_headings": 13,
+      "en_headings": 10
+    },
+    {
+      "id": 999507,
+      "title": "Flywheel Characterization — command, velocity, voltage și current",
+      "ro_characters": 9576,
+      "en_characters": 4759,
+      "ro_headings": 14,
+      "en_headings": 12
+    },
+    {
+      "id": 999508,
+      "title": "Flywheel Recovery — velocity drop și recovery time",
+      "ro_characters": 10285,
+      "en_characters": 5517,
+      "ro_headings": 15,
+      "en_headings": 11
+    },
+    {
+      "id": 999509,
+      "title": "Shooter READY — tolerance, hysteresis și operator feedback",
+      "ro_characters": 6218,
+      "en_characters": 3761,
+      "ro_headings": 11,
+      "en_headings": 10
+    },
+    {
+      "id": 999510,
+      "title": "Shooter → Transfer Timing — non-blocking shot cadence",
+      "ro_characters": 7655,
+      "en_characters": 4111,
+      "ro_headings": 13,
+      "en_headings": 10
+    },
+    {
+      "id": 999511,
+      "title": "Axon MAX MK2 & Programmer MK2 — limits, inversion și analog feedback",
+      "ro_characters": 24009,
+      "en_characters": 20468,
+      "ro_headings": 39,
+      "en_headings": 30
+    },
+    {
+      "id": 999512,
+      "title": "Intake Jam Detection & Recovery",
+      "ro_characters": 9134,
+      "en_characters": 5107,
+      "ro_headings": 21,
+      "en_headings": 13
+    },
+    {
+      "id": 999513,
+      "title": "GitHub PR Workflow — branches, review, merge și rollback",
+      "ro_characters": 14617,
+      "en_characters": 9538,
+      "ro_headings": 27,
+      "en_headings": 18
+    },
+    {
+      "id": 999514,
+      "title": "Runtime Safety & Watchdogs — timeouts, safe stop și fault containment",
+      "ro_characters": 24011,
+      "en_characters": 19359,
+      "ro_headings": 38,
+      "en_headings": 29
+    },
+    {
+      "id": 999515,
+      "title": "FTC Research Methodology — provenance, evidence și reproducible claims",
+      "ro_characters": 8342,
+      "en_characters": 5517,
+      "ro_headings": 20,
+      "en_headings": 11
+    },
+    {
+      "id": 999516,
+      "title": "Soft Start & Slew Rate Limiting",
+      "ro_characters": 11363,
+      "en_characters": 6400,
+      "ro_headings": 24,
+      "en_headings": 12
+    },
+    {
+      "id": 999517,
+      "title": "Current-Aware Motor Control — alerts, derating și stall protection",
+      "ro_characters": 8378,
+      "en_characters": 4800,
+      "ro_headings": 20,
+      "en_headings": 12
+    },
+    {
+      "id": 999518,
+      "title": "Flywheel Alternatives — Bang-Bang & Take-Back-Half",
+      "ro_characters": 7992,
+      "en_characters": 4641,
+      "ro_headings": 13,
+      "en_headings": 11
+    },
+    {
+      "id": 999519,
+      "title": "Motion Profiles — trapezoid, constraints și reference tracking",
+      "ro_characters": 13282,
+      "en_characters": 7634,
+      "ro_headings": 27,
+      "en_headings": 16
+    },
+    {
+      "id": 999520,
+      "title": "Shooter Mechanics — compresie, hood și intrare repetabilă",
+      "ro_characters": 6865,
+      "en_characters": 4184,
+      "ro_headings": 10,
+      "en_headings": 7
+    },
+    {
+      "id": 999521,
+      "title": "Flywheel Physics — inerție, energie și forța asupra bilei",
+      "ro_characters": 15481,
+      "en_characters": 7904,
+      "ro_headings": 16,
+      "en_headings": 12
+    },
+    {
+      "id": 999522,
+      "title": "EMA în FTC — filtrarea vitezei fără a ascunde căderile",
+      "ro_characters": 6450,
+      "en_characters": 3095,
+      "ro_headings": 11,
+      "en_headings": 7
+    },
+    {
+      "id": 999523,
+      "title": "PID 2DOF — beta, gamma și derivative kick",
+      "ro_characters": 9425,
+      "en_characters": 5735,
+      "ro_headings": 12,
+      "en_headings": 10
+    },
+    {
+      "id": 999524,
+      "title": "FTC Runtime — referințe Java, GC și timp de loop",
+      "ro_characters": 8558,
+      "en_characters": 4918,
+      "ro_headings": 20,
+      "en_headings": 11
+    },
+    {
+      "id": 999525,
+      "title": "Shooter Calibration Lab — o bilă, două bile, patru bile",
+      "ro_characters": 5844,
+      "en_characters": 3614,
+      "ro_headings": 11,
+      "en_headings": 9
+    },
+    {
+      "id": 999526,
+      "title": "FTC SDK Advanced Hardware APIs — VoltageSensor și DcMotorEx",
+      "ro_characters": 10843,
+      "en_characters": 5754,
+      "ro_headings": 21,
+      "en_headings": 12
+    },
+    {
+      "id": 999527,
+      "title": "FTC SDK Navigation Types — Pose2D, Pose3D, Quaternion și Units",
+      "ro_characters": 9089,
+      "en_characters": 5469,
+      "ro_headings": 20,
+      "en_headings": 11
+    },
+    {
+      "id": 999528,
+      "title": "FTC SDK Raw I/O — Analog, Digital, I²C și PWM",
+      "ro_characters": 12456,
+      "en_characters": 7990,
+      "ro_headings": 22,
+      "en_headings": 13
+    },
+    {
+      "id": 999529,
+      "title": "LynxModule Deep Dive — hubs, RS-485 și bulk I/O",
+      "ro_characters": 17385,
+      "en_characters": 13406,
+      "ro_headings": 28,
+      "en_headings": 18
+    },
+    {
+      "id": 999530,
+      "title": "RobotLog & Match Diagnostics — logs care chiar salvează un meci",
+      "ro_characters": 54829,
+      "en_characters": 51651,
+      "ro_headings": 64,
+      "en_headings": 56
+    },
+    {
+      "id": 999531,
+      "title": "Gradle & Maven în FTC — group, artifact, version și transitive dependencies",
+      "ro_characters": 16090,
+      "en_characters": 13272,
+      "ro_headings": 29,
+      "en_headings": 16
+    },
+    {
+      "id": 999532,
+      "title": "Dependency Conflicts în FTC — exclusions fără magie neagră",
+      "ro_characters": 9081,
+      "en_characters": 5481,
+      "ro_headings": 19,
+      "en_headings": 7
+    },
+    {
+      "id": 999533,
+      "title": "Sloth — hot reload, @Pinned și full install",
+      "ro_characters": 8049,
+      "en_characters": 4740,
+      "ro_headings": 21,
+      "en_headings": 7
+    },
+    {
+      "id": 999534,
+      "title": "Slothboard, FTC Dashboard & Panels — cine îl înlocuiește pe cine",
+      "ro_characters": 7587,
+      "en_characters": 5180,
+      "ro_headings": 19,
+      "en_headings": 6
+    },
+    {
+      "id": 999535,
+      "title": "FTC Library Map — SDK, Pedro, Road Runner, Ivy, NextFTC, FTCLib",
+      "ro_characters": 7852,
+      "en_characters": 5335,
+      "ro_headings": 18,
+      "en_headings": 9
+    },
+    {
+      "id": 999536,
+      "title": "Command Architecture — scheduler, subsystem, requirement și lifecycle",
+      "ro_characters": 6676,
+      "en_characters": 5938,
+      "ro_headings": 16,
+      "en_headings": 7
+    },
+    {
+      "id": 999537,
+      "title": "Ivy — commands, priorities, requirements și Pedro integration",
+      "ro_characters": 8290,
+      "en_characters": 5481,
+      "ro_headings": 21,
+      "en_headings": 6
+    },
+    {
+      "id": 999538,
+      "title": "NextFTC v2 — Mechanism, Commands, Hardware și Control",
+      "ro_characters": 7397,
+      "en_characters": 3933,
+      "ro_headings": 19,
+      "en_headings": 4
+    },
+    {
+      "id": 999539,
+      "title": "FTCLib Command-Based — CommandScheduler, groups și CommandOpMode",
+      "ro_characters": 8859,
+      "en_characters": 6434,
+      "ro_headings": 20,
+      "en_headings": 6
+    },
+    {
+      "id": 999540,
+      "title": "FSM vs Ivy vs NextFTC vs FTCLib — cum alegi arhitectura",
+      "ro_characters": 6477,
+      "en_characters": 4941,
+      "ro_headings": 18,
+      "en_headings": 5
+    },
+    {
+      "id": 999541,
+      "title": "Pedro 3 Deep Dive — Follower, Foresight și architecture",
+      "ro_characters": 13731,
+      "en_characters": 7951,
+      "ro_headings": 16,
+      "en_headings": 7
+    },
+    {
+      "id": 999542,
+      "title": "Pedro 3 Constraints — velocity, acceleration, braking și endpoints",
+      "ro_characters": 12258,
+      "en_characters": 7198,
+      "ro_headings": 12,
+      "en_headings": 5
+    },
+    {
+      "id": 999543,
+      "title": "Pedro 3 AutoTune, Debugging și Dynamic Pathing",
+      "ro_characters": 9636,
+      "en_characters": 6090,
+      "ro_headings": 12,
+      "en_headings": 6
+    },
+    {
+      "id": 999544,
+      "title": "Road Runner 1.0.x — core, actions, ftc și architecture",
+      "ro_characters": 10595,
+      "en_characters": 6451,
+      "ro_headings": 14,
+      "en_headings": 6
+    },
+    {
+      "id": 999545,
+      "title": "Road Runner Actions — sequential, parallel și cooperative execution",
+      "ro_characters": 10623,
+      "en_characters": 5480,
+      "ro_headings": 14,
+      "en_headings": 6
+    },
+    {
+      "id": 999546,
+      "title": "Road Runner 1.0 — tuning, constraints, pose mapping și cancellation",
+      "ro_characters": 12522,
+      "en_characters": 5596,
+      "ro_headings": 17,
+      "en_headings": 6
+    },
+    {
+      "id": 999547,
+      "title": "Threads în FTC — concurrency, scheduling și costul real",
+      "ro_characters": 15267,
+      "en_characters": 11353,
+      "ro_headings": 17,
+      "en_headings": 12
+    },
+    {
+      "id": 999548,
+      "title": "Shared State — volatile, synchronized și atomics",
+      "ro_characters": 7297,
+      "en_characters": 3990,
+      "ro_headings": 9,
+      "en_headings": 5
+    },
+    {
+      "id": 999549,
+      "title": "Mutex, Semaphore și Deadlock — semaforul pe bune",
+      "ro_characters": 6805,
+      "en_characters": 3911,
+      "ro_headings": 9,
+      "en_headings": 4
+    },
+    {
+      "id": 999550,
+      "title": "Producer–Consumer & ExecutorService — workers fără haos",
+      "ro_characters": 7772,
+      "en_characters": 4291,
+      "ro_headings": 10,
+      "en_headings": 4
+    },
+    {
+      "id": 999551,
+      "title": "FTC Real-Time-ish Design — loop jitter, deadlines și non-blocking",
+      "ro_characters": 5590,
+      "en_characters": 3244,
+      "ro_headings": 10,
+      "en_headings": 6
+    },
+    {
+      "id": 999552,
+      "title": "State Estimation — state, measurement, noise și covariance",
+      "ro_characters": 7680,
+      "en_characters": 4472,
+      "ro_headings": 10,
+      "en_headings": 6
+    },
+    {
+      "id": 999553,
+      "title": "Complementary Filter — fusion simplu înainte de Kalman",
+      "ro_characters": 7964,
+      "en_characters": 4177,
+      "ro_headings": 11,
+      "en_headings": 5
+    },
+    {
+      "id": 999554,
+      "title": "Kalman Filter 1D — prediction, correction și Kalman gain",
+      "ro_characters": 8205,
+      "en_characters": 4394,
+      "ro_headings": 13,
+      "en_headings": 5
+    },
+    {
+      "id": 999555,
+      "title": "EKF pentru robot — nonlinear motion și Jacobians",
+      "ro_characters": 8114,
+      "en_characters": 4355,
+      "ro_headings": 12,
+      "en_headings": 6
+    },
+    {
+      "id": 999556,
+      "title": "Vision Fusion — latency, gating și Mahalanobis distance",
+      "ro_characters": 6592,
+      "en_characters": 6062,
+      "ro_headings": 9,
+      "en_headings": 9
+    },
+    {
+      "id": 999557,
+      "title": "State-Space Control — x, A, B, C, D fără magie",
+      "ro_characters": 10132,
+      "en_characters": 8757,
+      "ro_headings": 12,
+      "en_headings": 12
+    },
+    {
+      "id": 999558,
+      "title": "LQR — control optim cu Q și R",
+      "ro_characters": 9616,
+      "en_characters": 8293,
+      "ro_headings": 11,
+      "en_headings": 11
+    },
+    {
+      "id": 999559,
+      "title": "MPC — Model Predictive Control cu constraints",
+      "ro_characters": 10045,
+      "en_characters": 8639,
+      "ro_headings": 15,
+      "en_headings": 15
+    },
+    {
+      "id": 999560,
+      "title": "System Identification — cum obții un model din date",
+      "ro_characters": 7979,
+      "en_characters": 7267,
+      "ro_headings": 11,
+      "en_headings": 11
+    },
+    {
+      "id": 999561,
+      "title": "PID vs LQR vs MPC — când merită complexitatea",
+      "ro_characters": 9156,
+      "en_characters": 8000,
+      "ro_headings": 10,
+      "en_headings": 10
+    },
+    {
+      "id": 999562,
+      "title": "Localization vs Mapping vs SLAM — ce problemă rezolvi",
+      "ro_characters": 8172,
+      "en_characters": 6803,
+      "ro_headings": 10,
+      "en_headings": 10
+    },
+    {
+      "id": 999563,
+      "title": "Landmarks & Data Association — ce observație aparține cui",
+      "ro_characters": 10061,
+      "en_characters": 8307,
+      "ro_headings": 11,
+      "en_headings": 11
+    },
+    {
+      "id": 999564,
+      "title": "Pose Graph & Loop Closure — corectarea drift-ului global",
+      "ro_characters": 10281,
+      "en_characters": 8503,
+      "ro_headings": 12,
+      "en_headings": 12
+    },
+    {
+      "id": 999565,
+      "title": "SLAM în FTC — când este util și când este overkill",
+      "ro_characters": 10183,
+      "en_characters": 8770,
+      "ro_headings": 11,
+      "en_headings": 11
+    },
+    {
+      "id": 999566,
+      "title": "Kinematics & Coordinate Transforms — forward, inverse, robot-centric și field-centric",
+      "ro_characters": 8849,
+      "en_characters": 7548,
+      "ro_headings": 12,
+      "en_headings": 12
+    },
+    {
+      "id": 999567,
+      "title": "AprilTag Clusters & SDK 12.0 — Single vs Cluster detections",
+      "ro_characters": 9172,
+      "en_characters": 7598,
+      "ro_headings": 12,
+      "en_headings": 12
+    },
+    {
+      "id": 999568,
+      "title": "Vision Performance & Camera Lifecycle — FPS, resolution, decimation și CPU",
+      "ro_characters": 9382,
+      "en_characters": 7949,
+      "ro_headings": 11,
+      "en_headings": 11
+    },
+    {
+      "id": 999569,
+      "title": "Simulation & Offline Testing — pure Java, replay și EOCV-Sim",
+      "ro_characters": 8362,
+      "en_characters": 8030,
+      "ro_headings": 20,
+      "en_headings": 21
+    },
+    {
+      "id": 999570,
+      "title": "Mechanism State Machines — intake, transfer, jam și override",
+      "ro_characters": 5199,
+      "en_characters": 5166,
+      "ro_headings": 16,
+      "en_headings": 17
+    },
+    {
+      "id": 999571,
+      "title": "Beam-break Projectile Detection — timing fără ghicit",
+      "ro_characters": 5547,
+      "en_characters": 5139,
+      "ro_headings": 17,
+      "en_headings": 18
+    },
+    {
+      "id": 999572,
+      "title": "Driver Station — stări, E-STOP, warning-uri și erori",
+      "ro_characters": 10191,
+      "en_characters": 8043,
+      "ro_headings": 10,
+      "en_headings": 10
+    },
+    {
+      "id": 999573,
+      "title": "Driver Hub — pornire, baterie, USB și recuperare",
+      "ro_characters": 18153,
+      "en_characters": 16547,
+      "ro_headings": 19,
+      "en_headings": 19
+    },
+    {
+      "id": 999574,
+      "title": "Comunicații FTC — Wi-Fi, ping, deconectări și diagnostic",
+      "ro_characters": 59044,
+      "en_characters": 57292,
+      "ro_headings": 61,
+      "en_headings": 61
+    },
+    {
+      "id": 999575,
+      "title": "ESD în FTC — efecte, prevenție și diagnostic",
+      "ro_characters": 10416,
+      "en_characters": 8791,
+      "ro_headings": 10,
+      "en_headings": 10
+    },
+    {
+      "id": 999576,
+      "title": "Homing și limite — zero, senzori și mecanisme",
+      "ro_characters": 11928,
+      "en_characters": 9862,
+      "ro_headings": 12,
+      "en_headings": 12
+    },
+    {
+      "id": 999577,
+      "title": "Oprire, restart și reluarea programului FTC",
+      "ro_characters": 11289,
+      "en_characters": 8767,
+      "ro_headings": 11,
+      "en_headings": 11
+    },
+    {
+      "id": 999584,
+      "title": "Competition Manual / Game Manual",
+      "ro_characters": 23422,
+      "en_characters": 12682,
+      "ro_headings": 32,
+      "en_headings": 33
+    },
+    {
+      "id": 999585,
+      "title": "Robotul FTC",
+      "ro_characters": 28492,
+      "en_characters": 14620,
+      "ro_headings": 34,
+      "en_headings": 29
+    },
+    {
+      "id": 999586,
+      "title": "FTC Control System",
+      "ro_characters": 46021,
+      "en_characters": 35155,
+      "ro_headings": 50,
+      "en_headings": 50
+    },
+    {
+      "id": 999587,
+      "title": "Cum funcționează un meci FTC",
+      "ro_characters": 24416,
+      "en_characters": 14609,
+      "ro_headings": 29,
+      "en_headings": 29
+    },
+    {
+      "id": 999588,
+      "title": "Events & competiții FTC",
+      "ro_characters": 41507,
+      "en_characters": 23100,
+      "ro_headings": 69,
+      "en_headings": 45
+    },
+    {
+      "id": 999589,
+      "title": "BIOBUZZ 2026–2027",
+      "ro_characters": 31525,
+      "en_characters": 20150,
+      "ro_headings": 48,
+      "en_headings": 39
+    },
+    {
+      "id": 999591,
+      "title": "Prima autonomie completă — Pedro, Road Runner și simulare",
+      "ro_characters": 10088,
+      "en_characters": 8777,
+      "ro_headings": 8,
+      "en_headings": 8
+    },
+    {
+      "id": 999592,
+      "title": "Matematică pentru control FTC — grafice, limită, derivată și integrală",
+      "ro_characters": 7813,
+      "en_characters": 6423,
+      "ro_headings": 9,
+      "en_headings": 9
+    },
+    {
+      "id": 999594,
+      "title": "Matematica senzorului de culoare — RGB, Euclid, Manhattan și saturație",
+      "ro_characters": 7582,
+      "en_characters": 6641,
+      "ro_headings": 7,
+      "en_headings": 7
+    },
+    {
+      "id": 999619,
+      "title": "Lungimea de arc — integrala pe traseu",
+      "ro_characters": 8151,
+      "en_characters": 6703,
+      "ro_headings": 8,
+      "en_headings": 8
+    },
+    {
+      "id": 999620,
+      "title": "Curba Bézier — de la LERP la De Casteljau",
+      "ro_characters": 5318,
+      "en_characters": 4304,
+      "ro_headings": 4,
+      "en_headings": 4
+    },
+    {
+      "id": 999621,
+      "title": "Continuitatea între curbe — C¹, C², G¹ și G²",
+      "ro_characters": 5348,
+      "en_characters": 4353,
+      "ro_headings": 3,
+      "en_headings": 3
+    },
+    {
+      "id": 999622,
+      "title": "Spline Hermite cubic — poziții și tangente",
+      "ro_characters": 4569,
+      "en_characters": 4081,
+      "ro_headings": 5,
+      "en_headings": 5
+    },
+    {
+      "id": 999623,
+      "title": "Curbura și accelerația laterală",
+      "ro_characters": 5729,
+      "en_characters": 4745,
+      "ro_headings": 4,
+      "en_headings": 4
+    },
+    {
+      "id": 999624,
+      "title": "Markeri în autonomie — timp și distanță",
+      "ro_characters": 4368,
+      "en_characters": 3766,
+      "ro_headings": 4,
+      "en_headings": 4
+    },
+    {
+      "id": 999625,
+      "title": "Traseu, heading și traiectorie",
+      "ro_characters": 5690,
+      "en_characters": 4774,
+      "ro_headings": 4,
+      "en_headings": 4
+    },
+    {
+      "id": 999626,
+      "title": "Regresie în Pedro AutoTune — răspuns și frânare",
+      "ro_characters": 6248,
+      "en_characters": 4984,
+      "ro_headings": 3,
+      "en_headings": 3
+    },
+    {
+      "id": 999627,
+      "title": "Pole placement — câștigurile unui PI de viteză",
+      "ro_characters": 10095,
+      "en_characters": 8156,
+      "ro_headings": 5,
+      "en_headings": 5
+    },
+    {
+      "id": 999628,
+      "title": "Hermite quintic în Road Runner",
+      "ro_characters": 5599,
+      "en_characters": 4646,
+      "ro_headings": 4,
+      "en_headings": 4
+    },
+    {
+      "id": 999629,
+      "title": "Regresie liniară în Road Runner — kS și kV",
+      "ro_characters": 6971,
+      "en_characters": 5672,
+      "ro_headings": 7,
+      "en_headings": 7
+    },
+    {
+      "id": 999630,
+      "title": "Tangenta unei curbe Bézier",
+      "ro_characters": 4394,
+      "en_characters": 3857,
+      "ro_headings": 4,
+      "en_headings": 4
+    },
+    {
+      "id": 999680,
+      "title": "Motor DC cu perii — câmp magnetic, cuplu și comutație",
+      "ro_characters": 6485,
+      "en_characters": 5188,
+      "ro_headings": 8,
+      "en_headings": 8
+    },
+    {
+      "id": 999681,
+      "title": "Electricitate pentru FTC — sarcină, tensiune și putere",
+      "ro_characters": 6197,
+      "en_characters": 4819,
+      "ro_headings": 8,
+      "en_headings": 8
+    },
+    {
+      "id": 999682,
+      "title": "De la motorul DC la matrice și funcția de transfer",
+      "ro_characters": 10623,
+      "en_characters": 8669,
+      "ro_headings": 10,
+      "en_headings": 10
+    },
+    {
+      "id": 999683,
+      "title": "Inductanță și Back EMF — de ce scade curentul când motorul accelerează",
+      "ro_characters": 6258,
+      "en_characters": 4854,
+      "ro_headings": 8,
+      "en_headings": 8
+    },
+    {
+      "id": 999684,
+      "title": "Funcții de mai multe variabile — de la pantă la Jacobian și Hessian",
+      "ro_characters": 5932,
+      "en_characters": 4475,
+      "ro_headings": 8,
+      "en_headings": 8
+    },
+    {
+      "id": 999685,
+      "title": "Transformări liniare — coloane, determinant și direcții proprii",
+      "ro_characters": 6023,
+      "en_characters": 4485,
+      "ro_headings": 7,
+      "en_headings": 7
+    },
+    {
+      "id": 999686,
+      "title": "Integrale de contur — cum apare 2πi pe cercul unitate",
+      "ro_characters": 7923,
+      "en_characters": 5983,
+      "ro_headings": 8,
+      "en_headings": 8
+    },
+    {
+      "id": 999687,
+      "title": "Ecuații diferențiale — exponentul, amortizarea și rădăcina dublă",
+      "ro_characters": 7760,
+      "en_characters": 5762,
+      "ro_headings": 8,
+      "en_headings": 8
+    },
+    {
+      "id": 999688,
+      "title": "Stabilitate Lyapunov — cum demonstrezi scăderea fără să rezolvi ecuația",
+      "ro_characters": 8469,
+      "en_characters": 6423,
+      "ro_headings": 9,
+      "en_headings": 9
+    },
+    {
+      "id": 999689,
+      "title": "FTCLib PIDFController 2.1.1 — starea, perioada și schimbarea țintei",
+      "ro_characters": 6444,
+      "en_characters": 5421,
+      "ro_headings": 7,
+      "en_headings": 7
+    },
+    {
+      "id": 999690,
+      "title": "Anti-windup — back-calculation din comanda executată",
+      "ro_characters": 5934,
+      "en_characters": 4432,
+      "ro_headings": 7,
+      "en_headings": 7
+    },
+    {
+      "id": 999691,
+      "title": "Anti-windup — limitarea contribuției integrale",
+      "ro_characters": 6020,
+      "en_characters": 4262,
+      "ro_headings": 8,
+      "en_headings": 8
+    },
+    {
+      "id": 999692,
+      "title": "Anti-windup — integrarea condiționată în ambele sensuri",
+      "ro_characters": 6277,
+      "en_characters": 4486,
+      "ro_headings": 7,
+      "en_headings": 7
+    },
+    {
+      "id": 999693,
+      "title": "Limelight 3A — urmărirea unui AprilTag cu un suport panoramic",
+      "ro_characters": 7754,
+      "en_characters": 5880,
+      "ro_headings": 9,
+      "en_headings": 9
+    },
+    {
+      "id": 999694,
+      "title": "Limelight și predicție — timestamp, întârziere și cadre pierdute",
+      "ro_characters": 7855,
+      "en_characters": 6129,
+      "ro_headings": 8,
+      "en_headings": 8
+    },
+    {
+      "id": 999695,
+      "title": "Filtru trece-jos de ordinul întâi — EMA, timp fizic și frecvență",
+      "ro_characters": 5428,
+      "en_characters": 4123,
+      "ro_headings": 7,
+      "en_headings": 7
+    },
+    {
+      "id": 999696,
+      "title": "Kalman matricial — de la un unghi la unghi și viteză",
+      "ro_characters": 8481,
+      "en_characters": 6431,
+      "ro_headings": 9,
+      "en_headings": 9
+    },
+    {
+      "id": 999707,
+      "title": "Atelierul FTC — scule, siguranță și buget",
+      "ro_characters": 20345,
+      "en_characters": 18982,
+      "ro_headings": 15,
+      "en_headings": 16
+    },
+    {
+      "id": 999708,
+      "title": "Șublerul, măsurarea și toleranțele",
+      "ro_characters": 12596,
+      "en_characters": 13314,
+      "ro_headings": 11,
+      "en_headings": 13
+    },
+    {
+      "id": 999709,
+      "title": "Șuruburi, piulițe, șaibe și strângere",
+      "ro_characters": 16221,
+      "en_characters": 15348,
+      "ro_headings": 13,
+      "en_headings": 13
+    },
+    {
+      "id": 999710,
+      "title": "Tablă, profile, imprimare 3D și fabricație",
+      "ro_characters": 21660,
+      "en_characters": 19467,
+      "ro_headings": 14,
+      "en_headings": 14
+    },
+    {
+      "id": 999711,
+      "title": "goBILDA, REV DUO și piesele mecanice FTC",
+      "ro_characters": 21727,
+      "en_characters": 19153,
+      "ro_headings": 17,
+      "en_headings": 17
+    },
+    {
+      "id": 999712,
+      "title": "CAD parametric — schiță, cote și prima piesă",
+      "ro_characters": 23769,
+      "en_characters": 20904,
+      "ro_headings": 16,
+      "en_headings": 16
+    },
+    {
+      "id": 999713,
+      "title": "Axe, rulmenți, roți dințate, curele și lanț",
+      "ro_characters": 18653,
+      "en_characters": 16316,
+      "ro_headings": 16,
+      "en_headings": 16
+    },
+    {
+      "id": 999714,
+      "title": "Ansambluri CAD — mates, cursă și interferențe",
+      "ro_characters": 20682,
+      "en_characters": 18190,
+      "ro_headings": 16,
+      "en_headings": 16
+    },
+    {
+      "id": 999715,
+      "title": "Șasiu, braț, lift și intake — proiectare mecanică",
+      "ro_characters": 22777,
+      "en_characters": 19413,
+      "ro_headings": 18,
+      "en_headings": 18
+    },
+    {
+      "id": 999716,
+      "title": "Din CAD în atelier — desen, BOM și prima piesă",
+      "ro_characters": 16371,
+      "en_characters": 17266,
+      "ro_headings": 15,
+      "en_headings": 17
+    },
+    {
+      "id": 999726,
+      "title": "Bride, adezivi și căruciorul robotului",
+      "ro_characters": 7848,
+      "en_characters": 6871,
+      "ro_headings": 7,
+      "en_headings": 7
+    },
+    {
+      "id": 999727,
+      "title": "Atelier de cabluri — sertizare, lipire și verificare",
+      "ro_characters": 6811,
+      "en_characters": 6051,
+      "ro_headings": 6,
+      "en_headings": 6
+    },
+    {
+      "id": 999728,
+      "title": "Materiale industriale și fabricația structurii",
+      "ro_characters": 7672,
+      "en_characters": 6798,
+      "ro_headings": 7,
+      "en_headings": 7
+    },
+    {
+      "id": 999729,
+      "title": "Angrenaje, profile de curea și PTO",
+      "ro_characters": 7628,
+      "en_characters": 6750,
+      "ro_headings": 7,
+      "en_headings": 7
+    },
+    {
+      "id": 999730,
+      "title": "Glisiere FTC — MiSUMI, Viper, șnur și curea",
+      "ro_characters": 10602,
+      "en_characters": 9401,
+      "ro_headings": 8,
+      "en_headings": 8
+    },
+    {
+      "id": 999731,
+      "title": "Clești, intake activ și sortare",
+      "ro_characters": 7633,
+      "en_characters": 6594,
+      "ro_headings": 7,
+      "en_headings": 7
+    },
+    {
+      "id": 999732,
+      "title": "Șasiu custom — cadru în H, rigiditate și vibrații",
+      "ro_characters": 6911,
+      "en_characters": 6193,
+      "ro_headings": 8,
+      "en_headings": 8
+    },
+    {
+      "id": 999733,
+      "title": "Teren BIOBUZZ — montaj, toleranțe și probe de autonomie",
+      "ro_characters": 8729,
+      "en_characters": 6688,
+      "ro_headings": 7,
+      "en_headings": 6
+    },
+    {
+      "id": 999734,
+      "title": "Flywheel, hood și turelă — configurații mecanice",
+      "ro_characters": 9158,
+      "en_characters": 6928,
+      "ro_headings": 8,
+      "en_headings": 6
+    },
+    {
+      "id": 999764,
+      "title": "PR în FTC — roluri, calendar și legătura cu departamentele",
+      "ro_characters": 4383,
+      "en_characters": 4170,
+      "ro_headings": 4,
+      "en_headings": 4
+    },
+    {
+      "id": 999765,
+      "title": "Caietul echipei și portofoliul FTC — structură, dovezi și awards",
+      "ro_characters": 4936,
+      "en_characters": 4580,
+      "ro_headings": 6,
+      "en_headings": 6
+    },
+    {
+      "id": 999766,
+      "title": "Comunicare clară — dicție, conversație, prezentare și interviu",
+      "ro_characters": 4209,
+      "en_characters": 4111,
+      "ro_headings": 6,
+      "en_headings": 6
+    },
+    {
+      "id": 999767,
+      "title": "Design PR — identitate, caiet, stand, tricouri și stickere",
+      "ro_characters": 5427,
+      "en_characters": 4847,
+      "ro_headings": 7,
+      "en_headings": 7
+    },
+    {
+      "id": 999768,
+      "title": "Foto și video FTC — filmare, montaj, subtitrări și export",
+      "ro_characters": 4263,
+      "en_characters": 3932,
+      "ro_headings": 6,
+      "en_headings": 6
+    },
+    {
+      "id": 999769,
+      "title": "Social media și outreach — hashtag-uri, trenduri, meme-uri și impact",
+      "ro_characters": 4271,
+      "en_characters": 3860,
+      "ro_headings": 6,
+      "en_headings": 6
+    },
+    {
+      "id": 999770,
+      "title": "Fundraising FTC — nevoi, sponsori și tipuri de colaborare",
+      "ro_characters": 4302,
+      "en_characters": 4080,
+      "ro_headings": 5,
+      "en_headings": 5
+    },
+    {
+      "id": 999771,
+      "title": "Apeluri și emailuri către sponsori — script, revenire și refuz",
+      "ro_characters": 4679,
+      "en_characters": 4335,
+      "ro_headings": 5,
+      "en_headings": 5
+    },
+    {
+      "id": 999772,
+      "title": "CRM pentru sponsori — Excel, statusuri și următoarea acțiune",
+      "ro_characters": 4164,
+      "en_characters": 3871,
+      "ro_headings": 5,
+      "en_headings": 5
+    },
+    {
+      "id": 999773,
+      "title": "Contracte și relația cu sponsorii — clauze, obligații și raportare",
+      "ro_characters": 4517,
+      "en_characters": 4197,
+      "ro_headings": 5,
+      "en_headings": 5
+    },
+    {
+      "id": 999774,
+      "title": "Jurnal de programare — revizii, teste și decizii",
+      "ro_characters": 3234,
+      "en_characters": 3013,
+      "ro_headings": 4,
+      "en_headings": 4
+    },
+    {
+      "id": 999775,
+      "title": "Jurnal CAD și mecanică — prototipuri, cote și fabricație",
+      "ro_characters": 3183,
+      "en_characters": 3074,
+      "ro_headings": 4,
+      "en_headings": 4
+    },
+    {
+      "id": 999776,
+      "title": "Jurnal PR — materiale, evenimente și dovezi de impact",
+      "ro_characters": 2934,
+      "en_characters": 2837,
+      "ro_headings": 5,
+      "en_headings": 5
+    },
+    {
+      "id": 999777,
+      "title": "Jurnal FR — discuții, decizii și predarea relațiilor",
+      "ro_characters": 3323,
+      "en_characters": 3061,
+      "ro_headings": 4,
+      "en_headings": 4
+    },
+    {
+      "id": 999779,
+      "title": "Bannere, afișe și sisteme de expunere — dimensiuni, vectorizare și QR pentru print",
+      "ro_characters": 14403,
+      "en_characters": 12795,
+      "ro_headings": 10,
+      "en_headings": 10
+    }
+  ]
+}
