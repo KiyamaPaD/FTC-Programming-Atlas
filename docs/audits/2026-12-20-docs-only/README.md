@@ -11,3 +11,9 @@ The 15 PR/FR lesson bodies now have manually edited English equivalents, includi
 English resources include the 200-row sponsor CRM, four journals, design brief, collaboration discussion sheet, call/email script, original editable page layout, A3 and 850×2000 mm roller-banner grids, preview and print brief. Workbook status/count formulas, missing-step handling and contact-stop behaviour were exercised and the template restored empty. Saved formula, font/style and worksheet-order checks passed. All four sheet previews and English SVG previews were inspected. No physical print or QR scan validation is claimed. QR graphic areas are placeholders.
 
 Publication migrations must not be rerun after application. Existing canonical Romanian source takes precedence over the historical initial curriculum seed to prevent reintroducing removed exercises.
+
+## Live publication evidence
+
+Source/data commit `cca576f22479dd45d722e800ee3a06c5bdb249f2`, CI run 50608854243 succeeded. Database coverage is 183/183 English lesson bodies, zero missing. All 15 new EN bodies matched exact post-read comparison after media-ID substitution (556 and 557). All 21 English public assets returned HTTP 200 and matched source bytes, with semantic HTML comparison for the Netlify-normalized script page. Browser confirmed RO/EN print text, English image load, English CRM and XLSX link, and cleaned REV documentation. The language switch was exercised from the map in both directions.
+
+The finishing UI patch translates the new PR/FR/journal and existing CAD/mechanics category labels in the English interface. Release v160 invalidates the immutable runtime URLs. Its local 161 tests and release/mobile build checks pass.

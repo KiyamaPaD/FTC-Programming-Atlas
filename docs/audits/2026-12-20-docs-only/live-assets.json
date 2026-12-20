@@ -1,0 +1,149 @@
+[
+  {
+    "file": "downloads/pr-fr/Macheta-Pagina-EN.svg",
+    "status": 200,
+    "bytes": 1719,
+    "matches": true,
+    "sha256": "cf4345d14793f70b56ba1a9e60446d909c0fcb499814240def9bc35aa3907ce5"
+  },
+  {
+    "file": "downloads/pr-fr/Script-Apel-Email-EN.html",
+    "status": 200,
+    "bytes": 4847,
+    "matches": true,
+    "sha256": "e495a683299500dfb7abcb76a997530cbd5f2d15b61ef14e6b92757185a926a2"
+  },
+  {
+    "file": "downloads/pr-fr/Jurnal-CAD-Mecanica-EN.md",
+    "status": 200,
+    "bytes": 572,
+    "matches": true,
+    "sha256": "a214fc3119d10f67f72be2c7de0845e262f2092938bd82b733b13709e1fc9662"
+  },
+  {
+    "file": "downloads/pr-fr/FTC-Atlas-CRM-Sponsori-EN.xlsx",
+    "status": 200,
+    "bytes": 41230,
+    "matches": true,
+    "sha256": "9f63c23d9295f5f919eaca9d28f0a7abcdb44cac7be32bb5a366358d7f182554"
+  },
+  {
+    "file": "downloads/pr-fr/Jurnal-Programare-EN.md",
+    "status": 200,
+    "bytes": 505,
+    "matches": true,
+    "sha256": "917da707d72fbfdfd0027325b5dfb5042b3f8dd72facb6a1133144ac2c66e6f5"
+  },
+  {
+    "file": "downloads/pr-fr/Colaborare-Fisa-Discutie-EN.md",
+    "status": 200,
+    "bytes": 916,
+    "matches": true,
+    "sha256": "9e2cbd1ae4dbcff619834398960bce43157e74aa1eeff2068c1da2edc017ce12"
+  },
+  {
+    "file": "downloads/pr-fr/Macheta-Pagina-EN.png",
+    "status": 200,
+    "bytes": 50868,
+    "matches": true,
+    "sha256": "c1ad6a3782e6cf3406eef453e898b9366955e92dc81c4fee62951fd8f559029d"
+  },
+  {
+    "file": "downloads/pr-fr/FTC-Atlas-Kit-PR-FR-EN.zip",
+    "status": 200,
+    "bytes": 81249,
+    "matches": true,
+    "sha256": "5d7cfcb19f5ee6f826a48319bea567c5c1b28e76b3e37395b0d475d266132616"
+  },
+  {
+    "file": "downloads/pr-fr/Jurnal-FR-EN.md",
+    "status": 200,
+    "bytes": 540,
+    "matches": true,
+    "sha256": "44e549a25281e23808d6f39eb51c10f24f17892bc7405e1ce3f841134ebc3dbd"
+  },
+  {
+    "file": "downloads/pr-fr/Brief-Design-EN.md",
+    "status": 200,
+    "bytes": 401,
+    "matches": true,
+    "sha256": "867128259e467ec82fa9453886f2c3989f89f87acf827ee0ff0ed878e6ed4e93"
+  },
+  {
+    "file": "downloads/pr-fr/Jurnal-PR-EN.md",
+    "status": 200,
+    "bytes": 604,
+    "matches": true,
+    "sha256": "913688c2e4e1a2858a82c3cb7df2d8542055d0795ad4a8573ef3548c88365587"
+  },
+  {
+    "file": "downloads/pr-fr/SHA256SUMS-EN.txt",
+    "status": 200,
+    "bytes": 972,
+    "matches": true,
+    "sha256": "08f809ef2d695c9f7aa5df311a517d20003ad747cade0e14a4ee3aef4645fdff"
+  },
+  {
+    "file": "downloads/pr-fr/README-EN.md",
+    "status": 200,
+    "bytes": 922,
+    "matches": true,
+    "sha256": "e678bebb6bcbcb2910a431a44671bc62ab5ec05c2297c84127677fe28074d336"
+  },
+  {
+    "file": "downloads/pr-fr/print/Afis-A3-Grila-EN.svg",
+    "status": 200,
+    "bytes": 1846,
+    "matches": true,
+    "sha256": "9826fc39cc04cd28c114673e6900c4651026b3871b672e31ed55e6bd2de80b91"
+  },
+  {
+    "file": "downloads/pr-fr/print/Fisa-Productie-Print-EN.md",
+    "status": 200,
+    "bytes": 1064,
+    "matches": true,
+    "sha256": "faf22db29e97d2ace7396a7d554b46c8dc4973d7ef73c7f74a8d429f5fda2b56"
+  },
+  {
+    "file": "downloads/pr-fr/print/Rollup-850x2000-Grila-EN.svg",
+    "status": 200,
+    "bytes": 2087,
+    "matches": true,
+    "sha256": "66ce246261a7fcac160458710114f98fe497036b7642f1d865894e05711255dd"
+  },
+  {
+    "file": "downloads/pr-fr/print/Previzualizare-Afis-Rollup-EN.png",
+    "status": 200,
+    "bytes": 58383,
+    "matches": true,
+    "sha256": "0879a6708a066d0715bed75225dbf67c01feb559c01a2c37d850cb2d8c12006b"
+  },
+  {
+    "file": "downloads/pr-fr/print/Previzualizare-Afis-Rollup-EN.svg",
+    "status": 200,
+    "bytes": 2876,
+    "matches": true,
+    "sha256": "32ce60cb32f80fc13e1e845c554bbef80f82dc12633f99972ae915201d26f263"
+  },
+  {
+    "file": "downloads/pr-fr/print/FTC-Atlas-Print-PR-EN.zip",
+    "status": 200,
+    "bytes": 57342,
+    "matches": true,
+    "sha256": "416ae0bd9b5d4c37c14218ba3dddb4b42430182f8e0b1cfdb49990b5a782f1b0"
+  },
+  {
+    "file": "downloads/pr-fr/print/SHA256SUMS-EN.txt",
+    "status": 200,
+    "bytes": 554,
+    "matches": true,
+    "sha256": "1fc319d9ab2332d4ab4d5bca05243dd98a1ea8d47e3fac2d78055e47f2209cc7"
+  },
+  {
+    "file": "downloads/pr-fr/print/README-EN.md",
+    "status": 200,
+    "bytes": 869,
+    "matches": true,
+    "sha256": "41dd52cc4db8d50a3eef72a32af9582b24286de51c9864913bbc742dab8cdae6"
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "source_commit": "cca576f22479dd45d722e800ee3a06c5bdb249f2",
+  "ci_run": 50608854243,
+  "ci_status": "success",
+  "public_nodes": 183,
+  "english_bodies": 183,
+  "missing_english_bodies": 0,
+  "english_postread_exact_matches": 15,
+  "cleanup_postread_exact_matches": 355,
+  "english_media_ids": {
+    "page": 556,
+    "print": 557
+  },
+  "live_resource_checks": 21,
+  "browser": [
+    "RO and EN print documentation",
+    "English print preview loaded at 1200 px",
+    "English sponsor CRM and XLSX link",
+    "REV documentation without assignment sections",
+    "Language controls work from map; language follows reload"
+  ],
+  "physical_validation_performed": false
+}

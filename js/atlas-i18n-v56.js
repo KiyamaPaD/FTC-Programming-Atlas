@@ -7,6 +7,16 @@
 const LANGUAGE_STORAGE_KEY = 'ftc_atlas_language_v1'
 
 const EXTRA_EN = new Map(Object.entries({
+  "PR — comunicare, documentare și design": "PR — Communication, Documentation and Design",
+  "FR — sponsori și colaborări": "Fundraising — Sponsors and Partnerships",
+  "Jurnale de departament": "Department Journals",
+  "Atelier, măsurare și asamblare": "Workshop, Measurement and Assembly",
+  "Materiale și fabricație": "Materials and Manufacturing",
+  "Proiectare CAD": "CAD Design",
+  "Transmisii și mișcare liniară": "Transmissions and Linear Motion",
+  "Șasiuri și mecanisme": "Chassis and Mechanisms",
+  "OFICIAL FTC NEWS": "Official FTC News",
+
   'Element activ': 'Active item',
   'Elementele inactive rămân salvate, dar nu apar în filtrele publice sau la nodurile noi.':
     'Inactive items remain saved, but they do not appear in public filters or when creating new nodes.',
