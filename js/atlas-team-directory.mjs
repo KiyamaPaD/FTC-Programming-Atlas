@@ -59,7 +59,7 @@ export function loadDirectoryRecords(client, projectId, teamIds, membershipTeamI
   const read = (table, columns, key, ids, order) =>
     projectRowsForIds(client, projectId, table, columns, key, ids, order, isCurrent)
   return Promise.all([
-    read('atlas_teams', 'id, name, team_number, slug, description, is_active, created_at, updated_at',
+    read('atlas_teams', 'id, name, team_number, slug, description, documentation_language, is_active, created_at, updated_at',
       'id', teamIds, query => query.eq('is_active', true)),
     read('atlas_team_memberships', 'id, team_id, user_id, display_name, role, status, onboarding_completed_at, joined_at, created_at',
       'team_id', membershipTeamIds, query => query.order('id')),

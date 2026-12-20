@@ -35,3 +35,8 @@
     backdrop-filter: none;
   }
 }
+
+/* Private team translation dialog; safe-area padding keeps actions above phone controls. */
+.team-english-backdrop{position:fixed;inset:0;z-index:5000;background:#000b;display:grid;place-items:center;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+.team-english-dialog{box-sizing:border-box;width:min(860px,100%);max-height:calc(100dvh - 24px);overflow:auto;background:#111018;color:#f3f3f5;border:1px solid #564169;border-radius:16px;padding:20px}
+.team-english-dialog header,.team-english-actions,.team-english-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.team-english-dialog header{justify-content:space-between}.team-english-dialog h2{font-size:1.15rem;flex:1}.team-english-toolbar{margin:12px 0}.team-english-content{min-height:220px;max-height:45dvh;overflow:auto;line-height:1.65;padding:14px;border:1px solid #665575;border-radius:8px;overflow-wrap:anywhere}.team-english-content table{display:block;max-width:100%;overflow-x:auto}.team-english-content [data-atlas-embed]{padding:12px;border:1px dashed #aa8ccc}.team-english-content [data-atlas-embed]::before{content:'Embedded resource';opacity:.75}.team-english-actions{justify-content:flex-end;margin-top:14px}

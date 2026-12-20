@@ -66,7 +66,7 @@ test('crossing the viewport buffer keeps overlapping cards and edges mounted', (
     mapNodePosition: (item) => item,
     nodeTagNames: () => [],
     nodeCategoryName: () => 'Category', nodeDifficultyName: () => 'Beginner',
-    nodeContentPlainText: () => '', escapeHtml: String,
+    nodeContentPlainText: () => '', nodeReaderTitle: node => node.title, escapeHtml: String,
     document: {
       createDocumentFragment: () => ({
         children: [],

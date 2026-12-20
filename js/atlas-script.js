@@ -1,3 +1,4 @@
+import { teamEnglishEnabled, teamUsesEnglish, teamDisplayTitle, teamEnglishDocument } from './atlas-team-language.mjs?v=161'
 import { cameraStorageKey, captureAtlasCamera, restoreAtlasCamera, matchesReaderEntry, readerScrollPosition } from './atlas-resume.js?v=135'
 import { createPersonalLayoutStore, createPersonalLayoutSync, personalLayoutKey, PERSONAL_LAYOUT_LIMIT } from './atlas-personal-layout.js?v=134'
 import { createAtlasCodeLibrary } from './atlas-code-library.js?v=149'
@@ -8,12 +9,12 @@ import { inlineSnippetLabels } from './atlas-code-presentation.mjs?v=159'
 import { installMathPanel } from './atlas-math-panel.js?v=127'
 import { loadGlobalIndex, loadGlobalDetail, loadSourceComparison } from './atlas-global.js?v=159'
 import { readAtlasRows } from './atlas-paged-rows.mjs?v=153'
-import { loadDirectoryAccess, loadDirectoryRecords, loadDirectoryInvites, loadDirectoryCounts } from './atlas-team-directory.mjs?v=154'
+import { loadDirectoryAccess, loadDirectoryRecords, loadDirectoryInvites, loadDirectoryCounts } from './atlas-team-directory.mjs?v=161'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.112.3'
 
 import { createNodeReadStore } from './atlas-node-reads.js?v=122'
 
-console.log('ATLAS SCRIPT LOADED v160 · TEAM WORKSPACE')
+console.log('ATLAS SCRIPT LOADED v161 · TEAM WORKSPACE')
 
 // Project configuration and application limits
 const SUPABASE_URL = 'https://sznohntrlyynbhdigdgb.supabase.co'
@@ -475,7 +476,8 @@ function cacheTeamNodeContent(node) {
     savedAt: Date.now(),
     updatedAt: node.updatedAt || null,
     content: String(node.content || ''),
-    contentFormat: node.contentFormat || 'html'
+    contentFormat: node.contentFormat || 'html',
+    englishTitle: node.englishTitle || '', englishContent: node.englishContent || '', englishCurrent: node.englishCurrent === true
   })
 
   rememberNodeContentCacheKey(key)
@@ -499,7 +501,11 @@ function hydrateCachedTeamNodeContent(node) {
     return false
   }
 
+  if (node.englishCurrent && typeof cached.englishContent !== 'string') return false
   node.content = String(cached.content || '')
+  node.englishTitle = cached.englishTitle || node.englishTitle || ''
+  node.englishContent = cached.englishContent || ''
+  node.englishCurrent = cached.englishCurrent === true
   node.contentFormat = cached.contentFormat || node.contentFormat || 'html'
   node.contentLoaded = true
   node.contentLoadError = null
@@ -551,6 +557,7 @@ function saveCachedNodes() {
   const cachedNodes = teamNodes.map((node) => ({
     ...node,
     content: '',
+    englishContent: '',
     contentLoaded: false,
     contentLoadError: null,
     media: [],
@@ -578,6 +585,7 @@ function hydrateCachedTeamSnapshot() {
     ...node,
     links: Array.isArray(node.links) ? node.links : [],
     content: '',
+    englishContent: '',
     contentLoaded: false,
     contentLoadError: null,
     media: [],
@@ -3097,7 +3105,7 @@ function renderTeamRoadmapCards() {
             return `<div class="roadmap-step ${nodeReads.has(node.id) ? 'is-read' : ''}">
               ${renderNodeReadCheckbox(node.id, node.title, true)}
               <div class="roadmap-step-main">
-                <button class="roadmap-step-node" type="button" data-team-roadmap-node-id="${Number(node.id)}">${escapeHtmlText(node.title)}</button>
+                <button class="roadmap-step-node" type="button" data-team-roadmap-node-id="${Number(node.id)}">${escapeHtmlText(nodeReaderTitle(node))}</button>
                 ${step.isOptional ? '<span class="roadmap-step-optional">Opțional</span>' : ''}
                 ${step.note ? `<p class="roadmap-step-note" data-atlas-math-content>${escapeHtmlText(step.note)}</p>` : ''}
               </div>
@@ -3332,7 +3340,7 @@ function renderRoadmapCards() {
                             type="button"
                             data-roadmap-node-id="${Number(step.nodeId)}"
                           >
-                            ${escapeHtmlText(node.title)}
+                            ${escapeHtmlText(nodeReaderTitle(node))}
                           </button>
 
                           ${
@@ -4287,6 +4295,7 @@ function populateTeamNodeDepartmentSelect(selectedId = null) {
 }
 
 async function loadActiveTeamAtlasNodes({ forceReset = false } = {}) {
+  document.querySelectorAll('.team-english-backdrop').forEach(e => e.remove())
   const perfStartedAt = atlasPerfNow()
   const loadSequence = ++teamAtlasLoadSequence
   const loadTeamId = activeTeamId
@@ -4325,7 +4334,7 @@ async function loadActiveTeamAtlasNodes({ forceReset = false } = {}) {
     teamReviewStateResult
   ] = await Promise.all([
     teamRows('atlas_team_nodes',
-      'id, team_id, department_id, title, tag, team_category_id, team_difficulty_id, team_tag_ids, x, y, width, height, content_format, created_at, updated_at, source_public_node_id, source_imported_at, source_synced_at',
+      'id, team_id, department_id, title, tag, team_category_id, team_difficulty_id, team_tag_ids, x, y, width, height, content_format, created_at, updated_at, source_public_node_id, source_imported_at, source_synced_at, english_title, english_current',
       query => query.order('id', { ascending: true })),
 
     teamRows('atlas_team_edges',
@@ -4545,7 +4554,10 @@ async function loadActiveTeamAtlasNodes({ forceReset = false } = {}) {
           ? null
           : Number(row.source_public_node_id),
       sourceImportedAt: row.source_imported_at || null,
-      sourceSyncedAt: row.source_synced_at || null
+      sourceSyncedAt: row.source_synced_at || null,
+      englishTitle: row.english_title || '',
+      englishCurrent: row.english_current === true,
+      englishContent: ''
     }))
 
   ensureWorldCapacityForNodes(teamNodes)
@@ -4610,7 +4622,7 @@ async function loadTeamNodeContent(node, { force = false } = {}) {
 
     const { data, error } = await supabase
       .from('atlas_team_nodes')
-      .select('content, content_format, updated_at')
+      .select('content, content_format, updated_at, english_title, english_content, english_current')
       .eq('project_id', PROJECT_ID)
       .eq('team_id', teamId)
       .eq('id', nodeId)
@@ -4622,6 +4634,9 @@ async function loadTeamNodeContent(node, { force = false } = {}) {
     }
 
     node.content = String(data?.content || '')
+    node.englishTitle = data?.english_title || ''
+    node.englishContent = data?.english_content || ''
+    node.englishCurrent = data?.english_current === true
     node.contentFormat = data?.content_format || node.contentFormat || 'html'
     node.updatedAt = data?.updated_at || node.updatedAt || null
     node.contentLoaded = true
@@ -4716,10 +4731,10 @@ async function loadTeamNodeAttachments(node, { force = false } = {}) {
     const perfStartedAt = atlasPerfNow()
     const [codeResult, mediaResult, filesResult] = await Promise.all([
       attachments('atlas_team_node_code_snippets',
-        'id, language, title, description, code, sort_order, created_at, updated_at'),
+        'id, language, title, description, code, sort_order, created_at, updated_at, english_title, english_description'),
 
       attachments('atlas_team_node_media',
-        'id, media_type, storage_path, external_url, mime_type, file_size, title, caption, sort_order, created_at, updated_at'),
+        'id, media_type, storage_path, external_url, mime_type, file_size, title, caption, sort_order, created_at, updated_at, english_title, english_caption'),
 
       attachments('atlas_team_node_files',
         'id, storage_path, original_name, relative_path, mime_type, file_size, title, description, sort_order, created_at, updated_at')
@@ -4744,6 +4759,7 @@ async function loadTeamNodeAttachments(node, { force = false } = {}) {
       nodeId,
       teamId,
       isTeamCode: true,
+      englishTitle: row.english_title || '', englishDescription: row.english_description || '',
       language: row.language || 'text',
       title: row.title || '',
       description: row.description || '',
@@ -4758,6 +4774,7 @@ async function loadTeamNodeAttachments(node, { force = false } = {}) {
       nodeId,
       teamId,
       isTeamMedia: true,
+      englishTitle: row.english_title || '', englishCaption: row.english_caption || '',
       mediaType: row.media_type || 'image',
       storagePath: row.storage_path || null,
       externalUrl: row.external_url || null,
@@ -5183,6 +5200,7 @@ async function selectActiveTeam(teamId) {
 }
 
 async function loadTeamContext({ rerender = false } = {}) {
+  document.querySelectorAll('.team-english-backdrop').forEach(e => e.remove())
   const sequence = ++teamContextLoadSequence
   teamAtlasLoadSequence++
   const userId = currentUser?.id
@@ -5310,6 +5328,7 @@ async function loadTeamContext({ rerender = false } = {}) {
     teamNumber: row.team_number || '',
     slug: row.slug || '',
     description: row.description || '',
+    documentationLanguage: row.documentation_language || 'bilingual',
     isActive: row.is_active !== false,
     createdAt: row.created_at || null,
     updatedAt: row.updated_at || null
@@ -6368,7 +6387,7 @@ function renderTeamImportLessons() {
   teamImportLessonList.innerHTML = candidates.filter(node =>
     [node.title, node.sourceTitle].some(title => title?.toLocaleLowerCase().includes(query)))
     .map(node => `<label class="team-import-toggle"><input type="checkbox" value="${node.id}"
-      ${teamImportSelection.has(node.id) ? 'checked' : ''} /> <span>${escapeHtmlText(node.title)}</span></label>`).join('')
+      ${teamImportSelection.has(node.id) ? 'checked' : ''} /> <span>${escapeHtmlText(nodeReaderTitle(node))}</span></label>`).join('')
   updateTeamImportSelection()
 }
 
@@ -7327,7 +7346,7 @@ function publicIndexCard(node) {
           type="button"
           data-public-index-node="${Number(node.id)}"
         >
-          ${escapeHtmlText(node.title)}
+          ${escapeHtmlText(nodeReaderTitle(node))}
         </button>
 
         <button
@@ -7627,7 +7646,7 @@ function renderTeamDocumentationIndex() {
                         type="button"
                         data-team-index-node="${Number(node.id)}"
                       >
-                        ${escapeHtmlText(node.title)}
+                        ${escapeHtmlText(nodeReaderTitle(node))}
                       </button>
 
                       <button
@@ -8526,13 +8545,77 @@ function renderRichDocumentationWithEmbeds(node) {
   return template.innerHTML.trim()
 }
 
+async function openTeamEnglishEditor(node) {
+  const team = teamRecords.find(t => t.id === Number(node.teamId))
+  if (!node.isTeamNode || !canEditNode(node) || !editorMode || !teamEnglishEnabled(team)) return
+  const editorUserId = currentUser?.id, editorTeamId = Number(activeTeamId)
+  await loadTeamNodeContent(node, { force: true })
+  if (currentUser?.id !== editorUserId || Number(activeTeamId) !== editorTeamId || !canEditNode(node) || !editorMode) return
+  const expectedVersion = node.updatedAt
+  const backdrop = document.createElement('div')
+  backdrop.className = 'team-english-backdrop'
+  backdrop.innerHTML = `<section class="team-english-dialog" role="dialog" aria-modal="true" aria-labelledby="teamEnglishHeading">
+    <header><h2 id="teamEnglishHeading">${atlasEnglish ? 'Team document · English version' : 'Documentul echipei · versiune EN'}</h2><button type="button" class="icon-btn" data-close aria-label="Close">✕</button></header>
+    <p>${atlasEnglish ? 'This version belongs to your team. The Romanian source stays separate.' : 'Versiunea aparține echipei tale. Sursa română rămâne separată.'}</p>
+    <label>${atlasEnglish ? 'English title' : 'Titlu în engleză'}<input class="search-input" id="teamEnglishTitle" maxlength="220" value="${escapeHtmlText(node.englishTitle || '')}"></label>
+    <div class="team-english-toolbar" role="toolbar" aria-label="Text formatting"><button type="button" class="btn" data-format="bold"><strong>B</strong></button><button type="button" class="btn" data-format="italic"><em>I</em></button><button type="button" class="btn" data-format="insertUnorderedList">• List</button><button type="button" class="btn" data-format="createLink">Link</button></div>
+    <div class="team-english-content" id="teamEnglishContent" contenteditable="true" role="textbox" aria-label="English documentation" aria-multiline="true"></div>
+    <div class="team-english-actions"><button class="btn" type="button" data-close>${atlasEnglish ? 'Cancel' : 'Anulează'}</button><button class="btn primary" type="button" id="teamEnglishSave">${atlasEnglish ? 'Save English' : 'Salvează EN'}</button></div><p role="status" id="teamEnglishStatus"></p>
+  </section>`
+  const previousFocus = document.activeElement
+  document.body.append(backdrop)
+  const editor = backdrop.querySelector('#teamEnglishContent')
+  editor.innerHTML = sanitizeRichHtml(node.englishContent || '<p></p>')
+  editor.querySelectorAll('[data-atlas-embed]').forEach(e => e.setAttribute('contenteditable','false'))
+  let busy = false
+  const close = () => { if (!busy) { backdrop.remove(); previousFocus?.focus() } }
+  backdrop.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click',close))
+  backdrop.addEventListener('keydown',event => {
+    if (event.key === 'Escape') {event.preventDefault(); close()}
+    if (event.key === 'Tab') {
+      const controls = [...backdrop.querySelectorAll('button,input,[contenteditable="true"]')].filter(e => !e.disabled)
+      const first=controls[0],last=controls.at(-1)
+      if (event.shiftKey && document.activeElement===first) {event.preventDefault();last.focus()}
+      else if (!event.shiftKey && document.activeElement===last) {event.preventDefault();first.focus()}
+    }
+  })
+  backdrop.querySelectorAll('[data-format]').forEach(b => b.addEventListener('mousedown',e => e.preventDefault()))
+  backdrop.querySelector('.team-english-toolbar').addEventListener('click',event => {
+    const button=event.target.closest('[data-format]');if(!button)return
+    editor.focus();let value=null
+    if(button.dataset.format==='createLink') {value=prompt('HTTPS URL:');if(!/^https:\/\//i.test(value||''))return}
+    document.execCommand(button.dataset.format,false,value)
+  })
+  backdrop.querySelector('#teamEnglishSave').addEventListener('click',async () => {
+    if(busy)return
+    if(currentUser?.id!==editorUserId || Number(activeTeamId)!==editorTeamId) {close();return}
+    busy=true;const button=backdrop.querySelector('#teamEnglishSave'),status=backdrop.querySelector('#teamEnglishStatus');button.disabled=true
+    const userId=currentUser?.id,teamId=Number(node.teamId)
+    try {
+      const {data,error}=await supabase.rpc('atlas_team_save_node_english',{p_project_id:PROJECT_ID,p_team_id:teamId,p_node_id:node.id,p_title:backdrop.querySelector('#teamEnglishTitle').value,p_content:sanitizeRichHtml(editor.innerHTML),p_expected_updated_at:expectedVersion})
+      if(error)throw error
+      if(currentUser?.id!==userId || Number(activeTeamId)!==teamId)throw new Error('The active team changed. Reload the document.')
+      node.englishTitle=data.english_title;node.englishContent=data.english_content;node.englishCurrent=data.english_current===true;node.updatedAt=data.updated_at
+      cacheTeamNodeContent(node);saveCachedNodes();busy=false;close();renderAll()
+    } catch(error) {status.textContent=error.message}
+    finally {busy=false;button.disabled=false}
+  })
+  backdrop.querySelector('#teamEnglishTitle').focus()
+}
+
+function nodeReaderTitle(node) {
+  return node?.isTeamNode ? teamDisplayTitle(node, teamRecords.find(t => t.id === Number(node.teamId)), atlasEnglish) : node?.title || ''
+}
+
 function renderNodeDocumentation(node) {
   if (!node) return '<div class="doc-text plain" data-atlas-math-content></div>'
 
-  const english = !node.isTeamNode && atlasEnglish
-  const documentNode = english && node.englishDocument ? { ...node, ...node.englishDocument } : node
-  const contentLanguage = !node.isTeamNode ? ` lang="${english && node.englishDocument ? 'en' : 'ro'}"` : ''
-  const fallback = english && !node.englishDocument
+  const team = teamRecords.find(t => t.id === Number(node.teamId))
+  const english = atlasEnglish && (!node.isTeamNode || teamEnglishEnabled(team))
+  const translated = node.isTeamNode ? (teamUsesEnglish(node, team, atlasEnglish) ? teamEnglishDocument(node) : null) : node.englishDocument
+  const documentNode = english && translated ? { ...node, ...translated } : node
+  const contentLanguage = ` lang="${english && translated ? 'en' : 'ro'}"`
+  const fallback = english && !translated
     ? `<div lang="en">${node.englishOverview ? `<p><strong>English overview.</strong> ${escapeHtmlText(node.englishOverview)}</p>` : ''}
       <p>The full lesson is currently available in Romanian.</p></div>`
     : ''
@@ -8960,6 +9043,8 @@ function renderMediaPreview(media, compact = false) {
 }
 
 function renderNodeMediaGallery(node) {
+  if (teamUsesEnglish(node, teamRecords.find(t => t.id === Number(node?.teamId)), atlasEnglish)) node = { ...node, ...teamEnglishDocument(node) }
+
   const mediaItems = Array.isArray(node.media) ? node.media : []
   const editable = canEditNode(node) && editorMode
 
@@ -9461,7 +9546,7 @@ function finderContext() {
 }
 
 function finderSearchMetadata({node, scope}) {
-  if (scope === 'team') return finderMetadataText(node)
+  if (scope === 'team') return [nodeReaderTitle(node), finderMetadataText(node)].join(' · ')
   const category = publicCategories.find(row => Number(row.id) === Number(node.categoryId))
   const difficulty = publicDifficulties.find(row => Number(row.id) === Number(node.difficultyId))
   return [node.title, category?.name, difficulty?.name, ...nodeDepartmentNames(node)].filter(Boolean).join(' · ')
@@ -9603,7 +9688,7 @@ function renderDocumentationFinder() {
         >
           <div class="documentation-finder-result-head">
             <span class="documentation-finder-result-title">
-              ${escapeHtmlText(node.title)}
+              ${escapeHtmlText(nodeReaderTitle(node))}
             </span>
 
             <span class="documentation-finder-result-scope">
@@ -10066,6 +10151,8 @@ async function copyTextToClipboard(text) {
 }
 
 function renderNodeCodeSnippets(node) {
+  if (teamUsesEnglish(node, teamRecords.find(t => t.id === Number(node?.teamId)), atlasEnglish)) node = { ...node, ...teamEnglishDocument(node) }
+
   const snippets = Array.isArray(node.codeSnippets) ? node.codeSnippets : []
   const editable = canEditNode(node) && editorMode
 
@@ -14042,9 +14129,9 @@ function renderNodes(renderable = getRenderableNodes(), { reuse = false } = {}) 
     const { width: nodeWidthValue, height: nodeHeightValue } = nodeSize(node)
     const el = document.createElement('a')
     el.href = nodeRoutePath(node)
-    el.setAttribute('aria-label', `Deschide documentația: ${node.title}`)
+    el.setAttribute('aria-label', `Deschide documentația: ${nodeReaderTitle(node)}`)
     el.dataset.nodeId = String(node.id)
-    if (isTeamNodeRead(node)) el.setAttribute('aria-label', `Deschide documentația: ${node.title} · Citit`)
+    if (isTeamNodeRead(node)) el.setAttribute('aria-label', `Deschide documentația: ${nodeReaderTitle(node)} · Citit`)
 
     el.className = [
       'node',
@@ -14087,7 +14174,7 @@ function renderNodes(renderable = getRenderableNodes(), { reuse = false } = {}) 
         </div>
         ${isTeamNodeRead(node) ? '<span class="node-read-badge">✓ Citit</span>' : node.id === selectedId ? `<span class="open-mark">${canEditNode(node) && editorMode && layoutEditMode ? '2× open' : 'open'}</span>` : ''}
       </div>
-      <h3 class="node-title">${escapeHtml(node.title)}</h3>
+      <h3 class="node-title">${escapeHtml(nodeReaderTitle(node))}</h3>
       <p class="node-preview">${escapeHtml(nodeContentPlainText(node))}</p>
       ${
         tagNames.length
@@ -14439,7 +14526,7 @@ function renderSelectedStrip() {
 
       selectedStrip.innerHTML = `
         <strong>Muchie selectată</strong><br>
-        ${escapeHtml(info.source.title)} → ${escapeHtml(target.title)} ·
+        ${escapeHtml(info.source.title)} → ${escapeHtml(nodeReaderTitle(target))} ·
         ${escapeHtml(info.link.label || 'relație')}<br>
         ${pointCount} ${pointCount === 1 ? 'punct de traseu' : 'puncte de traseu'}${selectedPointText}<br>
         ${
@@ -14467,7 +14554,7 @@ function renderSelectedStrip() {
     : ''
 
   selectedStrip.innerHTML = `
-    <strong>${escapeHtml(node.title)}</strong><br>
+    <strong>${escapeHtml(nodeReaderTitle(node))}</strong><br>
     ${escapeHtml(nodeCategoryName(node))} ·
     ${escapeHtml(nodeDifficultyName(node))} ·
     ${node.links.length} relații ·
@@ -17941,7 +18028,7 @@ function renderDetailPanel() {
       .map(({ link, index, target }) => `
         <div class="relation-item" data-relation-source="${node.id}" data-relation-target="${target.id}">
           <div>
-            <strong>${escapeHtml(target.title)}</strong>
+            <strong>${escapeHtml(nodeReaderTitle(target))}</strong>
             <span>${escapeHtml(link.label || 'relație')}</span>
           </div>
           <div class="relation-actions">
@@ -17971,6 +18058,7 @@ function renderDetailPanel() {
         <details class="detail-action-menu" id="detailMoreMenu">
           <summary aria-label="Mai mult" title="Mai mult">•••</summary>
           <div class="detail-action-menu-list">
+            ${nodeEditorActions && node.isTeamNode && teamEnglishEnabled(teamRecords.find(t => t.id === Number(node.teamId))) ? `<button class="btn" id="detailTeamEnglishBtn" type="button">${atlasEnglish ? 'Edit English version' : 'Editează versiunea EN'}</button>` : ''}
             ${copyToTeam ? `<button class="btn" id="detailImportTeamBtn" type="button">${atlasEnglish ? 'Copy to Team Atlas' : 'Copiază în Team Atlas'}</button>` : ''}
             <button class="btn" id="detailHistoryBtn" type="button">Istoric versiuni</button>
             <button class="btn" id="detailCopyTeamLinkBtn" type="button">Copiază link-ul privat</button>
@@ -17989,7 +18077,7 @@ function renderDetailPanel() {
             <span class="pill category-pill">${escapeHtml(categoryName)}</span>
             <span class="pill difficulty-pill">${escapeHtml(difficultyName)}</span>
           </div>
-          <h2 class="detail-title" tabindex="-1">${escapeHtml(node.title)}</h2>
+          <h2 class="detail-title" tabindex="-1">${escapeHtml(nodeReaderTitle(node))}</h2>
         </header>
         ${renderDocumentConnections(node)}
         <details class="document-disclosure lesson-outline" id="detailOutlineCard" hidden>
@@ -18140,7 +18228,7 @@ function renderDetailPanel() {
   const advancedActions = [
     detailHistoryBtn,
     detailCopyTeamLinkBtn,
-    detailDeleteBtn, detailImportTeamBtn
+    detailDeleteBtn, detailImportTeamBtn, document.getElementById('detailTeamEnglishBtn')
   ]
   detailMoreMenu.hidden = !advancedActions.some(button => button && !button.hidden)
   detailImportTeamBtn?.addEventListener('click', () => {
@@ -18171,6 +18259,10 @@ function renderDetailPanel() {
     copyTeamNodeLink(node, detailCopyTeamLinkBtn)
   )
   detailAddRelationBtn.addEventListener('click', () => activateRelationMode(node.id))
+  document.getElementById('detailTeamEnglishBtn')?.addEventListener('click', () => {
+    detailMoreMenu.removeAttribute('open')
+    openTeamEnglishEditor(node).catch(error => alert(error.message))
+  })
   detailEditBtn.addEventListener('click', () => openEdit(node.id))
   detailDeleteBtn.addEventListener('click', () => {
     detailMoreMenu.removeAttribute('open')
@@ -18537,7 +18629,7 @@ function openRelationCreate(sourceId, targetId) {
   modalTitle.textContent = 'Creează relație'
   modalSubtitle.textContent =
     'Conexiunea este reală și editabilă. Poți să-i dai o etichetă clară, ca să aibă sens vizual și logic.'
-  relationSummary.innerHTML = `<strong>${escapeHtml(source.title)}</strong> → <strong>${escapeHtml(target.title)}</strong>`
+  relationSummary.innerHTML = `<strong>${escapeHtml(source.title)}</strong> → <strong>${escapeHtml(nodeReaderTitle(target))}</strong>`
   relationLabelInput.value = ''
   openModal('relation')
   relationLabelInput.focus()
@@ -18560,7 +18652,7 @@ function openRelationEdit(sourceId, relationIndex) {
   relationDraft = { sourceId, targetId: relation.targetId, label: relation.label || '' }
   modalTitle.textContent = 'Editează relație'
   modalSubtitle.textContent = 'Schimbi eticheta fără să pierzi conexiunea dintre noduri.'
-  relationSummary.innerHTML = `<strong>${escapeHtml(source.title)}</strong> → <strong>${escapeHtml(target.title)}</strong>`
+  relationSummary.innerHTML = `<strong>${escapeHtml(source.title)}</strong> → <strong>${escapeHtml(nodeReaderTitle(target))}</strong>`
   relationLabelInput.value = relation.label || ''
   openModal('relation')
   relationLabelInput.focus()
@@ -18740,6 +18832,7 @@ async function saveNode() {
       }
 
       node.content = updated.content
+      if (node.isTeamNode) { node.englishTitle=updated.english_title || ''; node.englishContent=updated.english_content || ''; node.englishCurrent=updated.english_current===true }
       node.contentFormat = updated.content_format || contentFormat
       node.contentLoaded = true
       node.contentLoadError = null
