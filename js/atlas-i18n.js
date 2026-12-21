@@ -1,7 +1,7 @@
 import { fetchPublicTranslations } from './atlas-translations.mjs?v=164'
-import { readAtlasLanguage, saveAtlasLanguage } from './atlas-language.mjs?v=164'
+import { readAtlasLanguage, persistAtlasLanguage } from './atlas-language.mjs?v=165'
 // FTC Programming Atlas
-// v164 · English FTC Android Studio workflow
+// v165 · English FTC Android Studio workflow
 //
 // Source language: Romanian
 // Secondary language: English
@@ -2130,14 +2130,18 @@ function rebuildTranslationMap() {
   })
 }
 
-function setLanguage(nextLanguage) {
-  if (!SUPPORTED_LANGUAGES.has(nextLanguage)) return
-  if (nextLanguage === language) return
-
-  saveAtlasLanguage(nextLanguage)
-  const url = new URL(window.location.href)
-  url.searchParams.set('lang', nextLanguage)
-  window.location.replace(url)
+let savingLanguage = false
+async function setLanguage(nextLanguage) {
+  if (!SUPPORTED_LANGUAGES.has(nextLanguage) || savingLanguage) return
+  savingLanguage=true
+  try {
+    if (!await persistAtlasLanguage(nextLanguage)) throw new Error('Unable to save language preference.')
+    const url=new URL(window.location.href)
+    url.searchParams.delete('lang')
+    window.location.replace(url)
+  } catch(error) {
+    alert(language==='en'?'Language preference could not be saved: '+error.message:'Preferința de limbă nu a putut fi salvată: '+error.message)
+  } finally { savingLanguage=false }
 }
 
 function translateTextNode(node) {
@@ -2233,64 +2237,29 @@ function plainTextFromHtml(value) {
 }
 
 function sanitizeTranslatedHtml(value) {
-  const template = document.createElement('template')
-  template.innerHTML = String(value || '')
-
-  const allowedTags = new Set([
-    'P',
-    'BR',
-    'STRONG',
-    'B',
-    'EM',
-    'I',
-    'U',
-    'H2',
-    'H3',
-    'H4',
-    'BLOCKQUOTE',
-    'UL',
-    'OL',
-    'LI',
-    'A'
-  ])
-
-  const elements = [...template.content.querySelectorAll('*')]
-
-  elements.forEach((element) => {
-    if (!allowedTags.has(element.tagName)) {
-      element.replaceWith(...element.childNodes)
-      return
-    }
-
-    ;[...element.attributes].forEach((attribute) => {
-      const name = attribute.name.toLowerCase()
-
-      if (element.tagName === 'A' && name === 'href') {
-        const href = attribute.value.trim()
-
-        if (!/^https?:\/\//i.test(href)) {
-          element.removeAttribute(attribute.name)
-        }
-
-        return
+  const template=document.createElement('template')
+  template.innerHTML=String(value||'')
+  const allowed=new Set('P DIV BR STRONG B EM I U H1 H2 H3 H4 H5 H6 BLOCKQUOTE UL OL LI A PRE CODE TABLE CAPTION THEAD TBODY TFOOT TR TH TD SPAN S FIGURE FIGCAPTION IMG HR DL DT DD SUB SUP'.split(' '))
+  const dangerous=new Set('SCRIPT STYLE IFRAME OBJECT EMBED SVG MATH FORM INPUT BUTTON TEXTAREA SELECT OPTION TEMPLATE NOSCRIPT'.split(' '))
+  for(const element of [...template.content.querySelectorAll('*')]){
+    if(dangerous.has(element.tagName)){element.remove();continue}
+    if(!allowed.has(element.tagName)){element.replaceWith(...element.childNodes);continue}
+    const tag=element.tagName,embed=tag==='DIV'&&['code','media','file'].includes(element.dataset.atlasEmbed)&&/^[1-9]\d*$/.test(element.dataset.atlasId||'')
+    for(const attr of [...element.attributes]){
+      const name=attr.name.toLowerCase()
+      if(embed&&['data-atlas-embed','data-atlas-id','contenteditable'].includes(name))continue
+      if(['TH','TD'].includes(tag)&&['colspan','rowspan','scope'].includes(name))continue
+      if(tag==='IMG'&&['alt','title'].includes(name))continue
+      if((tag==='A'&&name==='href')||(tag==='IMG'&&name==='src')){
+        const raw=attr.value.trim()
+        try{if(raw&&!/[\\\u0000-\u001f\u007f]/.test(raw)&&!raw.startsWith('//')&&['http:','https:'].includes(new URL(raw,'https://ftcprogrammingatlas.com/').protocol)){element.setAttribute(name,raw);continue}}catch{}
       }
-
-      if (
-        element.tagName === 'A' &&
-        (name === 'target' || name === 'rel')
-      ) {
-        return
-      }
-
-      element.removeAttribute(attribute.name)
-    })
-
-    if (element.tagName === 'A' && element.hasAttribute('href')) {
-      element.setAttribute('target', '_blank')
-      element.setAttribute('rel', 'noopener noreferrer')
+      element.removeAttribute(name)
     }
-  })
-
+    if(tag==='A'&&element.hasAttribute('href')&&!element.getAttribute('href').startsWith('#')){element.setAttribute('target','_blank');element.setAttribute('rel','noopener noreferrer')}
+    if(tag==='IMG'&&!element.hasAttribute('src'))element.remove()
+    if(embed)element.setAttribute('contenteditable','false')
+  }
   return template.innerHTML
 }
 

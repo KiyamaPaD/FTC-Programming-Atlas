@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { atlasLanguageScope, readAtlasLanguage, saveAtlasLanguage } from '../js/atlas-language.mjs'
+import { atlasLanguageScope, readAtlasLanguage, saveAtlasLanguage, persistAtlasLanguage, syncAtlasLanguageUser } from '../js/atlas-language.mjs'
 function fixture(values={}, location={pathname:'/',search:'',hash:''}) {
  const data=new Map(Object.entries(values)); const storage={getItem:k=>data.get(k)||null,setItem:(k,v)=>data.set(k,v)}
  return {storage,location}
@@ -37,4 +37,26 @@ test('Cleared or unavailable team contexts return to a stable Global default',()
  f.storage.setItem('ftc_atlas_primary_section_v2','team')
  f.storage.setItem('ftc_atlas_active_team_v1','9')
  assert.equal(readAtlasLanguage(f),'en')
+})
+
+test('Authenticated account preferences do not inherit guest or other account choices',()=>{
+ const f=fixture({'ftc_atlas_language_v2:global':'ro'})
+ const user={id:'a',user_metadata:{atlas_language_preferences_v2:{global:'en','team:1':'en'}}}
+ assert.equal(readAtlasLanguage({...f,user,scope:'global'}),'en')
+ assert.equal(readAtlasLanguage({...f,user,scope:'team:1'}),'en')
+ assert.equal(readAtlasLanguage({...f,user:{id:'b'},scope:'team:1'}),'ro')
+ assert.equal(readAtlasLanguage({...f,user:null,scope:'global'}),'ro')
+})
+test('Persists only the chosen workspace in authenticated metadata, preserving other choices',async()=>{
+ const f=fixture(), user={id:'a',user_metadata:{atlas_language_preferences_v2:{global:'ro'}}}
+ let received
+ const client={auth:{getSession:async()=>({data:{session:{user}}}),getUser:async()=>({data:{user}}),updateUser:async({data})=>{received=data;return {data:{user:{...user,user_metadata:data}}}}}}
+ assert.equal(await persistAtlasLanguage('en',{...f,scope:'team:1',client}),true)
+ assert.deepEqual(received.atlas_language_preferences_v2,{global:'ro','team:1':'en'})
+ assert.equal(f.storage.getItem('ftc_atlas_language_v2:team:1'),null)
+})
+test('Failed authenticated persistence rejects rather than pretending it was saved',async()=>{
+ const f=fixture(), user={id:'a'}
+ const client={auth:{getSession:async()=>({data:{session:{user}}}),getUser:async()=>({data:{user}}),updateUser:async()=>({error:new Error('failed')})}}
+ await assert.rejects(persistAtlasLanguage('ro',{...f,scope:'global',client}),/failed/)
 })

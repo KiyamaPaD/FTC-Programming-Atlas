@@ -1,5 +1,5 @@
-import { readAtlasLanguage, atlasLanguageScope } from './atlas-language.mjs?v=164'
-import { teamEnglishEnabled, teamUsesEnglish, teamDisplayTitle, teamEnglishDocument } from './atlas-team-language.mjs?v=164'
+import { readAtlasLanguage, atlasLanguageScope, configureAtlasLanguageClient, syncAtlasLanguageUser } from './atlas-language.mjs?v=165'
+import { teamEnglishEnabled, teamUsesEnglish, teamDisplayTitle, teamEnglishDocument } from './atlas-team-language.mjs?v=165'
 import { cameraStorageKey, captureAtlasCamera, restoreAtlasCamera, matchesReaderEntry, readerScrollPosition } from './atlas-resume.js?v=135'
 import { createPersonalLayoutStore, createPersonalLayoutSync, personalLayoutKey, PERSONAL_LAYOUT_LIMIT } from './atlas-personal-layout.js?v=134'
 import { createAtlasCodeLibrary } from './atlas-code-library.js?v=149'
@@ -15,7 +15,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.112.3'
 
 import { createNodeReadStore } from './atlas-node-reads.js?v=122'
 
-console.log('ATLAS SCRIPT LOADED v164 · TEAM WORKSPACE')
+console.log('ATLAS SCRIPT LOADED v165 · TEAM WORKSPACE')
 
 // Project configuration and application limits
 const SUPABASE_URL = 'https://sznohntrlyynbhdigdgb.supabase.co'
@@ -35,7 +35,7 @@ function syncAtlasLanguageContext() {
     window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash)
     currentLanguageScope = scope
   }
-  if ((readAtlasLanguage({ scope, allowQuery: !changed }) === 'en') !== atlasEnglish) {
+  if ((readAtlasLanguage({ scope, allowQuery: !changed, user: currentUser }) === 'en') !== atlasEnglish) {
     window.location.reload()
     return true
   }
@@ -345,6 +345,8 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, {
   }
 })
 
+configureAtlasLanguageClient(supabase)
+
 const nodeReads = createNodeReadStore({ client: supabase, projectId: PROJECT_ID, onChange: refreshNodeReadUI })
 let teamAtlasLoadSequence = 0
 
@@ -516,7 +518,7 @@ function hydrateCachedTeamNodeContent(node) {
     return false
   }
 
-  if (node.englishCurrent && typeof cached.englishContent !== 'string') return false
+  if (typeof cached.englishContent !== 'string') return false
   node.content = String(cached.content || '')
   node.englishTitle = cached.englishTitle || node.englishTitle || ''
   node.englishContent = cached.englishContent || ''
@@ -4752,7 +4754,7 @@ async function loadTeamNodeAttachments(node, { force = false } = {}) {
         'id, media_type, storage_path, external_url, mime_type, file_size, title, caption, sort_order, created_at, updated_at, english_title, english_caption'),
 
       attachments('atlas_team_node_files',
-        'id, storage_path, original_name, relative_path, mime_type, file_size, title, description, sort_order, created_at, updated_at')
+        'id, storage_path, original_name, relative_path, mime_type, file_size, title, description, sort_order, created_at, updated_at, english_title, english_description')
     ])
 
     if (!isCurrent()) return node
@@ -4808,6 +4810,7 @@ async function loadTeamNodeAttachments(node, { force = false } = {}) {
       nodeId,
       teamId,
       isTeamFile: true,
+      englishTitle: row.english_title || '', englishDescription: row.english_description || '',
       storagePath: row.storage_path || '',
       originalName: row.original_name || 'fișier',
       relativePath: row.relative_path || '',
@@ -8312,7 +8315,7 @@ const RICH_TEXT_ALLOWED_TAGS = new Set([
   'FONT',
   'PRE',
   'CODE',
-  'TABLE',
+  'TABLE', 'SPAN', 'S', 'H1', 'H5', 'H6', 'FIGURE', 'FIGCAPTION', 'IMG', 'HR', 'DL', 'DT', 'DD', 'SUB', 'SUP',
   'CAPTION',
   'THEAD',
   'TBODY',
@@ -8335,8 +8338,14 @@ const RICH_TEXT_REMOVE_WITH_CONTENT = new Set([
   'BUTTON',
   'TEXTAREA',
   'SELECT',
-  'OPTION'
+  'OPTION', 'TEMPLATE', 'NOSCRIPT'
 ])
+
+function safeDocumentUrl(value, image=false) {
+  const raw=String(value||'').trim()
+  if (!raw || /[\\\u0000-\u001f\u007f]/.test(raw) || raw.startsWith('//') || (image && raw.startsWith('#'))) return null
+  try {return ['http:','https:'].includes(new URL(raw,SITE_ORIGIN+'/').protocol)?raw:null} catch{return null}
+}
 
 function sanitizeRichHtml(rawHtml) {
   const template = document.createElement('template')
@@ -8383,6 +8392,9 @@ function sanitizeRichHtml(rawHtml) {
       if (tag === 'A' && name === 'href') continue
       if (tag === 'A' && (name === 'target' || name === 'rel')) continue
       if (tag === 'FONT' && name === 'size') continue
+      if (tag === 'IMG' && ['src','alt','title','width','height'].includes(name)) continue
+      if (['TH','TD'].includes(tag) && ['colspan','rowspan','scope'].includes(name)) continue
+      if (tag === 'OL' && name === 'start') continue
       if (validEmbed && (name === 'data-atlas-embed' || name === 'data-atlas-id' || name === 'contenteditable')) continue
 
       node.removeAttribute(attribute.name)
@@ -8395,7 +8407,7 @@ function sanitizeRichHtml(rawHtml) {
     }
 
     if (tag === 'A') {
-      const href = normalizeHttpUrl(node.getAttribute('href'))
+      const href = safeDocumentUrl(node.getAttribute('href'))
 
       if (!href) {
         node.removeAttribute('href')
@@ -8403,11 +8415,17 @@ function sanitizeRichHtml(rawHtml) {
         node.removeAttribute('rel')
       } else {
         node.setAttribute('href', href)
-        node.setAttribute('target', '_blank')
-        node.setAttribute('rel', 'noopener noreferrer')
+        if (href.startsWith('#')) {node.removeAttribute('target');node.removeAttribute('rel')}
+        else {node.setAttribute('target','_blank');node.setAttribute('rel','noopener noreferrer')}
       }
     }
 
+    if(tag==='IMG') {
+      const src=safeDocumentUrl(node.getAttribute('src'),true)
+      if(!src){node.remove();return}
+      node.setAttribute('src',src)
+      for(const name of ['width','height']) if(node.hasAttribute(name)&&! /^[1-9]\d{0,3}$/.test(node.getAttribute(name))) node.removeAttribute(name)
+    }
     if (tag === 'FONT') {
       const size = Number(node.getAttribute('size'))
       const safeSize = Number.isFinite(size) ? Math.max(1, Math.min(5, Math.round(size))) : 3
@@ -8586,6 +8604,7 @@ async function openTeamEnglishEditor(node) {
   const editor = backdrop.querySelector('#teamEnglishContent')
   editor.innerHTML = sanitizeRichHtml(node.englishContent || '<p></p>')
   editor.querySelectorAll('[data-atlas-embed]').forEach(e => e.setAttribute('contenteditable','false'))
+  const initialEditorHtml=editor.innerHTML, initialContent=node.englishContent || '', initialTitle=node.englishTitle || ''
   let busy = false
   const close = () => { if (!busy) { backdrop.remove(); previousFocus?.focus() } }
   backdrop.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click',close))
@@ -8608,10 +8627,14 @@ async function openTeamEnglishEditor(node) {
   backdrop.querySelector('#teamEnglishSave').addEventListener('click',async () => {
     if(busy)return
     if(currentUser?.id!==editorUserId || Number(activeTeamId)!==editorTeamId) {close();return}
-    busy=true;const button=backdrop.querySelector('#teamEnglishSave'),status=backdrop.querySelector('#teamEnglishStatus');button.disabled=true
+    const title=backdrop.querySelector('#teamEnglishTitle').value.trim(), changed=editor.innerHTML!==initialEditorHtml
+    const status=backdrop.querySelector('#teamEnglishStatus')
+    if (!title || !(editor.textContent.trim() || editor.querySelector('[data-atlas-embed],img'))) {status.textContent=atlasEnglish?'Enter the English title and content.':'Completează titlul și conținutul EN.';return}
+    if (!changed && title===initialTitle.trim()) {close();return}
+    busy=true;const button=backdrop.querySelector('#teamEnglishSave');button.disabled=true
     const userId=currentUser?.id,teamId=Number(node.teamId)
     try {
-      const {data,error}=await supabase.rpc('atlas_team_save_node_english',{p_project_id:PROJECT_ID,p_team_id:teamId,p_node_id:node.id,p_title:backdrop.querySelector('#teamEnglishTitle').value,p_content:sanitizeRichHtml(editor.innerHTML),p_expected_updated_at:expectedVersion})
+      const {data,error}=await supabase.rpc('atlas_team_save_node_english',{p_project_id:PROJECT_ID,p_team_id:teamId,p_node_id:node.id,p_title:title,p_content:changed ? sanitizeRichHtml(editor.innerHTML) : initialContent,p_expected_updated_at:expectedVersion})
       if(error)throw error
       if(currentUser?.id!==userId || Number(activeTeamId)!==teamId)throw new Error('The active team changed. Reload the document.')
       node.englishTitle=data.english_title;node.englishContent=data.english_content;node.englishCurrent=data.english_current===true;node.updatedAt=data.updated_at
@@ -8632,12 +8655,11 @@ function renderNodeDocumentation(node) {
   const team = teamRecords.find(t => t.id === Number(node.teamId))
   const english = atlasEnglish && (!node.isTeamNode || teamEnglishEnabled(team))
   const translated = node.isTeamNode ? (teamUsesEnglish(node, team, atlasEnglish) ? teamEnglishDocument(node) : null) : node.englishDocument
-  const documentNode = english && translated ? { ...node, ...translated } : node
-  const contentLanguage = ` lang="${english && translated ? 'en' : 'ro'}"`
-  const fallback = english && !translated
-    ? `<div lang="en">${node.englishOverview ? `<p><strong>English overview.</strong> ${escapeHtmlText(node.englishOverview)}</p>` : ''}
-      <p>The full lesson is currently available in Romanian.</p></div>`
-    : ''
+  if (english && !translated) return '<div lang="en">English documentation is not available yet. Select RO to read the Romanian source.</div>'
+  const documentNode = english ? { ...node, ...translated } : node
+  const contentLanguage = ` lang="${english ? 'en' : 'ro'}"`
+  const fallback = english && node.isTeamNode && !node.englishCurrent
+    ? '<div lang="en">English documentation needs review after a Romanian source update.</div>' : ''
   if (documentNode.contentFormat === 'html') {
     const safeHtml = renderRichDocumentationWithEmbeds(documentNode)
     return fallback + `<div class="doc-text rich"${contentLanguage} data-atlas-math-content>${safeHtml || '<p>Fără documentație încă.</p>'}</div>`
@@ -13383,11 +13405,11 @@ async function refreshSession() {
 
   currentUser = sessionData?.session?.user || null
 
-  if (!currentUser) {
-    const { data, error } = await supabase.auth.getUser()
-
-    currentUser = error ? null : data?.user || null
+  if (currentUser) {
+    const {data,error} = await supabase.auth.getUser()
+    if (!error && data?.user?.id === currentUser.id) currentUser=data.user
   }
+  syncAtlasLanguageUser(currentUser)
 
   await refreshEditorAccess()
   await loadRoadmapProgress()
@@ -14718,7 +14740,7 @@ function renderMediaManager() {
 
   const items = Array.isArray(node.media) ? node.media : []
 
-  mediaManagerTitle.textContent = `Media · ${node.title}`
+  mediaManagerTitle.textContent = `Media (${atlasEnglish && node.isTeamNode ? "EN" : "RO"}) · ${nodeReaderTitle(node)}`
   mediaManagerSummary.innerHTML = `
     <strong>${items.length}</strong> ${items.length === 1 ? 'element' : 'elemente'}
   `
@@ -14748,12 +14770,12 @@ function renderMediaManager() {
 
         <div class="field">
           <label>Titlu</label>
-          <input data-media-title value="${escapeHtmlText(media.title)}" maxlength="160" placeholder="Ex: Dashboard după tuning">
+          <input data-media-title value="${escapeHtmlText(atlasEnglish && node.isTeamNode ? media.englishTitle || '' : media.title)}" maxlength="160" placeholder="Ex: Dashboard după tuning">
         </div>
 
         <div class="field">
           <label>Descriere</label>
-          <textarea data-media-caption rows="3" maxlength="1200" placeholder="Ce trebuie observat aici?">${escapeHtmlText(media.caption)}</textarea>
+          <textarea data-media-caption rows="3" maxlength="1200" placeholder="Ce trebuie observat aici?">${escapeHtmlText(atlasEnglish && node.isTeamNode ? media.englishCaption || '' : media.caption)}</textarea>
         </div>
 
         <div class="media-manager-actions">
@@ -14826,6 +14848,7 @@ async function refreshAfterMediaMutation() {
   mediaManagerNodeId = nodeId
 
   if (isMediaManagerOpen()) {
+    if (nodeWasTeamNode && currentMediaNode()) await loadTeamNodeAttachments(currentMediaNode(),{force:true})
     renderMediaManager()
 
     restoreModalScrollPosition(
@@ -14964,7 +14987,10 @@ async function saveMediaCard(card) {
   setMediaMutationBusy(true, 'Se salvează textul...')
 
   try {
-    await updateMediaRemote({
+    if (atlasEnglish && node.isTeamNode) {
+      const {error}=await supabase.rpc('atlas_team_media_update_english',{p_project_id:PROJECT_ID,p_team_id:Number(node.teamId),p_media_id:media.id,p_title:card.querySelector('[data-media-title]').value.trim(),p_caption:card.querySelector('[data-media-caption]').value.trim(),p_expected_updated_at:media.updatedAt})
+      if (error) throw error
+    } else await updateMediaRemote({
       ...media,
       title: card.querySelector('[data-media-title]').value.trim(),
       caption: card.querySelector('[data-media-caption]').value.trim()
@@ -15128,7 +15154,7 @@ function renderFileManager() {
   const items = Array.isArray(node.files) ? node.files : []
   const totalSize = items.reduce((sum, item) => sum + Number(item.fileSize || 0), 0)
 
-  fileManagerTitle.textContent = `Fișiere · ${node.title}`
+  fileManagerTitle.textContent = `${atlasEnglish && node.isTeamNode ? "Files (EN)" : "Fișiere (RO)"} · ${nodeReaderTitle(node)}`
   fileManagerSummary.innerHTML = `
     <strong>${items.length}</strong> ${items.length === 1 ? 'fișier' : 'fișiere'} · ${escapeHtml(humanFileSize(totalSize))}
   `
@@ -15164,12 +15190,12 @@ function renderFileManager() {
 
             <div class="field">
               <label>Titlu afișat</label>
-              <input data-file-title maxlength="160" value="${escapeHtmlText(file.title)}" placeholder="Implicit: numele fișierului">
+              <input data-file-title maxlength="160" value="${escapeHtmlText(atlasEnglish && node.isTeamNode ? file.englishTitle || '' : file.title)}" placeholder="Implicit: numele fișierului">
             </div>
 
             <div class="field">
               <label>Descriere</label>
-              <textarea data-file-description rows="2" maxlength="1200" placeholder="Ce conține fișierul?">${escapeHtmlText(file.description)}</textarea>
+              <textarea data-file-description rows="2" maxlength="1200" placeholder="Ce conține fișierul?">${escapeHtmlText(atlasEnglish && node.isTeamNode ? file.englishDescription || '' : file.description)}</textarea>
             </div>
 
             <div class="file-manager-actions">
@@ -15240,6 +15266,7 @@ async function refreshAfterFileMutation() {
   fileManagerNodeId = nodeId
 
   if (isFileManagerOpen()) {
+    if (nodeWasTeamNode && currentFileNode()) await loadTeamNodeAttachments(currentFileNode(),{force:true})
     renderFileManager()
     restoreModalScrollPosition(fileManagerBackdrop.querySelector('.file-manager-body'), previousScrollTop)
   }
@@ -15354,7 +15381,10 @@ async function saveFileCard(card) {
 
   setFileMutationBusy(true, 'Se salvează textul...')
   try {
-    await updateFileRemote({
+    if (atlasEnglish && node.isTeamNode) {
+      const {error}=await supabase.rpc('atlas_team_file_update_english',{p_project_id:PROJECT_ID,p_team_id:Number(node.teamId),p_file_id:file.id,p_title:card.querySelector('[data-file-title]').value.trim(),p_description:card.querySelector('[data-file-description]').value.trim(),p_expected_updated_at:file.updatedAt})
+      if (error) throw error
+    } else await updateFileRemote({
       ...file,
       title: card.querySelector('[data-file-title]').value.trim(),
       description: card.querySelector('[data-file-description]').value.trim()
@@ -15485,7 +15515,7 @@ function codeCreateDraftKey(nodeId = codeManagerNodeId) {
 }
 
 function codeEditDraftKey(snippetId, nodeId = codeManagerNodeId) {
-  return `edit:${Number(nodeId)}:${Number(snippetId)}`
+  return `edit:${currentUser?.id || 'guest'}:${activeTeamId || 'global'}:${atlasEnglish?'en':'ro'}:${Number(nodeId)}:${Number(snippetId)}`
 }
 
 function clearCodeDraft(key) {
@@ -15686,7 +15716,7 @@ function renderCodeManager() {
 
   const items = Array.isArray(node.codeSnippets) ? node.codeSnippets : []
 
-  codeManagerTitle.textContent = `Cod · ${node.title}`
+  codeManagerTitle.textContent = `${atlasEnglish && node.isTeamNode ? "Code metadata (EN) · edit source code in RO" : "Cod (RO)"} · ${nodeReaderTitle(node)}`
   codeManagerSummary.innerHTML = `
     <strong>${items.length}</strong> ${items.length === 1 ? 'snippet' : 'snippet-uri'}
   `
@@ -15712,12 +15742,12 @@ function renderCodeManager() {
       <div class="field-grid">
         <div class="field">
           <label>Titlu</label>
-          <input data-code-title value="${escapeHtmlText(snippet.title)}" maxlength="160" placeholder="Ex: TeleOp minimal">
+          <input data-code-title value="${escapeHtmlText(atlasEnglish && node.isTeamNode ? snippet.englishTitle || '' : snippet.title)}" maxlength="160" placeholder="Ex: TeleOp minimal">
         </div>
 
         <div class="field">
           <label>Limbaj</label>
-          <select data-code-language>
+          <select data-code-language ${atlasEnglish && node.isTeamNode ? 'disabled' : ''}>
             ${codeLanguageOptions(snippet.language)}
           </select>
         </div>
@@ -15725,7 +15755,7 @@ function renderCodeManager() {
 
       <div class="field">
         <label>Descriere</label>
-        <textarea data-code-description rows="3" maxlength="1200" placeholder="Explică exemplul...">${escapeHtmlText(snippet.description)}</textarea>
+        <textarea data-code-description rows="3" maxlength="1200" placeholder="Explică exemplul...">${escapeHtmlText(atlasEnglish && node.isTeamNode ? snippet.englishDescription || '' : snippet.description)}</textarea>
       </div>
 
       <div class="field">
@@ -15733,6 +15763,7 @@ function renderCodeManager() {
         <textarea
           class="code-editor-input"
           data-code-code
+          ${atlasEnglish && node.isTeamNode ? 'readonly' : ''}
           rows="12"
           maxlength="100000"
           spellcheck="false"
@@ -15813,6 +15844,7 @@ async function refreshAfterCodeMutation() {
   codeManagerNodeId = nodeId
 
   if (isCodeManagerOpen()) {
+    if (nodeWasTeamNode && currentCodeNode()) await loadTeamNodeAttachments(currentCodeNode(),{force:true})
     renderCodeManager()
 
     restoreModalScrollPosition(
@@ -15878,7 +15910,10 @@ async function saveCodeCard(card) {
   setCodeMutationBusy(true, 'Se salvează snippet-ul...')
 
   try {
-    await updateCodeRemote({
+    if (atlasEnglish && node.isTeamNode) {
+      const {error}=await supabase.rpc('atlas_team_code_update_english',{p_project_id:PROJECT_ID,p_team_id:Number(node.teamId),p_code_id:snippet.id,p_title:card.querySelector('[data-code-title]').value.trim(),p_description:card.querySelector('[data-code-description]').value.trim(),p_expected_updated_at:snippet.updatedAt})
+      if (error) throw error
+    } else await updateCodeRemote({
       ...snippet,
       title: card.querySelector('[data-code-title]').value.trim(),
       language: card.querySelector('[data-code-language]').value,
@@ -18609,8 +18644,12 @@ function openEdit(id) {
     return
   }
 
+  if (atlasEnglish && node.isTeamNode) {
+    openTeamEnglishEditor(node).catch(error => alert(error?.message || 'Unable to open English documentation.'))
+    return
+  }
   editingId = id
-  modalTitle.textContent = 'Editează nod'
+  modalTitle.textContent = 'Editează nod · RO'
   modalSubtitle.textContent = ''
   titleInput.value = node.title
 
@@ -21205,6 +21244,7 @@ supabase.auth.onAuthStateChange((event, session) => {
   const sameUser = Boolean(previousUserId && nextUser?.id === previousUserId)
 
   currentUser = nextUser
+  syncAtlasLanguageUser(currentUser)
 
   if (sameUser) {
     if (event === 'TOKEN_REFRESHED' || event === 'SIGNED_IN') return
