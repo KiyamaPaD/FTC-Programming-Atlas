@@ -15,7 +15,7 @@ test('Team English presentation preserves source, code and private asset IDs', (
  assert.equal(d.content,'<p>EN</p>');assert.equal(n.content,'<p>RO</p>');assert.equal(n.codeSnippets[0].title,'Cod')
  assert.equal(d.codeSnippets[0].id,7);assert.equal(d.codeSnippets[0].code,'x();');assert.equal(d.media[0].caption,'EN')
  n.englishCurrent=false
- assert.equal(teamEnglishDocument(n),null);assert.equal(teamDisplayTitle(n,t,true),'Sursa')
+ assert.equal(teamEnglishDocument(n).content,'<p>EN</p>');assert.equal(teamDisplayTitle(n,t,true),'English')
 })
 test('Missing English keeps the original document', () => {
  const n={isTeamNode:true,title:'Sursa',englishCurrent:false,englishContent:''}

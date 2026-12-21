@@ -1,4 +1,4 @@
-import { readAtlasLanguage } from './atlas-language.mjs?v=162'
+import { readAtlasLanguage } from './atlas-language.mjs?v=165'
 const subdivisions = 512
 const measurements = [[10, 0.8], [20, 1.5], [30, 1.8], [40, 2.5]]
 const svgNamespace = 'http://www.w3.org/2000/svg'

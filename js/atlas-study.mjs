@@ -1,4 +1,4 @@
-import { readAtlasLanguage } from './atlas-language.mjs?v=162'
+import { readAtlasLanguage } from './atlas-language.mjs?v=165'
 import { hydrateAtlasMath } from './atlas-math.js?v=148'
 import { formulas } from './atlas-formulas.mjs?v=225'
 import { experiments } from './atlas-experiments.mjs?v=227'
