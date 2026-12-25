@@ -75,3 +75,68 @@ Au fost aprofundate explicațiile despre semantica <code>setPower()</code> în f
 ## Future Ideas
 
 Rework Roadmap cu șapte intrări pentru Voluntar începător, Programator FTC, Control Engineer, Autonomy Engineer, Mathematical Foundations, Advanced Control și Research. Fiecare afișează prerechizitele, separă lecțiile de bază de extensii și păstrează progresul deja înregistrat. Această extindere păstrează navigarea actuală și adaugă direct pașii noi în parcursurile existente.
+
+
+### Future Ideas — Mathematics, Computer Vision & Engineering Research (25 decembrie 2026)
+
+**Stare: BACKLOG aprobat pentru planificare, nu implementare.** Direcția se aplică întregii documentații FTC Programming Atlas, Global și Team Atlas, RO/EN. Nu creează acum noduri, nu modifică baza de date, navigarea sau lecțiile publicate. Finalizarea parității lingvistice curente rămâne distinctă de noul master audit editorial, matematic și didactic.
+
+#### 1. Filosofia inginerească și primul nod Programming
+
+> „Dacă matematica cedează, intervine fizica. Dacă fizica cedează, intervine informatica. Dacă toate trei cedează, intervin cercetarea, experimentarea și inovația. Apoi repetăm ciclul.”
+
+> “When mathematics falls short, physics steps in. When physics falls short, computer science steps in. When all three fall short, research, experimentation and innovation take over. Then we repeat the cycle.”
+
+Legile matematice și fizice nu cedează literal: modelele, ipotezele, aproximările, măsurătorile și implementările noastre pot deveni insuficiente. Informatica nu înlocuiește fizica; permite simularea, estimarea, controlul, automatizarea și testarea ipotezelor. Robotul FTC este un laborator de cercetare accesibil în care se întâlnesc liceul, studiile universitare și extensiile avansate.
+
+La viitorul audit introductiv, transformă **primul nod al parcursului Programming — Introducere în programarea FTC (Global 999032; verifică perechea Team și ordinea live înainte de editare)** într-o poartă de intrare pentru această filosofie: sloganul, sensul exact, o diagramă a ciclului și un exemplu FTC complet. Preferă rework-ul nodului canonic existent, cu ID-ul, URL-ul, progresul și legăturile păstrate. Adaugă un nod separat numai dacă inventarul și arhitectura demonstrează necesitatea lui. Integrează filosofia natural în celelalte departamente, fără a repeta sloganul mecanic în fiecare lecție.
+
+Ciclul: model matematic → sistem fizic → implementare software → măsurători → analiza erorilor → cercetare → inovație → model îmbunătățit → repetare.
+
+#### 2. Mathematics behind computer vision
+
+Inventariază și consolidează lecțiile existente despre OpenCV, culori, AprilTag, Limelight, camera pose, fuziunea viziunii și localizare. Subiecte candidate, nu listă de noduri noi obligatorii:
+
+- Imaginea ca funcție discretă, matrice și tensor; coordonate pixel, canale RGB/HSV și reprezentări multidimensionale.
+- Convoluție și corelație, kernels, filtrare, condiții de margine, derivate discrete, gradient, operator Laplace, muchii și zgomot.
+- Transformarea Fourier, domeniul frecvenței și teorema convoluției; FFT numai acolo unde algoritmul sau exemplul o justifică.
+- Modelul camerei pinhole, proiecție, parametri intrinseci/extrinseci, distorsiune, calibrare și eroare de reproiecție.
+- Coordonate omogene, geometrie proiectivă, omografii și corecții de perspectivă.
+- AprilTag clasic: detecție, contururi/patrulatere, eșantionare de biți, codare binară, distanță Hamming, identificare și estimare de poziție; distinge implementările și versiunile.
+- Pose estimation, PnP, optimizare numerică, matrici de rotație, quaternioni și grupurile SO(3), SE(2), SE(3), cu convenții de cadre și orientări documentate.
+- CNN, feature maps, operații tensoriale și detecție modernă de obiecte: extensie explicit separată de AprilTag clasic. Nu presupune că orice algoritm de cameră folosește Fourier sau rețele neurale.
+
+#### 3. Mathematical modeling of FTC robots
+
+Conectează algebra liniară (valori proprii, diagonalizare, transformări), analiza multivariabilă (Jacobian și Hessian), ecuațiile diferențiale și sistemele dinamice, integrarea numerică și erorile de aproximare, probabilitățile și covarianța, estimarea stării, optimizarea/least squares, identificarea sistemelor, curbele Bézier și curbura, PIDF, stabilitatea și convergența cu drivetrain, shooter, intake, odometrie, localizare, viziune și autonomie.
+
+Spații metrice, puncte fixe și analiză funcțională sunt extensii conceptuale opționale numai dacă legătura este demonstrabilă și utilă (de exemplu convergența unei iterații sub ipoteze explicite). Nu introduce vocabular avansat pentru prestigiu și nu confunda un model discret cu unul continuu.
+
+#### 4. Engineering research & experimental methodology
+
+Explică formularea/validarea ipotezelor, eroarea de model și de măsurare, incertitudinea, zgomotul, perturbațiile, separarea cauzelor mecanice/electrice/software, estimarea parametrilor, experimente controlate, replicabilitatea, statistica, ablațiile și metricile. Un experiment nereușit poate furniza dovezi utile; distinge îmbunătățirea inginerească, cercetarea și descoperirea realmente originală. Nu prezenta rezultate sintetice sau simulate drept măsurători reale.
+
+Studii de caz: recuperarea shooterului sub sarcină, compensarea tensiunii, compresia variabilă, odometria cu drift, AprilTag cu localizare inconsistentă. Pentru fiecare: ipoteză → model → predicție → măsurare → reziduuri/incertitudine → explicații concurente → îmbunătățire. Acestea sunt exemple teoretice explicate, nu probleme date elevului.
+
+#### 5. Master rework transversal RO/EN: rigoare, notație și progresie
+
+**Standard curricular: curs riguros de teorie, de la zero către concepte universitare.** Nu transforma lecțiile în fișe de exerciții, quiz-uri sau checklist-uri de implementare. Exemplele numerice complet rezolvate, demonstrațiile, derivările, figurile, codul explicativ și studiile de caz rămân mijloace de predare. Bibliotecile/laboratoarele distincte rămân resurse separate și opționale; nu șterge datele sau progresul existent.
+
+Pentru fiecare lecție, în ambele limbi:
+
+1. Începe cu intuiția, fenomenul real și prerechizitele. Definițiile elementare preced formula; explicația pentru liceu preced extensia universitară. Fă legături către lecțiile canonice pentru prerechizite, fără reintroduceri lungi și redundante.
+2. Introdu fiecare simbol la prima utilizare: semnificație, obiect matematic (scalar, vector, matrice, funcție, tensor etc.), domeniu/codomeniu sau dimensiuni unde este cazul, unități fizice, convenția indicilor, semnelor, axelor, cadrului de referință și timpului. Definește operatorii, notarea derivatei/integralei, constantele și parametrii. Nu presupune că cititorul știe simbolul deoarece l-a întâlnit cândva.
+3. Dedu formulele treptat, motivează fiecare transformare și enunță ipotezele care permit aplicarea. Separă identități, definiții, aproximații, relații empirice și rezultate teoretice. Verifică unitățile, limitele, semnele, dimensiunile matricelor, cazurile degenerat/singular și stabilitatea numerică, după relevanță.
+4. Adaugă o interpretare fizică/geometrică, diagrame și exemple numerice rezolvate, cu valori și unități explicite. Explică ce reprezintă rezultatul pe robot și ce nu poate demonstra; separă convențiile matematice de contractul concret al API-ului.
+5. De exemplu, o integrală curbilinie nu apare direct ca formulă: pornește de la curbă parametrizată, interval, orientare, derivată și lungime de arc; explică ds, d r și dz după tipul integralei; deosebește integrala scalară față de lungimea de arc, integrala câmpului vectorial și integrala complexă de contur. Abia apoi prezintă un exemplu integral rezolvat și justifică legătura FTC, dacă există. Nu amesteca aceste obiecte.
+6. Verifică integral ambele versiuni: aceleași concepte, derivări, exemple și valori, limitări, surse și referințe. Traducere semantică naturală, nu rezumat sau modificarea unilaterală a teoriei. Notația tehnică, unitățile, convențiile și semnificația trebuie să fie coerente între RO/EN; păstrează EN implicit Global și RO implicit InfotronX.
+
+#### 6. Audit înainte de implementare și criterii de acceptare
+
+- Înainte de orice extindere, inventariază toate documentele și nodurile live, plus roadmap-uri, relații, bibliotecile de formule/laboratoare, resursele și sursele. Construiește o matrice concept → lecție canonică → prerechizite → lacune → duplicări → verificări RO/EN. Nu presupune că un subiect lipsește doar pentru că nu are titlu propriu.
+- Propunere de loturi de audit: (A) inventar/filosofie și introducere; (B) notații matematice și fizice, prerechizite și rigoare; (C) camere și computer vision; (D) modelarea robotului și control; (E) cercetare și metodologie; (F) regresie transversală și paritate finală. Ordinea concretă se fixează după inventar; fiecare etapă se împarte în loturi mici verificabile.
+- Pentru fiecare nod, verifică explicit corectitudinea conceptuală, deducerile, calculele, unitățile și semnele, terminologia, sursele primare/academice și coerența grafului. Testează toate formulele prin KaTeX strict, randarea RO/EN desktop și mobil, integritatea linkurilor/embeds și păstrarea contextului Team. Păstrează dovezile în tracker; raportează separat testele offline, browser și hardware. Nu declara auditul final numai pe baza lungimii textului sau absenței diacriticelor RO în EN.
+- Reutilizează/importă doar conținut adecvat în Team Atlas; nu suprascrie personalizări legitime. Păstrează arhitectura, datele, ID-urile, permisiunile și progresul. Documentația educațională rămâne distinctă de tracker, taskuri tehnice și checklists interne.
+- Obiectiv final: studenții să înțeleagă, modeleze, investigheze și îmbunătățească principiile științifice din spatele robotului, nu doar să copieze cod sau formule.
+
+**Nu începe acest curriculum acum.** Această intrare în Future Ideas reprezintă cerințele pentru viitorul rework și criteriile după care acesta va fi auditat.
