@@ -139,4 +139,14 @@ Pentru fiecare lecție, în ambele limbi:
 - Reutilizează/importă doar conținut adecvat în Team Atlas; nu suprascrie personalizări legitime. Păstrează arhitectura, datele, ID-urile, permisiunile și progresul. Documentația educațională rămâne distinctă de tracker, taskuri tehnice și checklists interne.
 - Obiectiv final: studenții să înțeleagă, modeleze, investigheze și îmbunătățească principiile științifice din spatele robotului, nu doar să copieze cod sau formule.
 
+
+#### 7. Single source of truth pentru concepte: rememorare contextuală și deep links
+
+- Fiecare concept are o explicație canonică, identificată în registrul conceptelor prin nod și secțiune. Nu copia definiții, demonstrații și capitole întregi în lecții succesive; apariția unui concept într-un context nou adaugă numai explicația nouă.
+- La reutilizare, include un reminder scurt, natural și contextual, de exemplu „Mai ții minte [derivata ca rată de variație](...) din lecția de analiză? Aici o aproximăm din doi pixeli vecini.” Nu pune hyperlink-uri fictive sau placeholder în lecțiile publicate. Textul trebuie să indice conceptul, nu „click aici”. Reamintește local simbolurile și convențiile indispensabile pentru a putea urmări lecția fără a naviga compulsiv; recapitularea nu este o a doua lecție.
+- Dacă este util, hyperlink-ul deschide nodul canonic **direct la secțiunea relevantă**, nu doar la începutul lecției. Inventariază suportul real al rendererului și routingului Global/Team înainte de implementare. Folosește identificatori de secțiune semantici, stabili și unici, comuni celor două limbi, independenți de titlul tradus; păstrează aliasuri/compatibilitate la redenumire. Nu presupune că un fragment URL va funcționa în routerul actual fără test.
+- Respectă limba și contextul de navigare, inclusiv echipa: legătura Team indică secțiunea echivalentă în Team, când există și este autorizată; fallback Global explicit când nu există echivalent. EN/RO nu trebuie să schimbe destinația semantică, să forțeze o altă limbă sau să acceseze date private.
+- În audit, verifică destinația, existența anchor-ului, derularea după încărcarea asincronă, navigarea back/forward, accesibilitatea tastaturii și afișarea desktop/mobil, din ambele limbi și spații. Păstrează linkurile existente funcționale; nu altera conținutul doar pentru a reduce numărul de cuvinte. Testează că referințele nu creează dependențe circulare imposibile pentru începători.
+- Această regulă se aplică transversal matematicii, fizicii, programării, mecanicii/CAD și restului documentației, nu doar lecțiilor noi. Implementarea suportului pentru deep links și refactorizarea explicațiilor sunt backlog, nu modificări în lotul de paritate lingvistică actual.
+
 **Nu începe acest curriculum acum.** Această intrare în Future Ideas reprezintă cerințele pentru viitorul rework și criteriile după care acesta va fi auditat.
