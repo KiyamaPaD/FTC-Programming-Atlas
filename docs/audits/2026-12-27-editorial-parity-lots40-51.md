@@ -1,0 +1,34 @@
+# EN/RO editorial parity — Lots 40–51 cumulative tracker
+
+2026-12-27. Continuation of [Lots 37–39](2026-12-25-editorial-parity-lots37-39.md), which reported 32/183 published lesson bodies. This record reconciles the private backups from Lots 40–50 and the new Lot 51 against the live Global database: all 50 expected Global English body hashes and all 50 Romanian source hashes matched. These are editorially reviewed lesson bodies, not a measure of whole-site localization.
+
+| Lot | Lessons | Global IDs |
+|---:|---:|---|
+| 40 | 3 | 999510, 999548, 999550 |
+| 41 | 3 | 999506, 999512, 999520 |
+| 42 | 3 | 999517, 999518, 999523 |
+| 43 | 3 | 999535, 999537, 999538 |
+| 44 | 5 | 999532, 999533, 999534, 999536, 999539 |
+| 45 | 5 | 999499, 999500, 999504, 999524, 999527 |
+| 46 | 5 | 999489, 999492, 999494, 999498, 999543 |
+| 47 | 5 | 999496, 999515, 999516, 999526, 999544 |
+| 48 | 5 | 999686, 999687, 999688, 999693, 999694 |
+| 49 | 5 | 999620, 999621, 999623, 999625, 999628 |
+| 50 | 5 | 999592, 999619, 999629, 999680, 999689 |
+| 51 | 3 | 999497, 999541, 999542 |
+
+**Progress: 82/183 lesson bodies revised and published (44.8%); 101 remaining.** The count is 32 previously recorded + 50 verified here, with no duplicate IDs among Lots 40–51. Other UI text, auxiliary content, titles/metadata, and application-wide semantic parity are separate work.
+
+## Lot 51 — Pedro Pathing
+
+| Global ID | Lesson | RO characters | Previous Global EN | New Global EN | New InfotronX EN |
+|---:|---|---:|---:|---:|---:|
+| 999497 | Pedro Pathing — Follower, Foresight and tuning | 10555 | 8049 | 10831 | 10825 |
+| 999541 | Pedro 3 Deep Dive — Follower, Foresight and architecture | 13731 | 7951 | 13780 | 13653 |
+| 999542 | Pedro 3 Constraints — velocity, acceleration, braking and endpoints | 12258 | 7198 | 12547 | 12477 |
+
+Manually translated all 369 non-empty text fragments, preserving 889 HTML/inline and displayed math tokens exactly, including embedded asset markup and link destinations. Numeric-token review found only two equivalent translations of Romanian repeated-interval syntax (“din 20 în 20 ms” → “every 20 ms”). Checked exact pre-write Global Romanian and English hashes, exact three imported InfotronX mappings and prior translated bodies. Single guarded transaction published all three Global English bodies and their three corresponding InfotronX English bodies. Independent readback matched all three intended Global English hashes, confirmed all six Romanian body hashes remained unchanged, and confirmed the team English body hashes changed while source hashes remained unchanged. Remapped team embeds and internal links within the transaction. No title, code asset, media asset, permission or schema changes.
+
+Private backup: `FTC_Atlas_Lot51_Translation_Backup.zip` (SQL and before/after JSON); retain for restoration/audit, do not rerun without review. Database readback and structural checks passed; no new browser rendering, code compilation, or physical hardware testing was performed for this translation-only lot.
+
+Next: continue semantic parity audit of remaining lessons, prioritizing incomplete beginner/control bodies and related prerequisite sequences. Future Ideas remain separate from this publication.
