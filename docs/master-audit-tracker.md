@@ -1940,3 +1940,8 @@ v163 follow-up: live v162 review confirmed English default, all 15 English annou
 ## 27 December 2026 — EN/RO editorial parity, through Lot 51
 
 82/183 lesson bodies revised and published (44.8%; 101 remaining). Lots 40–51: independent live readback confirmed 50 expected Global English hashes and 50 unchanged Romanian source hashes. Lot 51 published three Pedro Pathing lessons in Global and their matching InfotronX English bodies; all six Romanian bodies unchanged. Full-site semantic parity and auxiliary content remain pending. See [cumulative audit tracker](audits/2026-12-27-editorial-parity-lots40-51.md) for node IDs, evidence and limitations.
+
+
+## 27 December 2026 — EN/RO editorial parity, through Lot 53
+
+88/183 lesson bodies revised and published (48.1%; 95 remaining). Lot 52 was initially pending, but combined guarded publication with Lot 53 succeeded. All six expected Global EN hashes matched independent readback; six mapped InfotronX EN bodies updated, with all twelve Romanian body hashes unchanged. No pending publication from Lots 52–53. See [cumulative audit tracker](audits/2026-12-27-editorial-parity-lots40-51.md) for node IDs, evidence and limitations. Full-site semantic parity and auxiliary content remain pending.
