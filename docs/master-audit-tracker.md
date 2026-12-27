@@ -1935,3 +1935,8 @@ Added manually reviewed bilingual Announcements entries for the 15 season-specif
 
 
 v163 follow-up: live v162 review confirmed English default, all 15 English announcements, EN/RO selector order and a Romanian manual choice retained without a URL parameter. Removed duplicated announcement summaries from body fields; completed observed navigation and accessibility labels. 172/172 tests and v163 release/mobile build pass. Full semantic lesson parity remains pending; rejected machine drafts were never applied.
+
+
+## 27 December 2026 — EN/RO editorial parity, through Lot 51
+
+82/183 lesson bodies revised and published (44.8%; 101 remaining). Lots 40–51: independent live readback confirmed 50 expected Global English hashes and 50 unchanged Romanian source hashes. Lot 51 published three Pedro Pathing lessons in Global and their matching InfotronX English bodies; all six Romanian bodies unchanged. Full-site semantic parity and auxiliary content remain pending. See [cumulative audit tracker](audits/2026-12-27-editorial-parity-lots40-51.md) for node IDs, evidence and limitations.
