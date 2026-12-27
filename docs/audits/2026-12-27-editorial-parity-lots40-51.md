@@ -63,4 +63,17 @@ Translated all 514 text fragments; 1230 HTML/math tokens preserved exactly, incl
 
 One guarded transaction published all six Global EN lesson bodies and six corresponding imported InfotronX EN bodies. The old English hash, Romanian body hash, exact imported team mapping and remapped source were guarded before the update. Independent readback matched all six intended Global English hashes, confirmed all twelve Romanian body hashes remained unchanged, all six InfotronX English bodies changed, and all six team English source hashes were unchanged. The transaction checked exact remapped team bodies. No schema, permissions, assets or titles changed. Lot 52 is no longer pending; neither saved patch should be rerun without review.
 
-**Current published progress: 88/183 (48.1%); 95 remaining, zero pending from Lots 52–53.** Full-site semantic parity, auxiliary content and the Future Ideas rework remain separate work.
+**Published progress through Lot 53: 88/183 (48.1%); 95 remaining at that checkpoint, zero pending from Lots 52–53.** Full-site semantic parity, auxiliary content and the Future Ideas rework remain separate work.
+
+
+## Lot 54 — Robust PID, PI pole placement and DC motor modeling
+
+| Global ID | Lesson | RO characters | Previous Global EN | New Global EN | New InfotronX EN |
+|---:|---|---:|---:|---:|---:|
+| 999487 | Robust PID — saturation, anti-windup and derivative filtering | 17823 | 10046 | 18186 | 18034 |
+| 999627 | Pole placement — velocity PI gains | 10095 | 8156 | 10262 | 10178 |
+| 999682 | From the DC motor to matrices and transfer functions | 10623 | 8669 | 10775 | 10656 |
+
+Translated all 448 text fragments; 899 HTML/math tokens preserved exactly, including all embeds and link destinations. Numeric-token comparison passed after equivalent locale formatting. Locally checked representative paragraph and mathematical-token spacing; corrected one missing separator in English. Private rollback/translation backup: `FTC_Atlas_Lot54_Translation_Backup.zip`. Guarded transaction published all three Global EN lesson bodies and three corresponding InfotronX EN bodies; independent readback matched the three expected Global EN hashes and confirmed unchanged Romanian body hashes for all six documents, changed team EN bodies, and unchanged team source hashes. No schema, permission, asset or title changes. No new browser rendering, code compilation, or physical hardware testing.
+
+**Current published progress: 91/183 (49.7%); 92 remaining, zero pending.** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
