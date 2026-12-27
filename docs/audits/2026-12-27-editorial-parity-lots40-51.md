@@ -17,7 +17,7 @@
 | 50 | 5 | 999592, 999619, 999629, 999680, 999689 |
 | 51 | 3 | 999497, 999541, 999542 |
 
-**Progress: 82/183 lesson bodies revised and published (44.8%); 101 remaining.** The count is 32 previously recorded + 50 verified here, with no duplicate IDs among Lots 40–51. Other UI text, auxiliary content, titles/metadata, and application-wide semantic parity are separate work.
+**Progress through Lot 51: 82/183 lesson bodies revised and published (44.8%); 101 remaining at that checkpoint.** The count is 32 previously recorded + 50 verified here, with no duplicate IDs among Lots 40–51. Other UI text, auxiliary content, titles/metadata, and application-wide semantic parity are separate work.
 
 ## Lot 51 — Pedro Pathing
 
@@ -34,7 +34,7 @@ Private backup: `FTC_Atlas_Lot51_Translation_Backup.zip` (SQL and before/after J
 Next: continue semantic parity audit of remaining lessons, prioritizing incomplete beginner/control bodies and related prerequisite sequences. Future Ideas remain separate from this publication.
 
 
-## Lot 52 — Motor velocity, step-response and motion profiles (prepared; publication pending)
+## Lot 52 — Motor velocity, step-response and motion profiles (published with Lot 53)
 
 2026-12-27. Three additional complete English lesson-body revisions prepared from the current Romanian sources.
 
@@ -44,6 +44,23 @@ Next: continue semantic parity audit of remaining lessons, prioritizing incomple
 | 999495 | Step Response & Tuning Lab — rise time, overshoot and settling | 11112 | 8444 | 11320 |
 | 999519 | Motion Profiles — trapezoid, constraints and reference tracking | 13282 | 7634 | 13543 |
 
-Translated 443 text fragments; 1060 HTML/math tokens matched exactly (including inline and displayed equations, embeds and link destinations). Numeric-token comparison passed after equivalent locale formatting. Guarded SQL and before/after JSON saved to private backup `FTC_Atlas_Lot52_Translation_Backup.zip`. Publication confirmation expired; independent readback confirmed unchanged old Global and InfotronX English hashes and unchanged Romanian/source hashes for all six bodies. **Do not count Lot 52 as published.** No new browser rendering, code compilation, or hardware testing performed.
+Translated 443 text fragments; 1060 HTML/math tokens matched exactly (including inline and displayed equations, embeds and link destinations). Numeric-token comparison passed after equivalent locale formatting. Guarded SQL and before/after JSON saved to private backup `FTC_Atlas_Lot52_Translation_Backup.zip`. Publication confirmation expired; independent readback confirmed unchanged old Global and InfotronX English hashes and unchanged Romanian/source hashes for all six bodies. At that checkpoint Lot 52 had not been published; the successful combined publication is recorded below. No new browser rendering, code compilation, or hardware testing performed.
 
-Published progress remains **82/183 (44.8%)**, with three additional lesson bodies prepared (85/183 including pending). Recheck exact preconditions before applying the saved guarded transaction; do not treat authorization expiry as success.
+At that checkpoint, published progress was **82/183 (44.8%)**, with three additional lesson bodies prepared.
+
+
+## Lot 53 — IMU, Bulk Caching and Raw I/O
+
+| Global ID | Lesson | RO characters | Previous Global EN | New Global EN | New InfotronX EN |
+|---:|---|---:|---:|---:|---:|
+| 999478 | IMU and robot orientation | 16016 | 9166 | 16091 | 16066 |
+| 999491 | REV Lynx — Bulk Caching AUTO vs MANUAL | 11389 | 7947 | 11296 | 11286 |
+| 999528 | FTC SDK Raw I/O — Analog, Digital, I²C and PWM | 12456 | 7990 | 12554 | 12534 |
+
+Translated all 514 text fragments; 1230 HTML/math tokens preserved exactly, including all embeds and link destinations. Numeric-token comparison passed after equivalent locale formatting. Independently checked rendered-as-text paragraph and list spacing locally and embed counts. Private rollback/translation backup: `FTC_Atlas_Lot53_Translation_Backup.zip`. No new browser rendering, code compilation, or physical hardware testing.
+
+### Combined publication of Lots 52 and 53
+
+One guarded transaction published all six Global EN lesson bodies and six corresponding imported InfotronX EN bodies. The old English hash, Romanian body hash, exact imported team mapping and remapped source were guarded before the update. Independent readback matched all six intended Global English hashes, confirmed all twelve Romanian body hashes remained unchanged, all six InfotronX English bodies changed, and all six team English source hashes were unchanged. The transaction checked exact remapped team bodies. No schema, permissions, assets or titles changed. Lot 52 is no longer pending; neither saved patch should be rerun without review.
+
+**Current published progress: 88/183 (48.1%); 95 remaining, zero pending from Lots 52–53.** Full-site semantic parity, auxiliary content and the Future Ideas rework remain separate work.
