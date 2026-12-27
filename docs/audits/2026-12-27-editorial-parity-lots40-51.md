@@ -32,3 +32,18 @@ Manually translated all 369 non-empty text fragments, preserving 889 HTML/inline
 Private backup: `FTC_Atlas_Lot51_Translation_Backup.zip` (SQL and before/after JSON); retain for restoration/audit, do not rerun without review. Database readback and structural checks passed; no new browser rendering, code compilation, or physical hardware testing was performed for this translation-only lot.
 
 Next: continue semantic parity audit of remaining lessons, prioritizing incomplete beginner/control bodies and related prerequisite sequences. Future Ideas remain separate from this publication.
+
+
+## Lot 52 — Motor velocity, step-response and motion profiles (prepared; publication pending)
+
+2026-12-27. Three additional complete English lesson-body revisions prepared from the current Romanian sources.
+
+| Global ID | Lesson | RO characters | Previous Global EN | Prepared Global EN |
+|---:|---|---:|---:|---:|
+| 999488 | FTC Motor Velocity — setVelocity(), REV PIDF and custom controller | 12945 | 7895 | 13022 |
+| 999495 | Step Response & Tuning Lab — rise time, overshoot and settling | 11112 | 8444 | 11320 |
+| 999519 | Motion Profiles — trapezoid, constraints and reference tracking | 13282 | 7634 | 13543 |
+
+Translated 443 text fragments; 1060 HTML/math tokens matched exactly (including inline and displayed equations, embeds and link destinations). Numeric-token comparison passed after equivalent locale formatting. Guarded SQL and before/after JSON saved to private backup `FTC_Atlas_Lot52_Translation_Backup.zip`. Publication confirmation expired; independent readback confirmed unchanged old Global and InfotronX English hashes and unchanged Romanian/source hashes for all six bodies. **Do not count Lot 52 as published.** No new browser rendering, code compilation, or hardware testing performed.
+
+Published progress remains **82/183 (44.8%)**, with three additional lesson bodies prepared (85/183 including pending). Recheck exact preconditions before applying the saved guarded transaction; do not treat authorization expiry as success.
