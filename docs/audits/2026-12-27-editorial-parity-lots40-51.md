@@ -91,4 +91,20 @@ Translated all 448 text fragments; 899 HTML/math tokens preserved exactly, inclu
 
 Translated all 233 text fragments, preserving 455 HTML/math tokens exactly, including all link destinations and four embeds. Numeric-token comparison passed after equivalent locale formatting. Locally checked representative paragraph and mathematical-token spacing. Private backup: `FTC_Atlas_Lot55_Translation_Backup.zip`. Guarded transaction published all three Global EN lesson bodies and three matching InfotronX EN bodies; independent readback matched all three intended Global English hashes, all six unchanged Romanian hashes, three changed InfotronX English bodies, and unchanged team source hashes. No schema, permission, asset or title changes. No new browser rendering, code compilation, or physical hardware testing.
 
-**Current published progress: 94/183 (51.4%); 89 remaining, zero pending.** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
+**Published progress through Lot 55: 94/183 (51.4%); 89 remaining at that checkpoint, zero pending.** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
+
+
+## Lot 56 — Vision fusion, SLAM integration, kinematics and offline simulation
+
+2026-12-28.
+
+| Global ID | Lesson | RO characters | Previous Global EN | New Global EN | New InfotronX EN |
+|---:|---|---:|---:|---:|---:|
+| 999556 | Vision Fusion — latency, gating and Mahalanobis distance | 6592 | 6062 | 6718 | 6701 |
+| 999565 | SLAM in FTC | 10183 | 8770 | 10096 | 10081 |
+| 999566 | Kinematics & Coordinate Transforms | 8849 | 7548 | 8935 | 8890 |
+| 999569 | Simulation & Offline Testing — pure Java, replay and EOCV-Sim | 8362 | 8030 | 8403 | 8385 |
+
+Translated 313 text fragments, preserving 756 HTML/math tokens exactly, including link destinations and six embeds. Numeric-token comparison passed after equivalent locale formatting. Locally checked representative paragraph and mathematical-token spacing; fixed one spacing issue. Editorial note: the Romanian offline-testing analogy says “motor de căutare” (search engine) in a bench/highway context. English uses “engine” as the apparent intended automotive analogy; leave the Romanian source intact in this translation-only lot and flag for the later editorial rework. Private backup: `FTC_Atlas_Lot56_Translation_Backup.zip`. Guarded transaction published all four Global EN bodies and four matching InfotronX EN bodies; independent readback matched the intended Global English hashes, all eight unchanged Romanian hashes, four changed InfotronX bodies, and unchanged team source hashes. No schema, permission, asset or title changes. No new browser rendering, code compilation, or physical hardware testing.
+
+**Current published progress: 98/183 (53.6%); 85 remaining, zero pending.** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
