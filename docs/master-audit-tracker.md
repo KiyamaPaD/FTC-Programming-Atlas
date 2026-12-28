@@ -1955,3 +1955,8 @@ v163 follow-up: live v162 review confirmed English default, all 15 English annou
 ## 28 December 2026 — EN/RO editorial parity, through Lot 55
 
 94/183 lesson bodies revised and published (51.4%; 89 remaining). Lot 55 published Localization vs Mapping vs SLAM, Landmarks & Data Association and Pose Graph & Loop Closure in Global and their matching InfotronX EN bodies. Independent readback matched all three intended Global EN hashes and all six unchanged Romanian hashes. Zero pending publication. See [cumulative audit tracker](audits/2026-12-27-editorial-parity-lots40-51.md) for node IDs, evidence and limitations. Full-site semantic parity and auxiliary content remain pending.
+
+
+## 28 December 2026 — EN/RO editorial parity, through Lot 56
+
+98/183 lesson bodies revised and published (53.6%; 85 remaining). Lot 56 published Vision Fusion, SLAM in FTC, Kinematics & Coordinate Transforms and Simulation & Offline Testing in Global and their matching InfotronX EN bodies. Independent readback matched all four intended Global EN hashes and all eight unchanged Romanian hashes. Zero pending publication. See [cumulative audit tracker](audits/2026-12-27-editorial-parity-lots40-51.md) for node IDs, evidence and limitations. Full-site semantic parity and auxiliary content remain pending.
