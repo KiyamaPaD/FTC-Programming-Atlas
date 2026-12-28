@@ -1970,3 +1970,8 @@ v163 follow-up: live v162 review confirmed English default, all 15 English annou
 ## 28 December 2026 — EN/RO editorial parity, through Lot 58
 
 105/183 lesson bodies revised and published (57.4%; 78 remaining). Lot 58 published Mechanism State Machines, Beam-break Projectile Detection, Color Sensor Mathematics and Time-based EMA in Global and their matching InfotronX EN bodies. Independent readback matched all four intended Global English hashes and all eight unchanged Romanian hashes. Zero pending publication. See [cumulative audit tracker](audits/2026-12-27-editorial-parity-lots40-51.md) for node IDs, evidence and limitations. Full-site semantic parity and auxiliary content remain pending.
+
+
+## 28 December 2026 — EN/RO editorial parity, through Lot 59
+
+108/183 lesson bodies revised and published (59.0%; 75 remaining). Lot 59 published State-Space Control, LQR and MPC in Global and their matching InfotronX EN bodies. Independent readback matched all three intended Global English hashes and all six unchanged Romanian hashes. Zero pending publication. See [cumulative audit tracker](audits/2026-12-27-editorial-parity-lots40-51.md) for node IDs, evidence and limitations. Full-site semantic parity and auxiliary content remain pending.
