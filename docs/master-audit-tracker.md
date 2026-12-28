@@ -1950,3 +1950,8 @@ v163 follow-up: live v162 review confirmed English default, all 15 English annou
 ## 27 December 2026 — EN/RO editorial parity, through Lot 54
 
 91/183 lesson bodies revised and published (49.7%; 92 remaining). Lot 54 published Robust PID, velocity PI pole placement and DC motor state-space/transfer function lessons in Global and their matched InfotronX EN bodies; independent readback confirmed all three expected Global English hashes and all six unchanged Romanian hashes. Zero pending publication. See [cumulative audit tracker](audits/2026-12-27-editorial-parity-lots40-51.md) for node IDs, evidence and limitations. Full-site semantic parity and auxiliary content remain pending.
+
+
+## 28 December 2026 — EN/RO editorial parity, through Lot 55
+
+94/183 lesson bodies revised and published (51.4%; 89 remaining). Lot 55 published Localization vs Mapping vs SLAM, Landmarks & Data Association and Pose Graph & Loop Closure in Global and their matching InfotronX EN bodies. Independent readback matched all three intended Global EN hashes and all six unchanged Romanian hashes. Zero pending publication. See [cumulative audit tracker](audits/2026-12-27-editorial-parity-lots40-51.md) for node IDs, evidence and limitations. Full-site semantic parity and auxiliary content remain pending.
