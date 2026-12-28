@@ -169,3 +169,18 @@ Translated all 284 nonempty text fragments, preserving 521 of 522 protected HTML
 Translated all 280 nonempty text fragments, preserving 556 of 558 protected HTML/math tokens exactly, including embedded markup and link destinations. Three text-only subscripts across two formulas in System Identification were localized ("aplicat", "baterie", "măsurat" → "applied", "battery", "measured"); mathematical structure and numerical values remain identical. Numeric-token comparison passed after equivalent locale formatting. Locally reviewed paragraph, code and mathematical-token spacing and corrected missing separators in English. Private rollback/translation backup: `FTC_Atlas_Lot60_Translation_Backup.zip`. Guarded transaction published all three Global EN bodies and three matching InfotronX EN bodies; independent readback matched the intended Global English hashes, all six unchanged Romanian hashes, three changed InfotronX English bodies and unchanged team source hashes. No schema, permission, asset or title changes. No new browser rendering, code compilation, or physical hardware testing.
 
 **Published progress through Lot 60: 111/183 (60.7%); 72 remaining, zero pending.** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
+
+
+## Lot 61 — Driver Station, electrostatic discharge and OpMode lifecycle
+
+2026-12-28.
+
+| Global ID | Lesson | RO characters | Previous Global EN | New Global EN | New InfotronX EN |
+|---:|---|---:|---:|---:|---:|
+| 999572 | Driver Station — states, E-STOP, warnings and errors | 10191 | 8043 | 10430 | 10413 |
+| 999575 | ESD in FTC — effects, prevention and diagnosis | 10416 | 8791 | 10553 | 10534 |
+| 999577 | Stopping, restarting and resuming an FTC program | 11289 | 8767 | 11144 | 11099 |
+
+Translated all 316 nonempty text fragments, preserving 730 protected HTML/math tokens exactly, including all seven embeds and link destinations. Numeric-token comparison passed. Locally checked inline-code and mathematical-token spacing. Preserved distinctions between symptoms and diagnoses, cooperative stopping, source/data validity and explicit rearming. Private rollback/translation backup: `FTC_Atlas_Lot61_Translation_Backup.zip`. Guarded transaction published all three Global EN bodies and three matching InfotronX EN bodies; independent readback matched the intended Global English hashes, all six unchanged Romanian hashes, three changed InfotronX English bodies and unchanged team source hashes. No schema, permission, asset or title changes. No new browser rendering, code compilation, or physical hardware testing.
+
+**Published progress through Lot 61: 114/183 (62.3%); 69 remaining, zero pending.** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
