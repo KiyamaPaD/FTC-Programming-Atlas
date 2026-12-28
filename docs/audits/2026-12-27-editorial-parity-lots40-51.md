@@ -212,3 +212,17 @@ Translated all 311 nonempty text fragments, preserving 770 of 775 protected HTML
 Translated all 459 nonempty text fragments, preserving 1,023 protected markup and math tokens exactly, including 19 existing embeds. Numerical literals matched on all fragments; inline-markup and math spacing were reviewed locally. Private rollback/translation backup: `FTC_Atlas_Lot63_Translation_Backup.zip`. Guarded transaction published both Global EN and matching team English; independent readback matched intended Global EN hashes, four unchanged Romanian hashes, two changed InfotronX EN bodies and unchanged team source hashes. No schema, permission, asset or title changes. No new browser rendering, code compilation, or physical hardware testing.
 
 **Published progress through Lot 63: 118/183 (64.5%); 65 remaining, zero pending.** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
+
+
+## Lot 64 — HardwareMap and Telemetry & Debugging
+
+2026-12-28.
+
+| Global ID | Lesson | RO characters | Previous Global EN | New Global EN | New InfotronX EN |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 999472 | HardwareMap and hardware configuration | 17,351 | 10,728 | 17,944 | 17,919 |
+| 999476 | Telemetry and debugging in FTC | 16,576 | 9,140 | 16,789 | 16,755 |
+
+Translated all 516 nonempty text fragments, preserving 1,114 of 1,115 protected HTML/math tokens exactly, including all 19 embeds and link destinations. One formula token was localized solely to translate the word label (right wheel); the mapping and numerical values are unchanged. Numeric-token comparison passed and inline-code and formula spacing were reviewed locally. Preserved distinctions between logical names, configured ports and physical wiring; telemetry transmission vs event detection; and the safety limitations of breakpoints on real hardware. Existing skipped section numbering in HardwareMap is retained for later bilingual editorial rework. Private rollback/translation backup: `FTC_Atlas_Lot64_Translation_Backup.zip`. Guarded transaction published both Global EN and matching InfotronX EN bodies; independent readback matched both intended Global EN hashes, all four unchanged Romanian hashes, two changed InfotronX EN bodies and unchanged team source hashes. No schema, permission, asset or title changes. No new browser rendering, code compilation, or physical hardware testing.
+
+**Published progress through Lot 64: 120/183 (65.6%); 63 remaining, zero pending.** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
