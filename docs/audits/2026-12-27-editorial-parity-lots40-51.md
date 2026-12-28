@@ -123,3 +123,19 @@ Translated 313 text fragments, preserving 756 HTML/math tokens exactly, includin
 Translated all 165 nonempty text fragments, preserving 229 protected HTML/math tokens exactly, including embedded markup and link destinations. Numeric-token comparison passed after equivalent locale formatting. Locally reviewed paragraph and mathematical-token spacing and corrected one missing separator in English. Private rollback/translation backup: `FTC_Atlas_Lot57_Translation_Backup.zip`. Guarded transaction published all three Global EN bodies and three matching InfotronX EN bodies; independent readback matched the intended Global English hashes, all six unchanged Romanian hashes, three changed InfotronX English bodies and unchanged team source hashes. No schema, permission, asset or title changes. No new browser rendering, code compilation, or physical hardware testing.
 
 **Published progress through Lot 57: 101/183 (55.2%); 82 remaining, zero pending.** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
+
+
+## Lot 58 — Mechanism FSMs, beam-break sensing, color classification and time-based EMA
+
+2026-12-28.
+
+| Global ID | Lesson | RO characters | Previous Global EN | New Global EN | New InfotronX EN |
+|---:|---|---:|---:|---:|---:|
+| 999570 | Mechanism State Machines — intake, transfer, jam and override | 5199 | 5166 | 5381 | 5379 |
+| 999571 | Beam-break Projectile Detection — timing without guessing | 5547 | 5139 | 5696 | 5694 |
+| 999594 | Color sensor mathematics — RGB, Euclidean, Manhattan and saturation | 7582 | 6641 | 7950 | 7934 |
+| 999695 | First-order low-pass filter — EMA, physical time and frequency | 5428 | 5374 | 5439 | 5433 |
+
+Translated all 293 nonempty text fragments, preserving 688 protected HTML/math tokens exactly, including embedded markup and link destinations. Numeric-token comparison passed after equivalent locale formatting. Locally reviewed paragraph and mathematical-token spacing and corrected one missing separator in English. Private rollback/translation backup: `FTC_Atlas_Lot58_Translation_Backup.zip`. Guarded transaction published all four Global EN bodies and four matching InfotronX EN bodies; independent readback matched the intended Global English hashes, all eight unchanged Romanian hashes, four changed InfotronX English bodies and unchanged team source hashes. No schema, permission, asset or title changes. No new browser rendering, code compilation, or physical hardware testing.
+
+**Published progress through Lot 58: 105/183 (57.4%); 78 remaining, zero pending.** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
