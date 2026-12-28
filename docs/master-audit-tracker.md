@@ -2000,3 +2000,8 @@ v163 follow-up: live v162 review confirmed English default, all 15 English annou
 ## 28 December 2026 — EN/RO editorial parity, through Lot 64
 
 120/183 lesson bodies revised and published (65.6%; 63 remaining). Lot 64 published HardwareMap and Telemetry & Debugging in Global and their matching InfotronX EN bodies. Independent readback matched both intended Global English hashes and all four unchanged Romanian hashes. Zero pending publication. See [cumulative audit tracker](audits/2026-12-27-editorial-parity-lots40-51.md) for node IDs, evidence and limitations. Full-site semantic parity and auxiliary content remain pending.
+
+
+## 28 December 2026 — EN/RO editorial parity, through Lot 65
+
+122/183 lesson bodies revised and published (66.7%; 61 remaining). Lot 65 published FTC Code Architecture and State Machines in Global and their matching InfotronX EN bodies. Independent readback matched both intended Global English hashes and all four unchanged Romanian hashes. Zero pending publication. See [cumulative audit tracker](audits/2026-12-27-editorial-parity-lots40-51.md) for node IDs, evidence and limitations. Full-site semantic parity and auxiliary content remain pending.
