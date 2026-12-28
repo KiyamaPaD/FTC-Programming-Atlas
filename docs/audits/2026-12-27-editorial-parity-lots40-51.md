@@ -198,3 +198,17 @@ Translated all 316 nonempty text fragments, preserving 730 protected HTML/math t
 Translated all 311 nonempty text fragments, preserving 770 of 775 protected HTML/math tokens exactly, including all ten embeds and link destinations. Five formula tokens were changed only to localize word labels and units (ref/wheel, wheel, theoretical, counts/wheel revolution, stop); mathematical structure and numerical values remain identical. Numeric-token comparison passed after equivalent locale formatting. Locally reviewed inline-code and mathematical-token spacing and corrected the missing separator after "quadrature". English describes the relative encoder losing its position reference on power cycle, rather than implying it inherently measures absolute position. Preserved distinctions between physical and numerical references, commanded stopping and measured stopping, debounce and reset, and horizontal versus gravity-loaded mechanisms. Private rollback/translation backup: `FTC_Atlas_Lot62_Translation_Backup.zip`. Guarded transaction published both Global EN bodies and both matching InfotronX EN bodies; independent readback matched the intended Global English hashes, all four unchanged Romanian hashes, two changed InfotronX English bodies and unchanged team source hashes. No schema, permission, asset or title changes. No new browser rendering, code compilation, or physical hardware testing.
 
 **Published progress through Lot 62: 116/183 (63.4%); 67 remaining, zero pending.** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
+
+
+## Lot 63 — Gamepad and Mecanum Drive
+
+2026-12-28.
+
+| Global ID | Lesson | RO characters | Previous Global EN | New Global EN | New InfotronX EN |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 999475 | Gamepad | 17,066 | 10,587 | 17,221 | 17,184 |
+| 999479 | Mecanum Drive | 13,810 | 8,082 | 14,255 | 14,204 |
+
+Translated all 459 nonempty text fragments, preserving 1,023 protected markup and math tokens exactly, including 19 existing embeds. Numerical literals matched on all fragments; inline-markup and math spacing were reviewed locally. Private rollback/translation backup: `FTC_Atlas_Lot63_Translation_Backup.zip`. Guarded transaction published both Global EN and matching team English; independent readback matched intended Global EN hashes, four unchanged Romanian hashes, two changed InfotronX EN bodies and unchanged team source hashes. No schema, permission, asset or title changes. No new browser rendering, code compilation, or physical hardware testing.
+
+**Published progress through Lot 63: 118/183 (64.5%); 65 remaining, zero pending.** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
