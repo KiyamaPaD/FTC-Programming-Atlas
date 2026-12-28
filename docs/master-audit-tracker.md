@@ -2030,3 +2030,8 @@ v163 follow-up: live v162 review confirmed English default, all 15 English annou
 ## 28 December 2026 — EN/RO editorial parity, through Lot 70
 
 132/183 lesson bodies revised and published (72.1%; 51 remaining). Lot 70 published Power Diagnostics and LynxModule Deep Dive in Global and their matching InfotronX EN bodies. Independent readback matched both intended Global English hashes and all four unchanged Romanian hashes. Zero pending publication. See [cumulative audit tracker](audits/2026-12-27-editorial-parity-lots40-51.md) for node IDs, evidence and limitations. Full-site semantic parity and auxiliary content remain pending.
+
+
+## 28 December 2026 — EN/RO editorial parity, through Lot 71
+
+134/183 lesson bodies revised and published (73.2%; 49 remaining). Lot 71 published Axon MAX MK2 and Runtime Safety & Watchdogs in Global and their matching InfotronX EN bodies. Independent readback matched both intended Global English hashes and all four unchanged Romanian hashes. Zero pending publication. See [cumulative audit tracker](audits/2026-12-27-editorial-parity-lots40-51.md) for node IDs, evidence and limitations. Full-site semantic parity and auxiliary content remain pending.
