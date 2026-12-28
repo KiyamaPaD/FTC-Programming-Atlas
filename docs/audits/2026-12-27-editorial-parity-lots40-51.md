@@ -108,3 +108,18 @@ Translated all 233 text fragments, preserving 455 HTML/math tokens exactly, incl
 Translated 313 text fragments, preserving 756 HTML/math tokens exactly, including link destinations and six embeds. Numeric-token comparison passed after equivalent locale formatting. Locally checked representative paragraph and mathematical-token spacing; fixed one spacing issue. Editorial note: the Romanian offline-testing analogy says “motor de căutare” (search engine) in a bench/highway context. English uses “engine” as the apparent intended automotive analogy; leave the Romanian source intact in this translation-only lot and flag for the later editorial rework. Private backup: `FTC_Atlas_Lot56_Translation_Backup.zip`. Guarded transaction published all four Global EN bodies and four matching InfotronX EN bodies; independent readback matched the intended Global English hashes, all eight unchanged Romanian hashes, four changed InfotronX bodies, and unchanged team source hashes. No schema, permission, asset or title changes. No new browser rendering, code compilation, or physical hardware testing.
 
 **Current published progress: 98/183 (53.6%); 85 remaining, zero pending.** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
+
+
+## Lot 57 — Cubic Hermite splines, autonomous markers and Bézier tangents
+
+2026-12-28.
+
+| Global ID | Lesson | RO characters | Previous Global EN | New Global EN | New InfotronX EN |
+|---:|---|---:|---:|---:|---:|
+| 999622 | Cubic Hermite splines — positions and tangents | 4569 | 4081 | 4802 | 4761 |
+| 999624 | Autonomous markers — time and distance | 4368 | 3766 | 4469 | 4454 |
+| 999630 | Tangent of a Bézier curve | 4394 | 3857 | 4625 | 4584 |
+
+Translated all 165 nonempty text fragments, preserving 229 protected HTML/math tokens exactly, including embedded markup and link destinations. Numeric-token comparison passed after equivalent locale formatting. Locally reviewed paragraph and mathematical-token spacing and corrected one missing separator in English. Private rollback/translation backup: `FTC_Atlas_Lot57_Translation_Backup.zip`. Guarded transaction published all three Global EN bodies and three matching InfotronX EN bodies; independent readback matched the intended Global English hashes, all six unchanged Romanian hashes, three changed InfotronX English bodies and unchanged team source hashes. No schema, permission, asset or title changes. No new browser rendering, code compilation, or physical hardware testing.
+
+**Published progress through Lot 57: 101/183 (55.2%); 82 remaining, zero pending.** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
