@@ -139,3 +139,18 @@ Translated all 165 nonempty text fragments, preserving 229 protected HTML/math t
 Translated all 293 nonempty text fragments, preserving 688 protected HTML/math tokens exactly, including embedded markup and link destinations. Numeric-token comparison passed after equivalent locale formatting. Locally reviewed paragraph and mathematical-token spacing and corrected one missing separator in English. Private rollback/translation backup: `FTC_Atlas_Lot58_Translation_Backup.zip`. Guarded transaction published all four Global EN bodies and four matching InfotronX EN bodies; independent readback matched the intended Global English hashes, all eight unchanged Romanian hashes, four changed InfotronX English bodies and unchanged team source hashes. No schema, permission, asset or title changes. No new browser rendering, code compilation, or physical hardware testing.
 
 **Published progress through Lot 58: 105/183 (57.4%); 78 remaining, zero pending.** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
+
+
+## Lot 59 — State-space control, LQR and MPC
+
+2026-12-28.
+
+| Global ID | Lesson | RO characters | Previous Global EN | New Global EN | New InfotronX EN |
+|---:|---|---:|---:|---:|---:|
+| 999557 | State-Space Control — x, A, B, C, D | 10132 | 8757 | 10445 | 10362 |
+| 999558 | LQR — optimal control with Q and R | 9616 | 8293 | 9853 | 9822 |
+| 999559 | MPC — Model Predictive Control with constraints | 10045 | 8639 | 10321 | 10316 |
+
+Translated all 284 nonempty text fragments, preserving 521 of 522 protected HTML/math tokens exactly, including embedded markup and link destinations. One MPC formula's text-only subscript label was localized from Romanian "pași" to English "steps"; mathematical structure and numerical values remain identical. Numeric-token comparison passed after equivalent locale formatting. Locally reviewed paragraph and mathematical-token spacing and corrected one missing separator in English. Private rollback/translation backup: `FTC_Atlas_Lot59_Translation_Backup.zip`. Guarded transaction published all three Global EN bodies and three matching InfotronX EN bodies; independent readback matched the intended Global English hashes, all six unchanged Romanian hashes, three changed InfotronX English bodies and unchanged team source hashes. No schema, permission, asset or title changes. No new browser rendering, code compilation, or physical hardware testing.
+
+**Published progress through Lot 59: 108/183 (59.0%); 75 remaining, zero pending.** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
