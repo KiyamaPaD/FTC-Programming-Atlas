@@ -1980,3 +1980,8 @@ v163 follow-up: live v162 review confirmed English default, all 15 English annou
 ## 28 December 2026 — EN/RO editorial parity, through Lot 60
 
 111/183 lesson bodies revised and published (60.7%; 72 remaining). Lot 60 published System Identification, PID vs LQR vs MPC and First Complete Autonomous Routine in Global and their matching InfotronX EN bodies. Independent readback matched all three intended Global English hashes and all six unchanged Romanian hashes. Zero pending publication. See [cumulative audit tracker](audits/2026-12-27-editorial-parity-lots40-51.md) for node IDs, evidence and limitations. Full-site semantic parity and auxiliary content remain pending.
+
+
+## 28 December 2026 — EN/RO editorial parity, through Lot 61
+
+114/183 lesson bodies revised and published (62.3%; 69 remaining). Lot 61 published Driver Station, ESD and OpMode Lifecycle in Global and their matching InfotronX EN bodies. Independent readback matched all three intended Global English hashes and all six unchanged Romanian hashes. Zero pending publication. See [cumulative audit tracker](audits/2026-12-27-editorial-parity-lots40-51.md) for node IDs, evidence and limitations. Full-site semantic parity and auxiliary content remain pending.
