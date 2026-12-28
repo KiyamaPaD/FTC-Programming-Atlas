@@ -268,3 +268,17 @@ Translated all 649 nonempty text fragments, preserving 1,364 protected HTML/math
 Translated all 574 nonempty text fragments, preserving 1,358 of 1,359 protected HTML/math tokens exactly, including all 18 embeds and link destinations. One formula token was localized solely to translate the travel-time subscript; the calculation is unchanged. Numeric-token comparison passed after equivalent locale formatting, and inline-code and formula spacing were reviewed locally. Preserved distinctions between commanded and measured position, timing versus feedback confirmation, servo mode and firmware capabilities, Servo Hub power and signal behavior, raw measurements and interpretation, calibration versus validation, and UNKNOWN versus ABSENT. Existing product documentation references and version-dependent caveats are retained; their current external specifications were not re-audited in this translation-only lot. Private rollback/translation backup: `FTC_Atlas_Lot67_Translation_Backup.zip`. Guarded transaction published both Global EN and matching InfotronX EN bodies; independent readback matched both intended Global EN hashes, all four unchanged Romanian hashes, two changed InfotronX EN bodies and unchanged team source hashes. No schema, permission, asset or title changes. No new browser rendering, code compilation, or physical hardware testing.
 
 **Published progress through Lot 67: 126/183 (68.9%); 57 remaining, zero pending.** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
+
+
+## Lot 68 — PID and GitHub PR Workflow
+
+2026-12-28.
+
+| Global ID | Lesson | RO characters | Previous Global EN | New Global EN | New InfotronX EN |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 999482 | PID in FTC — feedback, error and P/I/D | 20,759 | 12,910 | 21,473 | 21,305 |
+| 999513 | GitHub PR Workflow — branches, review, merge and rollback | 14,617 | 9,538 | 14,694 | 14,648 |
+
+Translated all 435 nonempty text fragments, preserving 984 of 986 protected HTML/math tokens exactly, including all 13 embeds and link destinations. Two formula tokens were changed only to localize word labels (applied and has unit); the mathematical content is unchanged. The three multiline Git command blocks were preserved byte-for-byte; source command placeholders and branch names were retained for consistency with the examples and explained in English. Numeric-token comparison passed after equivalent locale formatting. Inline-code and formula spacing were reviewed locally and two missing English separators corrected. Preserved distinctions between gain dimensions, saturation and anti-windup, derivative on error versus measurement, illustrative calculations versus tuning, compilation versus integration testing, and source revert versus APK rollback. Private rollback/translation backup: `FTC_Atlas_Lot68_Translation_Backup.zip`. Guarded transaction published both Global EN and matching InfotronX EN bodies; independent readback matched both intended Global EN hashes, all four unchanged Romanian hashes, two changed InfotronX EN bodies and unchanged team source hashes. No schema, permission, asset or title changes. No new browser rendering, code compilation, Git tutorial command execution, or physical hardware testing.
+
+**Published progress through Lot 68: 128/183 (69.9%); 55 remaining, zero pending.** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
