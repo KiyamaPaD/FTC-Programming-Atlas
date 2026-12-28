@@ -240,3 +240,17 @@ Translated all 516 nonempty text fragments, preserving 1,114 of 1,115 protected 
 Translated all 602 nonempty text fragments, preserving 1,391 of 1,392 protected HTML/math tokens exactly, including all 17 embeds and link destinations. One displayed equation was changed only to localize two text-only timing subscripts; the formulas and numerical values are unchanged. The inline HoodPair Java example was preserved byte-for-byte, including indentation. Numeric-token comparison passed and inline-code and formula spacing were reviewed locally. Preserved distinctions between ownership and mapping, sequential servo commands versus atomic updates, fixed timing windows versus minimum duration, target requests versus measured confirmation, and explicit fault/recovery behavior. Private rollback/translation backup: `FTC_Atlas_Lot65_Translation_Backup.zip`. Guarded transaction published both Global EN and matching InfotronX EN bodies; independent readback matched both intended Global EN hashes, all four unchanged Romanian hashes, two changed InfotronX EN bodies and unchanged team source hashes. No schema, permission, asset or title changes. No new browser rendering, code compilation, or physical hardware testing.
 
 **Published progress through Lot 65: 122/183 (66.7%); 61 remaining, zero pending.** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
+
+
+## Lot 66 — OpModes and DC Motors
+
+2026-12-28.
+
+| Global ID | Lesson | RO characters | Previous Global EN | New Global EN | New InfotronX EN |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 999471 | OpModes in FTC | 21,694 | 13,397 | 22,009 | 21,876 |
+| 999473 | DC motors in FTC | 20,491 | 12,863 | 21,019 | 20,916 |
+
+Translated all 649 nonempty text fragments, preserving 1,364 protected HTML/math tokens exactly, including all 20 embeds and link destinations. Numeric-token comparison passed after equivalent locale formatting. Inline-code and mathematical-token spacing were reviewed locally and two missing English word separators corrected. Preserved distinctions between cooperative lifecycle stopping and blocked loops, timer expiration and command execution, commanded power and measured velocity, logical encoder zero versus homing, BRAKE versus active position holding, and illustrative current alerts versus an actual protective response. Private rollback/translation backup: `FTC_Atlas_Lot66_Translation_Backup.zip`. Guarded transaction published both Global EN and matching InfotronX EN bodies; independent readback matched both intended Global EN hashes, all four unchanged Romanian hashes, two changed InfotronX EN bodies and unchanged team source hashes. No schema, permission, asset or title changes. No new browser rendering, code compilation, or physical hardware testing.
+
+**Published progress through Lot 66: 124/183 (67.8%); 59 remaining, zero pending.** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
