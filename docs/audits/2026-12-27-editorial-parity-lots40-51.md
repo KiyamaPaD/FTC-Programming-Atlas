@@ -296,3 +296,17 @@ Translated all 435 nonempty text fragments, preserving 984 of 986 protected HTML
 Translated all 326 nonempty text fragments, preserving 801 of 802 protected HTML/math tokens exactly, including all six embeds and link destinations. One formula token was localized solely to translate the result-age subscript; the equation is unchanged. All four multiline command examples retain exact executable lines and layout; only the explanatory first lines of two text examples were translated. Numeric-token comparison passed and inline-code and formula spacing were reviewed locally. Clarified that duplicate-class investigation identifies the package provider and uses dependencyInsight for the artifact, consistent with the source's later module-not-class explanation. Preserved distinctions between compile and runtime classpaths, build/install/runtime verification, artifact identity and signing, thread ownership and cooperative cancellation, and queue delay versus computation time and age at use. Private rollback/translation backup: `FTC_Atlas_Lot69_Translation_Backup.zip`. Guarded transaction published both Global EN and matching InfotronX EN bodies; independent readback matched both intended Global EN hashes, all four unchanged Romanian hashes, two changed InfotronX EN bodies and unchanged team source hashes. No schema, permission, asset or title changes. No new browser rendering, code compilation, Gradle/ADB tutorial command execution, or physical hardware testing.
 
 **Published progress through Lot 69: 130/183 (71.0%); 53 remaining, zero pending.** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
+
+
+## Lot 70 — Power Diagnostics and LynxModule Deep Dive
+
+2026-12-28.
+
+| Global ID | Lesson | RO characters | Previous Global EN | New Global EN | New InfotronX EN |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 999490 | Power Diagnostics — battery sag, current and brownout | 24,763 | 21,976 | 24,994 | 24,904 |
+| 999529 | LynxModule Deep Dive — hubs, RS-485 and bulk I/O | 17,385 | 13,406 | 17,520 | 17,476 |
+
+Translated all 383 nonempty text fragments, preserving 992 protected HTML/math tokens exactly, including all eight embeds and link destinations. Numeric-token comparison passed after equivalent locale formatting. Inline-code and formula spacing were reviewed locally and one missing English word separator corrected. Preserved distinctions between open-circuit and loaded voltage, individual motor current versus total current, observations and root-cause evidence, communication and power paths, per-Hub cache coherence versus simultaneous measurement, and physical recovery versus message disappearance. Electrical inspection and testing safety caveats retained. Existing skipped section numbering in CSE-05 is retained for later bilingual editorial rework. Product/firmware specifications and external documentation were not re-audited in this translation-only lot. Private rollback/translation backup: `FTC_Atlas_Lot70_Translation_Backup.zip`. Guarded transaction published both Global EN and matching InfotronX EN bodies; independent readback matched both intended Global EN hashes, all four unchanged Romanian hashes, two changed InfotronX EN bodies and unchanged team source hashes. No schema, permission, asset or title changes. No new browser rendering, code compilation, or physical hardware testing.
+
+**Published progress through Lot 70: 132/183 (72.1%); 51 remaining, zero pending.** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
