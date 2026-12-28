@@ -310,3 +310,17 @@ Translated all 326 nonempty text fragments, preserving 801 of 802 protected HTML
 Translated all 383 nonempty text fragments, preserving 992 protected HTML/math tokens exactly, including all eight embeds and link destinations. Numeric-token comparison passed after equivalent locale formatting. Inline-code and formula spacing were reviewed locally and one missing English word separator corrected. Preserved distinctions between open-circuit and loaded voltage, individual motor current versus total current, observations and root-cause evidence, communication and power paths, per-Hub cache coherence versus simultaneous measurement, and physical recovery versus message disappearance. Electrical inspection and testing safety caveats retained. Existing skipped section numbering in CSE-05 is retained for later bilingual editorial rework. Product/firmware specifications and external documentation were not re-audited in this translation-only lot. Private rollback/translation backup: `FTC_Atlas_Lot70_Translation_Backup.zip`. Guarded transaction published both Global EN and matching InfotronX EN bodies; independent readback matched both intended Global EN hashes, all four unchanged Romanian hashes, two changed InfotronX EN bodies and unchanged team source hashes. No schema, permission, asset or title changes. No new browser rendering, code compilation, or physical hardware testing.
 
 **Published progress through Lot 70: 132/183 (72.1%); 51 remaining, zero pending.** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
+
+
+## Lot 71 — Axon MAX MK2 and Runtime Safety & Watchdogs
+
+2026-12-28.
+
+| Global ID | Lesson | RO characters | Previous Global EN | New Global EN | New InfotronX EN |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 999511 | Axon MAX MK2 & Programmer MK2 | 24009 | 20468 | 24511 | 24490 |
+| 999514 | Runtime Safety & Watchdogs | 24011 | 19359 | 23726 | 23706 |
+
+Translated all 495 nonempty text fragments, preserving all 1,253 protected HTML/math tokens exactly, including all 10 code embeds and link destinations. Numeric-token comparison passed after reviewing the equivalent Romanian repetition “din 20 în 20 ms” rendered as “every 20 ms.” Inline-code and formula spacing were reviewed locally. Restored the complete structure, learning outcomes, prerequisites, diagnostics, fresh-feedback confirmation, programmer compatibility and configuration workflows, watchdog timing and cooperative execution limitations, preventive maintenance, FMEA and match protocols. Product/firmware specifications and external documentation were not re-audited in this translation-only lot. Private rollback/translation backup: `FTC_Atlas_Lot71_Translation_Backup.zip`. Guarded transaction published both Global EN and matching InfotronX EN bodies; independent readback matched both intended Global EN hashes, all four unchanged Romanian hashes, two changed InfotronX EN bodies and unchanged team source hashes. No schema, permission, asset or title changes. No new browser rendering, code compilation, or physical hardware testing.
+
+**Published progress through Lot 71: 134/183 (73.2%); 49 remaining, zero pending.** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
