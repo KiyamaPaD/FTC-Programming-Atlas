@@ -2050,3 +2050,8 @@ v163 follow-up: live v162 review confirmed English default, all 15 English annou
 ## 29 December 2026 — EN/RO editorial parity, through Lot 74
 
 143/183 lesson bodies revised and published (78.1%; 40 remaining). Lot 74 published Cable Ties & Adhesives, Cable Workshop and Industrial Materials in Global and their matching InfotronX EN bodies. Independent readback matched all three intended Global English hashes and all six unchanged Romanian hashes. Zero pending publication. See [cumulative audit tracker](audits/2026-12-27-editorial-parity-lots40-51.md) for node IDs, evidence and limitations. Full-site semantic parity and auxiliary content remain pending.
+
+
+## 30 December 2026 — EN/RO editorial parity, through Lot 75
+
+145/183 lesson bodies revised and published (79.2%; 38 remaining). Lot 75 published Calipers & Measurement and Screws & Fastening in Global and their matching InfotronX EN bodies. Independent readback matched both intended Global English hashes and all four unchanged Romanian hashes. Zero pending publication. See [cumulative audit tracker](audits/2026-12-27-editorial-parity-lots40-51.md) for node IDs, evidence and limitations. Full-site semantic parity and auxiliary content remain pending.
