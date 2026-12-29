@@ -2060,3 +2060,8 @@ v163 follow-up: live v162 review confirmed English default, all 15 English annou
 ## 30 December 2026 — EN/RO editorial parity, through Lot 76
 
 147/183 lesson bodies revised and published (80.3%; 36 remaining). Lot 76 published FTC Workshop and goBILDA & REV DUO Mechanical Components in Global and their matching InfotronX EN bodies. Independent readback matched both intended Global English hashes and all four unchanged Romanian hashes. Zero pending publication. See [cumulative audit tracker](audits/2026-12-27-editorial-parity-lots40-51.md) for node IDs, evidence and limitations. Full-site semantic parity and auxiliary content remain pending.
+
+
+## 30 December 2026 — EN/RO editorial parity, through Lot 77
+
+149/183 lesson bodies revised and published (81.4%; 34 remaining). Lot 77 published Shafts & Transmissions and Drivetrain & Mechanism Design in Global and their matching InfotronX EN bodies. Independent readback matched both intended Global English hashes and all four unchanged Romanian hashes. Zero pending publication. See [cumulative audit tracker](audits/2026-12-27-editorial-parity-lots40-51.md) for node IDs, evidence and limitations. Full-site semantic parity and auxiliary content remain pending.
