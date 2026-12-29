@@ -431,3 +431,19 @@ Translated all 211 nonempty text fragments and preserved all 536 protected HTML/
 One guarded transaction published both Global EN lesson bodies and matching InfotronX EN bodies. Independent readback matched both intended Global EN hashes, confirmed all four RO hashes unchanged, both team EN bodies changed, and unchanged team source hashes. No schema, permission, asset or title changes.
 
 **Published progress through Lot 77: 149/183 (81.4%); 34 remaining, zero pending.** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
+
+
+## Lot 78 — Parametric CAD and CAD Assemblies (prepared, pending publication)
+
+2026-12-30.
+
+| Global ID | Lesson | RO characters | Previous Global EN | Prepared Global EN |
+| --- | --- | ---: | ---: | ---: |
+| 999712 | Parametric CAD — drawing the first plate from a datum | 23,769 | 20,904 | 24,045 |
+| 999714 | CAD assemblies — motion, collisions, and access | 20,682 | 18,190 | 21,133 |
+
+Translated all 318 nonempty text fragments, preserving 817 protected HTML tokens exactly, including all 8 embeds and 57 link destinations. Numeric-token comparison passed after equivalent locale formatting. Independently checked pitch, slot length, worst-case clearance and axial stack calculations. Existing product/season-rule claims were translated as supplied, not independently re-audited. No new browser rendering or physical testing. Private rollback/translation backup: `FTC_Atlas_Lot78_Translation_Backup.zip`.
+
+The guarded transaction returned an expired confirmation. Independent readback confirmed unchanged Global and InfotronX EN and RO content hashes and unchanged team source hashes. No publication or schema, permission, asset or title changes. The prepared SQL remains ready for a later authorized publication alongside the next lot.
+
+**Published progress: 149/183 (81.4%); 34 remaining, including 2 prepared and pending. Prepared or published: 151/183 (82.5%).** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
