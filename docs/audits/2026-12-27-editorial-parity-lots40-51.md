@@ -341,3 +341,28 @@ Translated all 138 nonempty text fragments and preserved all 418 protected HTML/
 Guarded SQL and before/after JSON saved to private rollback/translation backup `FTC_Atlas_Lot72_Translation_Backup.zip`. Both attempts to publish returned an expired confirmation. Independent database readback after the second attempt confirmed that all three Global EN bodies, all three InfotronX EN bodies, all six RO bodies and the three team source hashes were unchanged. Do not mark the lot published until the guarded transaction and independent readback succeed.
 
 **Published progress: 134/183 (73.2%); 49 remaining, including three prepared nodes pending publication.** With the pending lot published, the count will become 137/183 (74.9%; 46 remaining). Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
+
+
+## Lot 73 — Gears & PTO, Custom Drivetrain and BIOBUZZ Field
+
+2026-12-29.
+
+| Global ID | Lesson | RO characters | Previous Global EN | New Global EN | New InfotronX EN |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 999729 | Gears, belt profiles and PTO | 7,628 | 6,750 | 7,822 | 7,717 |
+| 999732 | Custom drivetrain — H-frame, stiffness and vibration | 6,911 | 6,193 | 7,018 | 6,940 |
+| 999733 | BIOBUZZ field — assembly, tolerances and autonomous testing | 8,729 | 6,688 | 8,861 | 8,755 |
+
+Translated all 103 nonempty text fragments and preserved all 286 protected HTML/math tokens exactly, including all three media embeds and 27 link destinations. Numeric-token comparison passed after equivalent locale formatting. Preserved distinctions among transmission ratio, efficiency, gear and belt compatibility, PTO engagement and state confirmation; H-shaped frame versus H-drive, load transfer, structural stiffness and vibration diagnosis; official field dimensions versus controlled practice variation, clearance and repeatable field-measurement handoff. Existing product and season-rule claims were translated as supplied, not independently re-audited. No new browser rendering or physical hardware testing. Private rollback/translation backup: `FTC_Atlas_Lot73_Translation_Backup.zip` (Lot 73 before/after JSON and guarded SQL, plus the combined publication SQL).
+
+### Combined publication of Lots 72 and 73
+
+The previously pending Lot 72 and prepared Lot 73 were published in one guarded transaction after the exact imported InfotronX mappings, prior Global EN hashes and RO hashes were checked. All six Global EN and matching InfotronX EN bodies were updated; internal links and embeds were remapped for the team. Independent readback matched all six intended Global EN hashes, confirmed all twelve RO hashes unchanged, six changed team EN bodies, and unchanged team source hashes. No schema, permission, asset or title changes.
+
+| Previously pending Lot 72 | New Global EN characters | New InfotronX EN characters |
+| --- | ---: | ---: |
+| 999730 | 11,012 | 10,882 |
+| 999731 | 7,623 | 7,466 |
+| 999734 | 9,089 | 8,958 |
+
+**Published progress through Lot 73: 140/183 (76.5%); 43 remaining, zero pending.** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
