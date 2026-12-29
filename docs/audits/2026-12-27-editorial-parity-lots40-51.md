@@ -415,3 +415,19 @@ Translated all 299 nonempty text fragments and preserved all 802 protected HTML/
 One guarded transaction published both Global EN lesson bodies and matching InfotronX EN bodies. Independent readback matched both intended Global EN hashes, confirmed all four RO hashes unchanged, both team EN bodies changed, and unchanged team source hashes. No schema, permission, asset or title changes.
 
 **Published progress through Lot 76: 147/183 (80.3%); 36 remaining, zero pending.** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
+
+
+## Lot 77 — Shafts & Transmissions, Drivetrain & Mechanism Design
+
+2026-12-30.
+
+| Global ID | Lesson | RO characters | Previous Global EN | New Global EN | New InfotronX EN |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 999713 | Shafts, bearings, gears, belts and chain | 18,653 | 16,316 | 18,485 | 18,354 |
+| 999715 | Drivetrain, arm, lift and intake — mechanical design | 22,777 | 19,413 | 22,269 | 22,112 |
+
+Translated all 211 nonempty text fragments and preserved all 536 protected HTML/math tokens exactly, including all ten media embeds and 49 link destinations. Numeric-token comparison passed after equivalent locale formatting. Preserved distinct torque, support and retention paths, input–output encoder placement, transmission ratios and efficiency at the operating point, backlash, belt wrap and length assumptions, controlled mechanism experiments, mecanum wheel conventions, stability margins, center-of-mass calculations and safety constraints. Independently recalculated the illustrated mecanum result [0,20,10,10] rad/s, belt length 323.65 mm, arm torque 2.69 N·m, center-of-mass coordinates, tipping acceleration estimates and scale-derived coordinate; numerical results matched. Localized front/rear force labels in the plain-text scale equation without changing its mathematical structure. Existing product/season-rule claims were translated as supplied, not independently re-audited. No new browser rendering or physical testing. Private rollback/translation backup: `FTC_Atlas_Lot77_Translation_Backup.zip`.
+
+One guarded transaction published both Global EN lesson bodies and matching InfotronX EN bodies. Independent readback matched both intended Global EN hashes, confirmed all four RO hashes unchanged, both team EN bodies changed, and unchanged team source hashes. No schema, permission, asset or title changes.
+
+**Published progress through Lot 77: 149/183 (81.4%); 34 remaining, zero pending.** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
