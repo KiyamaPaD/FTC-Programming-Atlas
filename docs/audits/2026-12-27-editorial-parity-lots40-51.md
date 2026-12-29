@@ -399,3 +399,19 @@ Translated all 173 nonempty text fragments and preserved all 439 protected HTML/
 One guarded transaction published both Global EN lesson bodies and matching InfotronX EN bodies. Independent readback matched both intended Global EN hashes, confirmed all four RO hashes unchanged, both team EN bodies changed, and unchanged team source hashes. No schema, permission, asset or title changes.
 
 **Published progress through Lot 75: 145/183 (79.2%); 38 remaining, zero pending.** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
+
+
+## Lot 76 — FTC Workshop, goBILDA & REV DUO Mechanical Components
+
+2026-12-30.
+
+| Global ID | Lesson | RO characters | Previous Global EN | New Global EN | New InfotronX EN |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 999707 | FTC workshop — tools, safety and budget | 20,345 | 18,982 | 20,007 | 19,902 |
+| 999711 | goBILDA, REV DUO and FTC mechanical components | 21,727 | 19,153 | 21,312 | 21,128 |
+
+Translated all 299 nonempty text fragments and preserved all 802 protected HTML/math tokens exactly, including all 12 embeds and 68 link destinations. Numeric-token comparison passed after equivalent locale formatting. Preserved workshop safety and stored-energy caveats, tool access and drive-recess distinctions, dated Romanian reference prices (not fresh shopping advice), stock/repair inventory, modular part interfaces and load paths, axial retention versus torque transmission, servo modes, gearing and RPM/TPS conversions. Existing product, seasonal-rule and pricing claims were translated as supplied, not independently re-audited. No new browser rendering or physical testing. Private rollback/translation backup: `FTC_Atlas_Lot76_Translation_Backup.zip`.
+
+One guarded transaction published both Global EN lesson bodies and matching InfotronX EN bodies. Independent readback matched both intended Global EN hashes, confirmed all four RO hashes unchanged, both team EN bodies changed, and unchanged team source hashes. No schema, permission, asset or title changes.
+
+**Published progress through Lot 76: 147/183 (80.3%); 36 remaining, zero pending.** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
