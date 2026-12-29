@@ -383,3 +383,19 @@ Translated all 122 nonempty text fragments and preserved all 355 protected HTML/
 One guarded transaction published all three Global EN lesson bodies and three corresponding InfotronX EN bodies. Independent readback matched all three intended Global EN hashes, confirmed all six RO hashes unchanged, three changed team EN bodies, and unchanged team source hashes. No schema, permission, asset or title changes.
 
 **Published progress through Lot 74: 143/183 (78.1%); 40 remaining, zero pending.** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
+
+
+## Lot 75 — Calipers, Measurement & Tolerances, Screws & Fastening
+
+2026-12-30.
+
+| Global ID | Lesson | RO characters | Previous Global EN | New Global EN | New InfotronX EN |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 999708 | Calipers, measurement and tolerances | 12,596 | 13,314 | 13,043 | 12,991 |
+| 999709 | Screws, nuts, washers and tightening | 16,221 | 15,348 | 16,264 | 16,159 |
+
+Translated all 173 nonempty text fragments and preserved all 439 protected HTML/math tokens exactly, including all six embeds and 26 link destinations. Numeric-token comparison passed after equivalent locale formatting. Preserved measurement references, instrument resolution versus repeatability/accuracy, diametral clearance, uncertainty near acceptance limits, runout and its reference conditions, thread and fastener geometry, preload versus tightening torque, thread engagement, retention and controlled load-test caveats. Clarified that the small spread rather than the mean describes closeness of repeated readings; source RO remains unchanged. Existing product and process claims were translated as supplied, not independently re-audited. No new browser rendering or physical testing. Private rollback/translation backup: `FTC_Atlas_Lot75_Translation_Backup.zip`.
+
+One guarded transaction published both Global EN lesson bodies and matching InfotronX EN bodies. Independent readback matched both intended Global EN hashes, confirmed all four RO hashes unchanged, both team EN bodies changed, and unchanged team source hashes. No schema, permission, asset or title changes.
+
+**Published progress through Lot 75: 145/183 (79.2%); 38 remaining, zero pending.** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
