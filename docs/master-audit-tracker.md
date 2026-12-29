@@ -2070,3 +2070,8 @@ v163 follow-up: live v162 review confirmed English default, all 15 English annou
 ## 30 December 2026 — EN/RO editorial parity, Lot 78 prepared
 
 149/183 lesson bodies revised and published (81.4%; 34 remaining). Lot 78 prepared Parametric CAD and CAD Assemblies (2 additional bodies; 151/183 prepared or published), with an integrity-checked private backup. Publication confirmation expired; independent live readback confirmed neither Global nor InfotronX EN or RO bodies changed. Two pending publication. See [cumulative audit tracker](audits/2026-12-27-editorial-parity-lots40-51.md) for node IDs, evidence and limitations.
+
+
+## 30 December 2026 — EN/RO editorial parity, through Lot 79
+
+153/183 lesson bodies revised and published (83.6%; 30 remaining). Lots 78 and 79 published together: Parametric CAD, CAD Assemblies, Sheet Metal/3D Printing/Manufacturing, and From CAD to the Workshop. Independent readback matched all four intended Global English hashes, all eight unchanged Romanian hashes, four updated InfotronX English bodies, and unchanged team source hashes. Zero pending publication. See [cumulative audit tracker](audits/2026-12-27-editorial-parity-lots40-51.md) for node IDs, evidence and limitations. Full-site semantic parity and auxiliary content remain pending.
