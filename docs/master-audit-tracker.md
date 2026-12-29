@@ -2065,3 +2065,8 @@ v163 follow-up: live v162 review confirmed English default, all 15 English annou
 ## 30 December 2026 — EN/RO editorial parity, through Lot 77
 
 149/183 lesson bodies revised and published (81.4%; 34 remaining). Lot 77 published Shafts & Transmissions and Drivetrain & Mechanism Design in Global and their matching InfotronX EN bodies. Independent readback matched both intended Global English hashes and all four unchanged Romanian hashes. Zero pending publication. See [cumulative audit tracker](audits/2026-12-27-editorial-parity-lots40-51.md) for node IDs, evidence and limitations. Full-site semantic parity and auxiliary content remain pending.
+
+
+## 30 December 2026 — EN/RO editorial parity, Lot 78 prepared
+
+149/183 lesson bodies revised and published (81.4%; 34 remaining). Lot 78 prepared Parametric CAD and CAD Assemblies (2 additional bodies; 151/183 prepared or published), with an integrity-checked private backup. Publication confirmation expired; independent live readback confirmed neither Global nor InfotronX EN or RO bodies changed. Two pending publication. See [cumulative audit tracker](audits/2026-12-27-editorial-parity-lots40-51.md) for node IDs, evidence and limitations.
