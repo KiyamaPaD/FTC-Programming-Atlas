@@ -324,3 +324,20 @@ Translated all 383 nonempty text fragments, preserving 992 protected HTML/math t
 Translated all 495 nonempty text fragments, preserving all 1,253 protected HTML/math tokens exactly, including all 10 code embeds and link destinations. Numeric-token comparison passed after reviewing the equivalent Romanian repetition “din 20 în 20 ms” rendered as “every 20 ms.” Inline-code and formula spacing were reviewed locally. Restored the complete structure, learning outcomes, prerequisites, diagnostics, fresh-feedback confirmation, programmer compatibility and configuration workflows, watchdog timing and cooperative execution limitations, preventive maintenance, FMEA and match protocols. Product/firmware specifications and external documentation were not re-audited in this translation-only lot. Private rollback/translation backup: `FTC_Atlas_Lot71_Translation_Backup.zip`. Guarded transaction published both Global EN and matching InfotronX EN bodies; independent readback matched both intended Global EN hashes, all four unchanged Romanian hashes, two changed InfotronX EN bodies and unchanged team source hashes. No schema, permission, asset or title changes. No new browser rendering, code compilation, or physical hardware testing.
 
 **Published progress through Lot 71: 134/183 (73.2%); 49 remaining, zero pending.** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
+
+
+## Lot 72 — FTC slides, active intake and flywheel configurations (prepared, publication pending)
+
+2026-12-29.
+
+| Global ID | Lesson | RO characters | Previous Global EN | Prepared Global EN |
+| --- | --- | ---: | ---: | ---: |
+| 999730 | FTC Slides — MiSUMI, Viper, string and belt | 10,602 | 9,401 | 11,012 |
+| 999731 | Claws, active intake and sorting | 7,633 | 6,594 | 7,623 |
+| 999734 | Flywheel, hood and turret — mechanical configurations | 9,158 | 6,928 | 9,089 |
+
+Translated all 138 nonempty text fragments and preserved all 418 protected HTML/math tokens exactly, including all eight media embeds and 35 link destinations. Numeric-token comparison passed after equivalent locale formatting. Preserved lift transmission geometry, stage displacement and retention caveats; claw and sorting geometry, uncertainty and guarded testing; fixed/adjustable hood, common and independent shafts, turret gearing and mechanical calibration. Existing product and season-rule claims were translated as supplied, not re-audited. No new browser rendering or physical hardware testing.
+
+Guarded SQL and before/after JSON saved to private rollback/translation backup `FTC_Atlas_Lot72_Translation_Backup.zip`. Both attempts to publish returned an expired confirmation. Independent database readback after the second attempt confirmed that all three Global EN bodies, all three InfotronX EN bodies, all six RO bodies and the three team source hashes were unchanged. Do not mark the lot published until the guarded transaction and independent readback succeed.
+
+**Published progress: 134/183 (73.2%); 49 remaining, including three prepared nodes pending publication.** With the pending lot published, the count will become 137/183 (74.9%; 46 remaining). Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
