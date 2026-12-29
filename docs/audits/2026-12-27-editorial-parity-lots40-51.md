@@ -447,3 +447,26 @@ Translated all 318 nonempty text fragments, preserving 817 protected HTML tokens
 The guarded transaction returned an expired confirmation. Independent readback confirmed unchanged Global and InfotronX EN and RO content hashes and unchanged team source hashes. No publication or schema, permission, asset or title changes. The prepared SQL remains ready for a later authorized publication alongside the next lot.
 
 **Published progress: 149/183 (81.4%); 34 remaining, including 2 prepared and pending. Prepared or published: 151/183 (82.5%).** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
+
+
+## Lot 79 — Sheet Metal, 3D Printing and Manufacturing Handover
+
+2026-12-30.
+
+| Global ID | Lesson | RO characters | Previous Global EN | New Global EN | New InfotronX EN |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 999710 | Sheet metal, extrusions, printed plastic, and manufacturing | 21,660 | 19,467 | 21,924 | 21,794 |
+| 999716 | From CAD to the workshop — drawing, BOM, and first article | 16,371 | 17,266 | 16,704 | 16,652 |
+
+Translated all 256 nonempty text fragments, preserving 674 protected HTML tokens exactly, including all 6 embeds and 47 link destinations. Numeric-token comparison passed after equivalent locale formatting. Independently checked worst-case clearance, centered tray clearance, and BOM pack surplus calculations. Preserved process-specific safety caveats, layer orientation and fit, slicer profiles, datums, manufacturing revision control, first-article inspection, and distinctions between installed and ordered quantities. Existing product, material, and season-rule claims were translated as supplied, not independently re-audited; the Romanian source's informal PETG alias is retained for later terminology review. No new browser rendering or physical testing. Private rollback/translation backup: `FTC_Atlas_Lot79_Translation_Backup.zip` (Lot 79 before/after JSON and guarded SQL plus the combined publication SQL).
+
+### Combined publication of Lots 78 and 79
+
+Previously pending Lot 78 and Lot 79 were published in one guarded transaction after verification of the exact imported InfotronX mappings and prior Global EN/RO bodies. All four Global EN bodies and all corresponding InfotronX EN bodies updated; internal links and embeds were remapped for the team. Independent readback matched all four intended Global EN hashes, confirmed all eight Romanian hashes unchanged, all four team English bodies changed, and all four team source hashes unchanged. No schema, permission, asset or title changes.
+
+| Previously pending Lot 78 | New Global EN characters | New InfotronX EN characters |
+| --- | ---: | ---: |
+| 999712 | 24,045 | 23,993 |
+| 999714 | 21,133 | 21,000 |
+
+**Published progress through Lot 79: 153/183 (83.6%); 30 remaining, zero pending.** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
