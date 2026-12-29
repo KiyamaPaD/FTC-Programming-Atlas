@@ -366,3 +366,20 @@ The previously pending Lot 72 and prepared Lot 73 were published in one guarded 
 | 999734 | 9,089 | 8,958 |
 
 **Published progress through Lot 73: 140/183 (76.5%); 43 remaining, zero pending.** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
+
+
+## Lot 74 — Cable Ties & Adhesives, Cable Workshop and Industrial Materials
+
+2026-12-29.
+
+| Global ID | Lesson | RO characters | Previous Global EN | New Global EN | New InfotronX EN |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 999726 | Cable ties, adhesives and the robot cart | 7,848 | 6,871 | 8,061 | 7,956 |
+| 999727 | Cable workshop — crimping, soldering and verification | 6,811 | 6,051 | 6,850 | 6,796 |
+| 999728 | Industrial materials and structural fabrication | 7,672 | 6,798 | 7,620 | 7,542 |
+
+Translated all 122 nonempty text fragments and preserved all 355 protected HTML/math tokens exactly, including all three media embeds and 19 link destinations. Numeric-token comparison passed after equivalent locale formatting. Preserved distinctions between fastening retention and electrical insulation, shear and peel, nominal wheel load and uneven load distribution; crimping, soldering and strain relief, conductor pinout and unpowered checks; material grade and geometry, second moment of area and load direction, process-specific manufacturing conditions and comparative tests. Clarified that the rectangular section comparison doubles mass per unit length, consistent with constant material and width. Existing product, seasonal-rule and process claims were translated as supplied, not independently re-audited. No new browser rendering or physical testing. Private rollback/translation backup: `FTC_Atlas_Lot74_Translation_Backup.zip`.
+
+One guarded transaction published all three Global EN lesson bodies and three corresponding InfotronX EN bodies. Independent readback matched all three intended Global EN hashes, confirmed all six RO hashes unchanged, three changed team EN bodies, and unchanged team source hashes. No schema, permission, asset or title changes.
+
+**Published progress through Lot 74: 143/183 (78.1%); 40 remaining, zero pending.** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
