@@ -615,3 +615,19 @@ Previously pending Lot 85 and Lot 86 were published in one guarded transaction a
 | 999587 | 24,503 | 24,455 |
 
 **Published progress through Lot 86: 175/183 (95.6%); 8 remaining, zero pending.** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
+
+
+## Lot 87 — Introduction to FIRST and FTC Events & Competitions
+
+2026-12-31.
+
+| Global ID | Lesson | RO characters | Previous Global EN | New Global EN | New InfotronX EN |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 999030 | Introduction to FIRST | 33,610 | 19,546 | 32,772 | 32,452 |
+| 999588 | FTC Events & Competitions | 41,507 | 23,100 | 40,960 | 40,858 |
+
+Translated all 944 nonempty text fragments, preserving 2,102 protected HTML/math tokens exactly, including one embed and all 46 link destinations. Numeric-token comparison passed after the equivalent repeated-interval syntax “din 10 în 10 minute” → “every 10 minutes”; inline-boundary review, line-break preservation, and ZIP integrity checks passed. Preserved Romanian local-program context, Core Values, student ownership, interdisciplinary handoffs, documentation and account access guidance, season archive, event types, judging versus robot performance, safety and event processes, and the fictional archived DECODE advancement example. As prior records mentioned an intentional InfotronX variation in the event checklist, compared the current team Romanian bodies after removing HTML tags: both matched their Global text exactly, and both saved source snapshots matched; the transaction additionally checked the exact remapped imported bodies before writing. Existing eligibility, season-rule, and event claims were translated as supplied, not independently re-audited. No new browser rendering or physical event testing. Future engineering-philosophy introduction remains a separate rework. Private rollback/translation backup: `FTC_Atlas_Lot87_Translation_Backup.zip`.
+
+One guarded transaction published both Global EN lesson bodies and matching InfotronX EN bodies. Independent readback matched both intended Global EN hashes, confirmed all four RO hashes unchanged, both team EN bodies changed, and unchanged team source hashes. No schema, permission, asset or title changes.
+
+**Published progress through Lot 87: 177/183 (96.7%); 6 remaining, zero pending.** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
