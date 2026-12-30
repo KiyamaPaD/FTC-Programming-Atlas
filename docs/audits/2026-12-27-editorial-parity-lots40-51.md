@@ -631,3 +631,19 @@ Translated all 944 nonempty text fragments, preserving 2,102 protected HTML/math
 One guarded transaction published both Global EN lesson bodies and matching InfotronX EN bodies. Independent readback matched both intended Global EN hashes, confirmed all four RO hashes unchanged, both team EN bodies changed, and unchanged team source hashes. No schema, permission, asset or title changes.
 
 **Published progress through Lot 87: 177/183 (96.7%); 6 remaining, zero pending.** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
+
+
+## Lot 88 — FTC Hardware Wiring and FTC Dashboard
+
+2026-12-31.
+
+| Global ID | Lesson | RO characters | Previous Global EN | New Global EN | New InfotronX EN |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 999483 | FTC hardware wiring and connections | 29,725 | 19,978 | 29,733 | 29,544 |
+| 999484 | FTC Dashboard | 42,688 | 32,744 | 42,358 | 42,307 |
+
+Translated all 965 nonempty text fragments, preserving 2,183 protected HTML/math tokens exactly, including all 22 embeds and 64 link destinations. Numeric-token comparison, inline-boundary review, line-break preservation, and ZIP integrity checks passed. Preserved all five inline multiline Java listings exactly except for translation of one Romanian comment, which leaves executable code unchanged. Preserved wiring and power/signal/data distinctions, hub port and channel limits, independent encoder test, CSE-02 internal architecture, live tuning and visibility concepts, peak-window telemetry example, field coordinate frames, season image provenance, and synthetic Field View examples. Existing hardware ratings, software versions, URLs, and dated validation claims translated as supplied, not independently re-audited; no new browser rendering, code compilation, or physical hardware testing. Private rollback/translation backup: `FTC_Atlas_Lot88_Translation_Backup.zip`.
+
+One guarded transaction published both Global EN lesson bodies and matching InfotronX EN bodies. Independent readback matched both intended Global EN hashes, confirmed all four RO hashes unchanged, both team EN bodies changed, and unchanged team source hashes. No schema, permission, asset or title changes.
+
+**Published progress through Lot 88: 179/183 (97.8%); 4 remaining, zero pending.** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
