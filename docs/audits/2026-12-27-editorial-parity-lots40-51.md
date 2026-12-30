@@ -537,3 +537,19 @@ Translated all 129 nonempty text fragments, preserving 324 protected HTML tokens
 One guarded transaction published all four Global EN bodies and their corresponding InfotronX EN bodies. Independent readback matched all four intended Global EN hashes, confirmed all eight Romanian hashes unchanged, four changed team EN bodies, and unchanged team source hashes. No schema, permission, asset or title changes.
 
 **Published progress through Lot 82: 167/183 (91.3%); 16 remaining, zero pending.** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
+
+
+## Lot 83 — Driver Hub and Print Display Systems (prepared, pending publication)
+
+2026-12-30.
+
+| Global ID | Lesson | RO characters | Previous Global EN | Prepared Global EN |
+| --- | --- | ---: | ---: | ---: |
+| 999573 | Driver Hub — startup, battery, USB, and recovery | 18,153 | 16,547 | 18,161 |
+| 999779 | Banners, posters, and display systems — dimensions, vectorization, and QR codes for print | 14,403 | 12,795 | 14,322 |
+
+Translated all 270 nonempty text fragments, preserving 654 protected HTML tokens exactly, including all 3 embeds and 31 link destinations. Numeric-token comparison passed after equivalent locale formatting. Independently checked physical-unit conversion, area, effective print resolution, scaled PPI, QR module geometry, and telemetry update-frequency arithmetic. Corrected two inline-code spacing issues in the translation. Preserved distinctions between device startup, application failure, USB/gamepad assignment, DS–RC connectivity and robot-side voltage; normal shutdown, hard reboot and factory reset; catalog examples versus standards; vector and raster geometry, actual print size and QR quiet zone. Existing product/season-rule claims and dated catalog references translated as supplied, not independently re-audited. No new hardware, browser rendering, print, or QR scan validation. Private rollback/translation backup: `FTC_Atlas_Lot83_Translation_Backup.zip`.
+
+The guarded transaction returned an expired confirmation. Independent readback confirmed unchanged Global and InfotronX EN and RO body hashes and unchanged team source hashes. No publication or schema, permission, asset or title changes. The prepared SQL remains ready for a later authorized publication alongside the next lot.
+
+**Published progress: 167/183 (91.3%); 16 remaining, including 2 prepared and pending. Prepared or published: 169/183 (92.3%).** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
