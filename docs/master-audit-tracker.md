@@ -2085,3 +2085,8 @@ v163 follow-up: live v162 review confirmed English default, all 15 English annou
 ## 30 December 2026 — EN/RO editorial parity, through Lot 81
 
 163/183 lesson bodies revised and published (89.1%; 20 remaining). Lots 80 and 81 published together: six PR and four FR lesson bodies. Independent readback matched all ten intended Global English hashes, all twenty unchanged Romanian hashes, ten updated InfotronX English bodies, and unchanged team source hashes. Zero pending publication. See [cumulative audit tracker](audits/2026-12-27-editorial-parity-lots40-51.md) for node IDs, evidence and limitations. Full-site semantic parity and auxiliary content remain pending.
+
+
+## 30 December 2026 — EN/RO editorial parity, through Lot 82
+
+167/183 lesson bodies revised and published (91.3%; 16 remaining). Lot 82 published four department journals (Programming, CAD/Mechanical, PR, FR) in Global and matching InfotronX EN bodies. Independent readback matched all four intended Global English hashes, all eight unchanged Romanian hashes, four updated InfotronX English bodies, and unchanged team source hashes. Zero pending publication. See [cumulative audit tracker](audits/2026-12-27-editorial-parity-lots40-51.md) for node IDs, evidence and limitations. Full-site semantic parity and auxiliary content remain pending.
