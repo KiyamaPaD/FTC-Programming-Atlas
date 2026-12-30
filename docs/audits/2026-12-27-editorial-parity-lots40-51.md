@@ -668,3 +668,18 @@ Reconciled the 32 earlier reviewed IDs (15 in the local controls/electricity/mat
 Remaining IDs matched against the complete 183-node Global inventory: 999469 (Android Studio), 999493 (REV Hardware Client), 999530 (RobotLog & Match Diagnostics), 999574 (FTC communications).
 
 **Published progress through Lot 89: 179/183 (97.8%); four distinct remaining, zero pending publication.** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
+
+
+## Lot 90 — Android Studio for FTC
+
+2026-12-31.
+
+| Global ID | Lesson | RO characters | Previous Global EN | New Global EN | New InfotronX EN |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 999469 | Android Studio for FTC — interface and workflow | 48,850 | 44,591 | 48,970 | 48,720 |
+
+Translated all 601 nonempty text fragments, preserving 1,301 protected HTML/math tokens exactly, including all 52 H2/H3 headings, five tables, 130 list items, 45 link destinations, 15 embed occurrences and 42 code elements. All seven multiline listings were copied byte-for-byte; other command literals were retained. Numeric-token comparison, inline-boundary review, exact line-break preservation and ZIP integrity checks passed. Preserved project/navigation/refactor/build/deploy workflows, target identity checks, USB and wireless ADB distinctions, Gradle cache/wrapper safety, CSE-08 developer options and diagnostic evidence, CSE-21 platform-tools/PATH/shell/server concepts, and conditional version/device caveats. Technical claims and source links translated as supplied, not independently re-audited. No new browser rendering, live ADB or robot hardware testing. Private rollback/translation backup: `FTC_Atlas_Lot90_Translation_Backup.zip`.
+
+One guarded transaction published Global EN and its matching InfotronX EN body. Independent database readback matched the intended Global English hash, both unchanged Romanian hashes, changed InfotronX English body and unchanged team source hash. No schema, permission, asset or title changes.
+
+**Published progress through Lot 90: 180/183 (98.4%); three distinct remaining, zero pending publication.** Remaining: 999493 REV Hardware Client, 999530 RobotLog & Match Diagnostics, 999574 FTC communications. Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
