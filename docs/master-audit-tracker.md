@@ -2105,3 +2105,8 @@ v163 follow-up: live v162 review confirmed English default, all 15 English annou
 ## 30 December 2026 — EN/RO editorial parity, Lot 85 prepared
 
 171/183 lesson bodies revised and published (93.4%). Lot 85 prepared two Universal lessons, Competition Manual and FTC Match, bringing prepared coverage to 173/183 (94.5%; ten still to prepare). Publication confirmation expired, and readback confirmed unchanged Global and InfotronX EN/RO bodies and source hashes for both nodes. Two pending publication. See [cumulative audit tracker](audits/2026-12-27-editorial-parity-lots40-51.md) for node IDs, evidence, backup and limitations. Full-site semantic parity and auxiliary content remain pending.
+
+
+## 30 December 2026 — EN/RO editorial parity, through Lot 86
+
+175/183 lesson bodies revised and published (95.6%; 8 remaining). Lots 85 and 86 published together: Competition Manual, FTC Match, FTC Robot and BIOBUZZ 2026–2027. Independent readback matched all four intended Global English hashes, all eight unchanged Romanian hashes, four updated InfotronX English bodies, and unchanged team source hashes. Zero pending publication. See [cumulative audit tracker](audits/2026-12-27-editorial-parity-lots40-51.md) for node IDs, evidence and limitations. Full-site semantic parity and auxiliary content remain pending.
