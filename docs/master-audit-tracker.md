@@ -2090,3 +2090,8 @@ v163 follow-up: live v162 review confirmed English default, all 15 English annou
 ## 30 December 2026 — EN/RO editorial parity, through Lot 82
 
 167/183 lesson bodies revised and published (91.3%; 16 remaining). Lot 82 published four department journals (Programming, CAD/Mechanical, PR, FR) in Global and matching InfotronX EN bodies. Independent readback matched all four intended Global English hashes, all eight unchanged Romanian hashes, four updated InfotronX English bodies, and unchanged team source hashes. Zero pending publication. See [cumulative audit tracker](audits/2026-12-27-editorial-parity-lots40-51.md) for node IDs, evidence and limitations. Full-site semantic parity and auxiliary content remain pending.
+
+
+## 30 December 2026 — EN/RO editorial parity, Lot 83 prepared
+
+167/183 lesson bodies revised and published (91.3%; 16 remaining). Lot 83 prepared Driver Hub and Print Display Systems (2 additional bodies; 169/183 prepared or published), with an integrity-checked private backup. Publication confirmation expired; independent live readback confirmed neither Global nor InfotronX EN or RO bodies changed. Two pending publication. See [cumulative audit tracker](audits/2026-12-27-editorial-parity-lots40-51.md) for node IDs, evidence and limitations.
