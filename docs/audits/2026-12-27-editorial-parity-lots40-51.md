@@ -683,3 +683,18 @@ Translated all 601 nonempty text fragments, preserving 1,301 protected HTML/math
 One guarded transaction published Global EN and its matching InfotronX EN body. Independent database readback matched the intended Global English hash, both unchanged Romanian hashes, changed InfotronX English body and unchanged team source hash. No schema, permission, asset or title changes.
 
 **Published progress through Lot 90: 180/183 (98.4%); three distinct remaining, zero pending publication.** Remaining: 999493 REV Hardware Client, 999530 RobotLog & Match Diagnostics, 999574 FTC communications. Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
+
+
+## Lot 91 — RobotLog & Match Diagnostics
+
+2026-12-31.
+
+| Global ID | Lesson | RO characters | Previous Global EN | New Global EN | New InfotronX EN |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 999530 | RobotLog & Match Diagnostics | 54,829 | 51,651 | 55,241 | 55,008 |
+
+Translated all 494 nonempty text fragments, preserving 1,149 protected HTML/math tokens exactly, including all 64 H2/H3 headings, ten tables, 40 list items, 48 link destinations, five embed occurrences and 19 inline code elements. Four multiline code/log examples retained their original commands and log output; only the Romanian explanatory first lines of three were translated. Numeric-token comparison, inline-boundary review, exact line-break preservation and ZIP integrity checks passed. Preserved exception logging, first-fault provenance, synthetic event sequencing and time quantization, DS/RC clock limitations, CSE-10 boot/process/service/crash/ANR distinctions, CSE-19 server lifecycle and bind diagnostics, CSE-22 Logcat and exception-chain interpretation, CSE-31 controlled recovery, CSE-33 public case studies and RCA limitations. Technical claims, version conditions and source links translated as supplied, not independently re-audited. No new browser rendering, live ADB or robot hardware testing. Private rollback/translation backup: `FTC_Atlas_Lot91_Translation_Backup.zip`.
+
+One guarded transaction published Global EN and its matching InfotronX EN body. Independent database readback matched the intended Global English hash, both unchanged Romanian hashes, changed InfotronX English body and unchanged team source hash. No schema, permission, asset or title changes.
+
+**Published progress through Lot 91: 181/183 (98.9%); two distinct remaining, zero pending publication.** Remaining: 999493 REV Hardware Client, 999574 FTC communications. Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
