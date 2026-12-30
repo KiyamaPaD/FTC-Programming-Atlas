@@ -576,3 +576,19 @@ Previously pending Lot 83 and Lot 84 were published in one guarded transaction a
 | 999779 | 14,322 | 14,296 |
 
 **Published progress through Lot 84: 171/183 (93.4%); 12 remaining, zero pending.** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
+
+
+## Lot 85 — Competition Manual and FTC Match (prepared, publication pending)
+
+2026-12-30.
+
+| Global ID | Lesson | RO characters | Previous Global EN | Prepared Global EN |
+| --- | --- | ---: | ---: | ---: |
+| 999584 | Competition Manual / Game Manual | 23,422 | 12,682 | 23,211 |
+| 999587 | How an FTC Match Works | 24,416 | 14,609 | 24,503 |
+
+Translated all 695 nonempty text fragments, preserving 1,520 protected HTML/math tokens exactly, including two embeds and all 24 link destinations. Numeric-token comparison, inline-boundary review, preformatted line-break preservation, and ZIP integrity checks passed. Existing versioned season rules and claims were translated as supplied, not independently re-audited. No new browser rendering or physical testing. Private rollback/translation backup: `FTC_Atlas_Lot85_Translation_Backup.zip`.
+
+The guarded transaction's confirmation expired; independent readback verified that both Global EN and matching InfotronX EN bodies, both Global/InfotronX RO body pairs, and both team source hashes remained unchanged. No database changes were made by Lot 85. Prepared Global English MD5 hashes: 999584 `c1d86b90314d56eda70533ac85b4cd08`; 999587 `63f524a800d5cf985fcb6e6773d88944`. Preserve the guarded backup for the next authorized publication batch; do not mark as published before successful readback.
+
+**Published progress: 171/183 (93.4%); prepared: 173/183 (94.5%); 2 pending publication, 10 still to prepare.** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
