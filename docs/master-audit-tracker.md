@@ -2132,3 +2132,8 @@ Reconciled the cumulative count by unique node ID: 999695 was counted in an earl
 ## 31 December 2026 — EN/RO editorial parity, through Lot 90
 
 180/183 distinct lesson bodies revised and published (98.4%; three remaining). Lot 90 published Android Studio for FTC (999469) in Global and its matching InfotronX EN body. Independent readback matched the intended Global English hash, both unchanged Romanian hashes, updated InfotronX English body and unchanged team source hash. Zero pending publication. Remaining IDs: 999493 REV Hardware Client, 999530 RobotLog and 999574 FTC communications. See [cumulative audit tracker](audits/2026-12-27-editorial-parity-lots40-51.md) for node IDs, evidence and limitations. Full-site semantic parity and auxiliary content remain pending.
+
+
+## 31 December 2026 — EN/RO editorial parity, through Lot 91
+
+181/183 distinct lesson bodies revised and published (98.9%; two remaining). Lot 91 published RobotLog & Match Diagnostics (999530) in Global and its matching InfotronX EN body. Independent readback matched the intended Global English hash, both unchanged Romanian hashes, updated InfotronX English body and unchanged team source hash. Zero pending publication. Remaining IDs: 999493 REV Hardware Client and 999574 FTC communications. See [cumulative audit tracker](audits/2026-12-27-editorial-parity-lots40-51.md) for node IDs, evidence and limitations. Full-site semantic parity and auxiliary content remain pending.
