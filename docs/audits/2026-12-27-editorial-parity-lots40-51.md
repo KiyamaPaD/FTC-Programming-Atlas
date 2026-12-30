@@ -698,3 +698,18 @@ Translated all 494 nonempty text fragments, preserving 1,149 protected HTML/math
 One guarded transaction published Global EN and its matching InfotronX EN body. Independent database readback matched the intended Global English hash, both unchanged Romanian hashes, changed InfotronX English body and unchanged team source hash. No schema, permission, asset or title changes.
 
 **Published progress through Lot 91: 181/183 (98.9%); two distinct remaining, zero pending publication.** Remaining: 999493 REV Hardware Client, 999574 FTC communications. Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
+
+
+## Lot 92 — FTC Communications
+
+2026-12-31.
+
+| Global ID | Lesson | RO characters | Previous Global EN | New Global EN | New InfotronX EN |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 999574 | FTC Communications — Wi-Fi, ping, disconnections and diagnostics | 59,044 | 57,292 | 59,398 | 59,246 |
+
+Translated all 451 nonempty text fragments, preserving 984 protected HTML/math tokens exactly, including all 61 H2/H3 headings, seven tables, 23 list items, 54 link destinations, two embed occurrences and 18 inline code elements. Numerical-token comparison, inline-boundary review, exact line-break preservation and ZIP integrity checks passed. Preserved distinctions among local loop time, data age and round-trip ping; the synthetic sample-sequence and missing-data examples; CSE-16 IP/ARP/DHCP/TCP/UDP/HTTP/WebSocket concepts; CSE-17 documented access-point configuration and recovery; CSE-18 band/channel/RTT/jitter/loss metrics; CSE-20 controlled diagnostic methodology; and CSE-32 communication recovery across Wi-Fi, RS485 and I2C. Existing version-specific technical claims, source links and reset procedures were translated as supplied, not independently re-audited. No new browser rendering, network scans, radio measurements, resets or physical robot testing. Private rollback/translation backup: `FTC_Atlas_Lot92_Translation_Backup.zip`.
+
+One guarded transaction published Global EN and its matching InfotronX EN body. Independent database readback matched the intended Global English hash, both unchanged Romanian hashes, changed InfotronX English body and unchanged team source hash. No schema, permission, asset or title changes.
+
+**Published progress through Lot 92: 182/183 (99.5%); one distinct remaining, zero pending publication.** Remaining: 999493 REV Hardware Client. Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
