@@ -647,3 +647,24 @@ Translated all 965 nonempty text fragments, preserving 2,183 protected HTML/math
 One guarded transaction published both Global EN lesson bodies and matching InfotronX EN bodies. Independent readback matched both intended Global EN hashes, confirmed all four RO hashes unchanged, both team EN bodies changed, and unchanged team source hashes. No schema, permission, asset or title changes.
 
 **Published progress through Lot 88: 179/183 (97.8%); 4 remaining, zero pending.** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
+
+
+## Lot 89 — FTC Control System
+
+2026-12-31.
+
+| Global ID | Lesson | RO characters | Previous Global EN | New Global EN | New InfotronX EN |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 999586 | FTC Control System | 46,021 | 35,155 | 46,163 | 46,053 |
+
+Translated all 591 nonempty text fragments, preserving 1,312 protected HTML/math tokens exactly, including all 50 H2/H3 headings, six tables, 137 list items, 26 link destinations, and 15 inline code elements. Numerical-token comparison, inline-boundary review, exact line-break preservation and ZIP integrity checks passed. Preserved hardware/communication/configuration distinctions, the troubleshooting and handover procedure, CSE-01 command path and encoder calculation, CSE-11 firmware/OS/SDK/version inventory, and CSE-29 version-conditioned LED catalog. Existing technical claims, versions and references were translated as supplied, not independently re-audited. No new browser rendering or physical hardware validation. Private rollback/translation backup: `FTC_Atlas_Lot89_Translation_Backup.zip`.
+
+One guarded transaction published Global EN and the matching InfotronX EN body. Independent database readback matched the intended Global English hash, both unchanged Romanian hashes, the changed InfotronX English body and unchanged team source hash. No schema, permission, asset or title changes.
+
+### Unique-ID reconciliation
+
+Reconciled the 32 earlier reviewed IDs (15 in the local controls/electricity/math/architecture SQL patches, three in Lot 33, one in Lot 34, two in Lot 35, three in Lot 36 and eight in Lots 37–39) against the 147 distinct IDs in Lots 40–88 backup records. The one overlap is 999695 (First-order low-pass / EMA), present in the early controls patch and Lot 58. Thus the previous cumulative arithmetic overstated the distinct count by one: 178 through Lot 88, now 179 through Lot 89. This is a count correction, not a deletion or loss of published content.
+
+Remaining IDs matched against the complete 183-node Global inventory: 999469 (Android Studio), 999493 (REV Hardware Client), 999530 (RobotLog & Match Diagnostics), 999574 (FTC communications).
+
+**Published progress through Lot 89: 179/183 (97.8%); four distinct remaining, zero pending publication.** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
