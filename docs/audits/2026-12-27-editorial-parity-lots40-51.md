@@ -592,3 +592,26 @@ Translated all 695 nonempty text fragments, preserving 1,520 protected HTML/math
 The guarded transaction's confirmation expired; independent readback verified that both Global EN and matching InfotronX EN bodies, both Global/InfotronX RO body pairs, and both team source hashes remained unchanged. No database changes were made by Lot 85. Prepared Global English MD5 hashes: 999584 `c1d86b90314d56eda70533ac85b4cd08`; 999587 `63f524a800d5cf985fcb6e6773d88944`. Preserve the guarded backup for the next authorized publication batch; do not mark as published before successful readback.
 
 **Published progress: 171/183 (93.4%); prepared: 173/183 (94.5%); 2 pending publication, 10 still to prepare.** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
+
+
+## Lot 86 — FTC Robot and BIOBUZZ 2026–2027
+
+2026-12-30.
+
+| Global ID | Lesson | RO characters | Previous Global EN | New Global EN | New InfotronX EN |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 999585 | The FTC Robot | 28,492 | 14,620 | 28,402 | 28,236 |
+| 999589 | BIOBUZZ 2026–2027 | 31,525 | 20,150 | 31,418 | 31,360 |
+
+Translated all 926 nonempty text fragments, preserving 1,990 protected HTML/math tokens exactly, including all nine embeds and 35 link destinations. Numeric-token comparison, inline-boundary review, line-break preservation, and ZIP integrity checks passed. Preserved distinctions between power and data paths, logical port mappings, mechanism design and interdisciplinary handoffs, the torque/work/power and drum-radius examples, match versus ranking points, and the dated TU00–TU12 season update register. Existing season rules, technical claims and numerical approximations were translated as supplied, not independently re-audited; mathematical notation/introduction and rule freshness remain for the later audit. No new browser rendering or physical testing. Private rollback/translation backup: `FTC_Atlas_Lot86_Translation_Backup.zip` (Lot 86 before/after JSON and guarded SQL plus combined publication SQL).
+
+### Combined publication of Lots 85 and 86
+
+Previously pending Lot 85 and Lot 86 were published in one guarded transaction after verification of the exact imported InfotronX mappings and prior Global EN/RO bodies. All four Global EN bodies and all corresponding InfotronX EN bodies updated; internal links and embeds were remapped for the team. Independent readback matched all four intended Global EN hashes, confirmed all eight Romanian hashes unchanged, all four team EN bodies changed, and all four team source hashes unchanged. No schema, permission, asset or title changes.
+
+| Previously pending Lot 85 | New Global EN characters | New InfotronX EN characters |
+| --- | ---: | ---: |
+| 999584 | 23,211 | 23,115 |
+| 999587 | 24,503 | 24,455 |
+
+**Published progress through Lot 86: 175/183 (95.6%); 8 remaining, zero pending.** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
