@@ -386,6 +386,7 @@ async function main() {
 
   for (const file of [
     'js/atlas-script.js',
+    'js/atlas-sections.mjs',
     'js/atlas-node-reads.js',
     'js/atlas-i18n.js',
     'scripts/build-mobile-web.mjs',

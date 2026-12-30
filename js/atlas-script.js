@@ -13,9 +13,10 @@ import { readAtlasRows } from './atlas-paged-rows.mjs?v=153'
 import { loadDirectoryAccess, loadDirectoryRecords, loadDirectoryInvites, loadDirectoryCounts } from './atlas-team-directory.mjs?v=164'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.112.3'
 
+import { sectionId, isSectionHeading, sectionAliases, parseTeamNodeHash, parsePublicNodeId, sectionRoutePath, sectionForNode, normalizeSectionAnchors, findSectionHeading, focusSectionHeading, resolveSectionLink } from './atlas-sections.mjs?v=166'
 import { createNodeReadStore } from './atlas-node-reads.js?v=122'
 
-console.log('ATLAS SCRIPT LOADED v165 · TEAM WORKSPACE')
+console.log('ATLAS SCRIPT LOADED v166 · TEAM WORKSPACE')
 
 // Project configuration and application limits
 const SUPABASE_URL = 'https://sznohntrlyynbhdigdgb.supabase.co'
@@ -192,9 +193,7 @@ if (initialTeamInviteToken) {
   localStorage.setItem(CACHE_KEYS.pendingTeamInvite, initialTeamInviteToken)
 }
 
-const INITIAL_TEAM_ROUTE_MATCH = window.location.hash.match(
-  /^#team-(\d+)-node-(\d+)$/
-)
+const INITIAL_TEAM_ROUTE_MATCH = window.location.pathname === HOME_PATH && parseTeamNodeHash(window.location.hash)
 
 if (INITIAL_TEAM_ROUTE_MATCH) {
   localStorage.setItem(
@@ -635,6 +634,7 @@ let rememberCamera = false
 let cameraViewport = { width: window.innerWidth, height: window.innerHeight }
 let readerSaveTimer = null
 let pendingReaderScroll = null
+let routeApplySequence = 0
 let renderedLessonMarkup = null
 let renderedLessonCanEdit = false
 let renderedLessonQuery = ''
@@ -1774,32 +1774,19 @@ function nodeCanonicalUrl(node) {
 }
 
 function routeNodeIdFromLocation() {
-  const match = window.location.pathname.match(/^\/node\/(\d+)(?:\/[^/?#]*)?\/?$/)
-  return match ? Number(match[1]) : null
+  return parsePublicNodeId(window.location.pathname)
 }
 
 function teamNodeRouteFromLocation() {
-  const match = window.location.hash.match(
-    /^#team-(\d+)-node-(\d+)$/
-  )
-
-  if (!match) return null
-
-  return {
-    teamId: Number(match[1]),
-    nodeId: Number(match[2])
-  }
+  return window.location.pathname === HOME_PATH ? parseTeamNodeHash(window.location.hash) : null
 }
 
 function rememberPendingTeamRoute(hash = window.location.hash) {
-  if (!/^#team-\d+-node-\d+$/.test(String(hash || ''))) return
+  if (!parseTeamNodeHash(hash)) return
 
   localStorage.setItem(
     CACHE_KEYS.pendingTeamRoute,
-    JSON.stringify({
-      hash,
-      savedAt: Date.now()
-    })
+    JSON.stringify({ hash, savedAt: Date.now() })
   )
 }
 
@@ -1812,15 +1799,11 @@ function pendingTeamRouteHash() {
     const age = Date.now() - Number(parsed?.savedAt || 0)
     const hash = String(parsed?.hash || '')
 
-    if (
-      !/^#team-\d+-node-\d+$/.test(hash) ||
-      !Number.isFinite(age) ||
-      age > 24 * 60 * 60 * 1000
-    ) {
+    if (!parseTeamNodeHash(hash) || !Number.isFinite(age) || age < 0 ||
+        age > 24 * 60 * 60 * 1000) {
       localStorage.removeItem(CACHE_KEYS.pendingTeamRoute)
       return null
     }
-
     return hash
   } catch {
     localStorage.removeItem(CACHE_KEYS.pendingTeamRoute)
@@ -1900,20 +1883,22 @@ function pushRouteState(path, state) {
   window.history.pushState(state, '', path)
 }
 
-function setNodeRoute(node, { push = true, connectionFrom = null } = {}) {
+function setNodeRoute(node, { push = true, connectionFrom = null, section = undefined } = {}) {
   if (!node) return
 
   rememberRecentNode(node)
 
-  const path = nodeRoutePath(node)
+  const key = sectionId(section === undefined && !push ? sectionForNode(window.location, node) : section)
+  const path = sectionRoutePath(nodeRoutePath(node), key)
   const state = node.isTeamNode
     ? { atlasRoute: 'team-node', teamId: Number(node.teamId), nodeId: Number(node.id) }
     : { atlasRoute: 'node', nodeId: Number(node.id) }
 
   const currentState = window.history.state
   state.readerDepartment = activeDepartmentId
+  if (key) state.readerSection = key
   if (node.isTeamNode) state.readerOwner = currentUser?.id
-  if (!push && matchesReaderEntry(currentState, node, currentUser?.id)) {
+  if (!push && matchesReaderEntry(currentState, node, currentUser?.id) && (currentState.readerSection || null) === key) {
     Object.assign(state, {
       connectionFrom: currentState.connectionFrom,
       connectionScrollTop: currentState.connectionScrollTop,
@@ -1936,7 +1921,7 @@ function setNodeRoute(node, { push = true, connectionFrom = null } = {}) {
 function currentReaderState(node) {
   const path = window.location.pathname + window.location.hash
   const state = window.history.state
-  return node && path === nodeRoutePath(node) && matchesReaderEntry(state, node, currentUser?.id) ? state : null
+  return node && path === sectionRoutePath(nodeRoutePath(node), sectionForNode(window.location, node)) && matchesReaderEntry(state, node, currentUser?.id) ? state : null
 }
 
 function saveReaderScroll() {
@@ -1967,8 +1952,38 @@ function restoreReaderDepartment(node) {
 }
 
 function queueReaderScroll(node) {
+  const section = sectionForNode(window.location, node)
   const target = readerScrollPosition(currentReaderState(node))
-  pendingReaderScroll = target > 0 ? { path: nodeRoutePath(node), target } : null
+  pendingReaderScroll = section ? { path: nodeRoutePath(node), section }
+    : target > 0 ? { path: nodeRoutePath(node), target } : null
+}
+
+function reportMissingSection(node, section, content) {
+  const status = content.querySelector('#detailSectionStatus')
+  if (!status) return
+  status.hidden = false
+  status.textContent = atlasEnglish
+    ? 'This section is not available in the displayed lesson. You can still read the entire lesson.'
+    : 'Această secțiune nu este disponibilă în lecția afișată. Poți continua să citești întreaga lecție.'
+  const source = node.isTeamNode && publicNodes.find(candidate => Number(candidate.id) === Number(node.sourcePublicNodeId))
+  if (source) {
+    const link = document.createElement('a')
+    link.href = sectionRoutePath(nodeRoutePath(source), section)
+    link.textContent = atlasEnglish ? 'Open the Global section' : 'Deschide secțiunea Global'
+    status.append(' ', link)
+  }
+  content.scrollTop = 0
+  status.tabIndex = -1
+  status.focus({ preventScroll: true })
+}
+
+function openCurrentLessonSection(node, section) {
+  if (!sectionId(section)) return
+  saveReaderScroll()
+  lessonFindMatch = null
+  setNodeRoute(node, { section })
+  queueReaderScroll(node)
+  renderDetailPanel()
 }
 
 function resumeReaderScroll(node, content, previousScrollTop) {
@@ -1976,9 +1991,29 @@ function resumeReaderScroll(node, content, previousScrollTop) {
     if (previousScrollTop) content.scrollTop = previousScrollTop
     return
   }
-  if (!node.contentLoaded) return
+  if (!node.contentLoaded || !content) return
 
   const resume = pendingReaderScroll
+  if (resume.section) {
+    // Section navigation is semantic: it takes precedence over an old pixel
+    // offset, including on language reloads and Back/Forward.
+    if (sectionForNode(window.location, node) !== resume.section) {
+      pendingReaderScroll = null
+      return
+    }
+    const heading = findSectionHeading(content.querySelector('.doc-text.rich'), resume.section)
+    const status = content.querySelector('#detailSectionStatus')
+    if (heading) {
+      if (status) { status.hidden = true; status.textContent = '' }
+      focusSectionHeading(heading, content)
+    } else {
+      reportMissingSection(node, resume.section, content)
+    }
+    // Repeat after asynchronous Team embeds have been inserted, unless the
+    // reader starts scrolling on their own.
+    if (node.attachmentsLoaded) pendingReaderScroll = null
+    return
+  }
   content.scrollTop = resume.target
   if (Math.abs(content.scrollTop - resume.target) < 2 || node.attachmentsLoaded) {
     pendingReaderScroll = null
@@ -2006,6 +2041,7 @@ function clearFiltersForDeepLink() {
 }
 
 async function applyRouteFromLocation({ canonicalize = true } = {}) {
+  const routeSequence = ++routeApplySequence
   clearTimeout(readerSaveTimer)
   pendingReaderScroll = null
   lessonFindMatch = null
@@ -2048,7 +2084,12 @@ async function applyRouteFromLocation({ canonicalize = true } = {}) {
     activePublicSection = 'team'
     localStorage.setItem(CACHE_KEYS.publicSection, activePublicSection)
 
+    const routeUser = currentUser.id
+    const routeHash = window.location.hash
     await loadActiveTeamAtlasNodes({ forceReset: true })
+    if (routeSequence !== routeApplySequence || window.location.hash !== routeHash ||
+        currentUser?.id !== routeUser || activeTeamId !== teamRoute.teamId ||
+        (!membershipForTeam(teamRoute.teamId) && !canEdit)) return null
     syncActiveNodeCollection()
 
     const node = readableTeamAtlasNodes().find(
@@ -8389,6 +8430,8 @@ function sanitizeRichHtml(rawHtml) {
     for (const attribute of [...node.attributes]) {
       const name = attribute.name.toLowerCase()
 
+      if (isSectionHeading(tag) && name === 'id' && sectionId(attribute.value)) continue
+      if (isSectionHeading(tag) && name === 'data-atlas-section-aliases' && sectionAliases(attribute.value).length) continue
       if (tag === 'A' && name === 'href') continue
       if (tag === 'A' && (name === 'target' || name === 'rel')) continue
       if (tag === 'FONT' && name === 'size') continue
@@ -8440,6 +8483,7 @@ function sanitizeRichHtml(rawHtml) {
   for (const child of [...template.content.childNodes]) {
     cleanNode(child)
   }
+  normalizeSectionAnchors(template.content)
 
   return template.innerHTML.trim()
 }
@@ -8568,6 +8612,28 @@ function renderRichDocumentationWithEmbeds(node) {
     const shell = document.createElement('template')
     shell.innerHTML = renderInlineEmbed(node, type, id, context).trim()
     placeholder.replaceWith(shell.content.cloneNode(true))
+  })
+
+  // Resolve only exact-section links. Whole-node links keep their existing behavior.
+  const readable = node.isTeamNode && currentUser && Number(node.teamId) === Number(activeTeamId)
+    ? readableTeamAtlasNodes() : []
+  template.content.querySelectorAll('a[href]').forEach(link => {
+    const resolved = resolveSectionLink(link.getAttribute('href'), {
+      siteOrigin: SITE_ORIGIN, localOrigin: window.location.origin,
+      currentNode: node, currentPath: nodeRoutePath(node), readableTeamNodes: readable
+    })
+    if (!resolved) return
+    if (resolved.blocked) {
+      link.removeAttribute('href')
+      link.removeAttribute('target')
+      link.removeAttribute('rel')
+      return
+    }
+    link.setAttribute('href', resolved.href)
+    link.removeAttribute('target')
+    link.removeAttribute('rel')
+    link.setAttribute('data-atlas-section-link', '')
+    if (resolved.globalFallback) link.append(' (Global)')
   })
 
   template.content.querySelectorAll('table').forEach((table) => {
@@ -17319,7 +17385,7 @@ function renderDocumentConnections(node) {
   const candidates = lessonConnectionNodes(node)
   const { direct, related } = documentConnections(node, candidates)
   const state = window.history.state
-  const sameRoute = window.location.pathname + window.location.hash === nodeRoutePath(node)
+  const sameRoute = Boolean(currentReaderState(node))
   const previous = sameRoute && state?.connectionFrom != null
     ? candidates.find((candidate) => Number(candidate.id) === state.connectionFrom)
     : null
@@ -17390,69 +17456,37 @@ function openConnectedDocumentationNode(nodeId) {
 }
 
 function hydrateDetailDocumentationOutline() {
-  const card = document.getElementById(
-    'detailOutlineCard'
-  )
+  const card = document.getElementById('detailOutlineCard')
+  const list = document.getElementById('detailOutlineList')
+  const content = detailPanel.querySelector('.doc-text.rich')
+  const node = selectedNode()
+  if (!card || !list || !content || !node) return
+  const headings = [...content.querySelectorAll('h2, h3, h4')]
 
-  const list = document.getElementById(
-    'detailOutlineList'
-  )
-
-  const content = detailPanel.querySelector(
-    '.doc-text.rich'
-  )
-
-  if (!card || !list || !content) return
-
-  const headings = [
-    ...content.querySelectorAll('h2, h3, h4')
-  ]
-
-  if (headings.length < 2) {
+  if (!headings.length || (headings.length < 2 && !sectionId(headings[0].id))) {
     card.hidden = true
-    list.innerHTML = ''
+    list.replaceChildren()
     return
   }
 
+  list.replaceChildren()
   headings.forEach((heading, index) => {
-    heading.id = `atlas-doc-heading-${index + 1}`
-  })
-
-  list.innerHTML = headings
-    .map(
-      (heading, index) => `
-        <button
-          class="detail-outline-link level-${heading.tagName.slice(1)}"
-          type="button"
-          data-outline-target="atlas-doc-heading-${index + 1}"
-        >
-          ${escapeHtmlText(
-            String(heading.textContent || '').trim() ||
-              `Section ${index + 1}`
-          )}
-        </button>
-      `
-    )
-    .join('')
-
-  card.hidden = false
-
-  list
-    .querySelectorAll('[data-outline-target]')
-    .forEach((button) => {
-      button.addEventListener('click', () => {
-        const heading = document.getElementById(button.dataset.outlineTarget)
-        if (!heading) return
-
-        card.open = false
-        heading.tabIndex = -1
-        heading.focus({ preventScroll: true })
-        heading.scrollIntoView({
-          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
-          block: 'start'
-        })
-      })
+    const key = sectionId(heading.id)
+    const entry = document.createElement(key ? 'a' : 'button')
+    entry.className = 'detail-outline-link level-' + heading.tagName.slice(1)
+    entry.textContent = String(heading.textContent || '').trim() || (atlasEnglish ? 'Section ' : 'Secțiunea ') + (index + 1)
+    if (key) entry.href = sectionRoutePath(nodeRoutePath(node), key)
+    else entry.type = 'button'
+    entry.addEventListener('click', event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+      event.preventDefault()
+      card.open = false
+      if (key) openCurrentLessonSection(node, key)
+      else focusSectionHeading(heading, detailPanel.querySelector('.detail-content'))
     })
+    list.append(entry)
+  })
+  card.hidden = false
 }
 
 function isDocumentationMetaOpen() {
@@ -18049,6 +18083,8 @@ function renderDetailPanel() {
 
   if (!node || !detailOpen || !matchesTaxonomyFilters(node) || !matchesSearch(node)) {
     detailPanel.classList.remove('open')
+    // Closing a private reader must not leave the old document in the hidden DOM.
+    if (detailPanel.dataset.lessonPath?.startsWith('/#team-')) detailPanel.replaceChildren()
     delete detailPanel.dataset.lessonPath
     renderedLessonMarkup = null
     renderedLessonQuery = ''
@@ -18138,6 +18174,7 @@ function renderDetailPanel() {
           <summary><span>Cuprins</span></summary>
           <nav class="detail-outline-list" id="detailOutlineList" aria-label="Cuprins"></nav>
         </details>
+        <div id="detailSectionStatus" class="document-disclosure-empty" role="status" hidden></div>
         <div class="info-card detail-document-card">
           ${
             !node.contentLoaded
@@ -18208,8 +18245,11 @@ function renderDetailPanel() {
       highlightLesson(query)
     }
     const content = detailPanel.querySelector('.detail-content')
-    if (pendingReaderScroll?.path === lessonPath) {
-      resumeReaderScroll(node, content, content.scrollTop)
+    if (pendingReaderScroll?.path === lessonPath && content) {
+      const expected = pendingReaderScroll
+      void hydrateAtlasMath(detailPanel, copyTextToClipboard).then(() => {
+        if (content.isConnected && pendingReaderScroll === expected) resumeReaderScroll(node, content, content.scrollTop)
+      })
     }
     return
   }
@@ -18235,15 +18275,17 @@ function renderDetailPanel() {
   const content = detailPanel.querySelector('.detail-content')
   const mathReady = hydrateAtlasMath(detailPanel, copyTextToClipboard)
   if (pendingReaderScroll?.path === lessonPath) {
+    const expected = pendingReaderScroll
     void mathReady.then(() => {
-      if (content.isConnected && pendingReaderScroll?.path === lessonPath) {
+      if (content.isConnected && pendingReaderScroll === expected) {
         resumeReaderScroll(node, content, contentScrollTop)
       }
     })
     for (const action of ['wheel', 'touchmove', 'keydown']) {
-      content.addEventListener(action, () => {
+      content.addEventListener(action, event => {
+        if (action === 'keydown' && !['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(event.key)) return
         if (pendingReaderScroll?.path === lessonPath) pendingReaderScroll = null
-      }, { passive: true, once: true })
+      }, { passive: true })
     }
   } else {
     resumeReaderScroll(node, content, contentScrollTop)
@@ -18390,6 +18432,25 @@ function renderDetailPanel() {
   })
 
   hydrateDetailDocumentationOutline()
+  detailPanel.querySelectorAll('.doc-text.rich a[data-atlas-section-link]').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+      if (hasUnsavedLayoutChanges()) {
+        event.preventDefault()
+        alert(atlasEnglish ? 'Save or discard layout changes before navigating.' : 'Salvează sau anulează modificările de layout înainte să navighezi.')
+        return
+      }
+      const section = sectionForNode(new URL(link.href), node)
+      if (section) {
+        event.preventDefault()
+        openCurrentLessonSection(node, section)
+      } else {
+        saveReaderScroll()
+        // The normal URL navigation, including the existing authenticated Team
+        // route guard, handles other lessons. Modified clicks keep browser behavior.
+      }
+    })
+  })
 
   const hideEditorActions = !nodeEditorActions
 

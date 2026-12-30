@@ -1,7 +1,7 @@
 import { fetchPublicTranslations } from './atlas-translations.mjs?v=164'
 import { readAtlasLanguage, persistAtlasLanguage } from './atlas-language.mjs?v=165'
 // FTC Programming Atlas
-// v165 · English FTC Android Studio workflow
+// v166 · Stable lesson section navigation
 //
 // Source language: Romanian
 // Secondary language: English
