@@ -713,3 +713,26 @@ Translated all 451 nonempty text fragments, preserving 984 protected HTML/math t
 One guarded transaction published Global EN and its matching InfotronX EN body. Independent database readback matched the intended Global English hash, both unchanged Romanian hashes, changed InfotronX English body and unchanged team source hash. No schema, permission, asset or title changes.
 
 **Published progress through Lot 92: 182/183 (99.5%); one distinct remaining, zero pending publication.** Remaining: 999493 REV Hardware Client. Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
+
+
+## Lot 93 — REV Hardware Client
+
+2026-12-31.
+
+| Global ID | Lesson | RO characters | Previous Global EN | New Global EN | New InfotronX EN |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 999493 | REV Hardware Client — firmware, logs, backup and diagnostics | 86,359 | 85,698 | 85,267 | 85,113 |
+
+Translated all 706 nonempty text fragments, preserving 1,748 protected HTML/math tokens exactly, 92 H2/H3 headings (22 H2, 70 H3), 17 tables, 60 list items, 58 links, five embeds and three code elements, including two multiline preformatted listings. Localized one human-readable annotation in a listing without changing the command syntax. Numerical tokens, exact line-break count, inline boundaries and ZIP integrity checked. Preserved distinctions between RHC1/RHC2, DUO/ION, OS/firmware, and verified backups versus tested restorations. Existing technical claims, version references and links translated as supplied, not independently re-audited. No new browser rendering, live ADB or physical hardware testing. Private rollback/translation backup: `FTC_Atlas_Lot93_Translation_Backup.zip`.
+
+One guarded transaction published Global EN and matching InfotronX EN. Independent readback matched the intended Global English hash, both unchanged Romanian hashes, changed InfotronX English body and unchanged team source hash. No schema, permission, asset or title changes.
+
+**Published editorial-revision coverage through Lot 93: 183/183 (100%); zero remaining, zero pending publication.**
+
+### End-of-phase roster verification
+
+- Live Global inventory: 183 distinct nodes; no unexpected, duplicate or absent IDs. All 183 have nonempty Global English bodies, corresponding nonempty InfotronX English bodies and a populated team English source hash (presence check, not a new equivalence proof).
+- Coverage reconciliation: 152 unique IDs in locally retained Lot 40–93 backups + 32 earlier reviewed IDs − one overlap (999695) = 183. All 152 locally available pairs of post-revision Global EN hashes and original Global RO hashes matched the current database, with zero drift. The other 31 IDs are supported by earlier recorded editorial work and live presence, not a new comparison with unavailable historical hash snapshots.
+- Current Global lesson-body totals: 2,313,300 RO and 2,335,205 EN characters, including markup.
+
+This closes the lesson-body editorial-revision phase, not a claim of exhaustive semantic correctness, site-wide UI/auxiliary translation parity, rendered-math validity or technical/hardware revalidation. Future Ideas remain separate: audit-first mathematics/physics notation and progressive theory, interdisciplinary engineering philosophy, cross-linked canonical concepts, library documentation and public SEO/private team protection.
