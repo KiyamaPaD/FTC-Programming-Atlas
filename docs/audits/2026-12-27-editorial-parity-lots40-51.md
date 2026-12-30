@@ -553,3 +553,26 @@ Translated all 270 nonempty text fragments, preserving 654 protected HTML tokens
 The guarded transaction returned an expired confirmation. Independent readback confirmed unchanged Global and InfotronX EN and RO body hashes and unchanged team source hashes. No publication or schema, permission, asset or title changes. The prepared SQL remains ready for a later authorized publication alongside the next lot.
 
 **Published progress: 167/183 (91.3%); 16 remaining, including 2 prepared and pending. Prepared or published: 169/183 (92.3%).** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
+
+
+## Lot 84 — Introduction to FTC Programming and Java Fundamentals
+
+2026-12-30.
+
+| Global ID | Lesson | RO characters | Previous Global EN | New Global EN | New InfotronX EN |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 999032 | Introduction to FTC programming | 22,081 | 20,239 | 21,996 | 21,928 |
+| 999470 | Java fundamentals for FTC | 21,846 | 20,849 | 21,787 | 21,692 |
+
+Translated all 787 nonempty text fragments, preserving 1,546 protected HTML tokens exactly, including all 22 embeds and 25 link destinations. Preserved the multiline DeployCheck.java listing exactly. Numeric-token comparison passed after equivalent locale formatting. Corrected inline spacing and clarified that double represents floating-point numbers and that null is a reference value, rather than describing primitive doubles as exact real numbers or objects themselves as null. Preserved the distinction between language, IDE, SDK, Gradle and deployment; object/reference identity and value semantics; source compatibility versus Gradle JDK; Java/robot hardware channel ownership. Existing software version and season claims were translated as supplied, not independently re-audited. No new browser rendering, code compilation, or physical hardware testing. Future engineering-philosophy introduction remains a separate authorized rework rather than an untracked change to the Romanian source. Private rollback/translation backup: `FTC_Atlas_Lot84_Translation_Backup.zip` (Lot 84 before/after JSON and guarded SQL plus the combined publication SQL).
+
+### Combined publication of Lots 83 and 84
+
+Previously pending Lot 83 and Lot 84 were published in one guarded transaction after verification of the exact imported InfotronX mappings and prior Global EN/RO bodies. All four Global EN bodies and all corresponding InfotronX EN bodies updated; internal links and embeds were remapped for the team. Independent readback matched all four intended Global EN hashes, confirmed all eight Romanian hashes unchanged, all four team EN bodies changed, and all four team source hashes unchanged. No schema, permission, asset or title changes.
+
+| Previously pending Lot 83 | New Global EN characters | New InfotronX EN characters |
+| --- | ---: | ---: |
+| 999573 | 18,161 | 18,117 |
+| 999779 | 14,322 | 14,296 |
+
+**Published progress through Lot 84: 171/183 (93.4%); 12 remaining, zero pending.** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
