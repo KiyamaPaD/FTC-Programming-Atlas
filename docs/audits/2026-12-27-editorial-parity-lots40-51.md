@@ -490,3 +490,32 @@ Translated all 232 nonempty text fragments, preserving 541 protected HTML tokens
 Private rollback/translation backup: `FTC_Atlas_Lot80_Translation_Backup.zip`. Publication call was interrupted; independent database readback confirmed unchanged Global and InfotronX EN and RO body hashes and unchanged team source hashes for all six nodes. No database changes were applied. Prepared patch remains available for a later authorized publication.
 
 **Published progress: 153/183 (83.6%); 30 remaining, including 6 prepared and pending. Prepared or published: 159/183 (86.9%).** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
+
+
+## Lot 81 — Fundraising, Sponsor Communications, CRM and Agreements
+
+2026-12-30.
+
+| Global ID | Lesson | RO characters | Previous Global EN | New Global EN | New InfotronX EN |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 999770 | FTC fundraising — needs, sponsors, and types of collaboration | 4,302 | 4,080 | 4,495 | 4,443 |
+| 999771 | Sponsor calls and emails — script, follow-up, and rejection | 4,679 | 4,335 | 4,717 | 4,717 |
+| 999772 | Sponsor CRM — Excel, statuses, and the next action | 4,164 | 3,871 | 4,363 | 4,363 |
+| 999773 | Contracts and sponsor relations — clauses, obligations, and reporting | 4,517 | 4,197 | 4,820 | 4,820 |
+
+Translated all 158 nonempty text fragments, preserving 420 protected HTML tokens exactly, including all 10 link destinations. Numeric-token comparison passed. Preserved Romanian workbook labels alongside English glosses, RON currency, region-specific legal and tax references and the distinction between operational categories and legal forms of support. Kept professional contact, consent, accounting, privacy, and authorized-representation caveats. Legal and tax statements translated from the existing Romanian source, not a new verification of applicable law; the existing instructions to consult the institution and its advisers remain intact. No new browser rendering or workbook testing. Private rollback/translation backup: `FTC_Atlas_Lot81_Translation_Backup.zip` (Lot 81 before/after JSON and guarded SQL plus the combined publication SQL).
+
+### Combined publication of Lots 80 and 81
+
+Previously pending Lot 80 and Lot 81 were published in one guarded transaction after verification of the exact imported InfotronX mappings and prior Global EN/RO bodies. All ten Global EN bodies and all corresponding InfotronX EN bodies updated; internal links and embeds were remapped for the team. Independent readback matched all ten intended Global EN hashes, confirmed all twenty Romanian hashes unchanged, all ten team EN bodies changed, and all ten team source hashes unchanged. No schema, permission, asset or title changes.
+
+| Previously pending Lot 80 | New Global EN characters | New InfotronX EN characters |
+| --- | ---: | ---: |
+| 999764 | 4,379 | 4,223 |
+| 999765 | 4,970 | 4,866 |
+| 999766 | 4,647 | 4,621 |
+| 999767 | 5,341 | 5,315 |
+| 999768 | 4,259 | 4,233 |
+| 999769 | 4,165 | 4,139 |
+
+**Published progress through Lot 81: 163/183 (89.1%); 20 remaining, zero pending.** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
