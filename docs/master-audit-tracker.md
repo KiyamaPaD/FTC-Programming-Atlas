@@ -2115,3 +2115,8 @@ v163 follow-up: live v162 review confirmed English default, all 15 English annou
 ## 31 December 2026 — EN/RO editorial parity, through Lot 87
 
 177/183 lesson bodies revised and published (96.7%; 6 remaining). Lot 87 published Introduction to FIRST and FTC Events & Competitions in Global and their matching InfotronX EN bodies. Independent readback matched both intended Global English hashes, all four unchanged Romanian hashes, two updated InfotronX English bodies, and unchanged team source hashes. Zero pending publication. See [cumulative audit tracker](audits/2026-12-27-editorial-parity-lots40-51.md) for node IDs, evidence and limitations. Full-site semantic parity and auxiliary content remain pending.
+
+
+## 31 December 2026 — EN/RO editorial parity, through Lot 88
+
+179/183 lesson bodies revised and published (97.8%; 4 remaining). Lot 88 published FTC hardware wiring and FTC Dashboard in Global and their matching InfotronX EN bodies. Independent readback matched both intended Global English hashes, all four unchanged Romanian hashes, two updated InfotronX English bodies, and unchanged team source hashes. Zero pending publication. See [cumulative audit tracker](audits/2026-12-27-editorial-parity-lots40-51.md) for node IDs, evidence and limitations. Full-site semantic parity and auxiliary content remain pending.
