@@ -470,3 +470,23 @@ Previously pending Lot 78 and Lot 79 were published in one guarded transaction a
 | 999714 | 21,133 | 21,000 |
 
 **Published progress through Lot 79: 153/183 (83.6%); 30 remaining, zero pending.** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
+
+
+## Lot 80 — PR, Portfolio, Communication, Visual Identity, Media and Outreach (prepared, pending publication)
+
+2026-12-30.
+
+| Global ID | Lesson | RO characters | Previous Global EN | Prepared Global EN |
+| --- | --- | ---: | ---: | ---: |
+| 999764 | PR in FTC — roles, calendar, and coordination with departments | 4,383 | 4,170 | 4,379 |
+| 999765 | Team journal and FTC portfolio — structure, evidence, and awards | 4,936 | 4,580 | 4,970 |
+| 999766 | Clear communication — diction, conversation, presentation, and interview | 4,209 | 4,111 | 4,647 |
+| 999767 | PR design — identity, journal, booth, shirts, and stickers | 5,427 | 4,847 | 5,341 |
+| 999768 | FTC photo and video — filming, editing, captions, and export | 4,263 | 3,932 | 4,259 |
+| 999769 | Social media and outreach — hashtags, trends, memes, and impact | 4,271 | 3,860 | 4,165 |
+
+Translated all 232 nonempty text fragments, preserving 541 protected HTML tokens exactly, including one embed and 28 link destinations. Numeric-token comparison passed, and the sample portfolio page allocation sums to 15. Retained Romanian-specific grammatical and pronunciation examples with English explanations where helpful; localized the placeholder team hashtag. Preserved distinctions between verified evidence and claims, event-edition rules and editorial recommendations, rights and consent, account privacy, and outcome metrics versus views. Existing edition-specific claims were translated as supplied, not independently re-audited. No new browser rendering or external platform testing.
+
+Private rollback/translation backup: `FTC_Atlas_Lot80_Translation_Backup.zip`. Publication call was interrupted; independent database readback confirmed unchanged Global and InfotronX EN and RO body hashes and unchanged team source hashes for all six nodes. No database changes were applied. Prepared patch remains available for a later authorized publication.
+
+**Published progress: 153/183 (83.6%); 30 remaining, including 6 prepared and pending. Prepared or published: 159/183 (86.9%).** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
