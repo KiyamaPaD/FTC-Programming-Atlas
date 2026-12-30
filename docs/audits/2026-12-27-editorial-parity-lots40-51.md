@@ -519,3 +519,21 @@ Previously pending Lot 80 and Lot 81 were published in one guarded transaction a
 | 999769 | 4,165 | 4,139 |
 
 **Published progress through Lot 81: 163/183 (89.1%); 20 remaining, zero pending.** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
+
+
+## Lot 82 — Programming, CAD/Mechanical, PR and FR Journals
+
+2026-12-30.
+
+| Global ID | Lesson | RO characters | Previous Global EN | New Global EN | New InfotronX EN |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 999774 | Programming journal — revisions, tests, and decisions | 3,234 | 3,013 | 3,361 | 3,335 |
+| 999775 | CAD and mechanical journal — prototypes, dimensions, and manufacturing | 3,183 | 3,074 | 3,387 | 3,361 |
+| 999776 | PR journal — materials, events, and evidence of impact | 2,934 | 2,837 | 3,067 | 3,041 |
+| 999777 | FR journal — discussions, decisions, and relationship handover | 3,323 | 3,061 | 3,500 | 3,448 |
+
+Translated all 129 nonempty text fragments, preserving 324 protected HTML tokens exactly, including all 10 link destinations. Numeric-token comparison passed. Preserved distinctions between hypothesis, measurement, test conditions and decision; modeled/manufactured/assembled/tested status; attendance versus distinct individuals and educational outcomes; verified receipt, sponsorship commitments and handover. Consistent cross-reference terminology with Lots 80–81. No new browser rendering or downloadable template testing. Edition-specific references retained as supplied. Private rollback/translation backup: `FTC_Atlas_Lot82_Translation_Backup.zip`.
+
+One guarded transaction published all four Global EN bodies and their corresponding InfotronX EN bodies. Independent readback matched all four intended Global EN hashes, confirmed all eight Romanian hashes unchanged, four changed team EN bodies, and unchanged team source hashes. No schema, permission, asset or title changes.
+
+**Published progress through Lot 82: 167/183 (91.3%); 16 remaining, zero pending.** Full-site semantic parity, auxiliary content and Future Ideas remain separate work.
