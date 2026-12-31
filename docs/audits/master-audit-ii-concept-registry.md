@@ -1,6 +1,6 @@
 # Master Audit II · Canonical concept registry
 
-Status as of 31 December 2026, through B1. This registry complements the A0 candidate ownership map; it is not learner-facing content. Only verified authored section links are listed as active. Do not invent anchors for unreviewed content. A canonical concept owns its full explanation; secondary lessons should give a short reminder and local symbol definitions with an exact-section link, not duplicate the derivation.
+Status as of 31 December 2026, through B2. This registry complements the A0 candidate ownership map; it is not learner-facing content. Only verified authored section links are listed as active. Do not invent anchors for unreviewed content. A canonical concept owns its full explanation; secondary lessons should give a short reminder and local symbol definitions with an exact-section link, not duplicate the derivation.
 
 ## Canonical and introductory concepts — A2
 
@@ -104,6 +104,42 @@ The following IDs are stable and stored identically in all four Global/InfotronX
 | [atlas-section-foundations-summary](https://ftcprogrammingatlas.com/node/999592#atlas-section-foundations-summary) | 10. Connections between concepts and what comes next | 10. Legăturile dintre noțiuni și continuarea |
 | [atlas-section-academic-references](https://ftcprogrammingatlas.com/node/999592#atlas-section-academic-references) | Academic references for further study | Referințe academice pentru aprofundare |
 
+## Canonical linear algebra concepts — B2
+
+| Concept | Canonical section in 999685 | Scope and dependencies |
+| --- | --- | --- |
+| Vectors, coordinates, linear combinations, span, independence, basis and dimension | [vectors-and-coordinates](https://ftcprogrammingatlas.com/node/999685#atlas-section-vectors-and-coordinates) | Finite real coordinates; B1 owns function/domain and unit basics. A point is distinguished from a free displacement; a state vector can mix quantities. |
+| Dot product, Euclidean norm, orthogonality and projection | [dot-product-and-norm](https://ftcprogrammingatlas.com/node/999685#atlas-section-dot-product-and-norm) | Cartesian geometry and mixed-unit caution. Arc length/curves and energy remain with appropriate nodes. |
+| Linear versus affine map and matrix columns | [linear-maps](https://ftcprogrammingatlas.com/node/999685#atlas-section-linear-maps) | Linearity and preservation of combinations; nonlinear Jacobian approximation belongs to 999684. |
+| Matrix dimensions, multiplication, composition, identity, transpose | [matrices-and-dimensions](https://ftcprogrammingatlas.com/node/999685#atlas-section-matrices-and-dimensions) | Shape checking and rightmost-first composition. |
+| Planar rotation and robot-field coordinates | [robot-field-frames](https://ftcprogrammingatlas.com/node/999685#atlas-section-robot-field-frames) | Orthonormal basis, inverse transpose, point translation and rotating-frame derivative caution; implementation conventions and mecanum/odometry/vision details remain with their corresponding nodes. |
+| Determinant and oriented area | [determinant](https://ftcprogrammingatlas.com/node/999685#atlas-section-determinant) | 2D geometric derivation, general invertibility, scale and orientation; determinant one is not enough for length preservation. |
+| Linear systems, inverse, Gaussian elimination | [linear-systems-and-inverse](https://ftcprogrammingatlas.com/node/999685#atlas-section-linear-systems-and-inverse) | 2-by-2 inverse and worked elimination; rank and conditioning caveats. |
+| Rank, kernel, image and rank–nullity | [rank-kernel-image](https://ftcprogrammingatlas.com/node/999685#atlas-section-rank-kernel-image) | Instantaneous loss of information; observability across time belongs to 999557, not duplicated here. |
+| Eigenvalues, eigenspaces, characteristic polynomial | [eigenvalues-eigenvectors](https://ftcprogrammingatlas.com/node/999685#atlas-section-eigenvalues-eigenvectors) | Distinguishes real and complex roots; rotation example. |
+| Diagonalization, multiplicities and powers | [diagonalization](https://ftcprogrammingatlas.com/node/999685#atlas-section-diagonalization) | Invertible eigenbasis and defective shear; no Jordan-form curriculum added. |
+| Modal stability of finite-dimensional constant homogeneous linear models | [linear-dynamics-and-stability](https://ftcprogrammingatlas.com/node/999685#atlas-section-linear-dynamics-and-stability) | Discrete unit disk versus continuous left half-plane; proof for diagonalizable case and scope of general theorem. 999687 owns ODE/discretization and 999557 owns full State Space. |
+
+## Authored section index · Global node 999685
+
+13 language-neutral keys in all four Global/InfotronX RO/EN bodies. The 60 keys in 999032 and 999592 remain unchanged, bringing the canonical authored total to 73. The B1 reminder and reverse function/domain reminder were clicked successfully in public desktop EN/RO. Authenticated Team and mobile remain unverified.
+
+| Key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-linear-algebra-introduction](https://ftcprogrammingatlas.com/node/999685#atlas-section-linear-algebra-introduction) | From two arrows to a model of the robot | De la două săgeți la un model al robotului |
+| [atlas-section-vectors-and-coordinates](https://ftcprogrammingatlas.com/node/999685#atlas-section-vectors-and-coordinates) | Vectors, coordinates, bases and dimension | Vectori, coordonate, baze și dimensiune |
+| [atlas-section-dot-product-and-norm](https://ftcprogrammingatlas.com/node/999685#atlas-section-dot-product-and-norm) | Dot product, norm and projection | Produs scalar, normă și proiecție |
+| [atlas-section-linear-maps](https://ftcprogrammingatlas.com/node/999685#atlas-section-linear-maps) | What does it mean for a transformation to be linear? | Ce înseamnă că o transformare este liniară? |
+| [atlas-section-matrices-and-dimensions](https://ftcprogrammingatlas.com/node/999685#atlas-section-matrices-and-dimensions) | Matrices, dimensions and order of operations | Matrice, dimensiuni și ordinea operațiilor |
+| [atlas-section-robot-field-frames](https://ftcprogrammingatlas.com/node/999685#atlas-section-robot-field-frames) | Changing between robot and field frames | Schimbarea reperului robot–teren |
+| [atlas-section-determinant](https://ftcprogrammingatlas.com/node/999685#atlas-section-determinant) | The determinant: signed area and invertibility | Determinantul: aria orientată și invertibilitatea |
+| [atlas-section-linear-systems-and-inverse](https://ftcprogrammingatlas.com/node/999685#atlas-section-linear-systems-and-inverse) | Linear systems and the inverse matrix | Sisteme liniare și matricea inversă |
+| [atlas-section-rank-kernel-image](https://ftcprogrammingatlas.com/node/999685#atlas-section-rank-kernel-image) | Rank, image, kernel and lost information | Rang, imagine, nucleu și informație pierdută |
+| [atlas-section-eigenvalues-eigenvectors](https://ftcprogrammingatlas.com/node/999685#atlas-section-eigenvalues-eigenvectors) | Eigenvalues, eigenvectors and the characteristic polynomial | Valori proprii, vectori proprii și polinom caracteristic |
+| [atlas-section-diagonalization](https://ftcprogrammingatlas.com/node/999685#atlas-section-diagonalization) | Diagonalisation: choosing a basis of eigenvectors | Diagonalizare: alegerea unei baze de direcții proprii |
+| [atlas-section-linear-dynamics-and-stability](https://ftcprogrammingatlas.com/node/999685#atlas-section-linear-dynamics-and-stability) | Connection to dynamics and model stability | Legătura cu dinamica și stabilitatea modelelor |
+| [atlas-section-linear-algebra-references](https://ftcprogrammingatlas.com/node/999685#atlas-section-linear-algebra-references) | References and connections | Referințe și conexiuni |
+
 ## Next additions
 
-999592 is the canonical introductory scalar-calculus owner. Next review 999685 (vectors, linear algebra, coordinate transformations, determinant, eigenvalues, diagonalization) and 999684 (multivariable calculus). Reuse 999592 links for function/rate/limit/derivative prerequisites, then physics/curve foundations. Check actual existing coverage before introducing new material. Cross-node exact links must point to already authored and verified sections. Existing whole-node references remain valid until upgraded.
+999592 owns introductory scalar calculus, and 999685 owns introductory linear algebra. Next B3: review 999684 (multivariable calculus, partial/directional derivatives, gradient, differentiability, Jacobian, Hessian) against B1/B2 and domain-specific existing lessons; use exact links instead of re-deriving foundations. Upgrade existing whole-node links only after new sections are authored. Then physics, ODE/curve foundations, and onward per audit plan. Actual Team and mobile navigation acceptance remains separate.
