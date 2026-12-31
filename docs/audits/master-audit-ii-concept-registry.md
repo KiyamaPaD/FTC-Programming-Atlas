@@ -1,6 +1,6 @@
 # Master Audit II · Canonical concept registry
 
-Status as of 1 January 2027, through B11. This registry complements the A0 candidate ownership map; it is not learner-facing content. Only verified authored section links are listed as active. Do not invent anchors for unreviewed content. A canonical concept owns its full explanation; secondary lessons should give a short reminder and local symbol definitions with an exact-section link, not duplicate the derivation.
+Status as of 1 January 2027, through B12. This registry complements the A0 candidate ownership map; it is not learner-facing content. Only verified authored section links are listed as active. Do not invent anchors for unreviewed content. A canonical concept owns its full explanation; secondary lessons should give a short reminder and local symbol definitions with an exact-section link, not duplicate the derivation.
 
 ## Canonical and introductory concepts — A2
 
@@ -915,3 +915,335 @@ Next: B10 999560 identification and least squares foundations under A0. Audit Pe
 | [atlas-section-low-pass-sample-contract](https://ftcprogrammingatlas.com/node/999695#atlas-section-low-pass-sample-contract) | Where the formula ends and the sensor contract begins | Unde se termină formula și unde începe contractul senzorului |
 
 203 newly authored keys across this macro-lot; cumulative 544, verified in the live B11 publication and database readback. The existing complementary-filter node 999553 gained an exact reminder to the canonical first-order low-pass coefficient; all 13 prior keys retained.
+
+## Canonical motor, encoder and shooter concepts — B12
+
+| Owner | Scope and section index |
+| --- | --- |
+| [999473](https://ftcprogrammingatlas.com/node/999473#atlas-section-dc-motor-introduction) | FTC DC motor API: logical direction, modes, command/readback vs motion, current and safe stop. |
+| [999485](https://ftcprogrammingatlas.com/node/999485#atlas-section-encoder-introduction) | Encoder count/shaft conventions, signed displacement, velocity-window quantization, resolution and SDK range. |
+| [999488](https://ftcprogrammingatlas.com/node/999488#atlas-section-motor-velocity-introduction) | FTC motor velocity control ownership and source-scoped mode/API semantics. |
+| [999689](https://ftcprogrammingatlas.com/node/999689#atlas-section-ftclib-pidf-introduction) | FTCLib 2.1.1 PIDFController actual state, period, setter order, integration bounds and output contract. |
+| [999680](https://ftcprogrammingatlas.com/node/999680#atlas-section-brushed-motor-introduction) | Brushed DC motor magnetic torque, dipole, commutation and rotational energy. |
+| [999683](https://ftcprogrammingatlas.com/node/999683#atlas-section-motor-electrical-introduction) | Oriented magnetic flux, inductance, Faraday sign, RL dynamics, back EMF and ideal conversion identity. |
+| [999682](https://ftcprogrammingatlas.com/node/999682#atlas-section-motor-coupled-introduction) | Coupled electrical–mechanical model, state matrices, Laplace transfer functions, poles and order reduction. |
+| [999521](https://ftcprogrammingatlas.com/node/999521#atlas-section-flywheel-physics-introduction) | Flywheel rotational inertia, energy drop, torque, angular impulse and reflected inertia. |
+| [999507](https://ftcprogrammingatlas.com/node/999507#atlas-section-flywheel-characterization-identification) | Flywheel characterization model, static/dynamic fit, excitation, timestamps and validation. |
+| [999508](https://ftcprogrammingatlas.com/node/999508#atlas-section-flywheel-recovery-introduction) | Recovery measurement and first-order response model, band entry and confirmation, observation windows. |
+| [999506](https://ftcprogrammingatlas.com/node/999506#atlas-section-dual-shooter-introduction) | Two independent contact velocities, translation and spin inverse, ratio and shared shaft coupling. |
+| [999520](https://ftcprogrammingatlas.com/node/999520#atlas-section-shooter-mechanics-intro) | Geometric interference, contact compliance, dynamic gap, contact duration and mechanical experiments. |
+| [999509](https://ftcprogrammingatlas.com/node/999509#atlas-section-shooter-ready-intro) | READY tolerance/hold/hysteresis, shared predicate, sampling, freshness and measurement limits. |
+| [999510](https://ftcprogrammingatlas.com/node/999510#atlas-section-shot-timing-intro) | Shot timing finite-state structure, bounded queue, nonblocking cadence, deadline and event provenance. |
+
+## Authored section index · Global node 999473
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-dc-motor-introduction](https://ftcprogrammingatlas.com/node/999473#atlas-section-dc-motor-introduction) | DC motors in FTC | DC Motors în FTC |
+| [atlas-section-dc-motor-connections](https://ftcprogrammingatlas.com/node/999473#atlas-section-dc-motor-connections) | First: power and feedback are two separate connections | Mai întâi: putere și feedback sunt două conexiuni |
+| [atlas-section-dc-motor-linear-opmode](https://ftcprogrammingatlas.com/node/999473#atlas-section-dc-motor-linear-opmode) | 1. Your first motor — LinearOpMode | 1. Primul motor — LinearOpMode |
+| [atlas-section-dc-motor-iterative-opmode](https://ftcprogrammingatlas.com/node/999473#atlas-section-dc-motor-iterative-opmode) | 2. The same motor — iterative OpMode | 2. Același motor — iterative OpMode |
+| [atlas-section-dc-motor-set-power](https://ftcprogrammingatlas.com/node/999473#atlas-section-dc-motor-set-power) | 3. setPower() | 3. setPower() |
+| [atlas-section-dc-motor-get-power](https://ftcprogrammingatlas.com/node/999473#atlas-section-dc-motor-get-power) | 4. getPower() | 4. getPower() |
+| [atlas-section-dc-motor-direction](https://ftcprogrammingatlas.com/node/999473#atlas-section-dc-motor-direction) | 5. Direction — FORWARD and REVERSE | 5. Direction — FORWARD și REVERSE |
+| [atlas-section-dc-motor-zero-power](https://ftcprogrammingatlas.com/node/999473#atlas-section-dc-motor-zero-power) | 6. ZeroPowerBehavior | 6. ZeroPowerBehavior |
+| [atlas-section-dc-motor-brake](https://ftcprogrammingatlas.com/node/999473#atlas-section-dc-motor-brake) | When should you use BRAKE? | Când folosești BRAKE? |
+| [atlas-section-dc-motor-float](https://ftcprogrammingatlas.com/node/999473#atlas-section-dc-motor-float) | When should you use FLOAT? | Când folosești FLOAT? |
+| [atlas-section-dc-motor-encoders](https://ftcprogrammingatlas.com/node/999473#atlas-section-dc-motor-encoders) | 7. Encoders | 7. Encoderele |
+| [atlas-section-dc-motor-run-modes](https://ftcprogrammingatlas.com/node/999473#atlas-section-dc-motor-run-modes) | 8. RunMode | 8. RunMode |
+| [atlas-section-dc-motor-reset](https://ftcprogrammingatlas.com/node/999473#atlas-section-dc-motor-reset) | STOP_AND_RESET_ENCODER | STOP_AND_RESET_ENCODER |
+| [atlas-section-dc-motor-open-loop](https://ftcprogrammingatlas.com/node/999473#atlas-section-dc-motor-open-loop) | RUN_WITHOUT_ENCODER | RUN_WITHOUT_ENCODER |
+| [atlas-section-dc-motor-velocity-mode](https://ftcprogrammingatlas.com/node/999473#atlas-section-dc-motor-velocity-mode) | RUN_USING_ENCODER | RUN_USING_ENCODER |
+| [atlas-section-dc-motor-position-mode](https://ftcprogrammingatlas.com/node/999473#atlas-section-dc-motor-position-mode) | RUN_TO_POSITION | RUN_TO_POSITION |
+| [atlas-section-dc-motor-encoder-position](https://ftcprogrammingatlas.com/node/999473#atlas-section-dc-motor-encoder-position) | 9. Reading the encoder position | 9. Citirea poziției encoderului |
+| [atlas-section-dc-motor-command-motion](https://ftcprogrammingatlas.com/node/999473#atlas-section-dc-motor-command-motion) | Follow the command, motion and reading separately | Urmărește comanda, mișcarea și citirea separat |
+| [atlas-section-dc-motor-run-to-position](https://ftcprogrammingatlas.com/node/999473#atlas-section-dc-motor-run-to-position) | 10. RUN_TO_POSITION | 10. RUN_TO_POSITION |
+| [atlas-section-dc-motor-is-busy](https://ftcprogrammingatlas.com/node/999473#atlas-section-dc-motor-is-busy) | 11. isBusy() | 11. isBusy() |
+| [atlas-section-dc-motor-ex](https://ftcprogrammingatlas.com/node/999473#atlas-section-dc-motor-ex) | 12. DcMotor vs DcMotorEx | 12. DcMotor vs DcMotorEx |
+| [atlas-section-dc-motor-velocity](https://ftcprogrammingatlas.com/node/999473#atlas-section-dc-motor-velocity) | 13. Velocity control | 13. Velocity control |
+| [atlas-section-dc-motor-current](https://ftcprogrammingatlas.com/node/999473#atlas-section-dc-motor-current) | 14. Current sensing with DcMotorEx | 14. Current sensing cu DcMotorEx |
+| [atlas-section-dc-motor-control-choice](https://ftcprogrammingatlas.com/node/999473#atlas-section-dc-motor-control-choice) | 15. Power control vs velocity control | 15. Power control vs velocity control |
+| [atlas-section-dc-motor-power-command](https://ftcprogrammingatlas.com/node/999473#atlas-section-dc-motor-power-command) | setPower() | setPower() |
+| [atlas-section-dc-motor-velocity-command](https://ftcprogrammingatlas.com/node/999473#atlas-section-dc-motor-velocity-command) | setVelocity() | setVelocity() |
+| [atlas-section-dc-motor-battery](https://ftcprogrammingatlas.com/node/999473#atlas-section-dc-motor-battery) | 16. What happens when battery voltage falls? | 16. Ce se întâmplă când bateria scade? |
+| [atlas-section-dc-motor-stop](https://ftcprogrammingatlas.com/node/999473#atlas-section-dc-motor-stop) | 17. Stopping the motor | 17. Oprirea motorului |
+| [atlas-section-dc-motor-common-mistakes](https://ftcprogrammingatlas.com/node/999473#atlas-section-dc-motor-common-mistakes) | 18. Common mistakes | 18. Greșeli clasice |
+| [atlas-section-dc-motor-mechanisms](https://ftcprogrammingatlas.com/node/999473#atlas-section-dc-motor-mechanisms) | 19. Commands depending on the mechanism | 19. Comenzi în funcție de mecanism |
+| [atlas-section-dc-motor-official-sources](https://ftcprogrammingatlas.com/node/999473#atlas-section-dc-motor-official-sources) | 20. Useful official sources | 20. Surse oficiale utile |
+| [atlas-section-dc-motor-takeaways](https://ftcprogrammingatlas.com/node/999473#atlas-section-dc-motor-takeaways) | Key takeaways | De reținut |
+| [atlas-section-dc-motor-media-sources](https://ftcprogrammingatlas.com/node/999473#atlas-section-dc-motor-media-sources) | Sources for verification and media | Surse pentru verificare și media |
+| [atlas-section-dc-motor-load](https://ftcprogrammingatlas.com/node/999473#atlas-section-dc-motor-load) | From battery to rotation: what changes under load? | De la baterie la rotație: ce se schimbă când tragi sarcină? |
+| [atlas-section-dc-motor-physics-next](https://ftcprogrammingatlas.com/node/999473#atlas-section-dc-motor-physics-next) | Continue from battery to rotation | Mai departe, de la baterie la rotație |
+
+## Authored section index · Global node 999485
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-encoder-introduction](https://ftcprogrammingatlas.com/node/999485#atlas-section-encoder-introduction) | Encoders in FTC — ticks, RPM, gear ratio and distance | Encodere în FTC — ticks, RPM, gear ratio și distanță |
+| [atlas-section-encoder-objectives](https://ftcprogrammingatlas.com/node/999485#atlas-section-encoder-objectives) | What you will understand by the end | Ce vei ști la final |
+| [atlas-section-encoder-prerequisites](https://ftcprogrammingatlas.com/node/999485#atlas-section-encoder-prerequisites) | Prerequisites | Prerechizite |
+| [atlas-section-encoder-measurement](https://ftcprogrammingatlas.com/node/999485#atlas-section-encoder-measurement) | 1. What an encoder measures | 1. Ce măsoară encoderul |
+| [atlas-section-encoder-resolution](https://ftcprogrammingatlas.com/node/999485#atlas-section-encoder-resolution) | 2. Counts, pulses and the CPR/PPR confusion | 2. Counts, pulses și confuzia CPR/PPR |
+| [atlas-section-encoder-gear-ratio](https://ftcprogrammingatlas.com/node/999485#atlas-section-encoder-gear-ratio) | 3. Gear ratio | 3. Gear ratio |
+| [atlas-section-encoder-reference-shaft](https://ftcprogrammingatlas.com/node/999485#atlas-section-encoder-reference-shaft) | Choose the reference shaft only once | Alege axul de referință o singură dată |
+| [atlas-section-encoder-distance](https://ftcprogrammingatlas.com/node/999485#atlas-section-encoder-distance) | 4. Linear distance | 4. Distanța liniară |
+| [atlas-section-encoder-formulas](https://ftcprogrammingatlas.com/node/999485#atlas-section-encoder-formulas) | Formulas, with units preserved | Formulele, cu unitățile păstrate |
+| [atlas-section-encoder-rpm](https://ftcprogrammingatlas.com/node/999485#atlas-section-encoder-rpm) | From ticks/s to RPM and back | Din ticks/s în RPM și înapoi |
+| [atlas-section-encoder-sign](https://ftcprogrammingatlas.com/node/999485#atlas-section-encoder-sign) | 5. Sign | 5. Semnul |
+| [atlas-section-encoder-units](https://ftcprogrammingatlas.com/node/999485#atlas-section-encoder-units) | Terms and units | Termeni și unități |
+| [atlas-section-encoder-worked-example](https://ftcprogrammingatlas.com/node/999485#atlas-section-encoder-worked-example) | Worked example — HYPOTHETICAL EXAMPLE | Exemplu calculat — EXEMPLU IPOTETIC |
+| [atlas-section-encoder-gearing-example](https://ftcprogrammingatlas.com/node/999485#atlas-section-encoder-gearing-example) | Second hypothetical example: gearbox and external transmission | Al doilea exemplu ipotetic: gearbox și transmisie externă |
+| [atlas-section-encoder-practical-code](https://ftcprogrammingatlas.com/node/999485#atlas-section-encoder-practical-code) | Practical example | Exemplu practic |
+| [atlas-section-encoder-delta-tracker](https://ftcprogrammingatlas.com/node/999485#atlas-section-encoder-delta-tracker) | Displacement between successive readings | Deplasare între citiri succesive |
+| [atlas-section-encoder-read-code](https://ftcprogrammingatlas.com/node/999485#atlas-section-encoder-read-code) | Raw position and velocity, before conversions | Poziție și viteză brute, înainte de conversii |
+| [atlas-section-encoder-quadrature](https://ftcprogrammingatlas.com/node/999485#atlas-section-encoder-quadrature) | How does the encoder know which way it is rotating? | Cum află encoderul în ce sens se rotește? |
+| [atlas-section-encoder-velocity-window](https://ftcprogrammingatlas.com/node/999485#atlas-section-encoder-velocity-window) | Why do zeros and spikes appear at constant velocity? | De ce apar zero și vârfuri la viteză constantă? |
+| [atlas-section-encoder-quantization-bound](https://ftcprogrammingatlas.com/node/999485#atlas-section-encoder-quantization-bound) | Where does the error bound come from? | De unde vine limita erorii? |
+| [atlas-section-encoder-sdk-measurement-range](https://ftcprogrammingatlas.com/node/999485#atlas-section-encoder-sdk-measurement-range) | Resolution, measurement range and SDK caching | Rezoluție, interval de măsurare și cache SDK |
+| [atlas-section-encoder-diagnostic-turn](https://ftcprogrammingatlas.com/node/999485#atlas-section-encoder-diagnostic-turn) | Diagnosis: one actual revolution and its sign | Diagnostic: o rotație reală și semnul ei |
+| [atlas-section-encoder-diagnostics](https://ftcprogrammingatlas.com/node/999485#atlas-section-encoder-diagnostics) | Diagnosis: symptom → cause → check → remedy | Diagnostic: simptom → cauză → verificare → remediere |
+| [atlas-section-encoder-limitations](https://ftcprogrammingatlas.com/node/999485#atlas-section-encoder-limitations) | When NOT to use this / when not to draw this conclusion | Când NU folosești / când nu tragi concluzia asta |
+| [atlas-section-encoder-takeaways](https://ftcprogrammingatlas.com/node/999485#atlas-section-encoder-takeaways) | Key points to note | Ce să îți notezi |
+| [atlas-section-encoder-references](https://ftcprogrammingatlas.com/node/999485#atlas-section-encoder-references) | Original sources and further reading | Surse originale și lectură suplimentară |
+
+## Authored section index · Global node 999488
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-motor-velocity-introduction](https://ftcprogrammingatlas.com/node/999488#atlas-section-motor-velocity-introduction) | FTC Motor Velocity — setVelocity(), REV PIDF and custom controller | FTC Motor Velocity — setVelocity(), REV PIDF și controller custom |
+| [atlas-section-motor-velocity-objectives](https://ftcprogrammingatlas.com/node/999488#atlas-section-motor-velocity-objectives) | What you will know at the end | Ce vei ști la final |
+| [atlas-section-motor-velocity-prerequisites](https://ftcprogrammingatlas.com/node/999488#atlas-section-motor-velocity-prerequisites) | Prerequisites | Prerechizite |
+| [atlas-section-motor-velocity-set-power](https://ftcprogrammingatlas.com/node/999488#atlas-section-motor-velocity-set-power) | 1. setPower() | 1. setPower() |
+| [atlas-section-motor-velocity-set-velocity](https://ftcprogrammingatlas.com/node/999488#atlas-section-motor-velocity-set-velocity) | 2. setVelocity() | 2. setVelocity() |
+| [atlas-section-motor-velocity-run-mode](https://ftcprogrammingatlas.com/node/999488#atlas-section-motor-velocity-run-mode) | 3. RUN_USING_ENCODER | 3. RUN_USING_ENCODER |
+| [atlas-section-motor-velocity-rev-vs-custom](https://ftcprogrammingatlas.com/node/999488#atlas-section-motor-velocity-rev-vs-custom) | 4. REV PIDF vs custom | 4. REV PIDF vs custom |
+| [atlas-section-motor-velocity-shooters](https://ftcprogrammingatlas.com/node/999488#atlas-section-motor-velocity-shooters) | 5. Velocity in the world of shooters | 5. Velocity în lumea shooter-ului |
+| [atlas-section-motor-velocity-units](https://ftcprogrammingatlas.com/node/999488#atlas-section-motor-velocity-units) | Terms and units | Termeni și unități |
+| [atlas-section-motor-velocity-example](https://ftcprogrammingatlas.com/node/999488#atlas-section-motor-velocity-example) | Worked example — HYPOTHETICAL EXAMPLE | Exemplu calculat — EXEMPLU IPOTETIC |
+| [atlas-section-motor-velocity-practical-code](https://ftcprogrammingatlas.com/node/999488#atlas-section-motor-velocity-practical-code) | Practical example | Exemplu practic |
+| [atlas-section-motor-velocity-units-code](https://ftcprogrammingatlas.com/node/999488#atlas-section-motor-velocity-units-code) | Snippet 2 — UNITS | Snippet 2 — UNITĂȚI |
+| [atlas-section-motor-velocity-diagnostics](https://ftcprogrammingatlas.com/node/999488#atlas-section-motor-velocity-diagnostics) | Diagnostics: symptom → cause → check → remedy | Diagnostic: simptom → cauză → verificare → remediere |
+| [atlas-section-motor-velocity-limitations](https://ftcprogrammingatlas.com/node/999488#atlas-section-motor-velocity-limitations) | When NOT to use it / when not to draw that conclusion | Când NU folosești / când nu tragi concluzia asta |
+| [atlas-section-motor-velocity-takeaways](https://ftcprogrammingatlas.com/node/999488#atlas-section-motor-velocity-takeaways) | What to note | Ce să îți notezi |
+| [atlas-section-motor-velocity-video](https://ftcprogrammingatlas.com/node/999488#atlas-section-motor-velocity-video) | Video example of flywheel tuning | Exemplu video de reglare pe flywheel |
+| [atlas-section-motor-velocity-references](https://ftcprogrammingatlas.com/node/999488#atlas-section-motor-velocity-references) | Original sources and further reading | Surse originale și lectură suplimentară |
+| [atlas-section-motor-velocity-mode-contract](https://ftcprogrammingatlas.com/node/999488#atlas-section-motor-velocity-mode-contract) | The exact FTC contract: mode matters for setPower too | Contractul exact FTC: modul contează și pentru setPower |
+| [atlas-section-motor-velocity-contract-references](https://ftcprogrammingatlas.com/node/999488#atlas-section-motor-velocity-contract-references) | References for the verified contracts | Referințe pentru contractele verificate |
+| [atlas-section-motor-velocity-minimal-code](https://ftcprogrammingatlas.com/node/999488#atlas-section-motor-velocity-minimal-code) | Minimal setVelocity() | setVelocity() minimal |
+| [atlas-section-motor-velocity-gains-code](https://ftcprogrammingatlas.com/node/999488#atlas-section-motor-velocity-gains-code) | REV velocity PIDF coefficients | REV velocity PIDF coefficients |
+| [atlas-section-motor-velocity-owner-code](https://ftcprogrammingatlas.com/node/999488#atlas-section-motor-velocity-owner-code) | Built-in vs custom velocity controller | Built-in vs custom velocity controller |
+| [atlas-section-motor-velocity-variable-feedforward](https://ftcprogrammingatlas.com/node/999488#atlas-section-motor-velocity-variable-feedforward) | Practical connection: variable feedforward | Legătură practică: feedforward variabil |
+| [atlas-section-motor-velocity-software](https://ftcprogrammingatlas.com/node/999488#atlas-section-motor-velocity-software) | Connection to the software controller | Legătura cu regulatorul software |
+
+## Authored section index · Global node 999689
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-ftclib-pidf-introduction](https://ftcprogrammingatlas.com/node/999689#atlas-section-ftclib-pidf-introduction) | The same name PIDF can conceal two very different loops | Același nume PIDF poate ascunde două bucle foarte diferite |
+| [atlas-section-ftclib-pidf-state](https://ftcprogrammingatlas.com/node/999689#atlas-section-ftclib-pidf-state) | What accumulates, what is differentiated | Ce se acumulează, ce se derivează |
+| [atlas-section-ftclib-pidf-two-arguments](https://ftcprogrammingatlas.com/node/999689#atlas-section-ftclib-pidf-two-arguments) | The important two-argument case | Cazul important cu două argumente |
+| [atlas-section-ftclib-pidf-validation](https://ftcprogrammingatlas.com/node/999689#atlas-section-ftclib-pidf-validation) | Verify the controller before moving the mechanism | Verifică regulatorul înainte să muți mecanismul |
+| [atlas-section-ftclib-pidf-example](https://ftcprogrammingatlas.com/node/999689#atlas-section-ftclib-pidf-example) | Numerically follow the output and gain signs | Urmărește numeric ieșirea și sensul câștigurilor |
+| [atlas-section-ftclib-pidf-period](https://ftcprogrammingatlas.com/node/999689#atlas-section-ftclib-pidf-period) | Check where iteration duration comes from | Verifică de unde vine durata unei iterații |
+| [atlas-section-ftclib-pidf-actuator](https://ftcprogrammingatlas.com/node/999689#atlas-section-ftclib-pidf-actuator) | Follow the full flow to the motor | Urmărește fluxul complet până la motor |
+
+## Authored section index · Global node 999680
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-brushed-motor-introduction](https://ftcprogrammingatlas.com/node/999680#atlas-section-brushed-motor-introduction) | Why does a coil rotate more than half a turn? | De ce o bobină se rotește mai mult de jumătate de tură? |
+| [atlas-section-brushed-motor-parts](https://ftcprogrammingatlas.com/node/999680#atlas-section-brushed-motor-parts) | Which part remains fixed and which moves? | Ce parte rămâne fixă și ce se mișcă? |
+| [atlas-section-brushed-motor-magnetic-field](https://ftcprogrammingatlas.com/node/999680#atlas-section-brushed-motor-magnetic-field) | Field and force on a conductor | Câmpul și forța pe conductor |
+| [atlas-section-brushed-motor-force-torque](https://ftcprogrammingatlas.com/node/999680#atlas-section-brushed-motor-force-torque) | Force, lever arm, acceleration | Forță, braț, accelerație |
+| [atlas-section-brushed-motor-moment](https://ftcprogrammingatlas.com/node/999680#atlas-section-brushed-motor-moment) | Torque of a force: why the lever arm is perpendicular | Momentul unei forțe: de ce brațul este perpendicular |
+| [atlas-section-brushed-motor-verification](https://ftcprogrammingatlas.com/node/999680#atlas-section-brushed-motor-verification) | How do you check it? | Cum îl verifici? |
+| [atlas-section-brushed-motor-commutation](https://ftcprogrammingatlas.com/node/999680#atlas-section-brushed-motor-commutation) | Follow one rotation at four positions | Urmărește o rotație din patru poziții |
+| [atlas-section-brushed-motor-geometry](https://ftcprogrammingatlas.com/node/999680#atlas-section-brushed-motor-geometry) | Why do conductor length and radius appear in the calculation? | De ce apar în calcul lungimea conductorului și raza? |
+| [atlas-section-brushed-motor-dipole](https://ftcprogrammingatlas.com/node/999680#atlas-section-brushed-motor-dipole) | Magnetic moment and loop torque | Momentul magnetic și cuplul unei spire |
+| [atlas-section-brushed-motor-mechanical-motion](https://ftcprogrammingatlas.com/node/999680#atlas-section-brushed-motor-mechanical-motion) | From torque to the motion you see | De la cuplu la mișcarea pe care o vezi |
+| [atlas-section-brushed-motor-rotational-energy](https://ftcprogrammingatlas.com/node/999680#atlas-section-brushed-motor-rotational-energy) | From torque to acceleration and shaft power | Din cuplu în accelerație și putere la ax |
+| [atlas-section-brushed-motor-four-point-example](https://ftcprogrammingatlas.com/node/999680#atlas-section-brushed-motor-four-point-example) | An idealized revolution calculated at four points | O tură idealizată calculată în patru puncte |
+| [atlas-section-brushed-motor-torque-averaging](https://ftcprogrammingatlas.com/node/999680#atlas-section-brushed-motor-torque-averaging) | From pulsating torque to average coefficient k_t | De la cuplu pulsatoriu la coeficientul mediu k_t |
+
+## Authored section index · Global node 999683
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-motor-electrical-introduction](https://ftcprogrammingatlas.com/node/999683#atlas-section-motor-electrical-introduction) | Two phenomena use the same coil | Două fenomene folosesc aceeași bobină |
+| [atlas-section-motor-electrical-flux-inductance](https://ftcprogrammingatlas.com/node/999683#atlas-section-motor-electrical-flux-inductance) | Flux and inductance | Fluxul și inductanța |
+| [atlas-section-motor-electrical-flux-geometry](https://ftcprogrammingatlas.com/node/999683#atlas-section-motor-electrical-flux-geometry) | Magnetic flux and surface orientation | Flux magnetic și sensul suprafeței |
+| [atlas-section-motor-electrical-self-inductance](https://ftcprogrammingatlas.com/node/999683#atlas-section-motor-electrical-self-inductance) | Self-induction, inductance and voltage-drop convention | Autoinducție, inductanță și convenția căderii de tensiune |
+| [atlas-section-motor-electrical-rl-startup](https://ftcprogrammingatlas.com/node/999683#atlas-section-motor-electrical-rl-startup) | Calculate an RL startup | Calculează o pornire RL |
+| [atlas-section-motor-electrical-rl-general](https://ftcprogrammingatlas.com/node/999683#atlas-section-motor-electrical-rl-general) | RL response for any initial state | Răspunsul RL pentru orice stare inițială |
+| [atlas-section-motor-electrical-back-emf](https://ftcprogrammingatlas.com/node/999683#atlas-section-motor-electrical-back-emf) | What changes when the rotor rotates? | Ce se schimbă când rotorul se rotește? |
+| [atlas-section-motor-electrical-motional-emf](https://ftcprogrammingatlas.com/node/999683#atlas-section-motor-electrical-motional-emf) | From changing flux to back EMF | De la fluxul care se schimbă la Back EMF |
+| [atlas-section-motor-electrical-voltage-balance](https://ftcprogrammingatlas.com/node/999683#atlas-section-motor-electrical-voltage-balance) | Separate three voltage drops around the same loop | Separă trei căderi de tensiune pe aceeași buclă |
+| [atlas-section-motor-electrical-energy-conversion](https://ftcprogrammingatlas.com/node/999683#atlas-section-motor-electrical-energy-conversion) | Energy identity between back EMF and torque | Identitatea energetică dintre Back EMF și cuplu |
+| [atlas-section-motor-electrical-stall-current](https://ftcprogrammingatlas.com/node/999683#atlas-section-motor-electrical-stall-current) | Distinguish initial current from stall current | Fă diferența între curentul inițial și curentul de blocare |
+| [atlas-section-motor-electrical-stored-energy](https://ftcprogrammingatlas.com/node/999683#atlas-section-motor-electrical-stored-energy) | Why does the energy of a coil matter when you interrupt the supply? | De ce energia unei bobine contează când întrerupi alimentarea? |
+| [atlas-section-motor-electrical-pwm-load-example](https://ftcprogrammingatlas.com/node/999683#atlas-section-motor-electrical-pwm-load-example) | Separate a PWM edge from a load change | Separă un front PWM de o schimbare de sarcină |
+| [atlas-section-motor-electrical-measurement-limits](https://ftcprogrammingatlas.com/node/999683#atlas-section-motor-electrical-measurement-limits) | Which parameters can you identify from measurements? | Ce parametri poți identifica din măsurări? |
+
+## Authored section index · Global node 999682
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-motor-coupled-introduction](https://ftcprogrammingatlas.com/node/999682#atlas-section-motor-coupled-introduction) | Two quantities must persist between steps | Două lucruri trebuie să supraviețuiască între pași |
+| [atlas-section-motor-coupled-equations](https://ftcprogrammingatlas.com/node/999682#atlas-section-motor-coupled-equations) | Isolate the derivatives, then collect the coefficients | Izolează derivatele, apoi adună coeficienții |
+| [atlas-section-motor-coupled-matrix-dimensions](https://ftcprogrammingatlas.com/node/999682#atlas-section-motor-coupled-matrix-dimensions) | State matrix, inputs, observations and units | Matricea de stare, intrări, observații și unități |
+| [atlas-section-motor-coupled-laplace](https://ftcprogrammingatlas.com/node/999682#atlas-section-motor-coupled-laplace) | Why does the Laplace transform simplify a differential equation? | De ce transformata Laplace simplifică o ecuație diferențială? |
+| [atlas-section-motor-coupled-laplace-meaning](https://ftcprogrammingatlas.com/node/999682#atlas-section-motor-coupled-laplace-meaning) | Unilateral Laplace transform: what does s mean? | Transformata Laplace unilaterală: ce reprezintă s? |
+| [atlas-section-motor-coupled-transfer-function](https://ftcprogrammingatlas.com/node/999682#atlas-section-motor-coupled-transfer-function) | Eliminate current to obtain the input–output relationship | Elimină curentul pentru a obține relația intrare–ieșire |
+| [atlas-section-motor-coupled-transfer-load-and-current](https://ftcprogrammingatlas.com/node/999682#atlas-section-motor-coupled-transfer-load-and-current) | Transfer functions for voltage, load and current | Funcțiile de transfer pentru tensiune, sarcină și curent |
+| [atlas-section-motor-coupled-matrix-interpretation](https://ftcprogrammingatlas.com/node/999682#atlas-section-motor-coupled-matrix-interpretation) | Read the matrices as two equations with arrows | Citește matricile ca pe două ecuații cu săgeți |
+| [atlas-section-motor-coupled-coupled-poles](https://ftcprogrammingatlas.com/node/999682#atlas-section-motor-coupled-coupled-poles) | Poles, stability and energy balance | Poli, stabilitate și bilanț energetic |
+| [atlas-section-motor-coupled-equilibrium-example](https://ftcprogrammingatlas.com/node/999682#atlas-section-motor-coupled-equilibrium-example) | Solve for the equilibrium point first | Rezolvă mai întâi punctul de echilibru |
+| [atlas-section-motor-coupled-equilibrium-formulas](https://ftcprogrammingatlas.com/node/999682#atlas-section-motor-coupled-equilibrium-formulas) | General equilibrium, no-load speed and mathematical stall limit | Echilibrul general, viteza fără sarcină și limita matematică de blocare |
+| [atlas-section-motor-coupled-euler-example](https://ftcprogrammingatlas.com/node/999682#atlas-section-motor-coupled-euler-example) | Simulate a single iteration before writing a controller | Simulează o singură iterație înainte de a scrie un regulator |
+| [atlas-section-motor-coupled-model-reduction](https://ftcprogrammingatlas.com/node/999682#atlas-section-motor-coupled-model-reduction) | When can we reduce model order? | Când putem reduce ordinul modelului? |
+| [atlas-section-motor-coupled-controllability](https://ftcprogrammingatlas.com/node/999682#atlas-section-motor-coupled-controllability) | Can you control current and speed with one voltage? | Poți controla curentul și viteza cu o singură tensiune? |
+| [atlas-section-motor-coupled-pole-placement](https://ftcprogrammingatlas.com/node/999682#atlas-section-motor-coupled-pole-placement) | Place the poles with feedback from both states | Plasează polii cu feedback din ambele stări |
+| [atlas-section-motor-coupled-discrete-poles](https://ftcprogrammingatlas.com/node/999682#atlas-section-motor-coupled-discrete-poles) | What do poles tell you about a discrete model? | Ce îți spun polii despre un model discret? |
+| [atlas-section-motor-coupled-discretization](https://ftcprogrammingatlas.com/node/999682#atlas-section-motor-coupled-discretization) | Discretization of the entire model and the pole criterion | Discretizarea întregului model și criteriul pentru poli |
+
+## Authored section index · Global node 999521
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-flywheel-physics-introduction](https://ftcprogrammingatlas.com/node/999521#atlas-section-flywheel-physics-introduction) | Flywheel Physics — inertia, energy and force on the ball | Flywheel Physics — inerție, energie și forța asupra bilei |
+| [atlas-section-flywheel-physics-symbols](https://ftcprogrammingatlas.com/node/999521#atlas-section-flywheel-physics-symbols) | A dictionary of the formula | Dicționarul formulei |
+| [atlas-section-flywheel-physics-angular-velocity](https://ftcprogrammingatlas.com/node/999521#atlas-section-flywheel-physics-angular-velocity) | From rotations to radians | De la rotații la radiani |
+| [atlas-section-flywheel-physics-inertia](https://ftcprogrammingatlas.com/node/999521#atlas-section-flywheel-physics-inertia) | Why inertia depends on the square of the radius | De ce inerția depinde de rază la pătrat |
+| [atlas-section-flywheel-physics-inertia-integral](https://ftcprogrammingatlas.com/node/999521#atlas-section-flywheel-physics-inertia-integral) | From a mass sum to the inertia integral | De la suma maselor la integrala de inerție |
+| [atlas-section-flywheel-physics-disk-example](https://ftcprogrammingatlas.com/node/999521#atlas-section-flywheel-physics-disk-example) | Complete calculation: a hypothetical 500 g disk | Calcul complet: un disc ipotetic de 500 g |
+| [atlas-section-flywheel-physics-code](https://ftcprogrammingatlas.com/node/999521#atlas-section-flywheel-physics-code) | RPM conversion, energy and peripheral velocity | Conversie RPM, energie și viteză periferică |
+| [atlas-section-flywheel-physics-energy-example](https://ftcprogrammingatlas.com/node/999521#atlas-section-flywheel-physics-energy-example) | Flywheel physics helpers | Flywheel physics helpers |
+| [atlas-section-flywheel-physics-energy-drop](https://ftcprogrammingatlas.com/node/999521#atlas-section-flywheel-physics-energy-drop) | How much energy is lost when velocity drops | Câtă energie se pierde când viteza cade |
+| [atlas-section-flywheel-physics-dynamics](https://ftcprogrammingatlas.com/node/999521#atlas-section-flywheel-physics-dynamics) | Torque, power, recovery time and force | Cuplu, putere, timp de recuperare și forță |
+| [atlas-section-flywheel-physics-references](https://ftcprogrammingatlas.com/node/999521#atlas-section-flywheel-physics-references) | Sources and further reading | Surse și continuare |
+| [atlas-section-flywheel-physics-common-shaft](https://ftcprogrammingatlas.com/node/999521#atlas-section-flywheel-physics-common-shaft) | Physics example: two motors, one common shaft | Exemplu de fizică: două motoare, un ax comun |
+| [atlas-section-flywheel-physics-impact](https://ftcprogrammingatlas.com/node/999521#atlas-section-flywheel-physics-impact) | Which inertia goes into the calculation? | Ce inerție intră în calcul? |
+| [atlas-section-flywheel-physics-inertia-resources](https://ftcprogrammingatlas.com/node/999521#atlas-section-flywheel-physics-inertia-resources) | Calculate the effect of inertia | Calculează efectul inerției |
+| [atlas-section-flywheel-physics-compression](https://ftcprogrammingatlas.com/node/999521#atlas-section-flywheel-physics-compression) | FTC Flywheel. Mass, radius, speed, compression and rigidity | Flywheel FTC. Masa, raza, turația, compresia și rigiditatea |
+| [atlas-section-flywheel-physics-related](https://ftcprogrammingatlas.com/node/999521#atlas-section-flywheel-physics-related) | Documentation and related lessons | Documentație și lecții înrudite |
+| [atlas-section-flywheel-physics-workshops](https://ftcprogrammingatlas.com/node/999521#atlas-section-flywheel-physics-workshops) | Workshops for further study | Ateliere pentru aprofundare |
+
+## Authored section index · Global node 999507
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-flywheel-characterization-identification](https://ftcprogrammingatlas.com/node/999507#atlas-section-flywheel-characterization-identification) | Flywheel Characterization — command, velocity, voltage and current | Flywheel Characterization — command, velocity, voltage și current |
+| [atlas-section-flywheel-characterization-command](https://ftcprogrammingatlas.com/node/999507#atlas-section-flywheel-characterization-command) | What you control in the experiment | Ce controlezi în experiment |
+| [atlas-section-flywheel-characterization-schema](https://ftcprogrammingatlas.com/node/999507#atlas-section-flywheel-characterization-schema) | Velocity sample schema | Velocity sample schema |
+| [atlas-section-flywheel-characterization-sample-code](https://ftcprogrammingatlas.com/node/999507#atlas-section-flywheel-characterization-sample-code) | Characterization sample | Characterization sample |
+| [atlas-section-flywheel-characterization-steady-state](https://ftcprogrammingatlas.com/node/999507#atlas-section-flywheel-characterization-steady-state) | Steady-state: slope matters, not just time | Steady-state: panta contează, nu doar timpul |
+| [atlas-section-flywheel-characterization-gate-code](https://ftcprogrammingatlas.com/node/999507#atlas-section-flywheel-characterization-gate-code) | Steady-state gate | Steady-state gate |
+| [atlas-section-flywheel-characterization-sweep-code](https://ftcprogrammingatlas.com/node/999507#atlas-section-flywheel-characterization-sweep-code) | Characterization sweep | Characterization sweep |
+| [atlas-section-flywheel-characterization-static-fit](https://ftcprogrammingatlas.com/node/999507#atlas-section-flywheel-characterization-static-fit) | How to extract kS and kV from two points — example only | Cum scoți kS și kV din două puncte — doar exemplu |
+| [atlas-section-flywheel-characterization-acceleration-fit](https://ftcprogrammingatlas.com/node/999507#atlas-section-flywheel-characterization-acceleration-fit) | Isolate the acceleration coefficient | Izolează coeficientul de accelerație |
+| [atlas-section-flywheel-characterization-regression](https://ftcprogrammingatlas.com/node/999507#atlas-section-flywheel-characterization-regression) | Full identification model and what can be determined | Modelul complet de identificare și ce poate fi determinat |
+| [atlas-section-flywheel-characterization-validation](https://ftcprogrammingatlas.com/node/999507#atlas-section-flywheel-characterization-validation) | Separate static characterization from the dynamic validation test | Separă caracterizarea statică de testul dinamic de validare |
+| [atlas-section-flywheel-characterization-interpretation](https://ftcprogrammingatlas.com/node/999507#atlas-section-flywheel-characterization-interpretation) | What graphs do and do not tell you | Ce spun și ce nu spun graficele |
+| [atlas-section-flywheel-characterization-telemetry-code](https://ftcprogrammingatlas.com/node/999507#atlas-section-flywheel-characterization-telemetry-code) | Voltage-aware telemetry | Voltage-aware telemetry |
+| [atlas-section-flywheel-characterization-log](https://ftcprogrammingatlas.com/node/999507#atlas-section-flywheel-characterization-log) | What do you see in the log? | Ce se vede în log? |
+| [atlas-section-flywheel-characterization-references](https://ftcprogrammingatlas.com/node/999507#atlas-section-flywheel-characterization-references) | Sources and further reading | Surse și continuare |
+
+## Authored section index · Global node 999508
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-flywheel-recovery-introduction](https://ftcprogrammingatlas.com/node/999508#atlas-section-flywheel-recovery-introduction) | Flywheel Recovery — velocity drop and recovery time | Flywheel Recovery — velocity drop și recovery time |
+| [atlas-section-flywheel-recovery-time](https://ftcprogrammingatlas.com/node/999508#atlas-section-flywheel-recovery-time) | Define the time axis first | Definește întâi axa timpului |
+| [atlas-section-flywheel-recovery-drop](https://ftcprogrammingatlas.com/node/999508#atlas-section-flywheel-recovery-drop) | Drop in TPS and percentage | Drop în TPS și procent |
+| [atlas-section-flywheel-recovery-drop-code](https://ftcprogrammingatlas.com/node/999508#atlas-section-flywheel-recovery-drop-code) | Velocity drop telemetry | Velocity drop telemetry |
+| [atlas-section-flywheel-recovery-dual-code](https://ftcprogrammingatlas.com/node/999508#atlas-section-flywheel-recovery-dual-code) | Dual drop | Dual drop |
+| [atlas-section-flywheel-recovery-hold](https://ftcprogrammingatlas.com/node/999508#atlas-section-flywheel-recovery-hold) | Band entry and confirmation are different instants | Intrare în bandă și confirmare sunt momente diferite |
+| [atlas-section-flywheel-recovery-tracker-code](https://ftcprogrammingatlas.com/node/999508#atlas-section-flywheel-recovery-tracker-code) | Recovery tracker | Recovery tracker |
+| [atlas-section-flywheel-recovery-event-code](https://ftcprogrammingatlas.com/node/999508#atlas-section-flywheel-recovery-event-code) | Shot event integration | Shot event integration |
+| [atlas-section-flywheel-recovery-skeleton](https://ftcprogrammingatlas.com/node/999508#atlas-section-flywheel-recovery-skeleton) | Recovery tracker skeleton | Recovery tracker skeleton |
+| [atlas-section-flywheel-recovery-two-axes](https://ftcprogrammingatlas.com/node/999508#atlas-section-flywheel-recovery-two-axes) | Two axes, same event | Două axe, același eveniment |
+| [atlas-section-flywheel-recovery-interpretation](https://ftcprogrammingatlas.com/node/999508#atlas-section-flywheel-recovery-interpretation) | Practical interpretation | Interpretare practică |
+| [atlas-section-flywheel-recovery-dynamic-model](https://ftcprogrammingatlas.com/node/999508#atlas-section-flywheel-recovery-dynamic-model) | From energy to a temporal recovery model | De la energie la un model temporal de recuperare |
+| [atlas-section-flywheel-recovery-contact](https://ftcprogrammingatlas.com/node/999508#atlas-section-flywheel-recovery-contact) | Associate the velocity drop with a launch | Leagă scăderea vitezei de o lansare |
+| [atlas-section-flywheel-recovery-window](https://ftcprogrammingatlas.com/node/999508#atlas-section-flywheel-recovery-window) | The measurement window can reverse the conclusion | Fereastra de măsurare poate răsturna concluzia |
+| [atlas-section-flywheel-recovery-references](https://ftcprogrammingatlas.com/node/999508#atlas-section-flywheel-recovery-references) | Sources and further reading | Surse și continuare |
+| [atlas-section-flywheel-recovery-example](https://ftcprogrammingatlas.com/node/999508#atlas-section-flywheel-recovery-example) | Example: velocity drop and recovery | Exemplu: scăderea vitezei și recuperarea |
+
+## Authored section index · Global node 999506
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-dual-shooter-introduction](https://ftcprogrammingatlas.com/node/999506#atlas-section-dual-shooter-introduction) | Dual Independent Shooter & Backspin | Dual Independent Shooter & Backspin |
+| [atlas-section-dual-shooter-signs](https://ftcprogrammingatlas.com/node/999506#atlas-section-dual-shooter-signs) | Before the formulas: what do top and bottom mean? | Înainte de formule: ce numim top și bottom |
+| [atlas-section-dual-shooter-contact-model](https://ftcprogrammingatlas.com/node/999506#atlas-section-dual-shooter-contact-model) | Exit speed and backspin: ideal model, step by step | Viteză de ieșire și backspin: model ideal, pas cu pas |
+| [atlas-section-dual-shooter-contact-inverse](https://ftcprogrammingatlas.com/node/999506#atlas-section-dual-shooter-contact-inverse) | Two degrees of freedom and choosing contact velocities | Două grade de libertate și alegerea vitezelor de contact |
+| [atlas-section-dual-shooter-ratio](https://ftcprogrammingatlas.com/node/999506#atlas-section-dual-shooter-ratio) | The ratio must have a definition | Raportul trebuie să aibă o definiție |
+| [atlas-section-dual-shooter-ratio-code](https://ftcprogrammingatlas.com/node/999506#atlas-section-dual-shooter-ratio-code) | Flywheel speed ratio | Flywheel speed ratio |
+| [atlas-section-dual-shooter-control](https://ftcprogrammingatlas.com/node/999506#atlas-section-dual-shooter-control) | Control and READY on two channels | Control și READY pe două canale |
+| [atlas-section-dual-shooter-controller-code](https://ftcprogrammingatlas.com/node/999506#atlas-section-dual-shooter-controller-code) | Dual independent shooter | Dual independent shooter |
+| [atlas-section-dual-shooter-telemetry-code](https://ftcprogrammingatlas.com/node/999506#atlas-section-dual-shooter-telemetry-code) | Dual shooter telemetry | Dual shooter telemetry |
+| [atlas-section-dual-shooter-ready-code](https://ftcprogrammingatlas.com/node/999506#atlas-section-dual-shooter-ready-code) | Dual READY check | Dual READY check |
+| [atlas-section-dual-shooter-axes](https://ftcprogrammingatlas.com/node/999506#atlas-section-dual-shooter-axes) | Two encoders can measure two speeds or the same speed | Două encodere pot măsura două viteze sau aceeași viteză |
+| [atlas-section-dual-shooter-diagnostics](https://ftcprogrammingatlas.com/node/999506#atlas-section-dual-shooter-diagnostics) | How to identify the cause | Cum recunoști cauza |
+| [atlas-section-dual-shooter-video](https://ftcprogrammingatlas.com/node/999506#atlas-section-dual-shooter-video) | Video: intuition for velocity control | Video: intuiție de velocity control |
+| [atlas-section-dual-shooter-references](https://ftcprogrammingatlas.com/node/999506#atlas-section-dual-shooter-references) | Sources and further reading | Surse și continuare |
+
+## Authored section index · Global node 999520
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-shooter-mechanics-intro](https://ftcprogrammingatlas.com/node/999520#atlas-section-shooter-mechanics-intro) | Shooter Mechanics — compression, hood and repeatable entry | Shooter Mechanics — compresie, hood și intrare repetabilă |
+| [atlas-section-shooter-mechanics-compression](https://ftcprogrammingatlas.com/node/999520#atlas-section-shooter-mechanics-compression) | Geometric compression is not a force | Compresia geometrică nu este o forță |
+| [atlas-section-shooter-mechanics-contact-model](https://ftcprogrammingatlas.com/node/999520#atlas-section-shooter-mechanics-contact-model) | From interference to a contact model | De la interferență la un model de contact |
+| [atlas-section-shooter-mechanics-code](https://ftcprogrammingatlas.com/node/999520#atlas-section-shooter-mechanics-code) | Simple compression calculation | Calcul simplu al compresiei |
+| [atlas-section-shooter-mechanics-desktop-example](https://ftcprogrammingatlas.com/node/999520#atlas-section-shooter-mechanics-desktop-example) | Compression math | Compression math |
+| [atlas-section-shooter-mechanics-hood](https://ftcprogrammingatlas.com/node/999520#atlas-section-shooter-mechanics-hood) | Hood, contact and entry: three different effects | Hood, contact și intrare: trei efecte diferite |
+| [atlas-section-shooter-mechanics-dynamic-gap](https://ftcprogrammingatlas.com/node/999520#atlas-section-shooter-mechanics-dynamic-gap) | The gap varies during rotation | Gap-ul variază în timpul rotației |
+| [atlas-section-shooter-mechanics-contact-duration](https://ftcprogrammingatlas.com/node/999520#atlas-section-shooter-mechanics-contact-duration) | From contact length to duration | De la lungimea de contact la timp |
+| [atlas-section-shooter-mechanics-diagnostics](https://ftcprogrammingatlas.com/node/999520#atlas-section-shooter-mechanics-diagnostics) | A diagnostic example that separates the causes | Un exemplu de diagnostic care separă cauzele |
+| [atlas-section-shooter-mechanics-diagnostic-experiment](https://ftcprogrammingatlas.com/node/999520#atlas-section-shooter-mechanics-diagnostic-experiment) | Compare mechanics under comparable battery conditions | Compară mecanica în condiții de baterie comparabile |
+| [atlas-section-shooter-mechanics-measurement](https://ftcprogrammingatlas.com/node/999520#atlas-section-shooter-mechanics-measurement) | Measure the opening of the mechanism | Măsoară deschiderea mecanismului |
+| [atlas-section-shooter-mechanics-references](https://ftcprogrammingatlas.com/node/999520#atlas-section-shooter-mechanics-references) | Sources and further reading | Surse și continuare |
+| [atlas-section-shooter-mechanics-video](https://ftcprogrammingatlas.com/node/999520#atlas-section-shooter-mechanics-video) | Video: a prototype and its testing | Video: un prototip și testarea lui |
+
+## Authored section index · Global node 999509
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-shooter-ready-intro](https://ftcprogrammingatlas.com/node/999509#atlas-section-shooter-ready-intro) | Shooter READY — tolerance, hysteresis, and operator feedback | Shooter READY — tolerance, hysteresis și operator feedback |
+| [atlas-section-shooter-ready-tolerance](https://ftcprogrammingatlas.com/node/999509#atlas-section-shooter-ready-tolerance) | Tolerance, hold, and hysteresis: each solves a different problem | Toleranță, hold, histerezis: fiecare rezolvă altceva |
+| [atlas-section-shooter-ready-predicate](https://ftcprogrammingatlas.com/node/999509#atlas-section-shooter-ready-predicate) | Turning tolerance into a logical predicate | Transformarea toleranței într-un predicat logic |
+| [atlas-section-shooter-ready-shared-hold](https://ftcprogrammingatlas.com/node/999509#atlas-section-shooter-ready-shared-hold) | Why use a shared hold for the pair? | De ce hold comun pentru pereche |
+| [atlas-section-shooter-ready-sampled-contract](https://ftcprogrammingatlas.com/node/999509#atlas-section-shooter-ready-sampled-contract) | What does a hold window actually demonstrate? | Ce demonstrează de fapt o fereastră de hold? |
+| [atlas-section-shooter-ready-single-code](https://ftcprogrammingatlas.com/node/999509#atlas-section-shooter-ready-single-code) | READY gate with hysteresis | READY gate with hysteresis |
+| [atlas-section-shooter-ready-dual-code](https://ftcprogrammingatlas.com/node/999509#atlas-section-shooter-ready-dual-code) | READY state with hysteresis | READY state with hysteresis |
+| [atlas-section-shooter-ready-loop-code](https://ftcprogrammingatlas.com/node/999509#atlas-section-shooter-ready-loop-code) | Dual READY gate | Dual READY gate |
+| [atlas-section-shooter-ready-timeline](https://ftcprogrammingatlas.com/node/999509#atlas-section-shooter-ready-timeline) | Two axes that qualify at different times and a single timer | Două axe bune în momente diferite și un singur cronometru |
+| [atlas-section-shooter-ready-reset](https://ftcprogrammingatlas.com/node/999509#atlas-section-shooter-ready-reset) | When READY must be cleared immediately | Când trebuie pierdut READY imediat |
+| [atlas-section-shooter-ready-driver](https://ftcprogrammingatlas.com/node/999509#atlas-section-shooter-ready-driver) | Driver feedback | Feedback pentru driver |
+| [atlas-section-shooter-ready-rumble](https://ftcprogrammingatlas.com/node/999509#atlas-section-shooter-ready-rumble) | READY rumble edge | READY rumble edge |
+| [atlas-section-shooter-ready-validation](https://ftcprogrammingatlas.com/node/999509#atlas-section-shooter-ready-validation) | Physical READY, uncertainty and validation criteria | READY fizic, incertitudine și criterii de validare |
+| [atlas-section-shooter-ready-references](https://ftcprogrammingatlas.com/node/999509#atlas-section-shooter-ready-references) | Sources and further reading | Surse și continuare |
+
+## Authored section index · Global node 999510
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-shot-timing-intro](https://ftcprogrammingatlas.com/node/999510#atlas-section-shot-timing-intro) | Shooter → Transfer Timing — non-blocking shot cadence | Shooter → Transfer Timing — non-blocking shot cadence |
+| [atlas-section-shot-timing-event-contract](https://ftcprogrammingatlas.com/node/999510#atlas-section-shot-timing-event-contract) | One request, one command, one confirmation | O cerere, o comandă, o confirmare |
+| [atlas-section-shot-timing-state-contract](https://ftcprogrammingatlas.com/node/999510#atlas-section-shot-timing-state-contract) | State contract | Contractul stărilor |
+| [atlas-section-shot-timing-transition-model](https://ftcprogrammingatlas.com/node/999510#atlas-section-shot-timing-transition-model) | Finite-state machine: discrete state, continuous clock | Automatul finit: stare discretă, ceas continuu |
+| [atlas-section-shot-timing-enum](https://ftcprogrammingatlas.com/node/999510#atlas-section-shot-timing-enum) | Shot state enum | Shot state enum |
+| [atlas-section-shot-timing-coordinator-code](https://ftcprogrammingatlas.com/node/999510#atlas-section-shot-timing-coordinator-code) | Non-blocking shot machine | Non-blocking shot machine |
+| [atlas-section-shot-timing-one-writer](https://ftcprogrammingatlas.com/node/999510#atlas-section-shot-timing-one-writer) | One writer, one snapshot | Un singur writer, un singur snapshot |
+| [atlas-section-shot-timing-queue-code](https://ftcprogrammingatlas.com/node/999510#atlas-section-shot-timing-queue-code) | Queue shots | Queue shots |
+| [atlas-section-shot-timing-skeleton](https://ftcprogrammingatlas.com/node/999510#atlas-section-shot-timing-skeleton) | Shot state machine skeleton | Shot state machine skeleton |
+| [atlas-section-shot-timing-telemetry-code](https://ftcprogrammingatlas.com/node/999510#atlas-section-shot-timing-telemetry-code) | Shot timing telemetry | Shot timing telemetry |
+| [atlas-section-shot-timing-cadence](https://ftcprogrammingatlas.com/node/999510#atlas-section-shot-timing-cadence) | Why the interval is more than the feed pulse | De ce intervalul nu este doar feed pulse |
+| [atlas-section-shot-timing-sampling](https://ftcprogrammingatlas.com/node/999510#atlas-section-shot-timing-sampling) | Cadence also includes observation delay | Cadența include și întârzierea de observare |
+| [atlas-section-shot-timing-passage](https://ftcprogrammingatlas.com/node/999510#atlas-section-shot-timing-passage) | What does the passage sensor confirm? | Ce confirmă senzorul de trecere? |
+| [atlas-section-shot-timing-event-deadline](https://ftcprogrammingatlas.com/node/999510#atlas-section-shot-timing-event-deadline) | A detector can confirm passage after the request expires | Un detector poate confirma trecerea după expirarea cererii |
+| [atlas-section-shot-timing-event-provenance](https://ftcprogrammingatlas.com/node/999510#atlas-section-shot-timing-event-provenance) | Three times associated with an event | Trei momente ale unui eveniment |
+| [atlas-section-shot-timing-references](https://ftcprogrammingatlas.com/node/999510#atlas-section-shot-timing-references) | Sources and further reading | Surse și continuare |
+
+241 newly authored keys across this macro-lot; cumulative 785, verified in the live B12 publication and database readback.
