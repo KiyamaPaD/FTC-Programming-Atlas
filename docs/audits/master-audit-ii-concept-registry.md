@@ -1,6 +1,6 @@
 # Master Audit II · Canonical concept registry
 
-Status as of 31 December 2026, through B4. This registry complements the A0 candidate ownership map; it is not learner-facing content. Only verified authored section links are listed as active. Do not invent anchors for unreviewed content. A canonical concept owns its full explanation; secondary lessons should give a short reminder and local symbol definitions with an exact-section link, not duplicate the derivation.
+Status as of 31 December 2026, through B5. This registry complements the A0 candidate ownership map; it is not learner-facing content. Only verified authored section links are listed as active. Do not invent anchors for unreviewed content. A canonical concept owns its full explanation; secondary lessons should give a short reminder and local symbol definitions with an exact-section link, not duplicate the derivation.
 
 ## Canonical and introductory concepts — A2
 
@@ -229,6 +229,49 @@ The following IDs are stable and stored identically in all four Global/InfotronX
 | [atlas-section-ode-model-validation](https://ftcprogrammingatlas.com/node/999687#atlas-section-ode-model-validation) | From solution to validated model | De la soluție la model validat |
 | [atlas-section-ode-references](https://ftcprogrammingatlas.com/node/999687#atlas-section-ode-references) | References and further reading | Referințe și continuare |
 
+## Canonical electrical foundations — B5
+
+| Concept | Anchor / owner | Scope and prerequisites |
+| --- | --- | --- |
+| Electrical SI quantities and units | [units](https://ftcprogrammingatlas.com/node/999681#atlas-section-electric-units) | C, A, V, Ω, W, J; general quantities and units remain in B1. |
+| Charge transfer and current | [charge-current](https://ftcprogrammingatlas.com/node/999681#atlas-section-electric-charge-current) | Signed net transfer, rate and accumulation; B1 derivative/integral. |
+| Potential difference and passive sign convention | [voltage](https://ftcprogrammingatlas.com/node/999681#atlas-section-electric-voltage) | Reference, terminal orientation, ideal open-circuit distinction. |
+| Electrical power and energy | [power-energy](https://ftcprogrammingatlas.com/node/999681#atlas-section-electric-power-energy) | Signed terminal power, time integral, Ah versus Wh. |
+| Circuit conservation and topology | [kirchhoff](https://ftcprogrammingatlas.com/node/999681#atlas-section-electric-kirchhoff) | Lumped nodes, branches, loops, series vs parallel. |
+| Ohm relation, resistivity, Joule heating, equivalent networks | [resistance](https://ftcprogrammingatlas.com/node/999681#atlas-section-electric-resistance), [joule-loss](https://ftcprogrammingatlas.com/node/999681#atlas-section-electric-joule-loss), [equivalent-resistance](https://ftcprogrammingatlas.com/node/999681#atlas-section-electric-equivalent-resistance) | Positive constant resistance; geometry and temperature assumptions; not a universal motor model. |
+| Terminal sag and elementary battery model | [source-sag](https://ftcprogrammingatlas.com/node/999681#atlas-section-electric-source-sag) | Local source/internal resistance model and power balance; applied troubleshooting stays in 999490. |
+| Shaft power, steady efficiency and energy balance | [motor-energy](https://ftcprogrammingatlas.com/node/999681#atlas-section-electric-motor-energy), [motor-dynamics](https://ftcprogrammingatlas.com/node/999681#atlas-section-electric-motor-dynamics) | Electrical-mechanical bridge, not full motor derivation (999680/999682/999683); B2 dot product and B4 ODE foundation. |
+| H-bridge and PWM average | [h-bridge](https://ftcprogrammingatlas.com/node/999681#atlas-section-electric-h-bridge), [pwm](https://ftcprogrammingatlas.com/node/999681#atlas-section-electric-pwm) | Terminal difference, high impedance, ideal unipolar and bipolar cases; hardware implementation not inferred. |
+| Average instantaneous product, supply versus winding current, RMS | [average-power](https://ftcprogrammingatlas.com/node/999681#atlas-section-electric-average-power), [rms](https://ftcprogrammingatlas.com/node/999681#atlas-section-electric-rms) | Synchronous multiplication and averaging; restricted ideal driver current balance; resistive heat from mean square. |
+| Measurement and effective source resistance | [measurement](https://ftcprogrammingatlas.com/node/999681#atlas-section-electric-measurement), [identification](https://ftcprogrammingatlas.com/node/999681#atlas-section-electric-identification) | Location, timing, aggregation, sign-correct local slope and non-identifiability; deeper diagnostics/identification in 999490/999560. |
+
+## Authored section index · Global node 999681
+
+20 language-neutral keys in all four Global/InfotronX RO/EN bodies. The previous 112 keys remain unchanged; total 132. Public guest desktop real keyboard activation from both predecessor lessons in EN/RO succeeded. Pointer-click consistency, authenticated Team and mobile remain open.
+
+| Key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-electric-introduction](https://ftcprogrammingatlas.com/node/999681#atlas-section-electric-introduction) | Electricity: how does battery energy reach the robot? | Electricitatea: cum ajunge energia bateriei la robot? |
+| [atlas-section-electric-units](https://ftcprogrammingatlas.com/node/999681#atlas-section-electric-units) | Quantities and units: the alphabet of a circuit | Mărimi și unități: alfabetul unui circuit |
+| [atlas-section-electric-charge-current](https://ftcprogrammingatlas.com/node/999681#atlas-section-electric-charge-current) | Electric charge and current: from amount to rate | Sarcina electrică și curentul: din cantitate în ritm |
+| [atlas-section-electric-voltage](https://ftcprogrammingatlas.com/node/999681#atlas-section-electric-voltage) | Voltage: a potential difference, not a flow | Tensiunea: diferență de potențial, nu flux |
+| [atlas-section-electric-power-energy](https://ftcprogrammingatlas.com/node/999681#atlas-section-electric-power-energy) | Power and energy: how fast and how much in total | Puterea și energia: cât de repede și cât în total |
+| [atlas-section-electric-kirchhoff](https://ftcprogrammingatlas.com/node/999681#atlas-section-electric-kirchhoff) | Kirchhoff laws: nodes, branches and loops | Legile lui Kirchhoff: noduri, ramuri și bucle |
+| [atlas-section-electric-resistance](https://ftcprogrammingatlas.com/node/999681#atlas-section-electric-resistance) | Resistance and Ohm’s law: when the linear model works | Rezistența și legea lui Ohm: când funcționează modelul liniar |
+| [atlas-section-electric-joule-loss](https://ftcprogrammingatlas.com/node/999681#atlas-section-electric-joule-loss) | Joule heating: why high current heats conductors | Efectul Joule: de ce curentul mare încălzește conductorii |
+| [atlas-section-electric-equivalent-resistance](https://ftcprogrammingatlas.com/node/999681#atlas-section-electric-equivalent-resistance) | Equivalent resistance: simplifying a network | Rezistență echivalentă: simplificarea unei rețele |
+| [atlas-section-electric-source-sag](https://ftcprogrammingatlas.com/node/999681#atlas-section-electric-source-sag) | Real batteries: terminal voltage and sag under load | Bateria reală: tensiune la borne și cădere sub sarcină |
+| [atlas-section-electric-motor-energy](https://ftcprogrammingatlas.com/node/999681#atlas-section-electric-motor-energy) | From electrical energy to motion | De la energie electrică la mișcare |
+| [atlas-section-electric-motor-dynamics](https://ftcprogrammingatlas.com/node/999681#atlas-section-electric-motor-dynamics) | The limit of the resistive model: a motor has dynamics | Limita modelului rezistiv: motorul are dinamică |
+| [atlas-section-electric-h-bridge](https://ftcprogrammingatlas.com/node/999681#atlas-section-electric-h-bridge) | H-bridge: the difference between two controlled terminals | Puntea H: diferența dintre două borne comandate |
+| [atlas-section-electric-pwm](https://ftcprogrammingatlas.com/node/999681#atlas-section-electric-pwm) | PWM: from pulses to the average | PWM: de la impulsuri la valoarea medie |
+| [atlas-section-electric-average-power](https://ftcprogrammingatlas.com/node/999681#atlas-section-electric-average-power) | Average power, motor current and battery current | Puterea medie, curenții motorului și ai bateriei |
+| [atlas-section-electric-rms](https://ftcprogrammingatlas.com/node/999681#atlas-section-electric-rms) | Root-mean-square current (RMS) and heating | Curentul efectiv (RMS) și încălzirea |
+| [atlas-section-electric-measurement](https://ftcprogrammingatlas.com/node/999681#atlas-section-electric-measurement) | Measurement: where, when and what exactly are we observing | Măsurarea: unde, când și ce anume observăm |
+| [atlas-section-electric-identification](https://ftcprogrammingatlas.com/node/999681#atlas-section-electric-identification) | Estimating effective resistance from data | Estimarea unei rezistențe efective din date |
+| [atlas-section-electric-ftc-connections](https://ftcprogrammingatlas.com/node/999681#atlas-section-electric-ftc-connections) | Interpreting real phenomena and continuing the study | Interpretarea fenomenelor reale și continuarea studiului |
+| [atlas-section-electric-references](https://ftcprogrammingatlas.com/node/999681#atlas-section-electric-references) | Academic and technical references | Referințe academice și tehnice |
+
 ## Next additions
 
-999592 owns scalar calculus; 999685 owns introductory linear algebra; 999684 owns multivariable calculus; 999687 owns core ODEs, discretisation and numerical stability. Next B5: review existing 999681 electricity and physical quantities against 999680/999682/999683, power diagnostics, hardware wiring, and mechanics owners; then curve/arc-length foundations. Only author exact hyperlinked references after validating section keys. Authenticated Team, mobile acceptance and RO pointer-click follow-up remain separate.
+999592 owns scalar calculus; 999685 owns introductory linear algebra; 999684 owns multivariable calculus; 999687 owns core ODEs, discretisation and numerical stability; 999681 owns canonical elementary electrical quantities, circuit laws, source sag and ideal PWM/power/measurement foundations. Next B6: review existing 999619 curve and arc-length foundations against existing trajectory, Bezier, curvature and path-following material. Only author exact hyperlinked references after validating section keys. Authenticated Team, mobile acceptance and RO pointer-click follow-up remain separate.
