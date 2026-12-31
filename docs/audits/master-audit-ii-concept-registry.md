@@ -1,6 +1,6 @@
 # Master Audit II · Canonical concept registry
 
-Status as of 31 December 2026. This registry complements the A0 candidate ownership map; it is not learner-facing content. Only verified authored section links are listed as active. Do not invent anchors for unreviewed content. A canonical concept owns its full explanation; secondary lessons should give a short reminder and local symbol definitions with an exact-section link, not duplicate the derivation.
+Status as of 31 December 2026, through B1. This registry complements the A0 candidate ownership map; it is not learner-facing content. Only verified authored section links are listed as active. Do not invent anchors for unreviewed content. A canonical concept owns its full explanation; secondary lessons should give a short reminder and local symbol definitions with an exact-section link, not duplicate the derivation.
 
 ## Canonical and introductory concepts — A2
 
@@ -9,7 +9,7 @@ Status as of 31 December 2026. This registry complements the A0 candidate owners
 | Atlas engineering philosophy | [999032 · engineering-philosophy](https://ftcprogrammingatlas.com/node/999032#atlas-section-engineering-philosophy) | Primary introduction; no prerequisites. Models, assumptions and interdisciplinary approach. |
 | Engineering-cycle overview | [999032 · engineering-cycle](https://ftcprogrammingatlas.com/node/999032#atlas-section-engineering-cycle) | Primary conceptual overview. Experiment design details remain with 999494 and evidence methodology with 999515, both pending exact anchors. |
 | Hypothetical shooter case | [999032 · shooter-model-example](https://ftcprogrammingatlas.com/node/999032#atlas-section-shooter-model-example) | Introductory application only; flywheel physics/recovery belongs to 999521/999508. |
-| Count-to-average-rate example | [999032 · model-and-measurement](https://ftcprogrammingatlas.com/node/999032#atlas-section-model-and-measurement) | Introductory worked example; teaches timestamps, tick change, duration, average rate, tracking error vs residual. Canonical mathematical definitions remain assigned to 999592, and advanced measurement/identification to their reviewed owners. |
+| Count-to-average-rate example | [999032 · model-and-measurement](https://ftcprogrammingatlas.com/node/999032#atlas-section-model-and-measurement) | Introductory worked example; teaches timestamps, tick change, duration, average rate, tracking error vs residual. Canonical mathematical definitions now live in [999592 · average-rate](https://ftcprogrammingatlas.com/node/999592#atlas-section-average-rate); advanced measurement/identification remains with its designated owners. |
 | Evidence and research orientation | [999032 · evidence-and-research](https://ftcprogrammingatlas.com/node/999032#atlas-section-evidence-and-research) | Introductory distinctions and limitations; 999494/999515 own detailed methodology. |
 | Progressive learning approach | [999032 · learning-path](https://ftcprogrammingatlas.com/node/999032#atlas-section-learning-path) | Primary course orientation. |
 
@@ -59,6 +59,51 @@ The following IDs are stable and stored identically in all four Global/InfotronX
 | [atlas-section-offline-reference](https://ftcprogrammingatlas.com/node/999032#atlas-section-offline-reference) | Material for offline reference | Material de consultat offline |
 | [atlas-section-takeaways](https://ftcprogrammingatlas.com/node/999032#atlas-section-takeaways) | Key takeaways | De reținut |
 
+## Canonical mathematical concepts — B1
+
+| Concept | Canonical section in 999592 | Scope and dependencies |
+| --- | --- | --- |
+| Quantities, variables, functions, domains, graph | [functions-and-domains](https://ftcprogrammingatlas.com/node/999592#atlas-section-functions-and-domains) | Elementary foundation, including codomain vs image, ordered pairs, domains/intervals and measured vs interpolated signals. |
+| Units and encoder conversion | [units-and-encoder-rate](https://ftcprogrammingatlas.com/node/999592#atlas-section-units-and-encoder-rate) | Units and effective counts per shaft revolution; physical motor/shaft models remain in the physics nodes. |
+| Sample indexing and signed tracking error | [samples-and-tracking-error](https://ftcprogrammingatlas.com/node/999592#atlas-section-samples-and-tracking-error) | Sample index vs physical time, reference vs measurement; the PID controller itself belongs to 999482. |
+| Average rate of change, difference quotient | [average-rate](https://ftcprogrammingatlas.com/node/999592#atlas-section-average-rate) | Finite difference, secant, units; A2 counts-to-rate example now links here; do not present average rate as the derivative. |
+| Limit | [limits](https://ftcprogrammingatlas.com/node/999592#atlas-section-limits), [epsilon-delta](https://ftcprogrammingatlas.com/node/999592#atlas-section-epsilon-delta) | Intuition, removable hole, finite epsilon–delta definition with quantifiers. |
+| Continuity and one-sided limits | [continuity](https://ftcprogrammingatlas.com/node/999592#atlas-section-continuity) | Conditions and ideal step reference example. |
+| Derivative | [derivative](https://ftcprogrammingatlas.com/node/999592#atlas-section-derivative), [sampled-derivative](https://ftcprogrammingatlas.com/node/999592#atlas-section-sampled-derivative) | Difference-quotient limit, tangent, first/second derivatives, sample approximation and timing; advanced noise filtering belongs to 999695. |
+| Definite integral | [definite-integral](https://ftcprogrammingatlas.com/node/999592#atlas-section-definite-integral), [riemann-sums](https://ftcprogrammingatlas.com/node/999592#atlas-section-riemann-sums), [integral-notation](https://ftcprogrammingatlas.com/node/999592#atlas-section-integral-notation) | Riemann integrability, partition mesh, summation, dummy variable, endpoints and differential notation. |
+| Signed accumulation vs geometric area | [signed-area](https://ftcprogrammingatlas.com/node/999592#atlas-section-signed-area) | Scalar time integral with units; line/arc-length integration belongs to 999619/999686 and must build on these foundations. |
+| Antiderivative and fundamental theorem of calculus | [antiderivative-and-fundamental-theorem](https://ftcprogrammingatlas.com/node/999592#atlas-section-antiderivative-and-fundamental-theorem) | Primitive family, +C, initial accumulation and evaluation theorem under continuity; distinguishes indefinite from definite integral. |
+| Numerical integration | [numerical-integration](https://ftcprogrammingatlas.com/node/999592#atlas-section-numerical-integration) | Right and left rectangles, trapezoid, exactness for affine signal on a step, actual duration; advanced quadrature belongs to 999619/999687. |
+| PID mathematical bridge | [pid-mathematical-bridge](https://ftcprogrammingatlas.com/node/999592#atlas-section-pid-mathematical-bridge), [pid-worked-example](https://ftcprogrammingatlas.com/node/999592#atlas-section-pid-worked-example), [reference-change](https://ftcprogrammingatlas.com/node/999592#atlas-section-reference-change) | Illustrative gain units and discrete calculation; controller design, saturation, tuning and anti-windup remain with 999482 and control nodes. |
+
+## Authored section index · Global node 999592
+
+21 language-neutral keys in each of Global RO/EN and the exact InfotronX source-linked RO/EN. The 39 existing keys of 999032 remain unchanged. The public EN/RO cross-node reminder from 999032, EN reverse link, and RO outline link were verified live; actual Team account navigation and mobile remain unverified.
+
+| Key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-mathematics-introduction](https://ftcprogrammingatlas.com/node/999592#atlas-section-mathematics-introduction) | Mathematics for FTC control: from functions to PID | Matematică pentru control FTC: de la funcție la PID |
+| [atlas-section-functions-and-domains](https://ftcprogrammingatlas.com/node/999592#atlas-section-functions-and-domains) | 1. Quantities, variables, functions, and domains | 1. Mărimi, variabile, funcții și domenii |
+| [atlas-section-units-and-encoder-rate](https://ftcprogrammingatlas.com/node/999592#atlas-section-units-and-encoder-rate) | 2. Units, counts, and rotation rates | 2. Unități, numărări și rate de rotație |
+| [atlas-section-samples-and-tracking-error](https://ftcprogrammingatlas.com/node/999592#atlas-section-samples-and-tracking-error) | 3. Samples, reference, and signed error | 3. Eșantioane, referință și eroare semnată |
+| [atlas-section-average-rate](https://ftcprogrammingatlas.com/node/999592#atlas-section-average-rate) | 4. From differences to average rate of change | 4. De la diferențe la rata medie de variație |
+| [atlas-section-limits](https://ftcprogrammingatlas.com/node/999592#atlas-section-limits) | 5. The limit: a value we approach | 5. Limita: o valoare către care tindem |
+| [atlas-section-epsilon-delta](https://ftcprogrammingatlas.com/node/999592#atlas-section-epsilon-delta) | What does “arbitrarily close” mean? | Ce înseamnă „arbitrar de aproape”? |
+| [atlas-section-continuity](https://ftcprogrammingatlas.com/node/999592#atlas-section-continuity) | One-sided limits and continuity | Limite laterale și continuitate |
+| [atlas-section-derivative](https://ftcprogrammingatlas.com/node/999592#atlas-section-derivative) | 6. The derivative: instantaneous rate of change | 6. Derivata: rata instantanee de variație |
+| [atlas-section-sampled-derivative](https://ftcprogrammingatlas.com/node/999592#atlas-section-sampled-derivative) | The derivative estimated by software | Derivata estimată de software |
+| [atlas-section-definite-integral](https://ftcprogrammingatlas.com/node/999592#atlas-section-definite-integral) | 7. The definite integral: accumulation over an interval | 7. Integrala definită: acumulare pe un interval |
+| [atlas-section-riemann-sums](https://ftcprogrammingatlas.com/node/999592#atlas-section-riemann-sums) | From a sum to the definition of the integral | De la sumă la definiția integralei |
+| [atlas-section-integral-notation](https://ftcprogrammingatlas.com/node/999592#atlas-section-integral-notation) | How do we read each symbol of the integral? | Cum citim fiecare simbol al integralei? |
+| [atlas-section-signed-area](https://ftcprogrammingatlas.com/node/999592#atlas-section-signed-area) | Geometric area and signed accumulation | Arie geometrică și acumulare semnată |
+| [atlas-section-antiderivative-and-fundamental-theorem](https://ftcprogrammingatlas.com/node/999592#atlas-section-antiderivative-and-fundamental-theorem) | Antiderivatives, the indefinite integral, and the fundamental theorem | Primitiva, integrala nedefinită și teorema fundamentală |
+| [atlas-section-numerical-integration](https://ftcprogrammingatlas.com/node/999592#atlas-section-numerical-integration) | 8. Approximating the integral on the robot | 8. Aproximarea integralei pe robot |
+| [atlas-section-pid-mathematical-bridge](https://ftcprogrammingatlas.com/node/999592#atlas-section-pid-mathematical-bridge) | 9. Why do these objects appear in PID? | 9. De ce apar aceste obiecte în PID? |
+| [atlas-section-pid-worked-example](https://ftcprogrammingatlas.com/node/999592#atlas-section-pid-worked-example) | Complete worked calculation, not tuning | Exemplu complet de calcul, nu de tuning |
+| [atlas-section-reference-change](https://ftcprogrammingatlas.com/node/999592#atlas-section-reference-change) | Differentiating error versus differentiating measurement | Derivarea erorii versus derivarea măsurării |
+| [atlas-section-foundations-summary](https://ftcprogrammingatlas.com/node/999592#atlas-section-foundations-summary) | 10. Connections between concepts and what comes next | 10. Legăturile dintre noțiuni și continuarea |
+| [atlas-section-academic-references](https://ftcprogrammingatlas.com/node/999592#atlas-section-academic-references) | Academic references for further study | Referințe academice pentru aprofundare |
+
 ## Next additions
 
-Use the A0 ownership map to review 999592 first (functions, variables, units, limits, derivative, integral). Assign semantic keys only after the actual lesson and notation have been reviewed in both languages. Continue with 999685 (linear algebra), 999684 (multivariable calculus), and the physics/curve foundations; check for existing coverage before introducing new material. Cross-node exact links must point to already authored and verified sections. Existing whole-node references remain valid until upgraded.
+999592 is the canonical introductory scalar-calculus owner. Next review 999685 (vectors, linear algebra, coordinate transformations, determinant, eigenvalues, diagonalization) and 999684 (multivariable calculus). Reuse 999592 links for function/rate/limit/derivative prerequisites, then physics/curve foundations. Check actual existing coverage before introducing new material. Cross-node exact links must point to already authored and verified sections. Existing whole-node references remain valid until upgraded.
