@@ -1,6 +1,6 @@
 # Master Audit II · Canonical concept registry
 
-Status as of 31 December 2026, through B2. This registry complements the A0 candidate ownership map; it is not learner-facing content. Only verified authored section links are listed as active. Do not invent anchors for unreviewed content. A canonical concept owns its full explanation; secondary lessons should give a short reminder and local symbol definitions with an exact-section link, not duplicate the derivation.
+Status as of 31 December 2026, through B3. This registry complements the A0 candidate ownership map; it is not learner-facing content. Only verified authored section links are listed as active. Do not invent anchors for unreviewed content. A canonical concept owns its full explanation; secondary lessons should give a short reminder and local symbol definitions with an exact-section link, not duplicate the derivation.
 
 ## Canonical and introductory concepts — A2
 
@@ -140,6 +140,48 @@ The following IDs are stable and stored identically in all four Global/InfotronX
 | [atlas-section-linear-dynamics-and-stability](https://ftcprogrammingatlas.com/node/999685#atlas-section-linear-dynamics-and-stability) | Connection to dynamics and model stability | Legătura cu dinamica și stabilitatea modelelor |
 | [atlas-section-linear-algebra-references](https://ftcprogrammingatlas.com/node/999685#atlas-section-linear-algebra-references) | References and connections | Referințe și conexiuni |
 
+## Canonical multivariable calculus concepts — B3
+
+| Concept | Canonical section in 999684 | Scope and dependencies |
+| --- | --- | --- |
+| Scalar and vector functions, open ball and domain | [multivariable-functions](https://ftcprogrammingatlas.com/node/999684#atlas-section-multivariable-functions) | Builds on 999592 function/domains and 999685 vectors/norm; not a separate topology course. |
+| Multivariable limits and continuity | [multivariable-limits](https://ftcprogrammingatlas.com/node/999684#atlas-section-multivariable-limits) | Epsilon–delta with norms, counterexample to checking only axis paths. |
+| Partial derivatives and units | [partial-derivatives](https://ftcprogrammingatlas.com/node/999684#atlas-section-partial-derivatives) | Limit definition with other inputs held fixed; each input–output pair has units. |
+| Gradient and directional derivative | [gradient](https://ftcprogrammingatlas.com/node/999684#atlas-section-gradient), [directional-derivatives](https://ftcprogrammingatlas.com/node/999684#atlas-section-directional-derivatives) | Column convention, unit direction, maximal slope, metric scaling caveat, differentiability required. |
+| Jacobian and total differentiability | [jacobian](https://ftcprogrammingatlas.com/node/999684#atlas-section-jacobian), [total-differentiability](https://ftcprogrammingatlas.com/node/999684#atlas-section-total-differentiability) | Matrix shape, derivative as unique linear map, little-o rest, C1 sufficient condition and counterexamples. |
+| Tangent plane and differentials | [tangent-plane-differentials](https://ftcprogrammingatlas.com/node/999684#atlas-section-tangent-plane-differentials) | Finite change vs linear prediction; worked remainder. |
+| Multivariable chain rule | [multivariable-chain-rule](https://ftcprogrammingatlas.com/node/999684#atlas-section-multivariable-chain-rule) | Correct evaluation of outer Jacobian and product order; derivative along parameterised path. |
+| Level curves and normal gradient | [level-curves](https://ftcprogrammingatlas.com/node/999684#atlas-section-level-curves) | Local tangent when gradient nonzero; link to rank and measurement ambiguity, not temporal observability proof. |
+| Numerical Jacobian | [numerical-jacobian](https://ftcprogrammingatlas.com/node/999684#atlas-section-numerical-jacobian) | Forward/central differences, step and truncation/rounding assumptions; analytic verification with polynomial. |
+| Odometry sensitivity example | [odometry-jacobian](https://ftcprogrammingatlas.com/node/999684#atlas-section-odometry-jacobian) | Constant-heading synthetic displacement; real FTC model/implementation with 999566, EKF with 999555. |
+| Hessian and second-order Taylor | [hessian](https://ftcprogrammingatlas.com/node/999684#atlas-section-hessian), [second-order-taylor](https://ftcprogrammingatlas.com/node/999684#atlas-section-second-order-taylor) | Mixed derivatives under continuity, C2, quadratic form and little-o remainder; not vector-valued single Hessian. |
+| Critical points, definiteness, Hessian test | [critical-points-and-hessian-test](https://ftcprogrammingatlas.com/node/999684#atlas-section-critical-points-and-hessian-test) | Interior stationary point criteria; strict extrema, saddle, singular semidefinite caveat and constrained boundary limitations. Control optimisation belongs to 999558/999559. |
+
+## Authored section index · Global node 999684
+
+18 language-neutral keys in all four Global/InfotronX RO/EN bodies. The 73 keys in 999032, 999592 and 999685 remain unchanged; total 91. Actual forward and reverse prerequisite clicks between B1/B3 and B2/B3 succeeded in public desktop EN/RO. Authenticated Team and mobile remain unverified.
+
+| Key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-multivariable-introduction](https://ftcprogrammingatlas.com/node/999684#atlas-section-multivariable-introduction) | What slope does a surface have if we can move in any direction? | Ce pantă are un teren în care putem merge în orice direcție? |
+| [atlas-section-multivariable-functions](https://ftcprogrammingatlas.com/node/999684#atlas-section-multivariable-functions) | Scalar and vector-valued functions with several inputs | Funcții scalare și vectoriale cu mai multe intrări |
+| [atlas-section-multivariable-limits](https://ftcprogrammingatlas.com/node/999684#atlas-section-multivariable-limits) | Limits and continuity in multiple directions | Limite și continuitate în mai multe direcții |
+| [atlas-section-partial-derivatives](https://ftcprogrammingatlas.com/node/999684#atlas-section-partial-derivatives) | Partial derivatives: changing one input only | Derivate parțiale: schimbăm o singură intrare |
+| [atlas-section-gradient](https://ftcprogrammingatlas.com/node/999684#atlas-section-gradient) | The gradient: a vector of sensitivities | Gradientul: un vector de sensibilități |
+| [atlas-section-directional-derivatives](https://ftcprogrammingatlas.com/node/999684#atlas-section-directional-derivatives) | The directional derivative: choosing an arbitrary direction | Derivata direcțională: alegem o direcție arbitrară |
+| [atlas-section-jacobian](https://ftcprogrammingatlas.com/node/999684#atlas-section-jacobian) | The Jacobian: the derivative with multiple outputs | Jacobianul: derivata cu mai multe ieșiri |
+| [atlas-section-total-differentiability](https://ftcprogrammingatlas.com/node/999684#atlas-section-total-differentiability) | Total differentiability: when is the linear model justified? | Diferențiabilitate totală: când este justificat modelul liniar? |
+| [atlas-section-tangent-plane-differentials](https://ftcprogrammingatlas.com/node/999684#atlas-section-tangent-plane-differentials) | Tangent plane, differentials and finite variations | Plan tangent, diferențiale și variații finite |
+| [atlas-section-multivariable-chain-rule](https://ftcprogrammingatlas.com/node/999684#atlas-section-multivariable-chain-rule) | The chain rule: connecting local transformations | Regula lanțului: legăm transformări locale |
+| [atlas-section-level-curves](https://ftcprogrammingatlas.com/node/999684#atlas-section-level-curves) | Level curves and the gradient | Curbe de nivel și gradient |
+| [atlas-section-numerical-jacobian](https://ftcprogrammingatlas.com/node/999684#atlas-section-numerical-jacobian) | The numerical Jacobian and verification of sensitivities | Jacobianul numeric și verificarea sensibilităților |
+| [atlas-section-odometry-jacobian](https://ftcprogrammingatlas.com/node/999684#atlas-section-odometry-jacobian) | Application: Jacobian of an odometry increment | Aplicație: Jacobianul unui increment de odometrie |
+| [atlas-section-hessian](https://ftcprogrammingatlas.com/node/999684#atlas-section-hessian) | The Hessian: how does the gradient change? | Hessianul: cum se schimbă gradientul? |
+| [atlas-section-second-order-taylor](https://ftcprogrammingatlas.com/node/999684#atlas-section-second-order-taylor) | Second-order Taylor expansion and the quadratic form | Taylor de ordinul doi și forma pătratică |
+| [atlas-section-critical-points-and-hessian-test](https://ftcprogrammingatlas.com/node/999684#atlas-section-critical-points-and-hessian-test) | Critical points, minima, maxima and saddles | Puncte critice, minime, maxime și șei |
+| [atlas-section-multivariable-summary](https://ftcprogrammingatlas.com/node/999684#atlas-section-multivariable-summary) | From local calculation to research | De la calcul local la cercetare |
+| [atlas-section-multivariable-references](https://ftcprogrammingatlas.com/node/999684#atlas-section-multivariable-references) | References and further study | Referințe și continuare |
+
 ## Next additions
 
-999592 owns introductory scalar calculus, and 999685 owns introductory linear algebra. Next B3: review 999684 (multivariable calculus, partial/directional derivatives, gradient, differentiability, Jacobian, Hessian) against B1/B2 and domain-specific existing lessons; use exact links instead of re-deriving foundations. Upgrade existing whole-node links only after new sections are authored. Then physics, ODE/curve foundations, and onward per audit plan. Actual Team and mobile navigation acceptance remains separate.
+999592 owns scalar calculus; 999685 owns introductory linear algebra; 999684 owns multivariable calculus. Next B4: review 999687 (ODEs, model assumptions, numerical integration and stability) against existing B1/B2/B3 and domain-specific 999557, 999682 and 999688. Upgrade existing whole-node links only after new sections are authored. Then physical and curve foundations, and onward per audit roadmap. Actual Team and mobile acceptance remains separate.
