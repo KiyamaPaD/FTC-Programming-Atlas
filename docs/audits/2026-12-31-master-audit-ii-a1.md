@@ -35,3 +35,13 @@ Do not publish the illustrative keys until the corresponding headings have actua
 ## Next gate
 
 A1 code is ready for browser validation; don't mark full end-to-end acceptance until the fixture and live UI checks pass. A2: rework the existing first Programming node (999032), with the engineering philosophy and cycle; assign bilingual section keys and publish actual reminders only after section-navigation validation. All 183 nodes remain pending Master Audit II semantic review.
+
+
+## Production smoke test (31 December 2026)
+
+- v166 published by Netlify; deployment `6b359ad407c6d27afa9a39bb`, application commit `da3aa6002f87286a6b8dd5d14fb1104bc21e9975`, state ready.
+- Public EN route `/node/999032#atlas-section-missing-test` resolves to the canonical slug preserving its fragment, displays the expected lesson and a missing-section message, and focuses that message.
+- The legacy whole-node URL `/node/999032` opens the same lesson without a section status.
+- Anonymous Team route `/#team-1-node-11/atlas-section-missing-test` does not display a private reader after initial page loading. This is a guest UI smoke test, not a full RLS test.
+- An exploratory `?lang=ro` URL override returned to EN through canonicalization. The ordinary language selector and cross-language section navigation were not verified in the live UI.
+- Acceptance remains partial: the offline Chromium fixture, exact heading focus/scroll with a real authored anchor, cross-language navigation, and authenticated cross-team checks remain outstanding. A2 must validate the first real bilingual anchor before promoting exact-section reminders.
