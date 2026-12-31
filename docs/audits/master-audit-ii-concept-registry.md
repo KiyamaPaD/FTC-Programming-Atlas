@@ -1,6 +1,6 @@
 # Master Audit II · Canonical concept registry
 
-Status as of 31 December 2026, through B5. This registry complements the A0 candidate ownership map; it is not learner-facing content. Only verified authored section links are listed as active. Do not invent anchors for unreviewed content. A canonical concept owns its full explanation; secondary lessons should give a short reminder and local symbol definitions with an exact-section link, not duplicate the derivation.
+Status as of 31 December 2026, through B6. This registry complements the A0 candidate ownership map; it is not learner-facing content. Only verified authored section links are listed as active. Do not invent anchors for unreviewed content. A canonical concept owns its full explanation; secondary lessons should give a short reminder and local symbol definitions with an exact-section link, not duplicate the derivation.
 
 ## Canonical and introductory concepts — A2
 
@@ -272,6 +272,47 @@ The following IDs are stable and stored identically in all four Global/InfotronX
 | [atlas-section-electric-ftc-connections](https://ftcprogrammingatlas.com/node/999681#atlas-section-electric-ftc-connections) | Interpreting real phenomena and continuing the study | Interpretarea fenomenelor reale și continuarea studiului |
 | [atlas-section-electric-references](https://ftcprogrammingatlas.com/node/999681#atlas-section-electric-references) | Academic and technical references | Referințe academice și tehnice |
 
+## Canonical curve and line-integral foundations — B6
+
+| Concept | Anchor / owner | Scope and prerequisites |
+| --- | --- | --- |
+| Parametric curve and tangent speed | [parametric-curves](https://ftcprogrammingatlas.com/node/999619#atlas-section-arc-parametric-curves), [tangent-speed](https://ftcprogrammingatlas.com/node/999619#atlas-section-arc-tangent-speed) | Domain, vector derivative and norm; scalar calculus in B1 and vector algebra in B2. |
+| Rectifiability and arc length | [polygonal-length](https://ftcprogrammingatlas.com/node/999619#atlas-section-arc-polygonal-length), [length-integral](https://ftcprogrammingatlas.com/node/999619#atlas-section-arc-length-integral) | Supremum of chord sums, rigorous C¹ proof and piecewise extension; length of traversals versus image. |
+| Accumulated length and reparametrisation | [arc-function](https://ftcprogrammingatlas.com/node/999619#atlas-section-arc-arc-function), [reparametrisation](https://ftcprogrammingatlas.com/node/999619#atlas-section-arc-reparametrisation) | ds, orientation invariance, multiplicity and monotone reparametrisation. |
+| Scalar and vector line integrals | [scalar-line-integral](https://ftcprogrammingatlas.com/node/999619#atlas-section-arc-scalar-line-integral), [vector-line-integral](https://ftcprogrammingatlas.com/node/999619#atlas-section-arc-vector-line-integral) | Mass and work, direction and units; conservative fields in B3; complex dz belongs to 999686. |
+| Inverse length and actual time | [arc-inverse](https://ftcprogrammingatlas.com/node/999619#atlas-section-arc-arc-inverse), [physical-time](https://ftcprogrammingatlas.com/node/999619#atlas-section-arc-physical-time) | Inverse conditions, geometric parameter versus time and speed, chain rule. |
+| Numerical length and polynomial Bézier bounds | [bezier-example](https://ftcprogrammingatlas.com/node/999619#atlas-section-arc-bezier-example), [chord-approximation](https://ftcprogrammingatlas.com/node/999619#atlas-section-arc-chord-approximation), [quadrature](https://ftcprogrammingatlas.com/node/999619#atlas-section-arc-quadrature), [bezier-bounds](https://ftcprogrammingatlas.com/node/999619#atlas-section-arc-bezier-bounds) | Analytic worked example, trapezoid/Simpson, exact-arithmetic Bernstein bounds versus heuristics; Bézier geometry and continuity remain in their specialised owners. |
+| Arc-length lookup and versioned algorithms | [lookup](https://ftcprogrammingatlas.com/node/999619#atlas-section-arc-lookup), [library-models](https://ftcprogrammingatlas.com/node/999619#atlas-section-arc-library-models) | Inverse interpolation, conditioning, error and zero-length policy; verified Pedro 3.0.2 and Road Runner 1.0.1 examples, not implied current APIs. |
+| Curvature and empirical interpretation | [curvature-bridge](https://ftcprogrammingatlas.com/node/999619#atlas-section-arc-curvature-bridge), [model-validation](https://ftcprogrammingatlas.com/node/999619#atlas-section-arc-model-validation) | Bridge only, deeper curvature proof stays in 999623; model versus measured traversed distance. |
+
+## Authored section index · Global node 999619
+
+21 language-neutral keys in all four Global/InfotronX RO/EN bodies. The previous 132 keys remain unchanged; total 153. Public guest desktop real keyboard activation from 999592 EN and 999686 RO succeeded; other three incoming links structurally verified, not browser-activated. Pointer-click consistency, authenticated Team and mobile remain open.
+
+| Key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-arc-introduction](https://ftcprogrammingatlas.com/node/999619#atlas-section-arc-introduction) | From points to a path: why do we need an integral? | De la puncte la drum: de ce avem nevoie de o integrală? |
+| [atlas-section-arc-parametric-curves](https://ftcprogrammingatlas.com/node/999619#atlas-section-arc-parametric-curves) | What is a parametric curve? | Ce este o curbă parametrică? |
+| [atlas-section-arc-tangent-speed](https://ftcprogrammingatlas.com/node/999619#atlas-section-arc-tangent-speed) | Vector derivative: tangent and parametric speed | Derivata vectorială: tangentă și viteză parametrică |
+| [atlas-section-arc-polygonal-length](https://ftcprogrammingatlas.com/node/999619#atlas-section-arc-polygonal-length) | From chords to the definition of length | De la coarde la definiția lungimii |
+| [atlas-section-arc-length-integral](https://ftcprogrammingatlas.com/node/999619#atlas-section-arc-length-integral) | Deriving the arc-length integral | Deducerea integralei de lungime de arc |
+| [atlas-section-arc-arc-function](https://ftcprogrammingatlas.com/node/999619#atlas-section-arc-arc-function) | Accumulated length function and the symbol ds | Funcția lungime acumulată și simbolul ds |
+| [atlas-section-arc-reparametrisation](https://ftcprogrammingatlas.com/node/999619#atlas-section-arc-reparametrisation) | Same curve, different parameter: invariance of length | Aceeași curbă, alt parametru: invarianta lungimii |
+| [atlas-section-arc-scalar-line-integral](https://ftcprogrammingatlas.com/node/999619#atlas-section-arc-scalar-line-integral) | Scalar line integral: accumulating a quantity along a curve | Integrala curbilinie de speța I: acumularea unei mărimi pe curbă |
+| [atlas-section-arc-vector-line-integral](https://ftcprogrammingatlas.com/node/999619#atlas-section-arc-vector-line-integral) | Vector line integral: direction matters | Integrala curbilinie de speța a II-a: direcția contează |
+| [atlas-section-arc-circle-example](https://ftcprogrammingatlas.com/node/999619#atlas-section-arc-circle-example) | Worked example: circle, distance and displacement | Exemplu complet: cercul, distanța și deplasarea |
+| [atlas-section-arc-arc-inverse](https://ftcprogrammingatlas.com/node/999619#atlas-section-arc-arc-inverse) | Arc-length parametrisation: half of what? | Parametrizarea prin lungime de arc: jumătate din ce? |
+| [atlas-section-arc-physical-time](https://ftcprogrammingatlas.com/node/999619#atlas-section-arc-physical-time) | From geometric parameter to physical time | De la parametrul geometric la timpul fizic |
+| [atlas-section-arc-bezier-example](https://ftcprogrammingatlas.com/node/999619#atlas-section-arc-bezier-example) | Bézier example: analytical calculation of length | Exemplul Bézier: calculul analitic al lungimii |
+| [atlas-section-arc-chord-approximation](https://ftcprogrammingatlas.com/node/999619#atlas-section-arc-chord-approximation) | Geometric approximation by chords | Aproximarea geometrică prin coarde |
+| [atlas-section-arc-quadrature](https://ftcprogrammingatlas.com/node/999619#atlas-section-arc-quadrature) | Integrating parametric speed: trapezoidal and Simpson rules | Integrarea vitezei parametrice: trapeze și Simpson |
+| [atlas-section-arc-bezier-bounds](https://ftcprogrammingatlas.com/node/999619#atlas-section-arc-bezier-bounds) | Bounding Bézier length: chord and control polygon | Încadrarea lungimii unei curbe Bézier: coardă și poligon de control |
+| [atlas-section-arc-lookup](https://ftcprogrammingatlas.com/node/999619#atlas-section-arc-lookup) | Length tables and recovering the parameter | Tabele de lungime și recuperarea parametrului |
+| [atlas-section-arc-library-models](https://ftcprogrammingatlas.com/node/999619#atlas-section-arc-library-models) | How do libraries use this mathematics? | Cum folosesc bibliotecile această matematică? |
+| [atlas-section-arc-curvature-bridge](https://ftcprogrammingatlas.com/node/999619#atlas-section-arc-curvature-bridge) | From arc length to curvature and constraints | De la lungimea de arc la curbură și constrângeri |
+| [atlas-section-arc-model-validation](https://ftcprogrammingatlas.com/node/999619#atlas-section-arc-model-validation) | What can we validate and what remains an assumption? | Ce putem valida și ce rămâne o ipoteză? |
+| [atlas-section-arc-references](https://ftcprogrammingatlas.com/node/999619#atlas-section-arc-references) | References and review resources | Referințe și resurse de recapitulare |
+
 ## Next additions
 
-999592 owns scalar calculus; 999685 owns introductory linear algebra; 999684 owns multivariable calculus; 999687 owns core ODEs, discretisation and numerical stability; 999681 owns canonical elementary electrical quantities, circuit laws, source sag and ideal PWM/power/measurement foundations. Next B6: review existing 999619 curve and arc-length foundations against existing trajectory, Bezier, curvature and path-following material. Only author exact hyperlinked references after validating section keys. Authenticated Team, mobile acceptance and RO pointer-click follow-up remain separate.
+999592 owns scalar calculus; 999685 owns introductory linear algebra; 999684 owns multivariable calculus; 999687 owns core ODEs, discretisation and numerical stability; 999681 owns canonical elementary electrical quantities, circuit laws, source sag and ideal PWM/power/measurement foundations; 999619 owns canonical arc length, scalar/vector line integrals and arc-length reparametrisation. Next B7: 999686 complex contour integration as an optional mathematical extension; link to B6 rather than duplicate scalar/vector line integrals. Continue stability and uncertainty foundations after B7 in accordance with A0. Only author exact hyperlinked references after validating section keys. Authenticated Team, mobile acceptance, and full pointer-click follow-up remain separate.
