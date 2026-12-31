@@ -1,6 +1,6 @@
 # Master Audit II · Canonical concept registry
 
-Status as of 31 December 2026, through B10. This registry complements the A0 candidate ownership map; it is not learner-facing content. Only verified authored section links are listed as active. Do not invent anchors for unreviewed content. A canonical concept owns its full explanation; secondary lessons should give a short reminder and local symbol definitions with an exact-section link, not duplicate the derivation.
+Status as of 1 January 2027, through B11. This registry complements the A0 candidate ownership map; it is not learner-facing content. Only verified authored section links are listed as active. Do not invent anchors for unreviewed content. A canonical concept owns its full explanation; secondary lessons should give a short reminder and local symbol definitions with an exact-section link, not duplicate the derivation.
 
 ## Canonical and introductory concepts — A2
 
@@ -627,3 +627,291 @@ Next: B10 999560 identification and least squares foundations under A0. Audit Pe
 | [atlas-section-matrix-kalman-references](https://ftcprogrammingatlas.com/node/999696#atlas-section-matrix-kalman-references) | Links and references for further study | Legături și referințe pentru aprofundare |
 
 119 newly authored keys across this macro-lot; cumulative 341, verified in the live B10 publication and database readback.
+
+## Canonical feedback, feedforward and control concepts — B11
+
+| Owner | Scope and section index |
+| --- | --- |
+| [999482](https://ftcprogrammingatlas.com/node/999482#atlas-section-pid-introduction) | PID feedback, signed error/area/rate, units, derivative kick, local equilibrium; measured versus physical accuracy. |
+| [999486](https://ftcprogrammingatlas.com/node/999486#atlas-section-feedforward-introduction) | Feedforward voltage model, kS/kV/kA/kG, calibration and reserve/feasible acceleration. |
+| [999487](https://ftcprogrammingatlas.com/node/999487#atlas-section-robust-pid-introduction) | Practical PID robustness: saturation, derivative-on-measurement, filtering, command accounting; method details owned separately. |
+| [999516](https://ftcprogrammingatlas.com/node/999516#atlas-section-slew-intro) | Slew-rate limiting, physical time, direction and actual commanded versus applied output. |
+| [999522](https://ftcprogrammingatlas.com/node/999522#atlas-section-ema-ftc-intro) | EMA in FTC: measurement freshness, decision signal, cadence, separation of display and control. |
+| [999523](https://ftcprogrammingatlas.com/node/999523#atlas-section-pid-2dof-introduction) | Two-degree-of-freedom PID: beta/gamma, reference paths, derivative kick and homogeneous modes. |
+| [999558](https://ftcprogrammingatlas.com/node/999558#atlas-section-lqr-introduction) | Linear quadratic regulation: cost weights and scaling, finite/infinite Riccati equations, conditions. |
+| [999559](https://ftcprogrammingatlas.com/node/999559#atlas-section-mpc-introduction) | Constrained model predictive control: receding horizon, candidate feasibility, timing and fallback. |
+| [999627](https://ftcprogrammingatlas.com/node/999627#atlas-section-pole-placement-model) | Continuous and discrete PI pole placement for a velocity plant; gain units and sampling assumptions. |
+| [999690](https://ftcprogrammingatlas.com/node/999690#atlas-section-aw-backcalc-introduction) | Back-calculation anti-windup: tracking applied command and local state dynamics. |
+| [999691](https://ftcprogrammingatlas.com/node/999691#atlas-section-aw-clamp-introduction) | Fixed integral contribution interval/projection, headroom and steady-state feasibility. |
+| [999692](https://ftcprogrammingatlas.com/node/999692#atlas-section-aw-conditional-introduction) | Conditional integration: both signs, finite-step/candidate behavior, saturation distance. |
+| [999695](https://ftcprogrammingatlas.com/node/999695#atlas-section-low-pass-intro) | First-order low-pass filter: exact held-input coefficient, continuous/discrete frequency response, noise and aliasing. |
+
+## Authored section index · Global node 999482
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-pid-introduction](https://ftcprogrammingatlas.com/node/999482#atlas-section-pid-introduction) | PIDF example: contributions of the terms on the same wheel | Exemplu PIDF: contribuția termenilor pe aceeași roată |
+| [atlas-section-pid-wheel-step](https://ftcprogrammingatlas.com/node/999482#atlas-section-pid-wheel-step) | One worked iteration | O iterație calculată |
+| [atlas-section-pid-graph](https://ftcprogrammingatlas.com/node/999482#atlas-section-pid-graph) | What the response graph shows | Ce arată graficul răspunsului |
+| [atlas-section-pid-detail](https://ftcprogrammingatlas.com/node/999482#atlas-section-pid-detail) | PID in depth and FTC examples | PID în detaliu și exemple FTC |
+| [atlas-section-pid-feedback](https://ftcprogrammingatlas.com/node/999482#atlas-section-pid-feedback) | PID in FTC: from what the robot senses to the motor command | PID în FTC: de la ce simte robotul la comanda motorului |
+| [atlas-section-pid-symbols](https://ftcprogrammingatlas.com/node/999482#atlas-section-pid-symbols) | 1. The five things you must not confuse | 1. Cele cinci lucruri pe care nu trebuie să le confunzi |
+| [atlas-section-pid-proportional](https://ftcprogrammingatlas.com/node/999482#atlas-section-pid-proportional) | 2. P — how far away am I NOW? | 2. P — cât de departe sunt ACUM? |
+| [atlas-section-pid-integral](https://ftcprogrammingatlas.com/node/999482#atlas-section-pid-integral) | 3. The integral — how much error has accumulated over TIME? | 3. Integrala — câtă eroare s-a adunat în TIMP? |
+| [atlas-section-pid-derivative](https://ftcprogrammingatlas.com/node/999482#atlas-section-pid-derivative) | 4. The derivative — how fast is the error CHANGING? | 4. Derivata — cât de repede se SCHIMBĂ eroarea? |
+| [atlas-section-pid-derivative-kick](https://ftcprogrammingatlas.com/node/999482#atlas-section-pid-derivative-kick) | The same derivative, two different causes | Aceeași derivată, două cauze diferite |
+| [atlas-section-pid-gain-units](https://ftcprogrammingatlas.com/node/999482#atlas-section-pid-gain-units) | 5. The complete formula and a dictionary of gains | 5. Formula completă și dicționarul gain-urilor |
+| [atlas-section-pid-equilibrium-stability](https://ftcprogrammingatlas.com/node/999482#atlas-section-pid-equilibrium-stability) | Why does P work on the wheel model? (extension) | De ce funcționează P pe modelul roții? (extensie) |
+| [atlas-section-pid-example](https://ftcprogrammingatlas.com/node/999482#atlas-section-pid-example) | 6. A complete calculation, just like in code | 6. Un calcul complet, exact ca în cod |
+| [atlas-section-pid-subsystems](https://ftcprogrammingatlas.com/node/999482#atlas-section-pid-subsystems) | 7. PIDF on a flywheel and on a lift | 7. PIDF pe un flywheel și pe un lift |
+| [atlas-section-pid-experiment](https://ftcprogrammingatlas.com/node/999482#atlas-section-pid-experiment) | 8. From the lesson to an experiment | 8. De la lecție la un experiment |
+| [atlas-section-pid-code-dependencies](https://ftcprogrammingatlas.com/node/999482#atlas-section-pid-code-dependencies) | Code and dependencies | Cod și dependențe |
+| [atlas-section-pid-controller-code](https://ftcprogrammingatlas.com/node/999482#atlas-section-pid-controller-code) | Reusable PIDController | Reusable PIDController |
+| [atlas-section-pid-position-p-code](https://ftcprogrammingatlas.com/node/999482#atlas-section-pid-position-p-code) | P control — LinearOpMode | P control — LinearOpMode |
+| [atlas-section-pid-position-pd-code](https://ftcprogrammingatlas.com/node/999482#atlas-section-pid-position-pd-code) | PID position — iterative OpMode | PID position — iterative OpMode |
+| [atlas-section-pid-minimal-code](https://ftcprogrammingatlas.com/node/999482#atlas-section-pid-minimal-code) | Minimal PID with dt | PID minimal cu dt |
+| [atlas-section-pid-telemetry-code](https://ftcprogrammingatlas.com/node/999482#atlas-section-pid-telemetry-code) | PID tuning telemetry | PID telemetry de tuning |
+| [atlas-section-pid-references](https://ftcprogrammingatlas.com/node/999482#atlas-section-pid-references) | Reading and links | Lectură și legături |
+| [atlas-section-pid-video](https://ftcprogrammingatlas.com/node/999482#atlas-section-pid-video) | Existing flywheel video | Clipul flywheel existent |
+| [atlas-section-pid-steady-state-plot](https://ftcprogrammingatlas.com/node/999482#atlas-section-pid-steady-state-plot) | PID — steady-state error and error area | PID — eroare staționară și arie de eroare |
+| [atlas-section-pid-variable-ff](https://ftcprogrammingatlas.com/node/999482#atlas-section-pid-variable-ff) | Practical connection: variable feedforward | Legătură practică: feedforward variabil |
+
+## Authored section index · Global node 999486
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-feedforward-introduction](https://ftcprogrammingatlas.com/node/999486#atlas-section-feedforward-introduction) | Feedforward: why do you need to exert effort even when the error is zero? | Feedforward: de ce trebuie să depui efort chiar când eroarea este zero? |
+| [atlas-section-feedforward-terms](https://ftcprogrammingatlas.com/node/999486#atlas-section-feedforward-terms) | 1. The formula, read piece by piece | 1. Formula, citită bucată cu bucată |
+| [atlas-section-feedforward-physics](https://ftcprogrammingatlas.com/node/999486#atlas-section-feedforward-physics) | 2. The connection to physics, without skipping steps | 2. Legătura cu fizica, fără a sări pași |
+| [atlas-section-feedforward-motor-model](https://ftcprogrammingatlas.com/node/999486#atlas-section-feedforward-motor-model) | Eliminate current to see where the coefficients come from | Elimină curentul ca să vezi de unde vin coeficienții |
+| [atlas-section-feedforward-voltage-conversion](https://ftcprogrammingatlas.com/node/999486#atlas-section-feedforward-voltage-conversion) | 3. Numerical example: from target to volts and then to power | 3. Exemplu numeric: de la țintă la volți și apoi la power |
+| [atlas-section-feedforward-compensation](https://ftcprogrammingatlas.com/node/999486#atlas-section-feedforward-compensation) | When to compensate feedforward and when to compensate the sum | Când compensezi feedforward-ul și când compensezi suma |
+| [atlas-section-feedforward-feasible-reference](https://ftcprogrammingatlas.com/node/999486#atlas-section-feedforward-feasible-reference) | The reference is feasible only within model limits | Referința este realizabilă numai în limitele modelului |
+| [atlas-section-feedforward-gravity](https://ftcprogrammingatlas.com/node/999486#atlas-section-feedforward-gravity) | 4. Arm versus lift: where does the cosine come from? | 4. Braț versus lift: de unde vine cosinusul? |
+| [atlas-section-feedforward-identification](https://ftcprogrammingatlas.com/node/999486#atlas-section-feedforward-identification) | 5. How do you identify the gains from data? | 5. Cum afli gain-urile din date? |
+| [atlas-section-feedforward-java](https://ftcprogrammingatlas.com/node/999486#atlas-section-feedforward-java) | Java examples | Exemple Java |
+| [atlas-section-feedforward-motor-code](https://ftcprogrammingatlas.com/node/999486#atlas-section-feedforward-motor-code) | Simple motor feedforward | Simple motor feedforward |
+| [atlas-section-feedforward-arm-code](https://ftcprogrammingatlas.com/node/999486#atlas-section-feedforward-arm-code) | Arm gravity feedforward | Arm gravity feedforward |
+| [atlas-section-feedforward-velocity-code](https://ftcprogrammingatlas.com/node/999486#atlas-section-feedforward-velocity-code) | Simple velocity feedforward | Feedforward simplu velocity |
+| [atlas-section-feedforward-voltage-code](https://ftcprogrammingatlas.com/node/999486#atlas-section-feedforward-voltage-code) | FF plus feedback | FF plus feedback |
+| [atlas-section-feedforward-feedback-code](https://ftcprogrammingatlas.com/node/999486#atlas-section-feedforward-feedback-code) | PID + feedforward | PID + feedforward |
+| [atlas-section-feedforward-variable](https://ftcprogrammingatlas.com/node/999486#atlas-section-feedforward-variable) | Variable feedforward — when the same line does not cover every velocity | Feedforward variabil — când aceeași dreaptă nu acoperă toate vitezele |
+| [atlas-section-feedforward-holding-curve](https://ftcprogrammingatlas.com/node/999486#atlas-section-feedforward-holding-curve) | 1. Holding curve and regression in Desmos | 1. Curba de menținere și regresia în Desmos |
+| [atlas-section-feedforward-target-profile](https://ftcprogrammingatlas.com/node/999486#atlas-section-feedforward-target-profile) | 2. Diagnose target steps separately | 2. Diagnostichează saltul între targeturi separat |
+| [atlas-section-feedforward-multiple-targets](https://ftcprogrammingatlas.com/node/999486#atlas-section-feedforward-multiple-targets) | Example: feedforward for multiple velocities | Exemplu: feedforward pentru mai multe viteze |
+| [atlas-section-feedforward-references](https://ftcprogrammingatlas.com/node/999486#atlas-section-feedforward-references) | From formula to test | De la formulă la test |
+
+## Authored section index · Global node 999487
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-robust-pid-introduction](https://ftcprogrammingatlas.com/node/999487#atlas-section-robust-pid-introduction) | Robust PID — saturation, anti-windup and derivative filtering | PID robust — saturare, anti-windup și derivative filtering |
+| [atlas-section-robust-pid-objectives](https://ftcprogrammingatlas.com/node/999487#atlas-section-robust-pid-objectives) | What you will know at the end | Ce vei ști la final |
+| [atlas-section-robust-pid-prerequisites](https://ftcprogrammingatlas.com/node/999487#atlas-section-robust-pid-prerequisites) | Prerequisites | Prerechizite |
+| [atlas-section-robust-pid-saturation](https://ftcprogrammingatlas.com/node/999487#atlas-section-robust-pid-saturation) | 1. Saturation | 1. Saturarea |
+| [atlas-section-robust-pid-windup](https://ftcprogrammingatlas.com/node/999487#atlas-section-robust-pid-windup) | 2. Integral windup | 2. Integral windup |
+| [atlas-section-robust-pid-conditional](https://ftcprogrammingatlas.com/node/999487#atlas-section-robust-pid-conditional) | 3. Conditional integration | 3. Conditional integration |
+| [atlas-section-robust-pid-back-calculation](https://ftcprogrammingatlas.com/node/999487#atlas-section-robust-pid-back-calculation) | 4. Back-calculation | 4. Back-calculation |
+| [atlas-section-robust-pid-derivative-kick](https://ftcprogrammingatlas.com/node/999487#atlas-section-robust-pid-derivative-kick) | 5. Derivative kick and D on measurement | 5. Derivative kick și D pe measurement |
+| [atlas-section-robust-pid-filter](https://ftcprogrammingatlas.com/node/999487#atlas-section-robust-pid-filter) | 6. Filtering the derivative versus filtering the entire measurement | 6. Filtrarea derivatei și filtrarea întregii măsurători |
+| [atlas-section-robust-pid-terms](https://ftcprogrammingatlas.com/node/999487#atlas-section-robust-pid-terms) | Terms and units | Termeni și unități |
+| [atlas-section-robust-pid-example](https://ftcprogrammingatlas.com/node/999487#atlas-section-robust-pid-example) | Worked example — HYPOTHETICAL EXAMPLE | Exemplu calculat — EXEMPLU IPOTETIC |
+| [atlas-section-robust-pid-conditional-demo](https://ftcprogrammingatlas.com/node/999487#atlas-section-robust-pid-conditional-demo) | Practical example | Exemplu practic |
+| [atlas-section-robust-pid-backcalc-fragment](https://ftcprogrammingatlas.com/node/999487#atlas-section-robust-pid-backcalc-fragment) | Snippet 2 — EXTENSION | Snippet 2 — EXTENSIE |
+| [atlas-section-robust-pid-diagnostics](https://ftcprogrammingatlas.com/node/999487#atlas-section-robust-pid-diagnostics) | Diagnostics: symptom → cause → check → remedy | Diagnostic: simptom → cauză → verificare → remediere |
+| [atlas-section-robust-pid-related](https://ftcprogrammingatlas.com/node/999487#atlas-section-robust-pid-related) | Related lessons | Lecții legate |
+| [atlas-section-robust-pid-limitations](https://ftcprogrammingatlas.com/node/999487#atlas-section-robust-pid-limitations) | When NOT to use it / when not to draw that conclusion | Când NU folosești / când nu tragi concluzia asta |
+| [atlas-section-robust-pid-key-points](https://ftcprogrammingatlas.com/node/999487#atlas-section-robust-pid-key-points) | What to note | Ce să îți notezi |
+| [atlas-section-robust-pid-references](https://ftcprogrammingatlas.com/node/999487#atlas-section-robust-pid-references) | Original sources and further reading | Surse originale și lectură suplimentară |
+| [atlas-section-robust-pid-actuator-limit](https://ftcprogrammingatlas.com/node/999487#atlas-section-robust-pid-actuator-limit) | From formula to an actuator that has limits | De la formulă la actuatorul care are limite |
+| [atlas-section-robust-pid-discretization](https://ftcprogrammingatlas.com/node/999487#atlas-section-robust-pid-discretization) | Why are there two formulas for the filter coefficient? | De ce există două formule pentru coeficientul filtrului? |
+| [atlas-section-robust-pid-conditional-code](https://ftcprogrammingatlas.com/node/999487#atlas-section-robust-pid-conditional-code) | Conditional integration anti-windup | Conditional integration anti-windup |
+| [atlas-section-robust-pid-filter-code](https://ftcprogrammingatlas.com/node/999487#atlas-section-robust-pid-filter-code) | Derivative on measurement + low-pass | Derivative on measurement + low-pass |
+| [atlas-section-robust-pid-settling-code](https://ftcprogrammingatlas.com/node/999487#atlas-section-robust-pid-settling-code) | Tolerance + settling time | Tolerance + settling time |
+| [atlas-section-robust-pid-backcalc-code](https://ftcprogrammingatlas.com/node/999487#atlas-section-robust-pid-backcalc-code) | Back-calculation anti-windup — integral contribution | Back-calculation anti-windup — integral contribution |
+| [atlas-section-robust-pid-pi-plot](https://ftcprogrammingatlas.com/node/999487#atlas-section-robust-pid-pi-plot) | PI — steady-state correction and overshoot at high Ki | PI — corecție staționară și overshoot la Ki mare |
+| [atlas-section-robust-pid-variable-ff](https://ftcprogrammingatlas.com/node/999487#atlas-section-robust-pid-variable-ff) | Practical connection: variable feedforward | Legătură practică: feedforward variabil |
+| [atlas-section-robust-pid-two-integrals](https://ftcprogrammingatlas.com/node/999487#atlas-section-robust-pid-two-integrals) | Same motor, same load, two integrals | Același motor, aceeași sarcină, două integrale |
+| [atlas-section-robust-pid-compare-aw](https://ftcprogrammingatlas.com/node/999487#atlas-section-robust-pid-compare-aw) | Same control step, three integral responses | Același pas de control, trei răspunsuri ale integralei |
+| [atlas-section-robust-pid-aw-links](https://ftcprogrammingatlas.com/node/999487#atlas-section-robust-pid-aw-links) | Compare the three anti-windup methods | Compară cele trei metode anti-windup |
+
+## Authored section index · Global node 999516
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-slew-intro](https://ftcprogrammingatlas.com/node/999516#atlas-section-slew-intro) | Soft Start & Slew Rate Limiting | Soft Start & Slew Rate Limiting |
+| [atlas-section-slew-objectives](https://ftcprogrammingatlas.com/node/999516#atlas-section-slew-objectives) | Learning outcomes | Ce vei ști la final |
+| [atlas-section-slew-prerequisites](https://ftcprogrammingatlas.com/node/999516#atlas-section-slew-prerequisites) | Prerequisites | Prerechizite |
+| [atlas-section-slew-slew-rate](https://ftcprogrammingatlas.com/node/999516#atlas-section-slew-slew-rate) | 1. Slew rate | 1. Slew rate |
+| [atlas-section-slew-up-down](https://ftcprogrammingatlas.com/node/999516#atlas-section-slew-up-down) | 2. Up vs down | 2. Up vs down |
+| [atlas-section-slew-filter-comparison](https://ftcprogrammingatlas.com/node/999516#atlas-section-slew-filter-comparison) | 3. Soft-start vs filter | 3. Soft-start vs filter |
+| [atlas-section-slew-shooter](https://ftcprogrammingatlas.com/node/999516#atlas-section-slew-shooter) | 4. Shooter caveat | 4. Shooter caveat |
+| [atlas-section-slew-units](https://ftcprogrammingatlas.com/node/999516#atlas-section-slew-units) | Terms and units | Termeni și unități |
+| [atlas-section-slew-hypothetical](https://ftcprogrammingatlas.com/node/999516#atlas-section-slew-hypothetical) | Worked example — HYPOTHETICAL EXAMPLE | Exemplu calculat — EXEMPLU IPOTETIC |
+| [atlas-section-slew-practical](https://ftcprogrammingatlas.com/node/999516#atlas-section-slew-practical) | Practical example | Exemplu practic |
+| [atlas-section-slew-diagnostics](https://ftcprogrammingatlas.com/node/999516#atlas-section-slew-diagnostics) | Diagnostics: symptom → cause → check → remedy | Diagnostic: simptom → cauză → verificare → remediere |
+| [atlas-section-slew-limits](https://ftcprogrammingatlas.com/node/999516#atlas-section-slew-limits) | When NOT to use this / when not to draw this conclusion | Când NU folosești / când nu tragi concluzia asta |
+| [atlas-section-slew-takeaways](https://ftcprogrammingatlas.com/node/999516#atlas-section-slew-takeaways) | Key takeaways | Ce să îți notezi |
+| [atlas-section-slew-sources](https://ftcprogrammingatlas.com/node/999516#atlas-section-slew-sources) | Original sources and further reading | Surse originale și lectură suplimentară |
+| [atlas-section-slew-time-and-stop](https://ftcprogrammingatlas.com/node/999516#atlas-section-slew-time-and-stop) | The ramp is calculated from time, and STOP bypasses it | Rampa se calculează din timp, iar STOP o ocolește |
+| [atlas-section-slew-verified-contracts](https://ftcprogrammingatlas.com/node/999516#atlas-section-slew-verified-contracts) | References for verified contracts | Referințe pentru contractele verificate |
+| [atlas-section-slew-java-limiter](https://ftcprogrammingatlas.com/node/999516#atlas-section-slew-java-limiter) | Reusable SlewRateLimiter | Reusable SlewRateLimiter |
+| [atlas-section-slew-driver-command](https://ftcprogrammingatlas.com/node/999516#atlas-section-slew-driver-command) | Slew-limited driver command | Slew-limited driver command |
+| [atlas-section-slew-velocity-target](https://ftcprogrammingatlas.com/node/999516#atlas-section-slew-velocity-target) | Slew-limited velocity target | Slew-limited velocity target |
+| [atlas-section-slew-target-jump](https://ftcprogrammingatlas.com/node/999516#atlas-section-slew-target-jump) | The target can jump. The wheel needs time. | Ținta poate să sară. Roata are nevoie de timp. |
+| [atlas-section-slew-reference-ramp](https://ftcprogrammingatlas.com/node/999516#atlas-section-slew-reference-ramp) | Direct step or velocity ramp? | Salt direct sau rampă de viteză? |
+| [atlas-section-slew-placement](https://ftcprogrammingatlas.com/node/999516#atlas-section-slew-placement) | Where do you place the limiter? | Unde pui limitatorul? |
+| [atlas-section-slew-sign-reversal](https://ftcprogrammingatlas.com/node/999516#atlas-section-slew-sign-reversal) | When reversing direction, when do you brake and when do you accelerate? | La inversarea sensului, când frânezi și când accelerezi? |
+| [atlas-section-slew-placement-demo](https://ftcprogrammingatlas.com/node/999516#atlas-section-slew-placement-demo) | Effect of limiter placement | Efectul poziției limitării |
+
+## Authored section index · Global node 999522
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-ema-ftc-intro](https://ftcprogrammingatlas.com/node/999522#atlas-section-ema-ftc-intro) | EMA in FTC — filtering velocity without hiding drops | EMA în FTC — filtrarea vitezei fără a ascunde căderile |
+| [atlas-section-ema-ftc-recurrence](https://ftcprogrammingatlas.com/node/999522#atlas-section-ema-ftc-recurrence) | The formula as a conversation between past and present | Formula ca o conversație între trecut și prezent |
+| [atlas-section-ema-ftc-memory](https://ftcprogrammingatlas.com/node/999522#atlas-section-ema-ftc-memory) | Why it is called exponential | De ce se numește exponential |
+| [atlas-section-ema-ftc-shooter-example](https://ftcprogrammingatlas.com/node/999522#atlas-section-ema-ftc-shooter-example) | A time-based example, not merely a magic alpha | Exemplu temporal, nu doar un alpha magic |
+| [atlas-section-ema-ftc-java-velocity](https://ftcprogrammingatlas.com/node/999522#atlas-section-ema-ftc-java-velocity) | Velocity EMA with variable dt | EMA pentru velocity cu dt variabil |
+| [atlas-section-ema-ftc-java-tau](https://ftcprogrammingatlas.com/node/999522#atlas-section-ema-ftc-java-tau) | EMA with tau | EMA cu tau |
+| [atlas-section-ema-ftc-decision-signal](https://ftcprogrammingatlas.com/node/999522#atlas-section-ema-ftc-decision-signal) | Separate the UI signal from the decision signal | Separă semnalul pentru UI de cel pentru decizie |
+| [atlas-section-ema-ftc-freshness](https://ftcprogrammingatlas.com/node/999522#atlas-section-ema-ftc-freshness) | What reaches READY, telemetry and control | Ce ajunge la READY, telemetrie și control |
+| [atlas-section-ema-ftc-references](https://ftcprogrammingatlas.com/node/999522#atlas-section-ema-ftc-references) | Sources and further reading | Surse și continuare |
+| [atlas-section-ema-ftc-graph](https://ftcprogrammingatlas.com/node/999522#atlas-section-ema-ftc-graph) | EMA — smoothing and delay | EMA — netezire și întârziere |
+| [atlas-section-ema-ftc-physical-time](https://ftcprogrammingatlas.com/node/999522#atlas-section-ema-ftc-physical-time) | From samples to physical time | De la probe la timp fizic |
+
+## Authored section index · Global node 999523
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-pid-2dof-introduction](https://ftcprogrammingatlas.com/node/999523#atlas-section-pid-2dof-introduction) | PID 2DOF — beta, gamma and derivative kick | PID 2DOF — beta, gamma și derivative kick |
+| [atlas-section-pid-2dof-pid-reminder](https://ftcprogrammingatlas.com/node/999523#atlas-section-pid-2dof-pid-reminder) | Reminder: P, I and D | Reamintire: P, I și D |
+| [atlas-section-pid-2dof-formula](https://ftcprogrammingatlas.com/node/999523#atlas-section-pid-2dof-formula) | The 2DOF formula and each symbol | Formula 2DOF și fiecare simbol |
+| [atlas-section-pid-2dof-two-paths](https://ftcprogrammingatlas.com/node/999523#atlas-section-pid-2dof-two-paths) | Two independent controller paths, not two integral errors | Două căi independente în regulator, nu două erori integrale |
+| [atlas-section-pid-2dof-target-disturbance-calculation](https://ftcprogrammingatlas.com/node/999523#atlas-section-pid-2dof-target-disturbance-calculation) | Calculation: a target step and a ball are different experiments | Calcul: saltul targetului și bila sunt experimente diferite |
+| [atlas-section-pid-2dof-java-demo](https://ftcprogrammingatlas.com/node/999523#atlas-section-pid-2dof-java-demo) | Java experiment — target step and velocity drop | Experiment Java — treaptă de țintă și cădere de viteză |
+| [atlas-section-pid-2dof-filter-derivation](https://ftcprogrammingatlas.com/node/999523#atlas-section-pid-2dof-filter-derivation) | Where does the discrete derivative filter come from? | De unde vine filtrul derivativ discret? |
+| [atlas-section-pid-2dof-beta-offset](https://ftcprogrammingatlas.com/node/999523#atlas-section-pid-2dof-beta-offset) | Beta can produce a large offset | Beta poate produce un offset mare |
+| [atlas-section-pid-2dof-equilibrium-feasibility](https://ftcprogrammingatlas.com/node/999523#atlas-section-pid-2dof-equilibrium-feasibility) | Equilibrium when beta is not 1 | Echilibrul când beta nu este 1 |
+| [atlas-section-pid-2dof-discrete-implementation](https://ftcprogrammingatlas.com/node/999523#atlas-section-pid-2dof-discrete-implementation) | Discrete implementation and its limitations | Implementarea discretă și limitele ei |
+| [atlas-section-pid-2dof-antiwindup-policy](https://ftcprogrammingatlas.com/node/999523#atlas-section-pid-2dof-antiwindup-policy) | Complete implementation: candidate order and external limits | Implementarea completă: ordinea candidatului și limitele externe |
+| [atlas-section-pid-2dof-java-controller](https://ftcprogrammingatlas.com/node/999523#atlas-section-pid-2dof-java-controller) | PID 2DOF — teaching structure | PID 2DOF — structură didactică |
+| [atlas-section-pid-2dof-measurement-feedback](https://ftcprogrammingatlas.com/node/999523#atlas-section-pid-2dof-measurement-feedback) | Why beta changes the setpoint response without changing measurement gain | De ce beta schimbă răspunsul la țintă fără să schimbe câștigul pe măsurare |
+| [atlas-section-pid-2dof-linear-closed-loop](https://ftcprogrammingatlas.com/node/999523#atlas-section-pid-2dof-linear-closed-loop) | University extension: paths in the linear closed-loop model | Extensie universitară: căile din modelul liniar în buclă închisă |
+| [atlas-section-pid-2dof-references](https://ftcprogrammingatlas.com/node/999523#atlas-section-pid-2dof-references) | Sources and further reading | Surse și continuare |
+| [atlas-section-pid-2dof-second-example](https://ftcprogrammingatlas.com/node/999523#atlas-section-pid-2dof-second-example) | Example: target jump and load variation | Exemplu: salt în țintă și variația sarcinii |
+| [atlas-section-pid-2dof-derivative-lab](https://ftcprogrammingatlas.com/node/999523#atlas-section-pid-2dof-derivative-lab) | Compare the three D signals | Compară cele trei semnale D |
+
+## Authored section index · Global node 999558
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-lqr-introduction](https://ftcprogrammingatlas.com/node/999558#atlas-section-lqr-introduction) | LQR — optimal control with Q and R | LQR — control optim cu Q și R |
+| [atlas-section-lqr-cost](https://ftcprogrammingatlas.com/node/999558#atlas-section-lqr-cost) | 1. From error to cost | 1. De la eroare la un cost |
+| [atlas-section-lqr-weight-units](https://ftcprogrammingatlas.com/node/999558#atlas-section-lqr-weight-units) | Units and quadratic cost | Unitățile și forma pătratică a costului |
+| [atlas-section-lqr-scalar-example](https://ftcprogrammingatlas.com/node/999558#atlas-section-lqr-scalar-example) | 2. A complete example, without large matrices | 2. Un exemplu complet, fără matrice mari |
+| [atlas-section-lqr-scalar-code](https://ftcprogrammingatlas.com/node/999558#atlas-section-lqr-scalar-code) | Scalar LQR — offline Riccati | LQR scalar — Riccati offline |
+| [atlas-section-lqr-equilibrium](https://ftcprogrammingatlas.com/node/999558#atlas-section-lqr-equilibrium) | 3. How do you track a reference? | 3. Cum urmărești o referință? |
+| [atlas-section-lqr-validation](https://ftcprogrammingatlas.com/node/999558#atlas-section-lqr-validation) | 4. What to check before using the Control Hub | 4. Ce verifici înainte de Control Hub |
+| [atlas-section-lqr-scalar-riccati](https://ftcprogrammingatlas.com/node/999558#atlas-section-lqr-scalar-riccati) | Where does the Riccati equation in the scalar example come from? | De unde vine ecuația Riccati în exemplul scalar? |
+| [atlas-section-lqr-riccati](https://ftcprogrammingatlas.com/node/999558#atlas-section-lqr-riccati) | Discrete Riccati equation for multiple states | Ecuația Riccati discretă pentru mai multe stări |
+| [atlas-section-lqr-continuous-lift](https://ftcprogrammingatlas.com/node/999558#atlas-section-lqr-continuous-lift) | Two states. Why a lift must know its velocity too | Două stări. De ce liftul trebuie să știe și viteza |
+| [atlas-section-lqr-continuous-riccati](https://ftcprogrammingatlas.com/node/999558#atlas-section-lqr-continuous-riccati) | From future cost to instantaneous input | Din costul viitor la comanda instantanee |
+| [atlas-section-lqr-sampled-design](https://ftcprogrammingatlas.com/node/999558#atlas-section-lqr-sampled-design) | Continuous and discrete design are distinct problems | Proiectarea continuă și discretă sunt probleme diferite |
+| [atlas-section-lqr-references](https://ftcprogrammingatlas.com/node/999558#atlas-section-lqr-references) | Documentation and further reading | Documentație și continuare |
+| [atlas-section-lqr-lab](https://ftcprogrammingatlas.com/node/999558#atlas-section-lqr-lab) | The cost function | Funcția de cost |
+
+## Authored section index · Global node 999559
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-mpc-introduction](https://ftcprogrammingatlas.com/node/999559#atlas-section-mpc-introduction) | MPC — Model Predictive Control with constraints | MPC — Model Predictive Control cu constraints |
+| [atlas-section-mpc-model](https://ftcprogrammingatlas.com/node/999559#atlas-section-mpc-model) | 1. What does it optimize? | 1. Ce optimizează? |
+| [atlas-section-mpc-cost](https://ftcprogrammingatlas.com/node/999559#atlas-section-mpc-cost) | The discrete problem: cost, horizon and feasible set | Problema discretă: cost, orizont și mulțimea fezabilă |
+| [atlas-section-mpc-sequence-cost](https://ftcprogrammingatlas.com/node/999559#atlas-section-mpc-sequence-cost) | How do we calculate the cost of a sequence? | Cum calculăm costul unei secvențe? |
+| [atlas-section-mpc-enumeration-example](https://ftcprogrammingatlas.com/node/999559#atlas-section-mpc-enumeration-example) | 2. Example with 27 sequences | 2. Exemplu cu 27 de secvențe |
+| [atlas-section-mpc-enumeration-code](https://ftcprogrammingatlas.com/node/999559#atlas-section-mpc-enumeration-code) | Illustrative MPC — 27 sequences with a deadline | MPC didactic — 27 secvențe cu deadline |
+| [atlas-section-mpc-deadline](https://ftcprogrammingatlas.com/node/999559#atlas-section-mpc-deadline) | 3. Deadline and expired solutions | 3. Deadline și soluții expirate |
+| [atlas-section-mpc-result-contract](https://ftcprogrammingatlas.com/node/999559#atlas-section-mpc-result-contract) | What does the loop do with the solver's response? | Ce face bucla cu răspunsul solverului? |
+| [atlas-section-mpc-fallback](https://ftcprogrammingatlas.com/node/999559#atlas-section-mpc-fallback) | 4. Fallback is part of the controller | 4. Fallback-ul face parte din controller |
+| [atlas-section-mpc-replan-example](https://ftcprogrammingatlas.com/node/999559#atlas-section-mpc-replan-example) | Example. The plan changes after a disturbance | Exemplu. Planul se schimbă după o perturbare |
+| [atlas-section-mpc-recursive-feasibility](https://ftcprogrammingatlas.com/node/999559#atlas-section-mpc-recursive-feasibility) | Feasible now. But what happens after applying the first input? | Fezabil acum. Dar după ce aplici prima comandă? |
+| [atlas-section-mpc-two-step-cost](https://ftcprogrammingatlas.com/node/999559#atlas-section-mpc-two-step-cost) | How do you choose a plan when multiple options exist? | Cum alegi planul când există mai multe variante? |
+| [atlas-section-mpc-feasibility-loss](https://ftcprogrammingatlas.com/node/999559#atlas-section-mpc-feasibility-loss) | When the proof no longer applies | Când dovada încetează să se aplice |
+| [atlas-section-mpc-references](https://ftcprogrammingatlas.com/node/999559#atlas-section-mpc-references) | Documentation and further reading | Documentație și continuare |
+| [atlas-section-mpc-video](https://ftcprogrammingatlas.com/node/999559#atlas-section-mpc-video) | Video: the intuition behind the method | Video: intuiția din spatele metodei |
+| [atlas-section-mpc-lab](https://ftcprogrammingatlas.com/node/999559#atlas-section-mpc-lab) | Try receding-horizon optimization | Încearcă optimizarea recurentă |
+
+## Authored section index · Global node 999627
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-pole-placement-model](https://ftcprogrammingatlas.com/node/999627#atlas-section-pole-placement-model) | Can you choose the response first and only then the PI gains? | Poți alege întâi răspunsul și abia după aceea câștigurile PI? |
+| [atlas-section-pole-placement-gain-formulas](https://ftcprogrammingatlas.com/node/999627#atlas-section-pole-placement-gain-formulas) | Choosing poles and general gain formulae | Alegerea polilor și formula generală a câștigurilor |
+| [atlas-section-pole-placement-step-responses](https://ftcprogrammingatlas.com/node/999627#atlas-section-pole-placement-step-responses) | Two step responses with identical poles | Două răspunsuri la treaptă cu aceiași poli |
+| [atlas-section-pole-placement-reference-zeros](https://ftcprogrammingatlas.com/node/999627#atlas-section-pole-placement-reference-zeros) | The same difference, viewed through zeros | Aceeași diferență, văzută prin zerouri |
+| [atlas-section-pole-placement-sampled-poles](https://ftcprogrammingatlas.com/node/999627#atlas-section-pole-placement-sampled-poles) | The same PI, two sampling periods | Același PI, două perioade de eșantionare |
+| [atlas-section-pole-placement-discrete-design](https://ftcprogrammingatlas.com/node/999627#atlas-section-pole-placement-discrete-design) | Direct design of the sampled PI | Proiectarea directă a PI-ului eșantionat |
+| [atlas-section-pole-placement-references](https://ftcprogrammingatlas.com/node/999627#atlas-section-pole-placement-references) | The prerequisite for the characteristic polynomial | Prerechizitul pentru polinomul caracteristic |
+
+## Authored section index · Global node 999690
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-aw-backcalc-introduction](https://ftcprogrammingatlas.com/node/999690#atlas-section-aw-backcalc-introduction) | The controller can receive feedback about its own command | Regulatorul poate primi feedback chiar despre propria comandă |
+| [atlas-section-aw-backcalc-law](https://ftcprogrammingatlas.com/node/999690#atlas-section-aw-backcalc-law) | A controlled echo of the difference | Un ecou controlat al diferenței |
+| [atlas-section-aw-backcalc-tracking-equilibrium](https://ftcprogrammingatlas.com/node/999690#atlas-section-aw-backcalc-tracking-equilibrium) | Local memory equilibrium: it is not always the actuator limit | Echilibrul local al memoriei: nu este întotdeauna limita actuatorului |
+| [atlas-section-aw-backcalc-java](https://ftcprogrammingatlas.com/node/999690#atlas-section-aw-backcalc-java) | Java implementation of correction based on the executed command | Implementare Java a corecției din comanda executată |
+| [atlas-section-aw-backcalc-local-convergence](https://ftcprogrammingatlas.com/node/999690#atlas-section-aw-backcalc-local-convergence) | When does increasing gain become a problem? | Când creșterea câștigului devine o problemă? |
+| [atlas-section-aw-backcalc-discrete-tracking](https://ftcprogrammingatlas.com/node/999690#atlas-section-aw-backcalc-discrete-tracking) | Discretization and meaning of the contraction factor | Discretizarea și sensul factorului de contracție |
+| [atlas-section-aw-backcalc-zero-error](https://ftcprogrammingatlas.com/node/999690#atlas-section-aw-backcalc-zero-error) | Why the integral sometimes needs to unwind even when e remains zero | De ce uneori integrala trebuie descărcată chiar când e rămâne zero |
+| [atlas-section-aw-backcalc-timing](https://ftcprogrammingatlas.com/node/999690#atlas-section-aw-backcalc-timing) | Loop timing is part of tuning | Timpul buclei este o parte din reglaj |
+| [atlas-section-aw-backcalc-executed-command](https://ftcprogrammingatlas.com/node/999690#atlas-section-aw-backcalc-executed-command) | What do you compare when feedforward and the power cap come after PI? | Ce compari când feedforward-ul și plafonul de putere vin după PI? |
+| [atlas-section-aw-backcalc-tracking-chain](https://ftcprogrammingatlas.com/node/999690#atlas-section-aw-backcalc-tracking-chain) | Command chain, limitation and cascaded loops | Lanț de comandă, limitare și bucle în cascadă |
+
+## Authored section index · Global node 999691
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-aw-clamp-introduction](https://ftcprogrammingatlas.com/node/999691#atlas-section-aw-clamp-introduction) | Set the limit in units you can interpret | Pune limita în unitatea pe care o poți interpreta |
+| [atlas-section-aw-clamp-state-versus-output](https://ftcprogrammingatlas.com/node/999691#atlas-section-aw-clamp-state-versus-output) | Limit the state before or after multiplication? | Limitează starea înainte sau după înmulțire? |
+| [atlas-section-aw-clamp-projection](https://ftcprogrammingatlas.com/node/999691#atlas-section-aw-clamp-projection) | Limiting as projection onto an interval | Limitarea ca proiecție pe interval |
+| [atlas-section-aw-clamp-java](https://ftcprogrammingatlas.com/node/999691#atlas-section-aw-clamp-java) | Java implementation of integral term limiting | Implementare Java a limitării termenului integral |
+| [atlas-section-aw-clamp-limits](https://ftcprogrammingatlas.com/node/999691#atlas-section-aw-clamp-limits) | What remains unresolved? | Ce parte rămâne nerezolvată? |
+| [atlas-section-aw-clamp-feasible-integral](https://ftcprogrammingatlas.com/node/999691#atlas-section-aw-clamp-feasible-integral) | Instantaneous integral headroom and steady-state error | Spațiul instantaneu al integralei și eroarea staționară |
+| [atlas-section-aw-clamp-worked-iteration](https://ftcprogrammingatlas.com/node/999691#atlas-section-aw-clamp-worked-iteration) | Work through the first three iterations on paper | Construiește primele trei iterații pe hârtie |
+| [atlas-section-aw-clamp-headroom-example](https://ftcprogrammingatlas.com/node/999691#atlas-section-aw-clamp-headroom-example) | Compare two limits using the same step input | Compară două limite apăsând aceeași treaptă |
+| [atlas-section-aw-clamp-telemetry](https://ftcprogrammingatlas.com/node/999691#atlas-section-aw-clamp-telemetry) | Look separately at P, I, F and the applied output | Uită-te separat la P, I, F și la ieșirea aplicată |
+| [atlas-section-aw-clamp-gain-change](https://ftcprogrammingatlas.com/node/999691#atlas-section-aw-clamp-gain-change) | What does the motor see when you change the gain from Dashboard? | Ce vede motorul când schimbi câștigul din Dashboard? |
+| [atlas-section-aw-clamp-bumpless-transfer](https://ftcprogrammingatlas.com/node/999691#atlas-section-aw-clamp-bumpless-transfer) | Changing mode without a command jump | Schimbarea regimului fără salt de comandă |
+
+## Authored section index · Global node 999692
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-aw-conditional-introduction](https://ftcprogrammingatlas.com/node/999692#atlas-section-aw-conditional-introduction) | Stop integrating only when it pushes further into saturation | Oprește integrarea doar când împinge mai adânc în saturație |
+| [atlas-section-aw-conditional-sign-rule](https://ftcprogrammingatlas.com/node/999692#atlas-section-aw-conditional-sign-rule) | The sign rule | Regula de semne |
+| [atlas-section-aw-conditional-distance-to-limit](https://ftcprogrammingatlas.com/node/999692#atlas-section-aw-conditional-distance-to-limit) | The sign rule as a direction of distance to the limit | Regula de semne ca direcție a distanței față de limită |
+| [atlas-section-aw-conditional-java](https://ftcprogrammingatlas.com/node/999692#atlas-section-aw-conditional-java) | Java implementation of the sign rule | Implementare Java a regulii de semne |
+| [atlas-section-aw-conditional-executed-command](https://ftcprogrammingatlas.com/node/999692#atlas-section-aw-conditional-executed-command) | Read the difference at the correct stage | Citește diferența în etapa corectă |
+| [atlas-section-aw-conditional-direction-example](https://ftcprogrammingatlas.com/node/999692#atlas-section-aw-conditional-direction-example) | Track the sign of the step, not the “saturated” label | Urmărește semnul pasului, nu eticheta „saturat” |
+| [atlas-section-aw-conditional-timing](https://ftcprogrammingatlas.com/node/999692#atlas-section-aw-conditional-timing) | Choose when to update the state | Alege când actualizezi starea |
+| [atlas-section-aw-conditional-candidate-example](https://ftcprogrammingatlas.com/node/999692#atlas-section-aw-conditional-candidate-example) | The boundary case, calculated over three iterations | Cazul de la limită, calculat pe trei iterații |
+| [atlas-section-aw-conditional-candidate-policies](https://ftcprogrammingatlas.com/node/999692#atlas-section-aw-conditional-candidate-policies) | Three boundary policies: current decision, candidate decision or partial step | Trei politici la frontieră: decizie curentă, candidat sau pas parțial |
+| [atlas-section-aw-conditional-tolerance](https://ftcprogrammingatlas.com/node/999692#atlas-section-aw-conditional-tolerance) | Numerical precision and telemetry | Precizie numerică și telemetrie |
+
+## Authored section index · Global node 999695
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-low-pass-intro](https://ftcprogrammingatlas.com/node/999695#atlas-section-low-pass-intro) | Do seven samples always mean the same duration? | Șapte probe înseamnă mereu aceeași durată? |
+| [atlas-section-low-pass-coefficient](https://ftcprogrammingatlas.com/node/999695#atlas-section-low-pass-coefficient) | Derivation of the coefficient | Deducerea coeficientului |
+| [atlas-section-low-pass-java-implementation](https://ftcprogrammingatlas.com/node/999695#atlas-section-low-pass-java-implementation) | Java implementation of the time-derived coefficient | Implementare Java a coeficientului calculat din timp |
+| [atlas-section-low-pass-continuous-frequency](https://ftcprogrammingatlas.com/node/999695#atlas-section-low-pass-continuous-frequency) | Which frequencies pass through? | Care frecvențe trec? |
+| [atlas-section-low-pass-discrete-frequency](https://ftcprogrammingatlas.com/node/999695#atlas-section-low-pass-discrete-frequency) | Frequency response of the discrete recurrence | Răspunsul în frecvență al recurenței discrete |
+| [atlas-section-low-pass-noise](https://ftcprogrammingatlas.com/node/999695#atlas-section-low-pass-noise) | How much noise does it remove, and what cannot it remove? | Cât zgomot elimină și ce nu poate elimina? |
+| [atlas-section-low-pass-elapsed-example](https://ftcprogrammingatlas.com/node/999695#atlas-section-low-pass-elapsed-example) | Compute the same 100 ms using different iteration counts | Calculează aceleași 100 ms cu iterații diferite |
+| [atlas-section-low-pass-frequency-example](https://ftcprogrammingatlas.com/node/999695#atlas-section-low-pass-frequency-example) | Read a frequency plot using two points | Citește un grafic de frecvență cu două puncte |
+| [atlas-section-low-pass-sample-contract](https://ftcprogrammingatlas.com/node/999695#atlas-section-low-pass-sample-contract) | Where the formula ends and the sensor contract begins | Unde se termină formula și unde începe contractul senzorului |
+
+203 newly authored keys across this macro-lot; cumulative 544, verified in the live B11 publication and database readback. The existing complementary-filter node 999553 gained an exact reminder to the canonical first-order low-pass coefficient; all 13 prior keys retained.
