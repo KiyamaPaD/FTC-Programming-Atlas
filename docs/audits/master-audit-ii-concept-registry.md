@@ -1,6 +1,6 @@
 # Master Audit II · Canonical concept registry
 
-Status as of 31 December 2026, through B7. This registry complements the A0 candidate ownership map; it is not learner-facing content. Only verified authored section links are listed as active. Do not invent anchors for unreviewed content. A canonical concept owns its full explanation; secondary lessons should give a short reminder and local symbol definitions with an exact-section link, not duplicate the derivation.
+Status as of 31 December 2026, through B10. This registry complements the A0 candidate ownership map; it is not learner-facing content. Only verified authored section links are listed as active. Do not invent anchors for unreviewed content. A canonical concept owns its full explanation; secondary lessons should give a short reminder and local symbol definitions with an exact-section link, not duplicate the derivation.
 
 ## Canonical and introductory concepts — A2
 
@@ -447,3 +447,183 @@ Next: B9 uncertainty foundations in 999552 under A0; retain existing probability
 | [atlas-section-uncertainty-references](https://ftcprogrammingatlas.com/node/999552#atlas-section-uncertainty-references) | Academic references and further reading | Referințe academice și continuare |
 
 Next: B10 999560 identification and least squares foundations under A0. Audit Pedro/Road Runner regression, LQR/MPC and B9 statistical foundations; library-specific algorithms remain in their nodes.
+
+## Canonical estimation, identification and state-space concepts — B10
+
+| Owner | Scope and section index |
+| --- | --- |
+| [999553](https://ftcprogrammingatlas.com/node/999553#atlas-section-complementary-introduction) | Complementary filter, short arc, two sampling clocks, frequency response and limitations. |
+| [999554](https://ftcprogrammingatlas.com/node/999554#atlas-section-kalman-1d-introduction) | Scalar Kalman predictor and correction, optimal scalar gain, covariance per interval, missing samples, steady-state and innovations. |
+| [999555](https://ftcprogrammingatlas.com/node/999555#atlas-section-ekf-introduction) | Nonlinear planar motion/measurement models, Jacobians, EKF prediction/correction, local uncertainty, timing and limitations. |
+| [999557](https://ftcprogrammingatlas.com/node/999557#atlas-section-state-space-introduction) | State-space dimensions, exact forced linear discretization, finite-horizon observability/controllability, Luenberger predictor form. |
+| [999560](https://ftcprogrammingatlas.com/node/999560#atlas-section-identification-model) | Inverse problem; experiment design; regression, OLS, rank/conditioning, residuals, nonlinear and weighted estimation, validation and model limits. |
+| [999561](https://ftcprogrammingatlas.com/node/999561#atlas-section-controller-choice-introduction) | Comparative engineering acceptance, metrics, matched assumptions and constraints; algorithm derivations remain in dedicated nodes. |
+| [999626](https://ftcprogrammingatlas.com/node/999626#atlas-section-pedro-regression-response) | Pedro-specific regression, plateau/log transform and braking interpretation; universal least squares belongs to 999560. |
+| [999629](https://ftcprogrammingatlas.com/node/999629#atlas-section-roadrunner-regression-introduction) | Road Runner forward ramp regression, model assumptions and sampling/excitation; universal fit mathematics belongs to 999560. |
+| [999696](https://ftcprogrammingatlas.com/node/999696#atlas-section-matrix-kalman-introduction) | Linear discrete matrix Kalman recurrence, matrix gain and Joseph form, observability, acceleration process models and timing. |
+
+## Authored section index · Global node 999553
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-complementary-introduction](https://ftcprogrammingatlas.com/node/999553#atlas-section-complementary-introduction) | Complementary Filter — simple fusion before Kalman | Complementary Filter — fusion simplu înainte de Kalman |
+| [atlas-section-complementary-prediction](https://ftcprogrammingatlas.com/node/999553#atlas-section-complementary-prediction) | 1. Prediction from angular velocity | 1. Predicția din viteza unghiulară |
+| [atlas-section-complementary-short-arc](https://ftcprogrammingatlas.com/node/999553#atlas-section-complementary-short-arc) | 2. Correction must follow the short arc | 2. Corecția trebuie să urmeze arcul scurt |
+| [atlas-section-complementary-wrap-code](https://ftcprogrammingatlas.com/node/999553#atlas-section-complementary-wrap-code) | Wrap radians | Wrap radians |
+| [atlas-section-complementary-predict-correct-code](https://ftcprogrammingatlas.com/node/999553#atlas-section-complementary-predict-correct-code) | Complementary heading | Complementary heading |
+| [atlas-section-complementary-timing](https://ftcprogrammingatlas.com/node/999553#atlas-section-complementary-timing) | Two sampling clocks, three instants | Două ceasuri de eșantionare, trei momente |
+| [atlas-section-complementary-frequency](https://ftcprogrammingatlas.com/node/999553#atlas-section-complementary-frequency) | 3. Time constant and observation frequency | 3. Constanta de timp și frecvența observațiilor |
+| [atlas-section-complementary-frequency-response](https://ftcprogrammingatlas.com/node/999553#atlas-section-complementary-frequency-response) | Why is it called complementary? (extension) | De ce se numește complementar? (extensie) |
+| [atlas-section-complementary-gate-code](https://ftcprogrammingatlas.com/node/999553#atlas-section-complementary-gate-code) | Wrapped complementary heading | Wrapped complementary heading |
+| [atlas-section-complementary-limitations](https://ftcprogrammingatlas.com/node/999553#atlas-section-complementary-limitations) | 4. Real limitations | 4. Limite reale |
+| [atlas-section-complementary-example](https://ftcprogrammingatlas.com/node/999553#atlas-section-complementary-example) | Example. Three observations after drift | Exemplu. Trei observații după o derivă |
+| [atlas-section-complementary-bias-latency](https://ftcprogrammingatlas.com/node/999553#atlas-section-complementary-bias-latency) | Separate camera delay from gyroscope drift | Separă întârzierea camerei de deriva giroscopului |
+| [atlas-section-complementary-references](https://ftcprogrammingatlas.com/node/999553#atlas-section-complementary-references) | Documentation and further reading | Documentație și continuare |
+
+## Authored section index · Global node 999554
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-kalman-1d-introduction](https://ftcprogrammingatlas.com/node/999554#atlas-section-kalman-1d-introduction) | Kalman Filter 1D — prediction, correction and Kalman gain | Kalman Filter 1D — prediction, correction și Kalman gain |
+| [atlas-section-kalman-1d-model](https://ftcprogrammingatlas.com/node/999554#atlas-section-kalman-1d-model) | 1. The model and symbols | 1. Modelul și simbolurile |
+| [atlas-section-kalman-1d-gain](https://ftcprogrammingatlas.com/node/999554#atlas-section-kalman-1d-gain) | 2. Where does gain K come from? | 2. De unde vine gain-ul K? |
+| [atlas-section-kalman-1d-example](https://ftcprogrammingatlas.com/node/999554#atlas-section-kalman-1d-example) | 3. Complete calculation | 3. Calcul complet |
+| [atlas-section-kalman-1d-scalar-code](https://ftcprogrammingatlas.com/node/999554#atlas-section-kalman-1d-scalar-code) | Scalar Kalman 1D | Kalman 1D scalar |
+| [atlas-section-kalman-1d-timestamped-code](https://ftcprogrammingatlas.com/node/999554#atlas-section-kalman-1d-timestamped-code) | Scalar Kalman | Scalar Kalman |
+| [atlas-section-kalman-1d-timing](https://ftcprogrammingatlas.com/node/999554#atlas-section-kalman-1d-timing) | The estimation time matters | Momentul estimării contează |
+| [atlas-section-kalman-1d-q-r-time](https://ftcprogrammingatlas.com/node/999554#atlas-section-kalman-1d-q-r-time) | 4. Q/R, dt and real data | 4. Q/R, dt și datele reale |
+| [atlas-section-kalman-1d-variance-code](https://ftcprogrammingatlas.com/node/999554#atlas-section-kalman-1d-variance-code) | Measure static sensor noise | Measure static sensor noise |
+| [atlas-section-kalman-1d-missing](https://ftcprogrammingatlas.com/node/999554#atlas-section-kalman-1d-missing) | Continuation of the calculation. What happens when a sample is missing? | Continuarea calculului. Ce se întâmplă când lipsește o probă? |
+| [atlas-section-kalman-1d-steady-state](https://ftcprogrammingatlas.com/node/999554#atlas-section-kalman-1d-steady-state) | Why can gain become nearly constant? (extension) | De ce poate câștigul să devină aproape constant? (extensie) |
+| [atlas-section-kalman-1d-innovation](https://ftcprogrammingatlas.com/node/999554#atlas-section-kalman-1d-innovation) | Measure noise, then check prediction | Măsoară zgomotul, apoi verifică predicția |
+| [atlas-section-kalman-1d-references](https://ftcprogrammingatlas.com/node/999554#atlas-section-kalman-1d-references) | Documentation and further reading | Documentație și continuare |
+| [atlas-section-kalman-1d-video](https://ftcprogrammingatlas.com/node/999554#atlas-section-kalman-1d-video) | Video: intuition behind the method | Video: intuiția din spatele metodei |
+| [atlas-section-kalman-1d-vector](https://ftcprogrammingatlas.com/node/999554#atlas-section-kalman-1d-vector) | From a number to a vector | De la un număr la un vector |
+
+## Authored section index · Global node 999555
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-ekf-introduction](https://ftcprogrammingatlas.com/node/999555#atlas-section-ekf-introduction) | EKF: when the robot model is not linear | EKF: când modelul robotului nu este liniar |
+| [atlas-section-ekf-model](https://ftcprogrammingatlas.com/node/999555#atlas-section-ekf-model) | State, input and an explicit planar model | Starea, intrarea și modelul planar explicit |
+| [atlas-section-ekf-motion-jacobian](https://ftcprogrammingatlas.com/node/999555#atlas-section-ekf-motion-jacobian) | Motion Jacobian: sensitivity around the estimate | Jacobianul mișcării: sensibilitate în jurul estimării |
+| [atlas-section-ekf-local-approximation](https://ftcprogrammingatlas.com/node/999555#atlas-section-ekf-local-approximation) | Why and when does the Jacobian approximation work? | De ce și când aproximarea cu un Jacobian funcționează? |
+| [atlas-section-ekf-jacobian-verification](https://ftcprogrammingatlas.com/node/999555#atlas-section-ekf-jacobian-verification) | Analytical and numerical verification of the Jacobian | Validarea analitică și numerică a Jacobianului |
+| [atlas-section-ekf-prediction](https://ftcprogrammingatlas.com/node/999555#atlas-section-ekf-prediction) | Nonlinear state prediction and local covariance propagation | Predicția neliniară a stării și propagarea locală a covarianței |
+| [atlas-section-ekf-measurement-jacobian](https://ftcprogrammingatlas.com/node/999555#atlas-section-ekf-measurement-jacobian) | Measurement: why H is not always the identity | Măsurarea: de ce H nu este mereu identitatea |
+| [atlas-section-ekf-correction](https://ftcprogrammingatlas.com/node/999555#atlas-section-ekf-correction) | Correction: nonlinear innovation and Joseph update | Corecția: inovația neliniară și actualizarea Joseph |
+| [atlas-section-ekf-coupling-example](https://ftcprogrammingatlas.com/node/999555#atlas-section-ekf-coupling-example) | Example: a Y measurement can correct heading | Exemplu: o măsurare pe Y poate corecta orientarea |
+| [atlas-section-ekf-observability](https://ftcprogrammingatlas.com/node/999555#atlas-section-ekf-observability) | Nonlinear observability and the limitations of a single landmark | Observabilitate neliniară și limitele unui singur reper |
+| [atlas-section-ekf-timing](https://ftcprogrammingatlas.com/node/999555#atlas-section-ekf-timing) | Correct at capture time, then replay the trajectory | Corectează la timpul capturii, apoi reia traiectoria |
+| [atlas-section-ekf-limitations](https://ftcprogrammingatlas.com/node/999555#atlas-section-ekf-limitations) | What an EKF does not solve and how to assess its model | Ce nu rezolvă EKF și cum îi evaluăm modelul |
+| [atlas-section-ekf-references](https://ftcprogrammingatlas.com/node/999555#atlas-section-ekf-references) | Prerequisites, documentation and references | Prerechizite, documentație și referințe |
+
+## Authored section index · Global node 999557
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-state-space-introduction](https://ftcprogrammingatlas.com/node/999557#atlas-section-state-space-introduction) | State-Space Control — x, A, B, C, D without magic | State-Space Control — x, A, B, C, D fără magie |
+| [atlas-section-state-space-model](https://ftcprogrammingatlas.com/node/999557#atlas-section-state-space-model) | 1. State, input, output | 1. Stare, intrare, ieșire |
+| [atlas-section-state-space-dimensions](https://ftcprogrammingatlas.com/node/999557#atlas-section-state-space-dimensions) | Dimensions come from what goes in and what comes out | Dimensiunile vin din ce intră și ce iese |
+| [atlas-section-state-space-lift](https://ftcprogrammingatlas.com/node/999557#atlas-section-state-space-lift) | 2. An ideal lift, calculated on paper | 2. Un lift ideal, calculat pe hârtie |
+| [atlas-section-state-space-flywheel](https://ftcprogrammingatlas.com/node/999557#atlas-section-state-space-flywheel) | 3. Flywheel and exact scalar discretization | 3. Flywheel și discretizare exactă scalară |
+| [atlas-section-state-space-scalar-zoh](https://ftcprogrammingatlas.com/node/999557#atlas-section-state-space-scalar-zoh) | Exactly discretized scalar model | Model scalar discretizat exact |
+| [atlas-section-state-space-limits](https://ftcprogrammingatlas.com/node/999557#atlas-section-state-space-limits) | 4. What does the model hide? | 4. Ce ascunde modelul? |
+| [atlas-section-state-space-encoder](https://ftcprogrammingatlas.com/node/999557#atlas-section-state-space-encoder) | Example. How does an encoder reveal a lift's velocity? | Exemplu. Cum află encoderul viteza unui lift? |
+| [atlas-section-state-space-rank-tests](https://ftcprogrammingatlas.com/node/999557#atlas-section-state-space-rank-tests) | Two questions, two rank tests | Două întrebări, două teste de rang |
+| [atlas-section-state-space-observer](https://ftcprogrammingatlas.com/node/999557#atlas-section-state-space-observer) | Build a state observer from encoder position | Construiește un observator de stare din poziția encoderului |
+| [atlas-section-state-space-references](https://ftcprogrammingatlas.com/node/999557#atlas-section-state-space-references) | Documentation and further reading | Documentație și continuare |
+| [atlas-section-state-space-prerequisites](https://ftcprogrammingatlas.com/node/999557#atlas-section-state-space-prerequisites) | Physical model and prerequisites | Model fizic și prerechizite |
+
+## Authored section index · Global node 999560
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-identification-model](https://ftcprogrammingatlas.com/node/999560#atlas-section-identification-model) | System Identification — how to obtain a model from data | System Identification — cum obții un model din date |
+| [atlas-section-identification-inverse-problem](https://ftcprogrammingatlas.com/node/999560#atlas-section-identification-inverse-problem) | The inverse problem: from response back to model | Problema inversă: din răspuns înapoi la model |
+| [atlas-section-identification-measurements](https://ftcprogrammingatlas.com/node/999560#atlas-section-identification-measurements) | 1. What do we measure? | 1. Ce măsurăm? |
+| [atlas-section-identification-dataset-columns](https://ftcprogrammingatlas.com/node/999560#atlas-section-identification-dataset-columns) | Identification dataset columns | Identification dataset columns |
+| [atlas-section-identification-experimental-design](https://ftcprogrammingatlas.com/node/999560#atlas-section-identification-experimental-design) | Experimental design and measurement provenance | Proiectarea experimentului și proveniența măsurărilor |
+| [atlas-section-identification-least-squares](https://ftcprogrammingatlas.com/node/999560#atlas-section-identification-least-squares) | The least-squares criterion | Criteriul celor mai mici pătrate |
+| [atlas-section-identification-linear-regression](https://ftcprogrammingatlas.com/node/999560#atlas-section-identification-linear-regression) | Simple linear regression: where does the slope come from? | Regresia liniară simplă: de unde apare panta? |
+| [atlas-section-identification-feedforward-fit](https://ftcprogrammingatlas.com/node/999560#atlas-section-identification-feedforward-fit) | 2. A fit you can calculate yourself | 2. Un fit pe care îl poți calcula singur |
+| [atlas-section-identification-steady-fit-code](https://ftcprogrammingatlas.com/node/999560#atlas-section-identification-steady-fit-code) | Fit kS/kV on steady-state data | Fit kS/kV pe date steady-state |
+| [atlas-section-identification-design-matrix](https://ftcprogrammingatlas.com/node/999560#atlas-section-identification-design-matrix) | From a line to multiple parameters: the design matrix | De la dreaptă la mai mulți parametri: matricea de design |
+| [atlas-section-identification-normal-equations](https://ftcprogrammingatlas.com/node/999560#atlas-section-identification-normal-equations) | Normal equations and the minimum as a projection | Ecuațiile normale și minimul ca proiecție |
+| [atlas-section-identification-identifiability](https://ftcprogrammingatlas.com/node/999560#atlas-section-identification-identifiability) | Identifiability: what can the experiment distinguish? | Identificabilitate: ce poate distinge experimentul? |
+| [atlas-section-identification-conditioning](https://ftcprogrammingatlas.com/node/999560#atlas-section-identification-conditioning) | Conditioning: unique does not mean precise | Condiționarea: unic nu înseamnă precis |
+| [atlas-section-identification-numerical-solution](https://ftcprogrammingatlas.com/node/999560#atlas-section-identification-numerical-solution) | Numerical solution: why not invert the matrix directly? | Rezolvarea numerică: de ce nu inversăm direct matricea? |
+| [atlas-section-identification-dynamic-identification](https://ftcprogrammingatlas.com/node/999560#atlas-section-identification-dynamic-identification) | 3. Dynamic data and the derivative | 3. Date dinamice și derivata |
+| [atlas-section-identification-discrete-dynamics](https://ftcprogrammingatlas.com/node/999560#atlas-section-identification-discrete-dynamics) | Dynamic identification: discrete and physical parameters | Identificare dinamică: parametri discreți și fizici |
+| [atlas-section-identification-step-response-example](https://ftcprogrammingatlas.com/node/999560#atlas-section-identification-step-response-example) | Build a model from two plateaus and a threshold crossing | Construiește un model din două platouri și o trecere de prag |
+| [atlas-section-identification-optimization](https://ftcprogrammingatlas.com/node/999560#atlas-section-identification-optimization) | When parameters no longer appear linearly: optimization | Când parametrii nu mai apar liniar: optimizarea |
+| [atlas-section-identification-weighted-least-squares](https://ftcprogrammingatlas.com/node/999560#atlas-section-identification-weighted-least-squares) | Weights, uncertainties and regressor errors | Ponderi, incertitudini și erori ale regresorilor |
+| [atlas-section-identification-regularization](https://ftcprogrammingatlas.com/node/999560#atlas-section-identification-regularization) | Regularization and trade-offs | Regularizare și compromisuri |
+| [atlas-section-identification-residuals](https://ftcprogrammingatlas.com/node/999560#atlas-section-identification-residuals) | 4. Validation and residuals | 4. Validation și reziduuri |
+| [atlas-section-identification-residual-code](https://ftcprogrammingatlas.com/node/999560#atlas-section-identification-residual-code) | Residual computation | Residual computation |
+| [atlas-section-identification-validation](https://ftcprogrammingatlas.com/node/999560#atlas-section-identification-validation) | Checking independent runs: what do metrics measure? | Verificarea pe rulări independente: ce măsoară metricile? |
+| [atlas-section-identification-validation-example](https://ftcprogrammingatlas.com/node/999560#atlas-section-identification-validation-example) | Example. A good fit, but error on a new run | Exemplu. Model bun la fit, eroare pe o rulare nouă |
+| [atlas-section-identification-model-limits](https://ftcprogrammingatlas.com/node/999560#atlas-section-identification-model-limits) | Transfer to FTC: from identification to model improvement | Transferul în FTC: de la identificare la îmbunătățirea modelului |
+| [atlas-section-identification-references](https://ftcprogrammingatlas.com/node/999560#atlas-section-identification-references) | Documentation and further reading | Documentație și continuare |
+
+## Authored section index · Global node 999561
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-controller-choice-introduction](https://ftcprogrammingatlas.com/node/999561#atlas-section-controller-choice-introduction) | PID vs LQR vs MPC — when is the complexity worthwhile? | PID vs LQR vs MPC — când merită complexitatea |
+| [atlas-section-controller-choice-comparison](https://ftcprogrammingatlas.com/node/999561#atlas-section-controller-choice-comparison) | 1. Compare the same problem | 1. Compară aceeași problemă |
+| [atlas-section-controller-choice-ftc-cases](https://ftcprogrammingatlas.com/node/999561#atlas-section-controller-choice-ftc-cases) | 2. Three FTC situations | 2. Trei situații FTC |
+| [atlas-section-controller-choice-protocol](https://ftcprogrammingatlas.com/node/999561#atlas-section-controller-choice-protocol) | 3. A fair comparison protocol | 3. Un protocol de comparație corect |
+| [atlas-section-controller-choice-complexity](https://ftcprogrammingatlas.com/node/999561#atlas-section-controller-choice-complexity) | 4. When should you move to a more complex method? | 4. Când treci la o metodă mai complexă? |
+| [atlas-section-controller-choice-mean-error](https://ftcprogrammingatlas.com/node/999561#atlas-section-controller-choice-mean-error) | Example. Why mean error does not choose the controller | Exemplu. De ce eroarea medie nu alege controllerul |
+| [atlas-section-controller-choice-braking](https://ftcprogrammingatlas.com/node/999561#atlas-section-controller-choice-braking) | The same lift, two decisions before a limit | Același lift, două decizii înaintea unei limite |
+| [atlas-section-controller-choice-feedback](https://ftcprogrammingatlas.com/node/999561#atlas-section-controller-choice-feedback) | Feedback from position and velocity | Feedback din poziție și viteză |
+| [atlas-section-controller-choice-constrained-plan](https://ftcprogrammingatlas.com/node/999561#atlas-section-controller-choice-constrained-plan) | Choose two inputs before the first movement | Alege două comenzi înainte de prima mișcare |
+| [atlas-section-controller-choice-references](https://ftcprogrammingatlas.com/node/999561#atlas-section-controller-choice-references) | Documentation and further reading | Documentație și continuare |
+
+## Authored section index · Global node 999626
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-pedro-regression-response](https://ftcprogrammingatlas.com/node/999626#atlas-section-pedro-regression-response) | Regression in Pedro AutoTune. Why does it take a logarithm? | Regresia din Pedro AutoTune. De ce ia logaritm? |
+| [atlas-section-pedro-regression-logarithmic-loss](https://ftcprogrammingatlas.com/node/999626#atlas-section-pedro-regression-logarithmic-loss) | The logarithmic transformation changes the criterion | Transformarea logaritmică schimbă criteriul |
+| [atlas-section-pedro-regression-plateau-bias](https://ftcprogrammingatlas.com/node/999626#atlas-section-pedro-regression-plateau-bias) | What changes if you estimated the plateau too high? | Ce se schimbă dacă ai estimat prea sus platoul? |
+| [atlas-section-pedro-regression-braking-model](https://ftcprogrammingatlas.com/node/999626#atlas-section-pedro-regression-braking-model) | What do the terms in the stopping model tell us? | Ce spun termenii din modelul de oprire? |
+| [atlas-section-pedro-regression-braking-identifiability](https://ftcprogrammingatlas.com/node/999626#atlas-section-pedro-regression-braking-identifiability) | Stopping coefficients: what distinguishes two speeds? | Coeficienții de oprire: ce separă două viteze? |
+
+## Authored section index · Global node 999629
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-roadrunner-regression-introduction](https://ftcprogrammingatlas.com/node/999629#atlas-section-roadrunner-regression-introduction) | Where does the Forward Ramp line come from? | De unde vine dreapta din Forward Ramp? |
+| [atlas-section-roadrunner-regression-least-squares-reminder](https://ftcprogrammingatlas.com/node/999629#atlas-section-roadrunner-regression-least-squares-reminder) | Why square the errors? | De ce pătrățim erorile? |
+| [atlas-section-roadrunner-regression-four-points](https://ftcprogrammingatlas.com/node/999629#atlas-section-roadrunner-regression-four-points) | Complete calculation using four points | Calcul complet pe patru puncte |
+| [atlas-section-roadrunner-regression-version](https://ftcprogrammingatlas.com/node/999629#atlas-section-roadrunner-regression-version) | What does the Road Runner graph show? | Ce arată graficul din Road Runner? |
+| [atlas-section-roadrunner-regression-ramp-data](https://ftcprogrammingatlas.com/node/999629#atlas-section-roadrunner-regression-ramp-data) | Forward Ramp: what does one (v,V) pair represent? | Forward Ramp: ce reprezintă o pereche (v,V)? |
+| [atlas-section-roadrunner-regression-omitted-acceleration](https://ftcprogrammingatlas.com/node/999629#atlas-section-roadrunner-regression-omitted-acceleration) | How can a line fit perfectly and still predict incorrectly? | Cum poate o dreaptă să se potrivească perfect și să prezică greșit? |
+| [atlas-section-roadrunner-regression-omitted-variable-bias](https://ftcprogrammingatlas.com/node/999629#atlas-section-roadrunner-regression-omitted-variable-bias) | Effect of omitted acceleration for general data | Efectul accelerației omise pentru date arbitrare |
+| [atlas-section-roadrunner-regression-separate-effects](https://ftcprogrammingatlas.com/node/999629#atlas-section-roadrunner-regression-separate-effects) | How do you check that the data can separate the effects? | Cum verifici dacă datele pot separa efectele? |
+| [atlas-section-roadrunner-regression-calibration-validation](https://ftcprogrammingatlas.com/node/999629#atlas-section-roadrunner-regression-calibration-validation) | From ramp coefficients to control | De la coeficienții ramp la control |
+| [atlas-section-roadrunner-regression-resources](https://ftcprogrammingatlas.com/node/999629#atlas-section-roadrunner-regression-resources) | Calculate the regression | Calculează regresia |
+
+## Authored section index · Global node 999696
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-matrix-kalman-introduction](https://ftcprogrammingatlas.com/node/999696#atlas-section-matrix-kalman-introduction) | How can you estimate something the sensor does not measure directly? | Cum estimezi ceva ce senzorul nu măsoară direct? |
+| [atlas-section-matrix-kalman-model](https://ftcprogrammingatlas.com/node/999696#atlas-section-matrix-kalman-model) | State, time and the linear model | Starea, timpul și modelul liniar |
+| [atlas-section-matrix-kalman-assumptions](https://ftcprogrammingatlas.com/node/999696#atlas-section-matrix-kalman-assumptions) | Assumptions of a linear Kalman filter | Ipotezele unui filtru Kalman liniar |
+| [atlas-section-matrix-kalman-prediction](https://ftcprogrammingatlas.com/node/999696#atlas-section-matrix-kalman-prediction) | State and covariance prediction | Predicția stării și a covarianței |
+| [atlas-section-matrix-kalman-innovation](https://ftcprogrammingatlas.com/node/999696#atlas-section-matrix-kalman-innovation) | Innovation: the information a measurement brings | Inovația: informația pe care o aduce măsurarea |
+| [atlas-section-matrix-kalman-gain](https://ftcprogrammingatlas.com/node/999696#atlas-section-matrix-kalman-gain) | Where does Kalman gain come from? | De unde vine câștigul Kalman? |
+| [atlas-section-matrix-kalman-joseph](https://ftcprogrammingatlas.com/node/999696#atlas-section-matrix-kalman-joseph) | Covariance update: why the Joseph form? | Actualizarea covarianței: de ce forma Joseph? |
+| [atlas-section-matrix-kalman-coupling-example](https://ftcprogrammingatlas.com/node/999696#atlas-section-matrix-kalman-coupling-example) | Small numbers: a camera corrects velocity | Numere mici: o cameră corectează viteza |
+| [atlas-section-matrix-kalman-worked-example](https://ftcprogrammingatlas.com/node/999696#atlas-section-matrix-kalman-worked-example) | A complete step from prediction to correction | Un pas complet de la predicție la corecție |
+| [atlas-section-matrix-kalman-observability](https://ftcprogrammingatlas.com/node/999696#atlas-section-matrix-kalman-observability) | Observability is more than a nonzero gain | Observabilitatea este mai mult decât un câștig nenul |
+| [atlas-section-matrix-kalman-fixed-observer](https://ftcprogrammingatlas.com/node/999696#atlas-section-matrix-kalman-fixed-observer) | Connection to a fixed-gain observer | Legătura cu observatorul cu câștig fix |
+| [atlas-section-matrix-kalman-process-noise](https://ftcprogrammingatlas.com/node/999696#atlas-section-matrix-kalman-process-noise) | How do we build Q from unknown acceleration? | Cum construim Q dintr-o accelerație necunoscută? |
+| [atlas-section-matrix-kalman-timing](https://ftcprogrammingatlas.com/node/999696#atlas-section-matrix-kalman-timing) | Missing frames, repeated frames and delayed measurements | Cadre lipsă, cadre repetate și observații întârziate |
+| [atlas-section-matrix-kalman-validation](https://ftcprogrammingatlas.com/node/999696#atlas-section-matrix-kalman-validation) | From matrices to experimental validation | De la matrice la validare experimentală |
+| [atlas-section-matrix-kalman-references](https://ftcprogrammingatlas.com/node/999696#atlas-section-matrix-kalman-references) | Links and references for further study | Legături și referințe pentru aprofundare |
+
+119 newly authored keys across this macro-lot; cumulative 341, verified in the live B10 publication and database readback.

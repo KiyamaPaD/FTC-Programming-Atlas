@@ -1,0 +1,184 @@
+id,title,category,primary_review,provisional_depth,ro_chars,en_chars,closure
+999030,Introducere în FIRST,FTC Fundamentals,F cross-site,T2_TECH_SOURCE_SEMANTIC,33610,32772,OPEN
+999032,Introducere în programarea FTC,FTC SDK,Existing A2/B passes,REVIEWED_SCOPED,33902,33820,OPEN
+999469,Android Studio în FTC — interfață și workflow,General FTC Programming,G Android Studio/tools,T2_TECH_SOURCE_SEMANTIC,48850,48970,OPEN
+999470,Bazele Java pentru FTC,Java & OOP,F cross-site,T2_TECH_SOURCE_SEMANTIC,21846,21787,OPEN
+999471,OpModes în FTC,FTC SDK,F cross-site,T2_TECH_SOURCE_SEMANTIC,21694,22009,OPEN
+999472,HardwareMap și configurarea hardware,FTC SDK,F cross-site,T2_TECH_SOURCE_SEMANTIC,17351,17944,OPEN
+999473,DC Motors în FTC,FTC SDK,D model/control,T1_DEEP_SEMANTIC,20529,21057,OPEN
+999474,Servos în FTC,FTC SDK,D model/control,T1_DEEP_SEMANTIC,28785,29787,OPEN
+999475,Gamepad în FTC,FTC SDK,F cross-site,T2_TECH_SOURCE_SEMANTIC,17066,17221,OPEN
+999476,Telemetry și debugging în FTC,FTC SDK,G Android Studio/tools,T2_TECH_SOURCE_SEMANTIC,16576,16789,OPEN
+999477,Senzori în FTC,FTC SDK,D model/control,T1_DEEP_SEMANTIC,20144,20800,OPEN
+999478,IMU și orientarea robotului,FTC SDK,D model/control,T1_DEEP_SEMANTIC,16055,16130,OPEN
+999479,Mecanum drive în FTC,TeleOp & Gamepad,D model/control,T1_DEEP_SEMANTIC,13810,14255,OPEN
+999480,Arhitectura codului FTC — hardware classes și subsystems,Command Architecture,F cross-site,T3_EDITORIAL_SEMANTIC,17887,18228,OPEN
+999481,State machines în FTC,State Machines,F cross-site,T3_EDITORIAL_SEMANTIC,16059,16528,OPEN
+999482,"PID în FTC — feedback, eroare și P/I/D",Control Loops,D model/control,T1_DEEP_SEMANTIC,20759,21473,OPEN
+999483,Cablarea și conectarea hardware-ului FTC,FTC SDK,F cross-site,T2_TECH_SOURCE_SEMANTIC,29725,29733,OPEN
+999484,FTC Dashboard,FTC Dashboard & Telemetry,H libraries,T2_TECH_SOURCE_SEMANTIC,42688,42358,OPEN
+999485,"Encodere în FTC — ticks, RPM, gear ratio și distanță",Motors & Servos,D model/control,T1_DEEP_SEMANTIC,13118,13553,OPEN
+999486,"Feedforward în FTC — kS, kV, kA și kG",Control Loops,D model/control,T1_DEEP_SEMANTIC,23675,24039,OPEN
+999487,"PID robust — saturare, anti-windup și derivative filtering",Control Loops,D model/control,T1_DEEP_SEMANTIC,17823,18186,OPEN
+999488,"FTC Motor Velocity — setVelocity(), REV PIDF și controller custom",Control Loops,D model/control,T1_DEEP_SEMANTIC,12945,13022,OPEN
+999489,"Odometrie în FTC — dead wheels, pose și coordinate frames",Localization & Odometry,D model/control,T1_DEEP_SEMANTIC,8740,9000,OPEN
+999490,"Power Diagnostics — battery sag, current și brownout",Performance & Reliability,D model/control,T1_DEEP_SEMANTIC,24797,25028,OPEN
+999491,REV Lynx — Bulk Caching AUTO vs MANUAL,Performance & Reliability,D model/control,T1_DEEP_SEMANTIC,11389,11296,OPEN
+999492,"Data Validity & Freshness — null, NaN și stale data",Performance & Reliability,D model/control,T1_DEEP_SEMANTIC,9431,9389,OPEN
+999493,"REV Hardware Client — firmware, logs, backup și diagnostic",Debugging & Troubleshooting,F cross-site,T2_TECH_SOURCE_SEMANTIC,86359,85267,OPEN
+999494,"Experimentation & Reproducibility — CSV, A/B/A și Utility OpModes",Testing & Simulation,E research,T1_DEEP_SEMANTIC,8622,8700,OPEN
+999495,"Step Response & Tuning Lab — rise time, overshoot și settling",Testing & Simulation,E research,T1_DEEP_SEMANTIC,11112,11320,OPEN
+999496,"goBILDA Pinpoint V2 — setup, Pose2D și diagnostics",Localization & Odometry,D model/control,T1_DEEP_SEMANTIC,11046,11246,OPEN
+999497,"Pedro Pathing — Follower, Foresight și tuning",Autonomous,H libraries,T2_TECH_SOURCE_SEMANTIC,10555,10831,OPEN
+999498,Autonomous → TeleOp Pose Handoff,Localization & Odometry,D model/control,T1_DEEP_SEMANTIC,10201,10459,OPEN
+999499,"HuskyLens în FTC — I²C, algorithms și Color Recognition",Sensors,C vision and cameras,T1_DEEP_SEMANTIC,8622,8502,OPEN
+999500,"Robust HuskyLens Detection — filtering, confirmation și fallback",Sensors,C vision and cameras,T1_DEEP_SEMANTIC,8522,8554,OPEN
+999501,"Limelight 3A în FTC — setup, pipelines și status",Vision & OpenCV,C vision and cameras,T1_DEEP_SEMANTIC,9147,9010,OPEN
+999502,"Limelight Result Validity — staleness, latency și botpose gating",Vision & OpenCV,C vision and cameras,T1_DEEP_SEMANTIC,9100,8994,OPEN
+999503,"AprilTag Geometry — camera pose, ftcPose și robotPose",AprilTag,C vision and cameras,T1_DEEP_SEMANTIC,9627,9674,OPEN
+999504,VisionPortal & OpenCV Color Processing,Vision & OpenCV,C vision and cameras,T1_DEEP_SEMANTIC,9881,9734,OPEN
+999505,"Vision + Odometry Fusion — gating, latency și relocalization",Localization & Odometry,C vision and cameras,T1_DEEP_SEMANTIC,9614,9657,OPEN
+999506,Dual Independent Shooter & Backspin,Control Loops,D model/control,T1_DEEP_SEMANTIC,8087,8207,OPEN
+999507,"Flywheel Characterization — command, velocity, voltage și current",Motors & Servos,D model/control,T1_DEEP_SEMANTIC,9576,9918,OPEN
+999508,Flywheel Recovery — velocity drop și recovery time,Motors & Servos,D model/control,T1_DEEP_SEMANTIC,10285,10379,OPEN
+999509,"Shooter READY — tolerance, hysteresis și operator feedback",Control Loops,D model/control,T1_DEEP_SEMANTIC,6218,6393,OPEN
+999510,Shooter → Transfer Timing — non-blocking shot cadence,Control Loops,D model/control,T1_DEEP_SEMANTIC,7655,7783,OPEN
+999511,"Axon MAX MK2 & Programmer MK2 — limits, inversion și analog feedback",Motors & Servos,D model/control,T1_DEEP_SEMANTIC,24009,24511,OPEN
+999512,Intake Jam Detection & Recovery,Performance & Reliability,D model/control,T1_DEEP_SEMANTIC,9134,9346,OPEN
+999513,"GitHub PR Workflow — branches, review, merge și rollback",Competition Workflow,G Android Studio/tools,T2_TECH_SOURCE_SEMANTIC,14617,14694,OPEN
+999514,"Runtime Safety & Watchdogs — timeouts, safe stop și fault containment",Performance & Reliability,D model/control,T1_DEEP_SEMANTIC,24011,23726,OPEN
+999515,"FTC Research Methodology — provenance, evidence și reproducible claims",Testing & Simulation,E research,T1_DEEP_SEMANTIC,8342,8360,OPEN
+999516,Soft Start & Slew Rate Limiting,Control Loops,D model/control,T1_DEEP_SEMANTIC,11363,11652,OPEN
+999517,"Current-Aware Motor Control — alerts, derating și stall protection",Control Loops,D model/control,T1_DEEP_SEMANTIC,8378,8658,OPEN
+999518,Flywheel Alternatives — Bang-Bang & Take-Back-Half,Control Loops,D model/control,T1_DEEP_SEMANTIC,7992,8079,OPEN
+999519,"Motion Profiles — trapezoid, constraints și reference tracking",Control Loops,D model/control,T1_DEEP_SEMANTIC,13282,13543,OPEN
+999520,"Shooter Mechanics — compresie, hood și intrare repetabilă",Control Loops,D model/control,T1_DEEP_SEMANTIC,6865,6928,OPEN
+999521,"Flywheel Physics — inerție, energie și forța asupra bilei",Control Loops,D model/control,T1_DEEP_SEMANTIC,15481,15684,OPEN
+999522,EMA în FTC — filtrarea vitezei fără a ascunde căderile,Control Loops,D model/control,T1_DEEP_SEMANTIC,6450,6585,OPEN
+999523,"PID 2DOF — beta, gamma și derivative kick",Control Loops,D model/control,T1_DEEP_SEMANTIC,9425,9601,OPEN
+999524,"FTC Runtime — referințe Java, GC și timp de loop",Performance & Reliability,D model/control,T1_DEEP_SEMANTIC,8558,8583,OPEN
+999525,"Shooter Calibration Lab — o bilă, două bile, patru bile",Testing & Simulation,E research,T1_DEEP_SEMANTIC,5844,6056,OPEN
+999526,FTC SDK Advanced Hardware APIs — VoltageSensor și DcMotorEx,FTC SDK,F cross-site,T2_TECH_SOURCE_SEMANTIC,10843,10823,OPEN
+999527,"FTC SDK Navigation Types — Pose2D, Pose3D, Quaternion și Units",FTC SDK,C vision and cameras,T1_DEEP_SEMANTIC,9089,9182,OPEN
+999528,"FTC SDK Raw I/O — Analog, Digital, I²C și PWM",Hardware Configuration,D model/control,T1_DEEP_SEMANTIC,12456,12554,OPEN
+999529,"LynxModule Deep Dive — hubs, RS-485 și bulk I/O",FTC SDK,F cross-site,T2_TECH_SOURCE_SEMANTIC,17385,17520,OPEN
+999530,RobotLog & Match Diagnostics — logs care chiar salvează un meci,Debugging & Troubleshooting,G Android Studio/tools,T2_TECH_SOURCE_SEMANTIC,54829,55241,OPEN
+999531,"Gradle & Maven în FTC — group, artifact, version și transitive dependencies",General FTC Programming,G Android Studio/tools,T2_TECH_SOURCE_SEMANTIC,16090,16392,OPEN
+999532,Dependency Conflicts în FTC — exclusions fără magie neagră,General FTC Programming,G Android Studio/tools,T2_TECH_SOURCE_SEMANTIC,9081,9243,OPEN
+999533,"Sloth — hot reload, @Pinned și full install",General FTC Programming,G Android Studio/tools,T2_TECH_SOURCE_SEMANTIC,8049,8012,OPEN
+999534,"Slothboard, FTC Dashboard & Panels — cine îl înlocuiește pe cine",FTC Dashboard & Telemetry,G Android Studio/tools,T2_TECH_SOURCE_SEMANTIC,7587,7545,OPEN
+999535,"FTC Library Map — SDK, Pedro, Road Runner, Ivy, NextFTC, FTCLib",FTC SDK,H libraries,T2_TECH_SOURCE_SEMANTIC,7852,7874,OPEN
+999536,"Command Architecture — scheduler, subsystem, requirement și lifecycle",Command Architecture,H libraries,T2_TECH_SOURCE_SEMANTIC,6676,6695,OPEN
+999537,"Ivy — commands, priorities, requirements și Pedro integration",Command Architecture,H libraries,T2_TECH_SOURCE_SEMANTIC,8290,8365,OPEN
+999538,"NextFTC v2 — Mechanism, Commands, Hardware și Control",Command Architecture,H libraries,T2_TECH_SOURCE_SEMANTIC,7397,7418,OPEN
+999539,"FTCLib Command-Based — CommandScheduler, groups și CommandOpMode",FTCLib,H libraries,T2_TECH_SOURCE_SEMANTIC,8859,9036,OPEN
+999540,FSM vs Ivy vs NextFTC vs FTCLib — cum alegi arhitectura,Command Architecture,H libraries,T2_TECH_SOURCE_SEMANTIC,6477,6582,OPEN
+999541,"Pedro 3 Deep Dive — Follower, Foresight și architecture",Autonomous,H libraries,T2_TECH_SOURCE_SEMANTIC,13764,13813,OPEN
+999542,"Pedro 3 Constraints — velocity, acceleration, braking și endpoints",Autonomous,H libraries,T2_TECH_SOURCE_SEMANTIC,12290,12579,OPEN
+999543,"Pedro 3 AutoTune, Debugging și Dynamic Pathing",Autonomous,H libraries,T2_TECH_SOURCE_SEMANTIC,9636,9801,OPEN
+999544,"Road Runner 1.0.x — core, actions, ftc și architecture",Autonomous,H libraries,T2_TECH_SOURCE_SEMANTIC,10595,10634,OPEN
+999545,"Road Runner Actions — sequential, parallel și cooperative execution",Autonomous,H libraries,T2_TECH_SOURCE_SEMANTIC,10623,10693,OPEN
+999546,"Road Runner 1.0 — tuning, constraints, pose mapping și cancellation",Autonomous,H libraries,T2_TECH_SOURCE_SEMANTIC,12522,12594,OPEN
+999547,"Threads în FTC — concurrency, scheduling și costul real",Java & OOP,F cross-site,T2_TECH_SOURCE_SEMANTIC,15267,15372,OPEN
+999548,"Shared State — volatile, synchronized și atomics",Java & OOP,F cross-site,T2_TECH_SOURCE_SEMANTIC,7297,7388,OPEN
+999549,"Mutex, Semaphore și Deadlock — semaforul pe bune",Java & OOP,F cross-site,T2_TECH_SOURCE_SEMANTIC,6805,6860,OPEN
+999550,Producer–Consumer & ExecutorService — workers fără haos,Java & OOP,F cross-site,T2_TECH_SOURCE_SEMANTIC,7772,7758,OPEN
+999551,"FTC Real-Time-ish Design — loop jitter, deadlines și non-blocking",Performance & Reliability,D model/control,T1_DEEP_SEMANTIC,5590,5663,OPEN
+999552,"State Estimation — state, measurement, noise și covariance",Localization & Odometry,Existing A2/B passes,REVIEWED_SCOPED,46567,45416,OPEN
+999553,Complementary Filter — fusion simplu înainte de Kalman,Localization & Odometry,B10 estimation/identification/state-space,B10_CANDIDATE,7964,8153,OPEN
+999554,"Kalman Filter 1D — prediction, correction și Kalman gain",Localization & Odometry,B10 estimation/identification/state-space,B10_CANDIDATE,8405,8672,OPEN
+999555,EKF pentru robot — nonlinear motion și Jacobians,Localization & Odometry,B10 estimation/identification/state-space,B10_CANDIDATE,8114,8292,OPEN
+999556,"Vision Fusion — latency, gating și Mahalanobis distance",Localization & Odometry,C vision and cameras,T1_DEEP_SEMANTIC,6592,6718,OPEN
+999557,"State-Space Control — x, A, B, C, D fără magie",Control Loops,B10 estimation/identification/state-space,B10_CANDIDATE,10132,10445,OPEN
+999558,LQR — control optim cu Q și R,Control Loops,D model/control,T1_DEEP_SEMANTIC,9655,9892,OPEN
+999559,MPC — Model Predictive Control cu constraints,Control Loops,D model/control,T1_DEEP_SEMANTIC,10084,10360,OPEN
+999560,System Identification — cum obții un model din date,Testing & Simulation,B10 estimation/identification/state-space,B10_CANDIDATE,7979,8273,OPEN
+999561,PID vs LQR vs MPC — când merită complexitatea,Control Loops,B10 estimation/identification/state-space,B10_CANDIDATE,9200,9395,OPEN
+999562,Localization vs Mapping vs SLAM — ce problemă rezolvi,Localization & Odometry,D model/control,T1_DEEP_SEMANTIC,8172,8254,OPEN
+999563,Landmarks & Data Association — ce observație aparține cui,Localization & Odometry,D model/control,T1_DEEP_SEMANTIC,10061,10168,OPEN
+999564,Pose Graph & Loop Closure — corectarea drift-ului global,Localization & Odometry,D model/control,T1_DEEP_SEMANTIC,10281,10558,OPEN
+999565,SLAM în FTC — când este util și când este overkill,Localization & Odometry,D model/control,T1_DEEP_SEMANTIC,10183,10096,OPEN
+999566,"Kinematics & Coordinate Transforms — forward, inverse, robot-centric și field-centric",Localization & Odometry,D model/control,T1_DEEP_SEMANTIC,8849,8935,OPEN
+999567,AprilTag Clusters & SDK 12.0 — Single vs Cluster detections,AprilTag,C vision and cameras,T1_DEEP_SEMANTIC,9172,9073,OPEN
+999568,"Vision Performance & Camera Lifecycle — FPS, resolution, decimation și CPU",Vision & OpenCV,C vision and cameras,T1_DEEP_SEMANTIC,9382,9274,OPEN
+999569,"Simulation & Offline Testing — pure Java, replay și EOCV-Sim",Testing & Simulation,E research,T1_DEEP_SEMANTIC,8362,8403,OPEN
+999570,"Mechanism State Machines — intake, transfer, jam și override",State Machines,F cross-site,T3_EDITORIAL_SEMANTIC,5199,5381,OPEN
+999571,Beam-break Projectile Detection — timing fără ghicit,Sensors,D model/control,T1_DEEP_SEMANTIC,5547,5696,OPEN
+999572,"Driver Station — stări, E-STOP, warning-uri și erori",Debugging & Troubleshooting,F cross-site,T2_TECH_SOURCE_SEMANTIC,10191,10430,OPEN
+999573,"Driver Hub — pornire, baterie, USB și recuperare",Hardware Configuration,D model/control,T1_DEEP_SEMANTIC,18153,18161,OPEN
+999574,"Comunicații FTC — Wi-Fi, ping, deconectări și diagnostic",Debugging & Troubleshooting,F cross-site,T2_TECH_SOURCE_SEMANTIC,59044,59398,OPEN
+999575,"ESD în FTC — efecte, prevenție și diagnostic",Hardware Configuration,D model/control,T1_DEEP_SEMANTIC,10416,10553,OPEN
+999576,"Homing și limite — zero, senzori și mecanisme",Sensors,D model/control,T1_DEEP_SEMANTIC,11928,12259,OPEN
+999577,"Oprire, restart și reluarea programului FTC",Performance & Reliability,D model/control,T1_DEEP_SEMANTIC,11289,11144,OPEN
+999584,Competition Manual / Game Manual,FTC Fundamentals,F cross-site,T2_TECH_SOURCE_SEMANTIC,23422,23211,OPEN
+999585,Robotul FTC,FTC Fundamentals,F cross-site,T2_TECH_SOURCE_SEMANTIC,28492,28402,OPEN
+999586,FTC Control System,FTC Fundamentals,F cross-site,T2_TECH_SOURCE_SEMANTIC,46021,46163,OPEN
+999587,Cum funcționează un meci FTC,FTC Fundamentals,F cross-site,T2_TECH_SOURCE_SEMANTIC,24416,24503,OPEN
+999588,Events & competiții FTC,Competition Workflow,F cross-site,T2_TECH_SOURCE_SEMANTIC,41507,40960,OPEN
+999589,BIOBUZZ 2026–2027,FTC Fundamentals,F cross-site,T2_TECH_SOURCE_SEMANTIC,31525,31418,OPEN
+999591,"Prima autonomie completă — Pedro, Road Runner și simulare",Autonomous,H libraries,T2_TECH_SOURCE_SEMANTIC,10088,10229,OPEN
+999592,"Matematică pentru control FTC — grafice, limită, derivată și integrală",Control Loops,Existing A2/B passes,REVIEWED_SCOPED,32507,33331,OPEN
+999594,"Matematica senzorului de culoare — RGB, Euclid, Manhattan și saturație",FTC SDK,C vision and cameras,T1_DEEP_SEMANTIC,7582,7950,OPEN
+999619,Lungimea de arc — integrala pe traseu,Autonomous,Existing A2/B passes,REVIEWED_SCOPED,38045,37373,OPEN
+999620,Curba Bézier — de la LERP la De Casteljau,Autonomous,B foundations,T1_DEEP_SEMANTIC,5318,5378,OPEN
+999621,"Continuitatea între curbe — C¹, C², G¹ și G²",Autonomous,B foundations,T1_DEEP_SEMANTIC,5348,5467,OPEN
+999622,Spline Hermite cubic — poziții și tangente,Autonomous,B foundations,T1_DEEP_SEMANTIC,4569,4802,OPEN
+999623,Curbura și accelerația laterală,Autonomous,B foundations,T1_DEEP_SEMANTIC,5729,5652,OPEN
+999624,Markeri în autonomie — timp și distanță,Autonomous,D model/control,T1_DEEP_SEMANTIC,4368,4469,OPEN
+999625,"Traseu, heading și traiectorie",Autonomous,B foundations,T1_DEEP_SEMANTIC,5690,5725,OPEN
+999626,Regresie în Pedro AutoTune — răspuns și frânare,Autonomous,B10 estimation/identification/state-space,B10_CANDIDATE,6248,6510,OPEN
+999627,Pole placement — câștigurile unui PI de viteză,Control Loops,D model/control,T1_DEEP_SEMANTIC,10095,10262,OPEN
+999628,Hermite quintic în Road Runner,Autonomous,B foundations,T1_DEEP_SEMANTIC,5599,5673,OPEN
+999629,Regresie liniară în Road Runner — kS și kV,Autonomous,B10 estimation/identification/state-space,B10_CANDIDATE,6971,6996,OPEN
+999630,Tangenta unei curbe Bézier,Autonomous,B foundations,T1_DEEP_SEMANTIC,4425,4656,OPEN
+999680,"Motor DC cu perii — câmp magnetic, cuplu și comutație",FTC SDK,B foundations,T1_DEEP_SEMANTIC,6485,6642,OPEN
+999681,"Electricitate pentru FTC — sarcină, tensiune și putere",FTC SDK,Existing A2/B passes,REVIEWED_SCOPED,29499,28893,OPEN
+999682,De la motorul DC la matrice și funcția de transfer,FTC SDK,F cross-site,T2_TECH_SOURCE_SEMANTIC,10623,10775,OPEN
+999683,Inductanță și Back EMF — de ce scade curentul când motorul accelerează,FTC SDK,B foundations,T1_DEEP_SEMANTIC,6258,6268,OPEN
+999684,Funcții de mai multe variabile — de la pantă la Jacobian și Hessian,Control Loops,Existing A2/B passes,REVIEWED_SCOPED,30293,30733,OPEN
+999685,"Transformări liniare — coloane, determinant și direcții proprii",Control Loops,Existing A2/B passes,REVIEWED_SCOPED,26205,26247,OPEN
+999686,Integrale de contur — cum apare 2πi pe cercul unitate,Control Loops,Existing A2/B passes,REVIEWED_SCOPED,38107,38051,OPEN
+999687,"Ecuații diferențiale — exponentul, amortizarea și rădăcina dublă",Control Loops,Existing A2/B passes,REVIEWED_SCOPED,33762,34027,OPEN
+999688,Stabilitate Lyapunov — cum demonstrezi scăderea fără să rezolvi ecuația,Control Loops,Existing A2/B passes,REVIEWED_SCOPED,45643,44795,OPEN
+999689,"FTCLib PIDFController 2.1.1 — starea, perioada și schimbarea țintei",Control Loops,H libraries,T2_TECH_SOURCE_SEMANTIC,6444,6399,OPEN
+999690,Anti-windup — back-calculation din comanda executată,Control Loops,D model/control,T1_DEEP_SEMANTIC,5934,6267,OPEN
+999691,Anti-windup — limitarea contribuției integrale,Control Loops,D model/control,T1_DEEP_SEMANTIC,6020,6237,OPEN
+999692,Anti-windup — integrarea condiționată în ambele sensuri,Control Loops,D model/control,T1_DEEP_SEMANTIC,6277,6462,OPEN
+999693,Limelight 3A — urmărirea unui AprilTag cu un suport panoramic,Vision & OpenCV,C vision and cameras,T1_DEEP_SEMANTIC,7754,7896,OPEN
+999694,"Limelight și predicție — timestamp, întârziere și cadre pierdute",Vision & OpenCV,C vision and cameras,T1_DEEP_SEMANTIC,7855,7666,OPEN
+999695,"Filtru trece-jos de ordinul întâi — EMA, timp fizic și frecvență",Control Loops,D model/control,T1_DEEP_SEMANTIC,5428,5439,OPEN
+999696,Kalman matricial — de la un unghi la unghi și viteză,Localization & Odometry,B10 estimation/identification/state-space,B10_CANDIDATE,8732,8963,OPEN
+999707,"Atelierul FTC — scule, siguranță și buget","Atelier, măsurare și asamblare",F cross-site,T2_TECH_SOURCE_SEMANTIC,20345,20007,OPEN
+999708,"Șublerul, măsurarea și toleranțele","Atelier, măsurare și asamblare",F cross-site,T2_TECH_SOURCE_SEMANTIC,12596,13043,OPEN
+999709,"Șuruburi, piulițe, șaibe și strângere","Atelier, măsurare și asamblare",F cross-site,T2_TECH_SOURCE_SEMANTIC,16221,16264,OPEN
+999710,"Tablă, profile, imprimare 3D și fabricație",Materiale și fabricație,F cross-site,T2_TECH_SOURCE_SEMANTIC,21660,21924,OPEN
+999711,"goBILDA, REV DUO și piesele mecanice FTC","Atelier, măsurare și asamblare",F cross-site,T2_TECH_SOURCE_SEMANTIC,21727,21312,OPEN
+999712,"CAD parametric — schiță, cote și prima piesă",Proiectare CAD,F cross-site,T2_TECH_SOURCE_SEMANTIC,23769,24045,OPEN
+999713,"Axe, rulmenți, roți dințate, curele și lanț",Transmisii și mișcare liniară,F cross-site,T2_TECH_SOURCE_SEMANTIC,18653,18485,OPEN
+999714,"Ansambluri CAD — mates, cursă și interferențe",Proiectare CAD,F cross-site,T2_TECH_SOURCE_SEMANTIC,20682,21133,OPEN
+999715,"Șasiu, braț, lift și intake — proiectare mecanică",Șasiuri și mecanisme,F cross-site,T2_TECH_SOURCE_SEMANTIC,22777,22269,OPEN
+999716,"Din CAD în atelier — desen, BOM și prima piesă",Materiale și fabricație,F cross-site,T2_TECH_SOURCE_SEMANTIC,16371,16704,OPEN
+999726,"Bride, adezivi și căruciorul robotului","Atelier, măsurare și asamblare",F cross-site,T2_TECH_SOURCE_SEMANTIC,7848,8061,OPEN
+999727,"Atelier de cabluri — sertizare, lipire și verificare","Atelier, măsurare și asamblare",F cross-site,T2_TECH_SOURCE_SEMANTIC,6811,6850,OPEN
+999728,Materiale industriale și fabricația structurii,Materiale și fabricație,F cross-site,T2_TECH_SOURCE_SEMANTIC,7672,7620,OPEN
+999729,"Angrenaje, profile de curea și PTO",Transmisii și mișcare liniară,F cross-site,T2_TECH_SOURCE_SEMANTIC,7628,7822,OPEN
+999730,"Glisiere FTC — MiSUMI, Viper, șnur și curea",Transmisii și mișcare liniară,F cross-site,T2_TECH_SOURCE_SEMANTIC,10602,11012,OPEN
+999731,"Clești, intake activ și sortare",Șasiuri și mecanisme,F cross-site,T2_TECH_SOURCE_SEMANTIC,7633,7623,OPEN
+999732,"Șasiu custom — cadru în H, rigiditate și vibrații",Șasiuri și mecanisme,F cross-site,T2_TECH_SOURCE_SEMANTIC,6911,7018,OPEN
+999733,"Teren BIOBUZZ — montaj, toleranțe și probe de autonomie",Competition Workflow,F cross-site,T2_TECH_SOURCE_SEMANTIC,8729,8861,OPEN
+999734,"Flywheel, hood și turelă — configurații mecanice",Șasiuri și mecanisme,F cross-site,T2_TECH_SOURCE_SEMANTIC,9158,9089,OPEN
+999764,"PR în FTC — roluri, calendar și legătura cu departamentele","PR — comunicare, documentare și design",F cross-site,T3_EDITORIAL_SEMANTIC,4383,4379,OPEN
+999765,"Caietul echipei și portofoliul FTC — structură, dovezi și awards","PR — comunicare, documentare și design",F cross-site,T3_EDITORIAL_SEMANTIC,4936,4970,OPEN
+999766,"Comunicare clară — dicție, conversație, prezentare și interviu","PR — comunicare, documentare și design",F cross-site,T3_EDITORIAL_SEMANTIC,4209,4647,OPEN
+999767,"Design PR — identitate, caiet, stand, tricouri și stickere","PR — comunicare, documentare și design",F cross-site,T3_EDITORIAL_SEMANTIC,5427,5341,OPEN
+999768,"Foto și video FTC — filmare, montaj, subtitrări și export","PR — comunicare, documentare și design",F cross-site,T3_EDITORIAL_SEMANTIC,4263,4259,OPEN
+999769,"Social media și outreach — hashtag-uri, trenduri, meme-uri și impact","PR — comunicare, documentare și design",F cross-site,T3_EDITORIAL_SEMANTIC,4271,4165,OPEN
+999770,"Fundraising FTC — nevoi, sponsori și tipuri de colaborare",FR — sponsori și colaborări,F cross-site,T3_EDITORIAL_SEMANTIC,4302,4495,OPEN
+999771,"Apeluri și emailuri către sponsori — script, revenire și refuz",FR — sponsori și colaborări,F cross-site,T3_EDITORIAL_SEMANTIC,4679,4717,OPEN
+999772,"CRM pentru sponsori — Excel, statusuri și următoarea acțiune",FR — sponsori și colaborări,F cross-site,T3_EDITORIAL_SEMANTIC,4164,4363,OPEN
+999773,"Contracte și relația cu sponsorii — clauze, obligații și raportare",FR — sponsori și colaborări,F cross-site,T3_EDITORIAL_SEMANTIC,4517,4820,OPEN
+999774,"Jurnal de programare — revizii, teste și decizii",Jurnale de departament,E research,T1_DEEP_SEMANTIC,3234,3361,OPEN
+999775,"Jurnal CAD și mecanică — prototipuri, cote și fabricație",Jurnale de departament,E research,T1_DEEP_SEMANTIC,3183,3387,OPEN
+999776,"Jurnal PR — materiale, evenimente și dovezi de impact",Jurnale de departament,E research,T1_DEEP_SEMANTIC,2934,3067,OPEN
+999777,"Jurnal FR — discuții, decizii și predarea relațiilor",Jurnale de departament,E research,T1_DEEP_SEMANTIC,3323,3500,OPEN
+999779,"Bannere, afișe și sisteme de expunere — dimensiuni, vectorizare și QR pentru print","PR — comunicare, documentare și design",F cross-site,T3_EDITORIAL_SEMANTIC,14403,14322,OPEN
