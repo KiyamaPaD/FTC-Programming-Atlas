@@ -1,6 +1,6 @@
 # Master Audit II · Canonical concept registry
 
-Status as of 31 December 2026, through B3. This registry complements the A0 candidate ownership map; it is not learner-facing content. Only verified authored section links are listed as active. Do not invent anchors for unreviewed content. A canonical concept owns its full explanation; secondary lessons should give a short reminder and local symbol definitions with an exact-section link, not duplicate the derivation.
+Status as of 31 December 2026, through B4. This registry complements the A0 candidate ownership map; it is not learner-facing content. Only verified authored section links are listed as active. Do not invent anchors for unreviewed content. A canonical concept owns its full explanation; secondary lessons should give a short reminder and local symbol definitions with an exact-section link, not duplicate the derivation.
 
 ## Canonical and introductory concepts — A2
 
@@ -182,6 +182,53 @@ The following IDs are stable and stored identically in all four Global/InfotronX
 | [atlas-section-multivariable-summary](https://ftcprogrammingatlas.com/node/999684#atlas-section-multivariable-summary) | From local calculation to research | De la calcul local la cercetare |
 | [atlas-section-multivariable-references](https://ftcprogrammingatlas.com/node/999684#atlas-section-multivariable-references) | References and further study | Referințe și continuare |
 
+## Canonical differential equation and numerical integration concepts — B4
+
+| Concept | Canonical section in 999687 | Scope and dependencies |
+| --- | --- | --- |
+| ODE, initial conditions, order and units | [initial-value-problem](https://ftcprogrammingatlas.com/node/999687#atlas-section-ode-initial-value-problem) | One independent variable; autonomous, linear and homogeneous distinctions. Scalar derivative/integral in 999592; partial derivative in 999684. |
+| Local existence, uniqueness and Lipschitz condition | [existence-uniqueness](https://ftcprogrammingatlas.com/node/999687#atlas-section-ode-existence-uniqueness) | Sufficient uniform-in-time local Lipschitz condition, continuous nonunique example; no claim of global existence. |
+| Separation of variables, exponential decay | [exponential-decay](https://ftcprogrammingatlas.com/node/999687#atlas-section-ode-exponential-decay) | Dimensionless log ratio; zero solution and uniqueness; ideal damping only. |
+| Time constant and half-life | [time-constant](https://ftcprogrammingatlas.com/node/999687#atlas-section-ode-time-constant) | Fractional decay, units, asymptotic convergence. |
+| Equilibrium and constant-input step response | [equilibrium-step](https://ftcprogrammingatlas.com/node/999687#atlas-section-ode-equilibrium-step) | First-order idealisation; real flywheel recovery stays in 999508. |
+| Integrating factor and variable input | [integrating-factor](https://ftcprogrammingatlas.com/node/999687#atlas-section-ode-integrating-factor) | Linear first-order solution, variable coefficients; no general nonlinear superposition. |
+| State vector and local linearisation | [linear-systems](https://ftcprogrammingatlas.com/node/999687#atlas-section-ode-linear-systems) | Higher-order reduction and local Jacobian criterion. B2 modal stability; B3 total derivative; full State Space 999557, Lyapunov 999688. |
+| Exact discretisation and matrix exponential | [exact-discretization](https://ftcprogrammingatlas.com/node/999687#atlas-section-ode-exact-discretization) | ZOH scalar model, k=0 limit, homogeneous matrix exponential; not continuous A used as transition. |
+| Explicit Euler, Heun and classical RK4 | [euler](https://ftcprogrammingatlas.com/node/999687#atlas-section-ode-euler), [heun](https://ftcprogrammingatlas.com/node/999687#atlas-section-ode-heun), [runge-kutta](https://ftcprogrammingatlas.com/node/999687#atlas-section-ode-runge-kutta), [method-comparison](https://ftcprogrammingatlas.com/node/999687#atlas-section-ode-method-comparison) | Integral justification, stages, synthetic fixed-step comparisons, no additional actuator commands. |
+| Local/global numerical error, convergence and stiffness | [numerical-errors](https://ftcprogrammingatlas.com/node/999687#atlas-section-ode-numerical-errors) | Order under smoothness, truncation vs experimental error, discontinuities; numerical quadrature basics in 999592. |
+| Numerical stability | [numerical-stability](https://ftcprogrammingatlas.com/node/999687#atlas-section-ode-numerical-stability) | Euler stability interval on scalar test equation, numerical vs physical stability; not universal controller criterion. |
+| Second-order characteristic roots | [second-order-characteristic](https://ftcprogrammingatlas.com/node/999687#atlas-section-ode-second-order-characteristic), [repeated-root](https://ftcprogrammingatlas.com/node/999687#atlas-section-ode-repeated-root), [complex-roots](https://ftcprogrammingatlas.com/node/999687#atlas-section-ode-complex-roots) | Real distinct, repeated and complex solution forms derived and checked; no general nonlinear inference. |
+| Damping and poles | [damping-and-poles](https://ftcprogrammingatlas.com/node/999687#atlas-section-ode-damping-and-poles) | Natural angular frequency, damping ratio, modal stability, pole-zero cancellations; applied motor/PI models in 999682/999627. |
+| Analytical, numerical and experimental verification | [model-validation](https://ftcprogrammingatlas.com/node/999687#atlas-section-ode-model-validation) | Distinguishes solver error and model residual; detailed identification and experiments stay in 999560/999494. |
+
+## Authored section index · Global node 999687
+
+21 language-neutral keys in all four Global/InfotronX RO/EN bodies. The previous 91 keys remain unchanged; total 112. Public desktop EN forward/back reminder clicks and RO keyboard activation to exact sections succeeded; RO pointer-click consistency, authenticated Team and mobile remain open.
+
+| Key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-ode-introduction](https://ftcprogrammingatlas.com/node/999687#atlas-section-ode-introduction) | When the unknown is an entire evolution | Când necunoscuta este o evoluție întreagă |
+| [atlas-section-ode-initial-value-problem](https://ftcprogrammingatlas.com/node/999687#atlas-section-ode-initial-value-problem) | The ordinary differential equation and initial condition | Ecuația diferențială ordinară și condiția inițială |
+| [atlas-section-ode-existence-uniqueness](https://ftcprogrammingatlas.com/node/999687#atlas-section-ode-existence-uniqueness) | Does an evolution exist? Is it unique? | Există o evoluție? Este unică? |
+| [atlas-section-ode-exponential-decay](https://ftcprogrammingatlas.com/node/999687#atlas-section-ode-exponential-decay) | Separation of variables and exponential evolution | Separarea variabilelor și evoluția exponențială |
+| [atlas-section-ode-time-constant](https://ftcprogrammingatlas.com/node/999687#atlas-section-ode-time-constant) | Time constant and half-life | Constanta de timp și timpul de înjumătățire |
+| [atlas-section-ode-equilibrium-step](https://ftcprogrammingatlas.com/node/999687#atlas-section-ode-equilibrium-step) | Equilibrium, constant input and step response | Echilibru, intrare constantă și răspuns la treaptă |
+| [atlas-section-ode-integrating-factor](https://ftcprogrammingatlas.com/node/999687#atlas-section-ode-integrating-factor) | Variable input and the integrating factor | Intrarea variabilă și factorul integrant |
+| [atlas-section-ode-linear-systems](https://ftcprogrammingatlas.com/node/999687#atlas-section-ode-linear-systems) | Dynamic systems: the state as a vector | Sisteme dinamice: starea ca vector |
+| [atlas-section-ode-exact-discretization](https://ftcprogrammingatlas.com/node/999687#atlas-section-ode-exact-discretization) | From continuous time to discrete steps: exact discretisation | De la timp continuu la pași discreți: discretizarea exactă |
+| [atlas-section-ode-euler](https://ftcprogrammingatlas.com/node/999687#atlas-section-ode-euler) | Euler's method: start from the current slope | Metoda Euler: pornim de la panta curentă |
+| [atlas-section-ode-heun](https://ftcprogrammingatlas.com/node/999687#atlas-section-ode-heun) | Heun's method: use two slopes | Metoda Heun: folosim două pante |
+| [atlas-section-ode-runge-kutta](https://ftcprogrammingatlas.com/node/999687#atlas-section-ode-runge-kutta) | Fourth-order Runge–Kutta (RK4) | Runge–Kutta de ordinul patru (RK4) |
+| [atlas-section-ode-method-comparison](https://ftcprogrammingatlas.com/node/999687#atlas-section-ode-method-comparison) | One model, three approximations: complete calculation | Același model, trei aproximații: calcul complet |
+| [atlas-section-ode-numerical-errors](https://ftcprogrammingatlas.com/node/999687#atlas-section-ode-numerical-errors) | Local errors, global errors and convergence | Erori locale, erori globale și convergență |
+| [atlas-section-ode-numerical-stability](https://ftcprogrammingatlas.com/node/999687#atlas-section-ode-numerical-stability) | Numerical stability is not physical stability | Stabilitatea numerică nu este stabilitatea fizică |
+| [atlas-section-ode-second-order-characteristic](https://ftcprogrammingatlas.com/node/999687#atlas-section-ode-second-order-characteristic) | Second-order linear equations and the characteristic polynomial | Ecuații liniare de ordinul doi și polinomul caracteristic |
+| [atlas-section-ode-repeated-root](https://ftcprogrammingatlas.com/node/999687#atlas-section-ode-repeated-root) | The repeated root: where does the factor t come from? | Rădăcina dublă: de unde apare factorul t? |
+| [atlas-section-ode-complex-roots](https://ftcprogrammingatlas.com/node/999687#atlas-section-ode-complex-roots) | Complex roots, oscillation and damping | Rădăcini complexe, oscilație și amortizare |
+| [atlas-section-ode-damping-and-poles](https://ftcprogrammingatlas.com/node/999687#atlas-section-ode-damping-and-poles) | Second-order dynamics: damping and poles | Dinamica de ordinul doi: amortizare și poli |
+| [atlas-section-ode-model-validation](https://ftcprogrammingatlas.com/node/999687#atlas-section-ode-model-validation) | From solution to validated model | De la soluție la model validat |
+| [atlas-section-ode-references](https://ftcprogrammingatlas.com/node/999687#atlas-section-ode-references) | References and further reading | Referințe și continuare |
+
 ## Next additions
 
-999592 owns scalar calculus; 999685 owns introductory linear algebra; 999684 owns multivariable calculus. Next B4: review 999687 (ODEs, model assumptions, numerical integration and stability) against existing B1/B2/B3 and domain-specific 999557, 999682 and 999688. Upgrade existing whole-node links only after new sections are authored. Then physical and curve foundations, and onward per audit roadmap. Actual Team and mobile acceptance remains separate.
+999592 owns scalar calculus; 999685 owns introductory linear algebra; 999684 owns multivariable calculus; 999687 owns core ODEs, discretisation and numerical stability. Next B5: review existing 999681 electricity and physical quantities against 999680/999682/999683, power diagnostics, hardware wiring, and mechanics owners; then curve/arc-length foundations. Only author exact hyperlinked references after validating section keys. Authenticated Team, mobile acceptance and RO pointer-click follow-up remain separate.
