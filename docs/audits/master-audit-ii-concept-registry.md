@@ -1,6 +1,6 @@
 # Master Audit II · Canonical concept registry
 
-Status as of 1 January 2027, through B12. This registry complements the A0 candidate ownership map; it is not learner-facing content. Only verified authored section links are listed as active. Do not invent anchors for unreviewed content. A canonical concept owns its full explanation; secondary lessons should give a short reminder and local symbol definitions with an exact-section link, not duplicate the derivation.
+Status as of 1 January 2027, through B13. This registry complements the A0 candidate ownership map; it is not learner-facing content. Only verified authored section links are listed as active. Do not invent anchors for unreviewed content. A canonical concept owns its full explanation; secondary lessons should give a short reminder and local symbol definitions with an exact-section link, not duplicate the derivation.
 
 ## Canonical and introductory concepts — A2
 
@@ -1247,3 +1247,429 @@ Next: B10 999560 identification and least squares foundations under A0. Audit Pe
 | [atlas-section-shot-timing-references](https://ftcprogrammingatlas.com/node/999510#atlas-section-shot-timing-references) | Sources and further reading | Surse și continuare |
 
 241 newly authored keys across this macro-lot; cumulative 785, verified in the live B12 publication and database readback.
+
+## Canonical electrical diagnostics, runtime and mechanism concepts — B13
+
+| Owner | Scope and section index |
+| --- | --- |
+| [999490](https://ftcprogrammingatlas.com/node/999490#atlas-section-power-diagnostics-introduction) | Power diagnostics: supply vs branch drop, observation of minima, measurement location and feasible compensation. |
+| [999491](https://ftcprogrammingatlas.com/node/999491#atlas-section-bulk-introduction) | REV bulk cache acquisition, ownership, snapshot semantics and version-scoped implementation. |
+| [999492](https://ftcprogrammingatlas.com/node/999492#atlas-section-freshness-introduction) | Data validity and age: acquisition vs receipt/use, freshness bounds, clock mapping and validity gates. |
+| [999512](https://ftcprogrammingatlas.com/node/999512#atlas-section-jam-introduction) | Intake jam detection predicate, observed persistence, bounded recovery and fault priority. |
+| [999514](https://ftcprogrammingatlas.com/node/999514#atlas-section-runtime-safety-intro) | Runtime safety: cooperative deadlines, reaction-time bounds, watchdog limits, physical outcome and rearm. |
+| [999517](https://ftcprogrammingatlas.com/node/999517#atlas-section-current-guard-introduction) | Current-aware derating, timed persistence, hysteresis, temperature model and executed authority. |
+| [999518](https://ftcprogrammingatlas.com/node/999518#atlas-section-flywheel-alternatives-intro) | Bang-Bang and TBH: hybrid switching, crossing recurrence and comparative controller assumptions. |
+| [999524](https://ftcprogrammingatlas.com/node/999524#atlas-section-runtime-introduction) | FTC runtime/Java references, allocation, GC, jitter clusters, timing measurement. |
+| [999525](https://ftcprogrammingatlas.com/node/999525#atlas-section-shooter-calibration-intro) | Shooter calibration theory: observational units, burst joint outcomes, binomial boundary and experiment comparisons. |
+| [999526](https://ftcprogrammingatlas.com/node/999526#atlas-section-hardware-api-introduction) | Advanced SDK hardware capability, versioned API semantics, units and measurement provenance. |
+| [999551](https://ftcprogrammingatlas.com/node/999551#atlas-section-realtime-introduction) | Real-time-ish runtime scheduling, deadline vs period/age, pause policies, cadences and budgets. |
+| [999570](https://ftcprogrammingatlas.com/node/999570#atlas-section-mechanism-fsm-introduction) | Mechanism finite-state machine: transition function, memory, priority, single owner and invariants. |
+| [999571](https://ftcprogrammingatlas.com/node/999571#atlas-section-beam-break-introduction) | Beam-break detection: logical polarity, occupancy/event semantics, timed confirmation and sampled pulse observation. |
+| [999575](https://ftcprogrammingatlas.com/node/999575#atlas-section-esd-introduction) | ESD: electrical energy, documented mitigation, fault isolation and recovery evidence. |
+| [999576](https://ftcprogrammingatlas.com/node/999576#atlas-section-homing-introduction) | Homing and physical limits: reference establishment, polarity, soft limits, reaction/stopping model and validity. |
+
+## Authored section index · Global node 999490
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-power-diagnostics-introduction](https://ftcprogrammingatlas.com/node/999490#atlas-section-power-diagnostics-introduction) | Power Diagnostics — battery sag, current and brownout | Power Diagnostics — battery sag, current și brownout |
+| [atlas-section-power-diagnostics-learning](https://ftcprogrammingatlas.com/node/999490#atlas-section-power-diagnostics-learning) | What you will know at the end | Ce vei ști la final |
+| [atlas-section-power-diagnostics-prerequisites](https://ftcprogrammingatlas.com/node/999490#atlas-section-power-diagnostics-prerequisites) | Prerequisites | Prerechizite |
+| [atlas-section-power-diagnostics-voltage-sag](https://ftcprogrammingatlas.com/node/999490#atlas-section-power-diagnostics-voltage-sag) | 1. Voltage sag | 1. Voltage sag |
+| [atlas-section-power-diagnostics-shared-power-model](https://ftcprogrammingatlas.com/node/999490#atlas-section-power-diagnostics-shared-power-model) | Shared voltage drops and branch drops | Căderi comune și căderi pe ramură |
+| [atlas-section-power-diagnostics-current](https://ftcprogrammingatlas.com/node/999490#atlas-section-power-diagnostics-current) | 2. Current | 2. Current |
+| [atlas-section-power-diagnostics-current-meaning](https://ftcprogrammingatlas.com/node/999490#atlas-section-power-diagnostics-current-meaning) | Port current is not automatically total current | Curentul din port nu este automat curentul total |
+| [atlas-section-power-diagnostics-brownout](https://ftcprogrammingatlas.com/node/999490#atlas-section-power-diagnostics-brownout) | 3. Brownout and reset | 3. Brownout și reset |
+| [atlas-section-power-diagnostics-evidence-window](https://ftcprogrammingatlas.com/node/999490#atlas-section-power-diagnostics-evidence-window) | Observed minimum and missing observations | Minimul observat și pierderea observațiilor |
+| [atlas-section-power-diagnostics-wiring](https://ftcprogrammingatlas.com/node/999490#atlas-section-power-diagnostics-wiring) | 4. Wiring matters | 4. Cablarea contează |
+| [atlas-section-power-diagnostics-compensation](https://ftcprogrammingatlas.com/node/999490#atlas-section-power-diagnostics-compensation) | 5. Software compensation | 5. Compensare software |
+| [atlas-section-power-diagnostics-compensation-limits](https://ftcprogrammingatlas.com/node/999490#atlas-section-power-diagnostics-compensation-limits) | Voltage compensation and feasibility limit | Compensarea în volți și limita de fezabilitate |
+| [atlas-section-power-diagnostics-terms](https://ftcprogrammingatlas.com/node/999490#atlas-section-power-diagnostics-terms) | Terms and units | Termeni și unități |
+| [atlas-section-power-diagnostics-worked-example](https://ftcprogrammingatlas.com/node/999490#atlas-section-power-diagnostics-worked-example) | Worked example — HYPOTHETICAL EXAMPLE | Exemplu calculat — EXEMPLU IPOTETIC |
+| [atlas-section-power-diagnostics-code-voltage](https://ftcprogrammingatlas.com/node/999490#atlas-section-power-diagnostics-code-voltage) | Practical example | Exemplu practic |
+| [atlas-section-power-diagnostics-code-current](https://ftcprogrammingatlas.com/node/999490#atlas-section-power-diagnostics-code-current) | Snippet 2 — DIAGNOSTICS | Snippet 2 — DIAGNOSTIC |
+| [atlas-section-power-diagnostics-diagnostic-matrix](https://ftcprogrammingatlas.com/node/999490#atlas-section-power-diagnostics-diagnostic-matrix) | Diagnostics: symptom → cause → check → remedy | Diagnostic: simptom → cauză → verificare → remediere |
+| [atlas-section-power-diagnostics-limits](https://ftcprogrammingatlas.com/node/999490#atlas-section-power-diagnostics-limits) | When NOT to use this / when not to draw this conclusion | Când NU folosești / când nu tragi concluzia asta |
+| [atlas-section-power-diagnostics-takeaways](https://ftcprogrammingatlas.com/node/999490#atlas-section-power-diagnostics-takeaways) | What to remember | Ce să îți notezi |
+| [atlas-section-power-diagnostics-references](https://ftcprogrammingatlas.com/node/999490#atlas-section-power-diagnostics-references) | Original sources and further reading | Surse originale și lectură suplimentară |
+| [atlas-section-power-diagnostics-complete-examples](https://ftcprogrammingatlas.com/node/999490#atlas-section-power-diagnostics-complete-examples) | Complete examples: from passive readings to controlled load | Exemple complete: de la citire pasivă la sarcină controlată |
+| [atlas-section-power-diagnostics-monitor](https://ftcprogrammingatlas.com/node/999490#atlas-section-power-diagnostics-monitor) | Battery voltage monitor | Battery voltage monitor |
+| [atlas-section-power-diagnostics-per-motor](https://ftcprogrammingatlas.com/node/999490#atlas-section-power-diagnostics-per-motor) | Per-motor current diagnostic | Per-motor current diagnostic |
+| [atlas-section-power-diagnostics-logger](https://ftcprogrammingatlas.com/node/999490#atlas-section-power-diagnostics-logger) | Controlled sag test logger | Controlled sag test logger |
+| [atlas-section-power-diagnostics-cse30](https://ftcprogrammingatlas.com/node/999490#atlas-section-power-diagnostics-cse30) | CSE-30 — Isolating hardware and electrical faults | CSE-30 — Izolarea defectelor hardware și electrice |
+| [atlas-section-power-diagnostics-problem-boundary](https://ftcprogrammingatlas.com/node/999490#atlas-section-power-diagnostics-problem-boundary) | 1. Define the boundary of the problem | 1. Definește frontiera problemei |
+| [atlas-section-power-diagnostics-configuration](https://ftcprogrammingatlas.com/node/999490#atlas-section-power-diagnostics-configuration) | 2. Preserve state and configuration | 2. Păstrează starea și configurația |
+| [atlas-section-power-diagnostics-inspection](https://ftcprogrammingatlas.com/node/999490#atlas-section-power-diagnostics-inspection) | 3. Inspection without operating the mechanism | 3. Inspecția fără operarea mecanismului |
+| [atlas-section-power-diagnostics-isolation-matrix](https://ftcprogrammingatlas.com/node/999490#atlas-section-power-diagnostics-isolation-matrix) | 4. Isolation matrix | 4. Matricea de izolare |
+| [atlas-section-power-diagnostics-minimal-config](https://ftcprogrammingatlas.com/node/999490#atlas-section-power-diagnostics-minimal-config) | 5. Minimal configuration | 5. Configurația minimă |
+| [atlas-section-power-diagnostics-peripherals](https://ftcprogrammingatlas.com/node/999490#atlas-section-power-diagnostics-peripherals) | 6. Expansion and peripherals | 6. Expansiune și periferice |
+| [atlas-section-power-diagnostics-event-separation](https://ftcprogrammingatlas.com/node/999490#atlas-section-power-diagnostics-event-separation) | 7. Distinguish brownout, ESD and software faults | 7. Separă brownout, ESD și defectul software |
+| [atlas-section-power-diagnostics-replacement](https://ftcprogrammingatlas.com/node/999490#atlas-section-power-diagnostics-replacement) | 8. Controlled replacement | 8. Înlocuirea controlată |
+| [atlas-section-power-diagnostics-closure](https://ftcprogrammingatlas.com/node/999490#atlas-section-power-diagnostics-closure) | 9. Closure criterion | 9. Criteriul de închidere |
+| [atlas-section-power-diagnostics-sample-alignment](https://ftcprogrammingatlas.com/node/999490#atlas-section-power-diagnostics-sample-alignment) | Voltage and current must describe the same load | Tensiunea și curentul trebuie să descrie aceeași sarcină |
+| [atlas-section-power-diagnostics-battery-lab](https://ftcprogrammingatlas.com/node/999490#atlas-section-power-diagnostics-battery-lab) | The battery in the experiment | Bateria în experiment |
+| [atlas-section-power-diagnostics-cse05](https://ftcprogrammingatlas.com/node/999490#atlas-section-power-diagnostics-cse05) | CSE-05 — Power as a complete path and fault diagnostics | CSE-05 — Alimentarea ca traseu complet și diagnosticarea defectelor |
+| [atlas-section-power-diagnostics-power-path](https://ftcprogrammingatlas.com/node/999490#atlas-section-power-diagnostics-power-path) | 1. Draw the circuit that actually exists | 1. Desenează circuitul pe care îl ai efectiv |
+| [atlas-section-power-diagnostics-event-classification](https://ftcprogrammingatlas.com/node/999490#atlas-section-power-diagnostics-event-classification) | 2. Classify the event before choosing a remedy | 2. Clasifică evenimentul înainte să alegi remedierea |
+| [atlas-section-power-diagnostics-location-time](https://ftcprogrammingatlas.com/node/999490#atlas-section-power-diagnostics-location-time) | 3. Measured voltage has a location and a time | 3. Tensiunea măsurată are un loc și un moment |
+| [atlas-section-power-diagnostics-unpowered-inspection](https://ftcprogrammingatlas.com/node/999490#atlas-section-power-diagnostics-unpowered-inspection) | 4. Unpowered inspection comes before a dynamic test | 4. Inspecția fără alimentare vine înaintea probei dinamice |
+| [atlas-section-power-diagnostics-reference-battery](https://ftcprogrammingatlas.com/node/999490#atlas-section-power-diagnostics-reference-battery) | 5. A reference battery is a controlled comparison | 5. Bateria de referință este o comparație controlată |
+| [atlas-section-power-diagnostics-event-log](https://ftcprogrammingatlas.com/node/999490#atlas-section-power-diagnostics-event-log) | 6. The log connects the effect to context | 6. Jurnalul leagă efectul de context |
+| [atlas-section-power-diagnostics-remedy](https://ftcprogrammingatlas.com/node/999490#atlas-section-power-diagnostics-remedy) | 8. Remedy, verification and limits of the conclusion | 8. Remediere, verificare și limită a concluziei |
+
+## Authored section index · Global node 999491
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-bulk-introduction](https://ftcprogrammingatlas.com/node/999491#atlas-section-bulk-introduction) | REV Lynx — Bulk Caching AUTO vs MANUAL | REV Lynx — Bulk Caching AUTO vs MANUAL |
+| [atlas-section-bulk-learning](https://ftcprogrammingatlas.com/node/999491#atlas-section-bulk-learning) | What you will know at the end | Ce vei ști la final |
+| [atlas-section-bulk-prerequisites](https://ftcprogrammingatlas.com/node/999491#atlas-section-bulk-prerequisites) | Prerequisites | Prerechizite |
+| [atlas-section-bulk-lynx](https://ftcprogrammingatlas.com/node/999491#atlas-section-bulk-lynx) | 1. What is Lynx? | 1. Ce este Lynx |
+| [atlas-section-bulk-auto](https://ftcprogrammingatlas.com/node/999491#atlas-section-bulk-auto) | 2. AUTO | 2. AUTO |
+| [atlas-section-bulk-manual](https://ftcprogrammingatlas.com/node/999491#atlas-section-bulk-manual) | 3. MANUAL | 3. MANUAL |
+| [atlas-section-bulk-acquisition](https://ftcprogrammingatlas.com/node/999491#atlas-section-bulk-acquisition) | Track each Hub's acquisition, not the order of Java calls | Urmărește achiziția fiecărui Hub, nu ordinea apelurilor Java |
+| [atlas-section-bulk-snapshot](https://ftcprogrammingatlas.com/node/999491#atlas-section-bulk-snapshot) | 4. Coherent snapshot | 4. Snapshot coerent |
+| [atlas-section-bulk-measure](https://ftcprogrammingatlas.com/node/999491#atlas-section-bulk-measure) | 5. Measure, do not assume | 5. Măsoară, nu presupune |
+| [atlas-section-bulk-terms](https://ftcprogrammingatlas.com/node/999491#atlas-section-bulk-terms) | Terms and units | Termeni și unități |
+| [atlas-section-bulk-worked-example](https://ftcprogrammingatlas.com/node/999491#atlas-section-bulk-worked-example) | Worked example — HYPOTHETICAL EXAMPLE | Exemplu calculat — EXEMPLU IPOTETIC |
+| [atlas-section-bulk-practical](https://ftcprogrammingatlas.com/node/999491#atlas-section-bulk-practical) | Practical example | Exemplu practic |
+| [atlas-section-bulk-diagnostics-code](https://ftcprogrammingatlas.com/node/999491#atlas-section-bulk-diagnostics-code) | Snippet 2 — DIAGNOSTICS | Snippet 2 — DIAGNOSTIC |
+| [atlas-section-bulk-diagnostics](https://ftcprogrammingatlas.com/node/999491#atlas-section-bulk-diagnostics) | Diagnostics: symptom → cause → check → remedy | Diagnostic: simptom → cauză → verificare → remediere |
+| [atlas-section-bulk-limits](https://ftcprogrammingatlas.com/node/999491#atlas-section-bulk-limits) | When NOT to use it / when not to draw that conclusion | Când NU folosești / când nu tragi concluzia asta |
+| [atlas-section-bulk-takeaways](https://ftcprogrammingatlas.com/node/999491#atlas-section-bulk-takeaways) | What to note | Ce să îți notezi |
+| [atlas-section-bulk-references](https://ftcprogrammingatlas.com/node/999491#atlas-section-bulk-references) | Original sources and further reading | Surse originale și lectură suplimentară |
+| [atlas-section-bulk-refresh-ownership](https://ftcprogrammingatlas.com/node/999491#atlas-section-bulk-refresh-ownership) | What enters the cache and who owns the refresh | Ce intră în cache și cine deține refresh-ul |
+| [atlas-section-bulk-contract-references](https://ftcprogrammingatlas.com/node/999491#atlas-section-bulk-contract-references) | References for verified contracts | Referințe pentru contractele verificate |
+| [atlas-section-bulk-auto-code](https://ftcprogrammingatlas.com/node/999491#atlas-section-bulk-auto-code) | AUTO bulk caching | AUTO bulk caching |
+| [atlas-section-bulk-manual-code](https://ftcprogrammingatlas.com/node/999491#atlas-section-bulk-manual-code) | MANUAL cache — clear once per hardware loop | MANUAL cache — clear once per hardware loop |
+| [atlas-section-bulk-timing-code](https://ftcprogrammingatlas.com/node/999491#atlas-section-bulk-timing-code) | Loop timing monitor | Loop timing monitor |
+| [atlas-section-bulk-request-count](https://ftcprogrammingatlas.com/node/999491#atlas-section-bulk-request-count) | Test the number of requests | Testează numărul de cereri |
+
+## Authored section index · Global node 999492
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-freshness-introduction](https://ftcprogrammingatlas.com/node/999492#atlas-section-freshness-introduction) | Data Validity & Freshness — null, NaN and stale data | Data Validity & Freshness — null, NaN și stale data |
+| [atlas-section-freshness-learning](https://ftcprogrammingatlas.com/node/999492#atlas-section-freshness-learning) | What you will know by the end | Ce vei ști la final |
+| [atlas-section-freshness-prerequisites](https://ftcprogrammingatlas.com/node/999492#atlas-section-freshness-prerequisites) | Prerequisites | Prerechizite |
+| [atlas-section-freshness-null](https://ftcprogrammingatlas.com/node/999492#atlas-section-freshness-null) | 1. null | 1. null |
+| [atlas-section-freshness-finite](https://ftcprogrammingatlas.com/node/999492#atlas-section-freshness-finite) | 2. NaN/Infinity | 2. NaN/Infinity |
+| [atlas-section-freshness-intro-age](https://ftcprogrammingatlas.com/node/999492#atlas-section-freshness-intro-age) | 3. Freshness | 3. Freshness |
+| [atlas-section-freshness-acquisition-time](https://ftcprogrammingatlas.com/node/999492#atlas-section-freshness-acquisition-time) | Calculate age from acquisition, not from rereading the value | Calculează vârsta din achiziție, nu din recitirea valorii |
+| [atlas-section-freshness-age-limit](https://ftcprogrammingatlas.com/node/999492#atlas-section-freshness-age-limit) | Choose the limit from the error you can accept | Alege limita din eroarea pe care o accepți |
+| [atlas-section-freshness-plausibility](https://ftcprogrammingatlas.com/node/999492#atlas-section-freshness-plausibility) | 4. Plausibility | 4. Plausibility |
+| [atlas-section-freshness-fallback](https://ftcprogrammingatlas.com/node/999492#atlas-section-freshness-fallback) | 5. Fallback | 5. Fallback |
+| [atlas-section-freshness-terms](https://ftcprogrammingatlas.com/node/999492#atlas-section-freshness-terms) | Terms and units | Termeni și unități |
+| [atlas-section-freshness-worked-example](https://ftcprogrammingatlas.com/node/999492#atlas-section-freshness-worked-example) | Worked example — HYPOTHETICAL EXAMPLE | Exemplu calculat — EXEMPLU IPOTETIC |
+| [atlas-section-freshness-practical](https://ftcprogrammingatlas.com/node/999492#atlas-section-freshness-practical) | Practical example | Exemplu practic |
+| [atlas-section-freshness-diagnostic-code](https://ftcprogrammingatlas.com/node/999492#atlas-section-freshness-diagnostic-code) | Snippet 2 — DIAGNOSTIC | Snippet 2 — DIAGNOSTIC |
+| [atlas-section-freshness-diagnostics](https://ftcprogrammingatlas.com/node/999492#atlas-section-freshness-diagnostics) | Diagnostics: symptom → cause → check → remedy | Diagnostic: simptom → cauză → verificare → remediere |
+| [atlas-section-freshness-limits](https://ftcprogrammingatlas.com/node/999492#atlas-section-freshness-limits) | When NOT to use this / when not to draw this conclusion | Când NU folosești / când nu tragi concluzia asta |
+| [atlas-section-freshness-takeaways](https://ftcprogrammingatlas.com/node/999492#atlas-section-freshness-takeaways) | What to note | Ce să îți notezi |
+| [atlas-section-freshness-references](https://ftcprogrammingatlas.com/node/999492#atlas-section-freshness-references) | Original sources and further reading | Surse originale și lectură suplimentară |
+| [atlas-section-freshness-observation-contract](https://ftcprogrammingatlas.com/node/999492#atlas-section-freshness-observation-contract) | Complete examples: acquisition, validation and the same observation | Exemple complete: achiziție, validare și aceeași observație |
+| [atlas-section-freshness-numeric-code](https://ftcprogrammingatlas.com/node/999492#atlas-section-freshness-numeric-code) | Fresh numeric measurement | Fresh numeric measurement |
+| [atlas-section-freshness-limelight-code](https://ftcprogrammingatlas.com/node/999492#atlas-section-freshness-limelight-code) | Limelight result — valid and fresh | Limelight result — valid și fresh |
+| [atlas-section-freshness-gate](https://ftcprogrammingatlas.com/node/999492#atlas-section-freshness-gate) | Fail-safe measurement gate | Fail-safe measurement gate |
+| [atlas-section-freshness-example-references](https://ftcprogrammingatlas.com/node/999492#atlas-section-freshness-example-references) | References for verified examples | Referințe pentru exemplele verificate |
+
+## Authored section index · Global node 999512
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-jam-introduction](https://ftcprogrammingatlas.com/node/999512#atlas-section-jam-introduction) | Intake Jam Detection & Recovery | Intake Jam Detection & Recovery |
+| [atlas-section-jam-objectives](https://ftcprogrammingatlas.com/node/999512#atlas-section-jam-objectives) | What you will know by the end | Ce vei ști la final |
+| [atlas-section-jam-prerequisites](https://ftcprogrammingatlas.com/node/999512#atlas-section-jam-prerequisites) | Prerequisites | Prerechizite |
+| [atlas-section-jam-baseline](https://ftcprogrammingatlas.com/node/999512#atlas-section-jam-baseline) | 1. Baseline | 1. Baseline |
+| [atlas-section-jam-debounce](https://ftcprogrammingatlas.com/node/999512#atlas-section-jam-debounce) | 2. Debounce | 2. Debounce |
+| [atlas-section-jam-detection-predicate](https://ftcprogrammingatlas.com/node/999512#atlas-section-jam-detection-predicate) | Suspicion predicate and sample validity | Predicatul de suspiciune și validitatea unei probe |
+| [atlas-section-jam-recovery](https://ftcprogrammingatlas.com/node/999512#atlas-section-jam-recovery) | 3. Recovery | 3. Recovery |
+| [atlas-section-jam-cooldown](https://ftcprogrammingatlas.com/node/999512#atlas-section-jam-cooldown) | 4. Hysteresis/cooldown | 4. Hysteresis/cooldown |
+| [atlas-section-jam-terms](https://ftcprogrammingatlas.com/node/999512#atlas-section-jam-terms) | Terms and units | Termeni și unități |
+| [atlas-section-jam-worked-example](https://ftcprogrammingatlas.com/node/999512#atlas-section-jam-worked-example) | Worked example — HYPOTHETICAL EXAMPLE | Exemplu calculat — EXEMPLU IPOTETIC |
+| [atlas-section-jam-short-detector-code](https://ftcprogrammingatlas.com/node/999512#atlas-section-jam-short-detector-code) | Practical example | Exemplu practic |
+| [atlas-section-jam-short-recovery-code](https://ftcprogrammingatlas.com/node/999512#atlas-section-jam-short-recovery-code) | Snippet 2 — RECOVERY | Snippet 2 — RECOVERY |
+| [atlas-section-jam-diagnostics](https://ftcprogrammingatlas.com/node/999512#atlas-section-jam-diagnostics) | Diagnostics: symptom → cause → check → remedy | Diagnostic: simptom → cauză → verificare → remediere |
+| [atlas-section-jam-limitations](https://ftcprogrammingatlas.com/node/999512#atlas-section-jam-limitations) | When NOT to use this / when not to draw this conclusion | Când NU folosești / când nu tragi concluzia asta |
+| [atlas-section-jam-summary](https://ftcprogrammingatlas.com/node/999512#atlas-section-jam-summary) | What to note | Ce să îți notezi |
+| [atlas-section-jam-references](https://ftcprogrammingatlas.com/node/999512#atlas-section-jam-references) | Original sources and further reading | Surse originale și lectură suplimentară |
+| [atlas-section-jam-finite-recovery](https://ftcprogrammingatlas.com/node/999512#atlas-section-jam-finite-recovery) | A confirmed jam must lead to a finite sequence | Un jam confirmat trebuie să ducă la o secvență finită |
+| [atlas-section-jam-snapshot](https://ftcprogrammingatlas.com/node/999512#atlas-section-jam-snapshot) | Check whether the measurements describe the same portion of motion | Verifică dacă măsurătorile descriu aceeași porțiune de mișcare |
+| [atlas-section-jam-observed-time](https://ftcprogrammingatlas.com/node/999512#atlas-section-jam-observed-time) | Count observed time starting from the first suspicious sample | Numără timpul observat, de la prima probă suspectă |
+| [atlas-section-jam-detector-code](https://ftcprogrammingatlas.com/node/999512#atlas-section-jam-detector-code) | Multi-signal jam detector | Multi-signal jam detector |
+| [atlas-section-jam-recovery-code](https://ftcprogrammingatlas.com/node/999512#atlas-section-jam-recovery-code) | Jam recovery state machine | Jam recovery state machine |
+| [atlas-section-jam-telemetry-code](https://ftcprogrammingatlas.com/node/999512#atlas-section-jam-telemetry-code) | Jam diagnostic telemetry | Jam diagnostic telemetry |
+
+## Authored section index · Global node 999514
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-runtime-safety-intro](https://ftcprogrammingatlas.com/node/999514#atlas-section-runtime-safety-intro) | Runtime Safety & Watchdogs — timeouts, safe stop, and fault containment | Runtime Safety & Watchdogs — timeouts, safe stop și fault containment |
+| [atlas-section-runtime-safety-objectives](https://ftcprogrammingatlas.com/node/999514#atlas-section-runtime-safety-objectives) | Learning outcomes | Ce vei ști la final |
+| [atlas-section-runtime-safety-prerequisites](https://ftcprogrammingatlas.com/node/999514#atlas-section-runtime-safety-prerequisites) | Prerequisites | Prerechizite |
+| [atlas-section-runtime-safety-timeout](https://ftcprogrammingatlas.com/node/999514#atlas-section-runtime-safety-timeout) | 1. Timeout | 1. Timeout |
+| [atlas-section-runtime-safety-deadline-contract](https://ftcprogrammingatlas.com/node/999514#atlas-section-runtime-safety-deadline-contract) | A deadline as a state property | Termenul ca proprietate a unei stări |
+| [atlas-section-runtime-safety-safe-stop](https://ftcprogrammingatlas.com/node/999514#atlas-section-runtime-safety-safe-stop) | 2. Safe stop | 2. Safe stop |
+| [atlas-section-runtime-safety-stop-evidence](https://ftcprogrammingatlas.com/node/999514#atlas-section-runtime-safety-stop-evidence) | From software stop to physical outcome | De la oprirea software la efectul fizic |
+| [atlas-section-runtime-safety-containment](https://ftcprogrammingatlas.com/node/999514#atlas-section-runtime-safety-containment) | 3. Fault containment | 3. Fault containment |
+| [atlas-section-runtime-safety-watchdog](https://ftcprogrammingatlas.com/node/999514#atlas-section-runtime-safety-watchdog) | 4. Watchdog | 4. Watchdog |
+| [atlas-section-runtime-safety-terms](https://ftcprogrammingatlas.com/node/999514#atlas-section-runtime-safety-terms) | Terms and units | Termeni și unități |
+| [atlas-section-runtime-safety-example](https://ftcprogrammingatlas.com/node/999514#atlas-section-runtime-safety-example) | Worked example — HYPOTHETICAL EXAMPLE | Exemplu calculat — EXEMPLU IPOTETIC |
+| [atlas-section-runtime-safety-timeout-code](https://ftcprogrammingatlas.com/node/999514#atlas-section-runtime-safety-timeout-code) | Practical example | Exemplu practic |
+| [atlas-section-runtime-safety-stop-code](https://ftcprogrammingatlas.com/node/999514#atlas-section-runtime-safety-stop-code) | Snippet 2 — SAFETY | Snippet 2 — SAFETY |
+| [atlas-section-runtime-safety-diagnostics](https://ftcprogrammingatlas.com/node/999514#atlas-section-runtime-safety-diagnostics) | Diagnostics: symptom → cause → check → remedy | Diagnostic: simptom → cauză → verificare → remediere |
+| [atlas-section-runtime-safety-limitations](https://ftcprogrammingatlas.com/node/999514#atlas-section-runtime-safety-limitations) | When NOT to use this approach or draw this conclusion | Când NU folosești / când nu tragi concluzia asta |
+| [atlas-section-runtime-safety-takeaways](https://ftcprogrammingatlas.com/node/999514#atlas-section-runtime-safety-takeaways) | Key takeaways | Ce să îți notezi |
+| [atlas-section-runtime-safety-references](https://ftcprogrammingatlas.com/node/999514#atlas-section-runtime-safety-references) | Original sources and further reading | Surse originale și lectură suplimentară |
+| [atlas-section-runtime-safety-watchdog-limits](https://ftcprogrammingatlas.com/node/999514#atlas-section-runtime-safety-watchdog-limits) | Additional detail — what a local watchdog can and cannot do | Completare — ce poate și ce nu poate un watchdog local |
+| [atlas-section-runtime-safety-official-sources](https://ftcprogrammingatlas.com/node/999514#atlas-section-runtime-safety-official-sources) | Official sources | Surse oficiale |
+| [atlas-section-runtime-safety-detection-example](https://ftcprogrammingatlas.com/node/999514#atlas-section-runtime-safety-detection-example) | The deadline expires at 80 ms, but the fault is detected at 140 ms | Termenul expiră la 80 ms, iar fault-ul este detectat la 140 ms |
+| [atlas-section-runtime-safety-reaction-bound](https://ftcprogrammingatlas.com/node/999514#atlas-section-runtime-safety-reaction-bound) | What reaction-time bound can we infer? | Ce limită de reacție putem deduce? |
+| [atlas-section-runtime-safety-rearm](https://ftcprogrammingatlas.com/node/999514#atlas-section-runtime-safety-rearm) | Latched faults and explicit rearming | Fault persistent și rearmare explicită |
+| [atlas-section-runtime-safety-heartbeat-examples](https://ftcprogrammingatlas.com/node/999514#atlas-section-runtime-safety-heartbeat-examples) | Complete examples: heartbeat, persistent fault and cleanup | Exemple complete: heartbeat, fault persistent și cleanup |
+| [atlas-section-runtime-safety-heartbeat-code](https://ftcprogrammingatlas.com/node/999514#atlas-section-runtime-safety-heartbeat-code) | Application heartbeat watchdog | Application heartbeat watchdog |
+| [atlas-section-runtime-safety-helpers](https://ftcprogrammingatlas.com/node/999514#atlas-section-runtime-safety-helpers) | Safe-stop helpers | Safe-stop helpers |
+| [atlas-section-runtime-safety-finally](https://ftcprogrammingatlas.com/node/999514#atlas-section-runtime-safety-finally) | LinearOpMode cleanup with finally | LinearOpMode cleanup with finally |
+| [atlas-section-runtime-safety-maintenance](https://ftcprogrammingatlas.com/node/999514#atlas-section-runtime-safety-maintenance) | CSE-34 — Preventive maintenance and reliability | CSE-34 — Mentenanță preventivă și fiabilitate |
+| [atlas-section-runtime-safety-inventory](https://ftcprogrammingatlas.com/node/999514#atlas-section-runtime-safety-inventory) | 1. Inventory as a starting point | 1. Inventarul ca punct de plecare |
+| [atlas-section-runtime-safety-event-checks](https://ftcprogrammingatlas.com/node/999514#atlas-section-runtime-safety-event-checks) | 2. Event-triggered checks | 2. Verificări legate de evenimente |
+| [atlas-section-runtime-safety-connectors](https://ftcprogrammingatlas.com/node/999514#atlas-section-runtime-safety-connectors) | 3. Connectors, battery and operator console | 3. Conectori, baterie și operator console |
+| [atlas-section-runtime-safety-fmea](https://ftcprogrammingatlas.com/node/999514#atlas-section-runtime-safety-fmea) | 4. Simplified FMEA | 4. FMEA simplificat |
+| [atlas-section-runtime-safety-risk-priority](https://ftcprogrammingatlas.com/node/999514#atlas-section-runtime-safety-risk-priority) | 5. Prioritization without magic numbers | 5. Prioritizarea fără numere magice |
+| [atlas-section-runtime-safety-change-control](https://ftcprogrammingatlas.com/node/999514#atlas-section-runtime-safety-change-control) | 6. Controlled change and rollback | 6. Schimbarea controlată și revenirea |
+| [atlas-section-runtime-safety-recurrence](https://ftcprogrammingatlas.com/node/999514#atlas-section-runtime-safety-recurrence) | 7. Recurrence and closing actions | 7. Recurență și închiderea acțiunilor |
+| [atlas-section-runtime-safety-match-protocol](https://ftcprogrammingatlas.com/node/999514#atlas-section-runtime-safety-match-protocol) | CSE-35 — Pre-match and post-match protocols | CSE-35 — Protocoale înainte și după meci |
+| [atlas-section-runtime-safety-baseline](https://ftcprogrammingatlas.com/node/999514#atlas-section-runtime-safety-baseline) | 1. Before the event: reference configuration | 1. Înainte de eveniment: configurația de referință |
+| [atlas-section-runtime-safety-roles](https://ftcprogrammingatlas.com/node/999514#atlas-section-runtime-safety-roles) | 2. Roles and communication | 2. Roluri și comunicare |
+| [atlas-section-runtime-safety-ninety-second-check](https://ftcprogrammingatlas.com/node/999514#atlas-section-runtime-safety-ninety-second-check) | 3. An example 90-second check | 3. Un exemplu de control în 90 de secunde |
+| [atlas-section-runtime-safety-initialization](https://ftcprogrammingatlas.com/node/999514#atlas-section-runtime-safety-initialization) | 4. Initialization and mechanisms | 4. Inițializarea și mecanismele |
+| [atlas-section-runtime-safety-non-rituals](https://ftcprogrammingatlas.com/node/999514#atlas-section-runtime-safety-non-rituals) | 5. What should not become a ritual before every match | 5. Ce nu devine ritual înainte de fiecare meci |
+| [atlas-section-runtime-safety-triage](https://ftcprogrammingatlas.com/node/999514#atlas-section-runtime-safety-triage) | 6. Pit triage | 6. Triage în pit |
+| [atlas-section-runtime-safety-after-match](https://ftcprogrammingatlas.com/node/999514#atlas-section-runtime-safety-after-match) | 7. After the match | 7. După meci |
+
+## Authored section index · Global node 999517
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-current-guard-introduction](https://ftcprogrammingatlas.com/node/999517#atlas-section-current-guard-introduction) | Current-Aware Motor Control — alerts, derating and stall protection | Current-Aware Motor Control — alerts, derating și stall protection |
+| [atlas-section-current-guard-learning](https://ftcprogrammingatlas.com/node/999517#atlas-section-current-guard-learning) | What you will know by the end | Ce vei ști la final |
+| [atlas-section-current-guard-prerequisites](https://ftcprogrammingatlas.com/node/999517#atlas-section-current-guard-prerequisites) | Prerequisites | Prerechizite |
+| [atlas-section-current-guard-alerts](https://ftcprogrammingatlas.com/node/999517#atlas-section-current-guard-alerts) | 1. Alert vs control | 1. Alert vs control |
+| [atlas-section-current-guard-time-domain](https://ftcprogrammingatlas.com/node/999517#atlas-section-current-guard-time-domain) | 2. Time domain | 2. Time domain |
+| [atlas-section-current-guard-persistence](https://ftcprogrammingatlas.com/node/999517#atlas-section-current-guard-persistence) | Persistence measured in time, not loop count | Persistența măsurată în timp, nu în număr de loop-uri |
+| [atlas-section-current-guard-derating](https://ftcprogrammingatlas.com/node/999517#atlas-section-current-guard-derating) | 3. Derating | 3. Derating |
+| [atlas-section-current-guard-protection-states](https://ftcprogrammingatlas.com/node/999517#atlas-section-current-guard-protection-states) | Protection states, hysteresis and executed command | Stări de protecție, histerezis și comandă executată |
+| [atlas-section-current-guard-voltage-context](https://ftcprogrammingatlas.com/node/999517#atlas-section-current-guard-voltage-context) | 4. Couple with voltage | 4. Couple with voltage |
+| [atlas-section-current-guard-terms](https://ftcprogrammingatlas.com/node/999517#atlas-section-current-guard-terms) | Terms and units | Termeni și unități |
+| [atlas-section-current-guard-worked-example](https://ftcprogrammingatlas.com/node/999517#atlas-section-current-guard-worked-example) | Worked example — HYPOTHETICAL EXAMPLE | Exemplu calculat — EXEMPLU IPOTETIC |
+| [atlas-section-current-guard-code-sustained](https://ftcprogrammingatlas.com/node/999517#atlas-section-current-guard-code-sustained) | Practical example | Exemplu practic |
+| [atlas-section-current-guard-code-derating](https://ftcprogrammingatlas.com/node/999517#atlas-section-current-guard-code-derating) | Snippet 2 — PRACTICAL | Snippet 2 — PRACTIC |
+| [atlas-section-current-guard-diagnostic-matrix](https://ftcprogrammingatlas.com/node/999517#atlas-section-current-guard-diagnostic-matrix) | Diagnostics: symptom → cause → check → remedy | Diagnostic: simptom → cauză → verificare → remediere |
+| [atlas-section-current-guard-limits](https://ftcprogrammingatlas.com/node/999517#atlas-section-current-guard-limits) | When NOT to use this / when not to draw this conclusion | Când NU folosești / când nu tragi concluzia asta |
+| [atlas-section-current-guard-takeaways](https://ftcprogrammingatlas.com/node/999517#atlas-section-current-guard-takeaways) | What to note | Ce să îți notezi |
+| [atlas-section-current-guard-references](https://ftcprogrammingatlas.com/node/999517#atlas-section-current-guard-references) | Original sources and further reading | Surse originale și lectură suplimentară |
+| [atlas-section-current-guard-current-context](https://ftcprogrammingatlas.com/node/999517#atlas-section-current-guard-current-context) | Why 7 A does not automatically mean the same situation | De ce 7 A nu înseamnă automat aceeași situație |
+| [atlas-section-current-guard-thermal-model](https://ftcprogrammingatlas.com/node/999517#atlas-section-current-guard-thermal-model) | From Joule energy to a thermal model | De la energie Joule la un model termic |
+| [atlas-section-current-guard-rms-example](https://ftcprogrammingatlas.com/node/999517#atlas-section-current-guard-rms-example) | Two signals with the same average current can produce different heating | Două semnale cu același curent mediu pot încălzi diferit |
+| [atlas-section-current-guard-java-guard](https://ftcprogrammingatlas.com/node/999517#atlas-section-current-guard-java-guard) | CurrentGuard | CurrentGuard |
+| [atlas-section-current-guard-java-derating](https://ftcprogrammingatlas.com/node/999517#atlas-section-current-guard-java-derating) | Current-aware derating | Current-aware derating |
+| [atlas-section-current-guard-java-candidate](https://ftcprogrammingatlas.com/node/999517#atlas-section-current-guard-java-candidate) | Multi-signal stall candidate | Multi-signal stall candidate |
+
+## Authored section index · Global node 999518
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-flywheel-alternatives-intro](https://ftcprogrammingatlas.com/node/999518#atlas-section-flywheel-alternatives-intro) | Flywheel Alternatives — Bang-Bang & Take-Back-Half | Flywheel Alternatives — Bang-Bang & Take-Back-Half |
+| [atlas-section-flywheel-alternatives-bang-bang](https://ftcprogrammingatlas.com/node/999518#atlas-section-flywheel-alternatives-bang-bang) | Bang-bang: high or low acceleration | Bang-bang: accelerație mare sau mică |
+| [atlas-section-flywheel-alternatives-relay-model](https://ftcprogrammingatlas.com/node/999518#atlas-section-flywheel-alternatives-relay-model) | Thresholds, equilibria and oscillation in an ideal model | Praguri, echilibre și oscilație într-un model ideal |
+| [atlas-section-flywheel-alternatives-bang-code](https://ftcprogrammingatlas.com/node/999518#atlas-section-flywheel-alternatives-bang-code) | Bang-Bang flywheel controller | Bang-Bang flywheel controller |
+| [atlas-section-flywheel-alternatives-bang-loop](https://ftcprogrammingatlas.com/node/999518#atlas-section-flywheel-alternatives-bang-loop) | Bang-bang with hysteresis | Bang-bang cu hysteresis |
+| [atlas-section-flywheel-alternatives-boost-hysteresis](https://ftcprogrammingatlas.com/node/999518#atlas-section-flywheel-alternatives-boost-hysteresis) | Hysteresis gives the command memory | Histerezisul îi dă comenzii memorie |
+| [atlas-section-flywheel-alternatives-boost-saturation](https://ftcprogrammingatlas.com/node/999518#atlas-section-flywheel-alternatives-boost-saturation) | When boost actually changes the command | Când boost-ul schimbă efectiv comanda |
+| [atlas-section-flywheel-alternatives-tbh](https://ftcprogrammingatlas.com/node/999518#atlas-section-flywheel-alternatives-tbh) | TBH: memory of target crossings | TBH: o memorie a traversărilor targetului |
+| [atlas-section-flywheel-alternatives-crossing-model](https://ftcprogrammingatlas.com/node/999518#atlas-section-flywheel-alternatives-crossing-model) | TBH as an event recurrence | TBH ca recurență la evenimente |
+| [atlas-section-flywheel-alternatives-tbh-code](https://ftcprogrammingatlas.com/node/999518#atlas-section-flywheel-alternatives-tbh-code) | Take-Back-Half controller | Take-Back-Half controller |
+| [atlas-section-flywheel-alternatives-tbh-loop](https://ftcprogrammingatlas.com/node/999518#atlas-section-flywheel-alternatives-tbh-loop) | TBH with dt | TBH cu dt |
+| [atlas-section-flywheel-alternatives-period](https://ftcprogrammingatlas.com/node/999518#atlas-section-flywheel-alternatives-period) | Why dt is not optional | De ce dt nu este opțional |
+| [atlas-section-flywheel-alternatives-telemetry](https://ftcprogrammingatlas.com/node/999518#atlas-section-flywheel-alternatives-telemetry) | Controller comparison telemetry | Controller comparison telemetry |
+| [atlas-section-flywheel-alternatives-comparison](https://ftcprogrammingatlas.com/node/999518#atlas-section-flywheel-alternatives-comparison) | How do you compare two responses? | Cum compari două răspunsuri? |
+| [atlas-section-flywheel-alternatives-comparison-design](https://ftcprogrammingatlas.com/node/999518#atlas-section-flywheel-alternatives-comparison-design) | Fair comparison between controllers | Comparație corectă între controlere |
+| [atlas-section-flywheel-alternatives-references](https://ftcprogrammingatlas.com/node/999518#atlas-section-flywheel-alternatives-references) | Sources and further reading | Surse și continuare |
+
+## Authored section index · Global node 999524
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-runtime-introduction](https://ftcprogrammingatlas.com/node/999524#atlas-section-runtime-introduction) | FTC Runtime — Java references, GC and loop timing | FTC Runtime — referințe Java, GC și timp de loop |
+| [atlas-section-runtime-learning](https://ftcprogrammingatlas.com/node/999524#atlas-section-runtime-learning) | What you will know by the end | Ce vei ști la final |
+| [atlas-section-runtime-prerequisites](https://ftcprogrammingatlas.com/node/999524#atlas-section-runtime-prerequisites) | Prerequisites | Prerechizite |
+| [atlas-section-runtime-references](https://ftcprogrammingatlas.com/node/999524#atlas-section-runtime-references) | 1. References | 1. References |
+| [atlas-section-runtime-gc](https://ftcprogrammingatlas.com/node/999524#atlas-section-runtime-gc) | 2. Allocation/GC | 2. Allocation/GC |
+| [atlas-section-runtime-loop-timing](https://ftcprogrammingatlas.com/node/999524#atlas-section-runtime-loop-timing) | 3. Timing | 3. Timing |
+| [atlas-section-runtime-jitter-clusters](https://ftcprogrammingatlas.com/node/999524#atlas-section-runtime-jitter-clusters) | Four separate delays and four consecutive delays | Patru întârzieri separate și patru întârzieri la rând |
+| [atlas-section-runtime-io](https://ftcprogrammingatlas.com/node/999524#atlas-section-runtime-io) | 4. I/O | 4. I/O |
+| [atlas-section-runtime-threads](https://ftcprogrammingatlas.com/node/999524#atlas-section-runtime-threads) | 5. Threads | 5. Threads |
+| [atlas-section-runtime-terms](https://ftcprogrammingatlas.com/node/999524#atlas-section-runtime-terms) | Terms and units | Termeni și unități |
+| [atlas-section-runtime-worked-example](https://ftcprogrammingatlas.com/node/999524#atlas-section-runtime-worked-example) | Worked example — HYPOTHETICAL EXAMPLE | Exemplu calculat — EXEMPLU IPOTETIC |
+| [atlas-section-runtime-practical](https://ftcprogrammingatlas.com/node/999524#atlas-section-runtime-practical) | Practical example | Exemplu practic |
+| [atlas-section-runtime-profiler](https://ftcprogrammingatlas.com/node/999524#atlas-section-runtime-profiler) | Snippet 2 — PROFILING | Snippet 2 — PROFILING |
+| [atlas-section-runtime-diagnostics](https://ftcprogrammingatlas.com/node/999524#atlas-section-runtime-diagnostics) | Diagnostics: symptom → cause → check → remedy | Diagnostic: simptom → cauză → verificare → remediere |
+| [atlas-section-runtime-limits](https://ftcprogrammingatlas.com/node/999524#atlas-section-runtime-limits) | When NOT to use this / when not to draw this conclusion | Când NU folosești / când nu tragi concluzia asta |
+| [atlas-section-runtime-takeaways](https://ftcprogrammingatlas.com/node/999524#atlas-section-runtime-takeaways) | What to note | Ce să îți notezi |
+| [atlas-section-runtime-sources](https://ftcprogrammingatlas.com/node/999524#atlas-section-runtime-sources) | Original sources and further reading | Surse originale și lectură suplimentară |
+| [atlas-section-runtime-measurement-protocol](https://ftcprogrammingatlas.com/node/999524#atlas-section-runtime-measurement-protocol) | Measured time must explain the experiment | Timpul măsurat trebuie să explice experimentul |
+| [atlas-section-runtime-contract-sources](https://ftcprogrammingatlas.com/node/999524#atlas-section-runtime-contract-sources) | References for verified contracts | Referințe pentru contractele verificate |
+| [atlas-section-runtime-loop-code](https://ftcprogrammingatlas.com/node/999524#atlas-section-runtime-loop-code) | Loop timing: min/mean/max | Loop timing: min/mean/max |
+
+## Authored section index · Global node 999525
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-shooter-calibration-intro](https://ftcprogrammingatlas.com/node/999525#atlas-section-shooter-calibration-intro) | Shooter Calibration Lab — one ball, two balls, four balls | Shooter Calibration Lab — o bilă, două bile, patru bile |
+| [atlas-section-shooter-calibration-design](https://ftcprogrammingatlas.com/node/999525#atlas-section-shooter-calibration-design) | Start with a measurable question | Începe cu o întrebare măsurabilă |
+| [atlas-section-shooter-calibration-observation-unit](https://ftcprogrammingatlas.com/node/999525#atlas-section-shooter-calibration-observation-unit) | Observation unit and target population | Unitatea de observație și populația țintă |
+| [atlas-section-shooter-calibration-config-code](https://ftcprogrammingatlas.com/node/999525#atlas-section-shooter-calibration-config-code) | One-knob config label | One-knob config label |
+| [atlas-section-shooter-calibration-single](https://ftcprogrammingatlas.com/node/999525#atlas-section-shooter-calibration-single) | Stage 1: ten individual balls | Etapa 1: zece bile individuale |
+| [atlas-section-shooter-calibration-bursts](https://ftcprogrammingatlas.com/node/999525#atlas-section-shooter-calibration-bursts) | Stages 2 and 3: two, then four | Etapele 2 și 3: două, apoi patru |
+| [atlas-section-shooter-calibration-metrics](https://ftcprogrammingatlas.com/node/999525#atlas-section-shooter-calibration-metrics) | From marginal percentages to burst success | De la procente marginale la succesul rafalei |
+| [atlas-section-shooter-calibration-provenance](https://ftcprogrammingatlas.com/node/999525#atlas-section-shooter-calibration-provenance) | Close the data row after observation | Rândul de date se închide după observație |
+| [atlas-section-shooter-calibration-csv](https://ftcprogrammingatlas.com/node/999525#atlas-section-shooter-calibration-csv) | CSV template per shot | Șablon CSV per lansare |
+| [atlas-section-shooter-calibration-row](https://ftcprogrammingatlas.com/node/999525#atlas-section-shooter-calibration-row) | Shot CSV row | Shot CSV row |
+| [atlas-section-shooter-calibration-aba](https://ftcprogrammingatlas.com/node/999525#atlas-section-shooter-calibration-aba) | One change, then A/B/A | O singură schimbare, apoi A/B/A |
+| [atlas-section-shooter-calibration-comparison](https://ftcprogrammingatlas.com/node/999525#atlas-section-shooter-calibration-comparison) | A/B/A, time-dependent effects and balancing | A/B/A, efecte dependente de timp și echilibrare |
+| [atlas-section-shooter-calibration-results](https://ftcprogrammingatlas.com/node/999525#atlas-section-shooter-calibration-results) | What must the result include? | Ce trebuie să conțină rezultatul? |
+| [atlas-section-shooter-calibration-references](https://ftcprogrammingatlas.com/node/999525#atlas-section-shooter-calibration-references) | Sources and further reading | Surse și continuare |
+
+## Authored section index · Global node 999526
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-hardware-api-introduction](https://ftcprogrammingatlas.com/node/999526#atlas-section-hardware-api-introduction) | FTC SDK Advanced Hardware APIs — VoltageSensor and DcMotorEx | FTC SDK Advanced Hardware APIs — VoltageSensor și DcMotorEx |
+| [atlas-section-hardware-api-learning](https://ftcprogrammingatlas.com/node/999526#atlas-section-hardware-api-learning) | Learning outcomes | Ce vei ști la final |
+| [atlas-section-hardware-api-prerequisites](https://ftcprogrammingatlas.com/node/999526#atlas-section-hardware-api-prerequisites) | Prerequisites | Prerechizite |
+| [atlas-section-hardware-api-voltage](https://ftcprogrammingatlas.com/node/999526#atlas-section-hardware-api-voltage) | 1. VoltageSensor | 1. VoltageSensor |
+| [atlas-section-hardware-api-dc-motor-ex](https://ftcprogrammingatlas.com/node/999526#atlas-section-hardware-api-dc-motor-ex) | 2. DcMotorEx | 2. DcMotorEx |
+| [atlas-section-hardware-api-capabilities](https://ftcprogrammingatlas.com/node/999526#atlas-section-hardware-api-capabilities) | Interface, capability and numeric result | Interfață, capacitate și rezultat numeric |
+| [atlas-section-hardware-api-alerts](https://ftcprogrammingatlas.com/node/999526#atlas-section-hardware-api-alerts) | 3. Current alerts | 3. Current alerts |
+| [atlas-section-hardware-api-mode-unit-contract](https://ftcprogrammingatlas.com/node/999526#atlas-section-hardware-api-mode-unit-contract) | Modes, units and configuration ownership | Moduri, unități și ownership al configurației |
+| [atlas-section-hardware-api-enable-disable](https://ftcprogrammingatlas.com/node/999526#atlas-section-hardware-api-enable-disable) | 4. Motor enable/disable | 4. Motor enable/disable |
+| [atlas-section-hardware-api-command-authority](https://ftcprogrammingatlas.com/node/999526#atlas-section-hardware-api-command-authority) | Command, enable and safety as a logical state | Comanda, enable și siguranța ca stare logică |
+| [atlas-section-hardware-api-ownership](https://ftcprogrammingatlas.com/node/999526#atlas-section-hardware-api-ownership) | 5. API ownership | 5. API ownership |
+| [atlas-section-hardware-api-terms](https://ftcprogrammingatlas.com/node/999526#atlas-section-hardware-api-terms) | Terms and units | Termeni și unități |
+| [atlas-section-hardware-api-worked-example](https://ftcprogrammingatlas.com/node/999526#atlas-section-hardware-api-worked-example) | Worked example — HYPOTHETICAL EXAMPLE | Exemplu calculat — EXEMPLU IPOTETIC |
+| [atlas-section-hardware-api-code-snapshot](https://ftcprogrammingatlas.com/node/999526#atlas-section-hardware-api-code-snapshot) | Practical example | Exemplu practic |
+| [atlas-section-hardware-api-code-alert](https://ftcprogrammingatlas.com/node/999526#atlas-section-hardware-api-code-alert) | Snippet 2 — DIAGNOSTIC | Snippet 2 — DIAGNOSTIC |
+| [atlas-section-hardware-api-diagnostic-matrix](https://ftcprogrammingatlas.com/node/999526#atlas-section-hardware-api-diagnostic-matrix) | Diagnostics: symptom → cause → check → remedy | Diagnostic: simptom → cauză → verificare → remediere |
+| [atlas-section-hardware-api-limits](https://ftcprogrammingatlas.com/node/999526#atlas-section-hardware-api-limits) | When NOT to use this / when not to draw this conclusion | Când NU folosești / când nu tragi concluzia asta |
+| [atlas-section-hardware-api-takeaways](https://ftcprogrammingatlas.com/node/999526#atlas-section-hardware-api-takeaways) | Key takeaways | Ce să îți notezi |
+| [atlas-section-hardware-api-references](https://ftcprogrammingatlas.com/node/999526#atlas-section-hardware-api-references) | Original sources and further reading | Surse originale și lectură suplimentară |
+| [atlas-section-hardware-api-snapshot](https://ftcprogrammingatlas.com/node/999526#atlas-section-hardware-api-snapshot) | A useful snapshot also tells us what we DO NOT know | Un snapshot util spune și ce NU știm |
+| [atlas-section-hardware-api-snapshot-timing](https://ftcprogrammingatlas.com/node/999526#atlas-section-hardware-api-snapshot-timing) | Three times: acquisition, reception and use | Trei timpuri: achiziție, recepție și folosire |
+| [atlas-section-hardware-api-verified-contracts](https://ftcprogrammingatlas.com/node/999526#atlas-section-hardware-api-verified-contracts) | References for verified contracts | Referințe pentru contractele verificate |
+| [atlas-section-hardware-api-java-snapshot](https://ftcprogrammingatlas.com/node/999526#atlas-section-hardware-api-java-snapshot) | Battery + motor health snapshot | Battery + motor health snapshot |
+| [atlas-section-hardware-api-voltage-age](https://ftcprogrammingatlas.com/node/999526#atlas-section-hardware-api-voltage-age) | Associate the voltage reading with the iteration that used it | Leagă citirea tensiunii de iterația care a folosit-o |
+| [atlas-section-hardware-api-adc](https://ftcprogrammingatlas.com/node/999526#atlas-section-hardware-api-adc) | Follow the conversion of a voltage | Urmărește conversia unei tensiuni |
+
+## Authored section index · Global node 999551
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-realtime-introduction](https://ftcprogrammingatlas.com/node/999551#atlas-section-realtime-introduction) | FTC Real-Time-ish Design — loop jitter, deadlines, and non-blocking work | FTC Real-Time-ish Design — loop jitter, deadlines și non-blocking |
+| [atlas-section-realtime-spike](https://ftcprogrammingatlas.com/node/999551#atlas-section-realtime-spike) | 1. The average does not reveal the spike | 1. Media nu arată spike-ul |
+| [atlas-section-realtime-cadences](https://ftcprogrammingatlas.com/node/999551#atlas-section-realtime-cadences) | 2. Different cadences | 2. Cadente diferite |
+| [atlas-section-realtime-cadence-code](https://ftcprogrammingatlas.com/node/999551#atlas-section-realtime-cadence-code) | Cadence gates | Cadence gates |
+| [atlas-section-realtime-telemetry-code](https://ftcprogrammingatlas.com/node/999551#atlas-section-realtime-telemetry-code) | Rate-limited telemetry | Rate-limited telemetry |
+| [atlas-section-realtime-deadlines](https://ftcprogrammingatlas.com/node/999551#atlas-section-realtime-deadlines) | 3. Deadline, age, and fallback | 3. Deadline, age și fallback |
+| [atlas-section-realtime-budget](https://ftcprogrammingatlas.com/node/999551#atlas-section-realtime-budget) | Time budget, utilization and bounded queues | Buget de timp, utilizare și cozi limitate |
+| [atlas-section-realtime-deadline-code](https://ftcprogrammingatlas.com/node/999551#atlas-section-realtime-deadline-code) | Deadline discard | Deadline discard |
+| [atlas-section-realtime-period-and-age](https://ftcprogrammingatlas.com/node/999551#atlas-section-realtime-period-and-age) | Separate the loop period from data age | Separă perioada buclei de vârsta datelor |
+| [atlas-section-realtime-pause-policy](https://ftcprogrammingatlas.com/node/999551#atlas-section-realtime-pause-policy) | Run a replay before choosing the pause policy | Fă un replay înainte să alegi politica la pauză |
+| [atlas-section-realtime-references](https://ftcprogrammingatlas.com/node/999551#atlas-section-realtime-references) | Documentation and further reading | Documentație și continuare |
+
+## Authored section index · Global node 999570
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-mechanism-fsm-introduction](https://ftcprogrammingatlas.com/node/999570#atlas-section-mechanism-fsm-introduction) | Mechanism State Machines — intake, transfer, jam and override | Mechanism State Machines — intake, transfer, jam și override |
+| [atlas-section-mechanism-fsm-objectives](https://ftcprogrammingatlas.com/node/999570#atlas-section-mechanism-fsm-objectives) | What you will understand by the end | Ce vei ști la final |
+| [atlas-section-mechanism-fsm-prerequisites](https://ftcprogrammingatlas.com/node/999570#atlas-section-mechanism-fsm-prerequisites) | Prerequisites | Prerechizite |
+| [atlas-section-mechanism-fsm-request](https://ftcprogrammingatlas.com/node/999570#atlas-section-mechanism-fsm-request) | 1. State vs request | 1. State vs request |
+| [atlas-section-mechanism-fsm-transition-model](https://ftcprogrammingatlas.com/node/999570#atlas-section-mechanism-fsm-transition-model) | Discrete automaton: state, observation, request and result | Automatul discret: stare, observație, cerere și rezultat |
+| [atlas-section-mechanism-fsm-entry](https://ftcprogrammingatlas.com/node/999570#atlas-section-mechanism-fsm-entry) | 2. Entry action | 2. Entry action |
+| [atlas-section-mechanism-fsm-priority](https://ftcprogrammingatlas.com/node/999570#atlas-section-mechanism-fsm-priority) | 3. Priority | 3. Priority |
+| [atlas-section-mechanism-fsm-invariants](https://ftcprogrammingatlas.com/node/999570#atlas-section-mechanism-fsm-invariants) | Command invariants and conditional progress | Invariante de comandă și progres condiționat |
+| [atlas-section-mechanism-fsm-logging](https://ftcprogrammingatlas.com/node/999570#atlas-section-mechanism-fsm-logging) | 4. Logging | 4. Logging |
+| [atlas-section-mechanism-fsm-terms](https://ftcprogrammingatlas.com/node/999570#atlas-section-mechanism-fsm-terms) | Terms and units | Termeni și unități |
+| [atlas-section-mechanism-fsm-example](https://ftcprogrammingatlas.com/node/999570#atlas-section-mechanism-fsm-example) | Worked example — HYPOTHETICAL EXAMPLE | Exemplu calculat — EXEMPLU IPOTETIC |
+| [atlas-section-mechanism-fsm-transition-code](https://ftcprogrammingatlas.com/node/999570#atlas-section-mechanism-fsm-transition-code) | Practical example | Exemplu practic |
+| [atlas-section-mechanism-fsm-output-code](https://ftcprogrammingatlas.com/node/999570#atlas-section-mechanism-fsm-output-code) | Snippet 2 — ARCHITECTURE | Snippet 2 — ARCHITECTURE |
+| [atlas-section-mechanism-fsm-diagnostics](https://ftcprogrammingatlas.com/node/999570#atlas-section-mechanism-fsm-diagnostics) | Diagnosis: symptom → cause → check → remedy | Diagnostic: simptom → cauză → verificare → remediere |
+| [atlas-section-mechanism-fsm-limitations](https://ftcprogrammingatlas.com/node/999570#atlas-section-mechanism-fsm-limitations) | When NOT to use this / when not to draw this conclusion | Când NU folosești / când nu tragi concluzia asta |
+| [atlas-section-mechanism-fsm-summary](https://ftcprogrammingatlas.com/node/999570#atlas-section-mechanism-fsm-summary) | Key points to note | Ce să îți notezi |
+| [atlas-section-mechanism-fsm-references](https://ftcprogrammingatlas.com/node/999570#atlas-section-mechanism-fsm-references) | Original sources and further reading | Surse originale și lectură suplimentară |
+| [atlas-section-mechanism-fsm-single-writer](https://ftcprogrammingatlas.com/node/999570#atlas-section-mechanism-fsm-single-writer) | Priorities, transitions and a single write | Priorități, tranziții și o singură scriere |
+
+## Authored section index · Global node 999571
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-beam-break-introduction](https://ftcprogrammingatlas.com/node/999571#atlas-section-beam-break-introduction) | Beam-break Projectile Detection — timing without guessing | Beam-break Projectile Detection — timing fără ghicit |
+| [atlas-section-beam-break-objectives](https://ftcprogrammingatlas.com/node/999571#atlas-section-beam-break-objectives) | What you will understand by the end | Ce vei ști la final |
+| [atlas-section-beam-break-prerequisites](https://ftcprogrammingatlas.com/node/999571#atlas-section-beam-break-prerequisites) | Prerequisites | Prerechizite |
+| [atlas-section-beam-break-placement](https://ftcprogrammingatlas.com/node/999571#atlas-section-beam-break-placement) | 1. Placement | 1. Placement |
+| [atlas-section-beam-break-polarity](https://ftcprogrammingatlas.com/node/999571#atlas-section-beam-break-polarity) | 2. Logic polarity | 2. Logic polarity |
+| [atlas-section-beam-break-edges](https://ftcprogrammingatlas.com/node/999571#atlas-section-beam-break-edges) | 3. Edge detection | 3. Edge detection |
+| [atlas-section-beam-break-observed-time](https://ftcprogrammingatlas.com/node/999571#atlas-section-beam-break-observed-time) | Observed edges, confirmation and time uncertainty | Muchii observate, confirmare și incertitudinea timpului |
+| [atlas-section-beam-break-debounce](https://ftcprogrammingatlas.com/node/999571#atlas-section-beam-break-debounce) | 4. Debounce | 4. Debounce |
+| [atlas-section-beam-break-sampling](https://ftcprogrammingatlas.com/node/999571#atlas-section-beam-break-sampling) | Why sampling and debounce can miss a valid pulse | De ce samplingul și debounce-ul pot rata un puls valid |
+| [atlas-section-beam-break-recovery](https://ftcprogrammingatlas.com/node/999571#atlas-section-beam-break-recovery) | 5. Recovery link | 5. Recovery link |
+| [atlas-section-beam-break-terms](https://ftcprogrammingatlas.com/node/999571#atlas-section-beam-break-terms) | Terms and units | Termeni și unități |
+| [atlas-section-beam-break-example](https://ftcprogrammingatlas.com/node/999571#atlas-section-beam-break-example) | Worked example — HYPOTHETICAL EXAMPLE | Exemplu calculat — EXEMPLU IPOTETIC |
+| [atlas-section-beam-break-tracker-code](https://ftcprogrammingatlas.com/node/999571#atlas-section-beam-break-tracker-code) | Practical example | Exemplu practic |
+| [atlas-section-beam-break-faults](https://ftcprogrammingatlas.com/node/999571#atlas-section-beam-break-faults) | Persistent occupancy, missing event and unknown direction | Ocupare persistentă, eveniment lipsă și direcție necunoscută |
+| [atlas-section-beam-break-fault-code](https://ftcprogrammingatlas.com/node/999571#atlas-section-beam-break-fault-code) | Snippet 2 — SAFETY | Snippet 2 — SAFETY |
+| [atlas-section-beam-break-diagnostics](https://ftcprogrammingatlas.com/node/999571#atlas-section-beam-break-diagnostics) | Diagnosis: symptom → cause → check → remedy | Diagnostic: simptom → cauză → verificare → remediere |
+| [atlas-section-beam-break-limitations](https://ftcprogrammingatlas.com/node/999571#atlas-section-beam-break-limitations) | When NOT to use this / when not to draw this conclusion | Când NU folosești / când nu tragi concluzia asta |
+| [atlas-section-beam-break-summary](https://ftcprogrammingatlas.com/node/999571#atlas-section-beam-break-summary) | Key points to note | Ce să îți notezi |
+| [atlas-section-beam-break-references](https://ftcprogrammingatlas.com/node/999571#atlas-section-beam-break-references) | Original sources and further reading | Surse originale și lectură suplimentară |
+| [atlas-section-beam-break-events](https://ftcprogrammingatlas.com/node/999571#atlas-section-beam-break-events) | What event does an optical barrier actually measure? | Ce eveniment măsoară efectiv o barieră optică? |
+
+## Authored section index · Global node 999575
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-esd-introduction](https://ftcprogrammingatlas.com/node/999575#atlas-section-esd-introduction) | ESD in FTC — effects, prevention and diagnosis | ESD în FTC — efecte, prevenție și diagnostic |
+| [atlas-section-esd-prerequisites](https://ftcprogrammingatlas.com/node/999575#atlas-section-esd-prerequisites) | Prerequisites | Prerechizite |
+| [atlas-section-esd-electrostatic-model](https://ftcprogrammingatlas.com/node/999575#atlas-section-esd-electrostatic-model) | How charge accumulates: interpreting an electrostatic model | Cum se acumulează sarcina: interpretarea unui model electrostatic |
+| [atlas-section-esd-observations](https://ftcprogrammingatlas.com/node/999575#atlas-section-esd-observations) | What the program can observe | Ce poate observa programul |
+| [atlas-section-esd-physical-mitigation](https://ftcprogrammingatlas.com/node/999575#atlas-section-esd-physical-mitigation) | Mitigating the effects begins with the physical system | Reducerea efectelor începe cu partea fizică |
+| [atlas-section-esd-physical-vs-software](https://ftcprogrammingatlas.com/node/999575#atlas-section-esd-physical-vs-software) | Boundary between physical mitigation and software tolerance | Frontiera dintre mitigare fizică și toleranță software |
+| [atlas-section-esd-valid-observation](https://ftcprogrammingatlas.com/node/999575#atlas-section-esd-valid-observation) | Validity of an observation has several conditions | Validitatea unei observații are mai multe condiții |
+| [atlas-section-esd-gate-timing](https://ftcprogrammingatlas.com/node/999575#atlas-section-esd-gate-timing) | Sample validation gate semantics: states, sequences and time | Semantica unei porți de validare: stări, secvențe și timp |
+| [atlas-section-esd-angle-math](https://ftcprogrammingatlas.com/node/999575#atlas-section-esd-angle-math) | Invalid angles and algorithms that do not terminate | Unghiuri invalide și algoritmi care nu termină |
+| [atlas-section-esd-wrapped-innovation](https://ftcprogrammingatlas.com/node/999575#atlas-section-esd-wrapped-innovation) | Circular angles and checking a jump | Unghiurile circulare și verificarea unui salt |
+| [atlas-section-esd-orientation-recovery](https://ftcprogrammingatlas.com/node/999575#atlas-section-esd-orientation-recovery) | Recovering orientation is more than resetYaw | Recuperarea unei orientări nu este doar resetYaw |
+| [atlas-section-esd-diagnosis-vs-response](https://ftcprogrammingatlas.com/node/999575#atlas-section-esd-diagnosis-vs-response) | Separate the cause of the anomaly from the program's response | Separă cauza anomaliei de răspunsul programului |
+| [atlas-section-esd-references](https://ftcprogrammingatlas.com/node/999575#atlas-section-esd-references) | Official sources | Surse oficiale |
+| [atlas-section-esd-physical-inspection](https://ftcprogrammingatlas.com/node/999575#atlas-section-esd-physical-inspection) | Physical inspection and data testing, without inducing discharges | Verificare fizică și test de date, fără a provoca descărcări |
+
+## Authored section index · Global node 999576
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-homing-introduction](https://ftcprogrammingatlas.com/node/999576#atlas-section-homing-introduction) | Homing and limits — zero, sensors and mechanisms | Homing și limite — zero, senzori și mecanisme |
+| [atlas-section-homing-prerequisites](https://ftcprogrammingatlas.com/node/999576#atlas-section-homing-prerequisites) | Prerequisites | Prerechizite |
+| [atlas-section-homing-reference](https://ftcprogrammingatlas.com/node/999576#atlas-section-homing-reference) | Three concepts that must be kept separate | Trei noțiuni care trebuie separate |
+| [atlas-section-homing-sign-convention](https://ftcprogrammingatlas.com/node/999576#atlas-section-homing-sign-convention) | The sign convention is part of the algorithm | Convenția de semn face parte din algoritm |
+| [atlas-section-homing-logical-signal](https://ftcprogrammingatlas.com/node/999576#atlas-section-homing-logical-signal) | Electrical signal and logical signal | Semnal electric și semnal logic |
+| [atlas-section-homing-state-machine](https://ftcprogrammingatlas.com/node/999576#atlas-section-homing-state-machine) | The state machine | Mașina de stări |
+| [atlas-section-homing-raw-contact](https://ftcprogrammingatlas.com/node/999576#atlas-section-homing-raw-contact) | Separate first contact from confirmation of the origin | Separă primul contact de confirmarea originii |
+| [atlas-section-homing-stopping-distance](https://ftcprogrammingatlas.com/node/999576#atlas-section-homing-stopping-distance) | Estimate the space between detection and stopping | Estimează spațiul dintre detecție și oprire |
+| [atlas-section-homing-limits](https://ftcprogrammingatlas.com/node/999576#atlas-section-homing-limits) | From a soft limit to the physical limit and stopping margin | De la soft limit la limita fizică și marja de oprire |
+| [atlas-section-homing-sdk-integration](https://ftcprogrammingatlas.com/node/999576#atlas-section-homing-sdk-integration) | Integration with the SDK | Integrarea cu SDK |
+| [atlas-section-homing-validity](https://ftcprogrammingatlas.com/node/999576#atlas-section-homing-validity) | Valid origin, restart, watchdog and rearming | Originea validă, restart, watchdog și rearmare |
+| [atlas-section-homing-limitations](https://ftcprogrammingatlas.com/node/999576#atlas-section-homing-limitations) | What remains outside the model | Ce rămâne în afara modelului |
+| [atlas-section-homing-references](https://ftcprogrammingatlas.com/node/999576#atlas-section-homing-references) | Official sources | Surse oficiale |
+| [atlas-section-homing-dependencies](https://ftcprogrammingatlas.com/node/999576#atlas-section-homing-dependencies) | Before hardware: dependencies and test cases | Înainte de hardware: dependențe și cazuri de test |
+
+329 newly authored keys across this macro-lot; cumulative 1114, verified in the live B13 publication and database readback.
