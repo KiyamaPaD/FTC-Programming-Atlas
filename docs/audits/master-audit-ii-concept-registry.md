@@ -1,6 +1,6 @@
 # Master Audit II · Canonical concept registry
 
-Status as of 1 January 2027, through B13. This registry complements the A0 candidate ownership map; it is not learner-facing content. Only verified authored section links are listed as active. Do not invent anchors for unreviewed content. A canonical concept owns its full explanation; secondary lessons should give a short reminder and local symbol definitions with an exact-section link, not duplicate the derivation.
+Status as of 1 January 2027, through B14. This registry complements the A0 candidate ownership map; it is not learner-facing content. Only verified authored section links are listed as active. Do not invent anchors for unreviewed content. A canonical concept owns its full explanation; secondary lessons should give a short reminder and local symbol definitions with an exact-section link, not duplicate the derivation.
 
 ## Canonical and introductory concepts — A2
 
@@ -1673,3 +1673,303 @@ Next: B10 999560 identification and least squares foundations under A0. Audit Pe
 | [atlas-section-homing-dependencies](https://ftcprogrammingatlas.com/node/999576#atlas-section-homing-dependencies) | Before hardware: dependencies and test cases | Înainte de hardware: dependențe și cazuri de test |
 
 329 newly authored keys across this macro-lot; cumulative 1114, verified in the live B13 publication and database readback.
+
+## Canonical geometry, kinematics, localization and trajectory concepts — B14
+
+| Owner | Scope and section index |
+| --- | --- |
+| [999478](https://ftcprogrammingatlas.com/node/999478#atlas-section-imu-introduction) | IMU orientation, mount/configuration, yaw/angle convention, timestamp and validity. |
+| [999479](https://ftcprogrammingatlas.com/node/999479#atlas-section-mecanum-introduction) | Mecanum mixing, inverse/field-centric transforms, normalization and model limits. |
+| [999489](https://ftcprogrammingatlas.com/node/999489#atlas-section-odometry-introduction) | Odometry and tracked point, wheel observations, offsets, SE(2) integration and timing. |
+| [999496](https://ftcprogrammingatlas.com/node/999496#atlas-section-pinpoint-intro) | Pinpoint V2 version-specific contract, scale identification, offsets, host timing and status. |
+| [999498](https://ftcprogrammingatlas.com/node/999498#atlas-section-pose-handoff-intro) | Auto-to-TeleOp pose handoff, identity, freshness, frame and motion validity, fallback. |
+| [999519](https://ftcprogrammingatlas.com/node/999519#atlas-section-motion-profile-introduction) | Motion profiles: signed triangular/trapezoidal, asymmetric bounds, replanning and reference tracking. |
+| [999566](https://ftcprogrammingatlas.com/node/999566#atlas-section-kinematics-introduction) | Coordinate frames, pose composition, SE(2), mecanum matrix model and kinematic boundaries. |
+| [999620](https://ftcprogrammingatlas.com/node/999620#atlas-section-bezier-lerp) | Bézier LERP, De Casteljau, Bernstein basis, convex hull and subdivision. |
+| [999621](https://ftcprogrammingatlas.com/node/999621#atlas-section-curve-continuity-c0-g0) | Continuity C0/C1/C2 and G0/G1/G2, reparameterization, curvature and Bézier joining. |
+| [999622](https://ftcprogrammingatlas.com/node/999622#atlas-section-hermite-cubic-introduction) | Cubic Hermite endpoint conditions, basis, conversion to Bézier, parameter scaling and curvature. |
+| [999623](https://ftcprogrammingatlas.com/node/999623#atlas-section-curvature-definition) | Signed curvature, regularity, acceleration components and speed/acceleration limit. |
+| [999624](https://ftcprogrammingatlas.com/node/999624#atlas-section-markers-introduction) | Markers, actual vs planned checkpoints, pinned RR and Pedro semantics, validity/fallback. |
+| [999625](https://ftcprogrammingatlas.com/node/999625#atlas-section-trajectory-path-heading) | Path, heading, trajectory time law, angular acceleration and discrete speed envelope. |
+| [999628](https://ftcprogrammingatlas.com/node/999628#atlas-section-hermite-quintic-boundary) | Quintic Hermite six endpoint conditions, residual and basis forms, parameter-time scaling, exact RR 1.0.1 builder. |
+| [999630](https://ftcprogrammingatlas.com/node/999630#atlas-section-bezier-tangent-introduction) | Bézier tangent, derivative, endpoint/unit directions, regularity and singular cases. |
+
+## Authored section index · Global node 999478
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-imu-introduction](https://ftcprogrammingatlas.com/node/999478#atlas-section-imu-introduction) | IMU and robot orientation | IMU și orientarea robotului |
+| [atlas-section-imu-orientation](https://ftcprogrammingatlas.com/node/999478#atlas-section-imu-orientation) | 1. The robot coordinate system | 1. Sistemul de coordonate al robotului |
+| [atlas-section-imu-yaw-pitch-roll](https://ftcprogrammingatlas.com/node/999478#atlas-section-imu-yaw-pitch-roll) | 2. Yaw, pitch and roll | 2. Yaw, pitch și roll |
+| [atlas-section-imu-linear-code](https://ftcprogrammingatlas.com/node/999478#atlas-section-imu-linear-code) | 3. IMU — LinearOpMode | 3. IMU — LinearOpMode |
+| [atlas-section-imu-iterative-code](https://ftcprogrammingatlas.com/node/999478#atlas-section-imu-iterative-code) | 4. IMU — iterative OpMode | 4. IMU — iterative OpMode |
+| [atlas-section-imu-mounting](https://ftcprogrammingatlas.com/node/999478#atlas-section-imu-mounting) | 5. RevHubOrientationOnRobot | 5. RevHubOrientationOnRobot |
+| [atlas-section-imu-other-mount-code](https://ftcprogrammingatlas.com/node/999478#atlas-section-imu-other-mount-code) | 6. Hub mounted differently | 6. Hub montat diferit |
+| [atlas-section-imu-axis-check](https://ftcprogrammingatlas.com/node/999478#atlas-section-imu-axis-check) | 7. How do you verify correct orientation? | 7. Cum verifici orientarea corectă? |
+| [atlas-section-imu-reset](https://ftcprogrammingatlas.com/node/999478#atlas-section-imu-reset) | 8. resetYaw() | 8. resetYaw() |
+| [atlas-section-imu-gravity-reference](https://ftcprogrammingatlas.com/node/999478#atlas-section-imu-gravity-reference) | 9. Pitch and roll do not “reset” like yaw | 9. Pitch și roll nu se „resetează” ca yaw |
+| [atlas-section-imu-drift](https://ftcprogrammingatlas.com/node/999478#atlas-section-imu-drift) | 10. Yaw may drift | 10. Yaw poate avea drift |
+| [atlas-section-imu-angular-velocity](https://ftcprogrammingatlas.com/node/999478#atlas-section-imu-angular-velocity) | 11. Angular velocity | 11. Angular velocity |
+| [atlas-section-imu-timing](https://ftcprogrammingatlas.com/node/999478#atlas-section-imu-timing) | Acquisition time, sample age and sensor alignment | Timp de achiziție, vârsta probei și alinierea senzorilor |
+| [atlas-section-imu-units](https://ftcprogrammingatlas.com/node/999478#atlas-section-imu-units) | 12. Degrees vs radians | 12. Grade vs radians |
+| [atlas-section-imu-wrap](https://ftcprogrammingatlas.com/node/999478#atlas-section-imu-wrap) | 13. The wrap-around problem | 13. Problema de wrap-around |
+| [atlas-section-imu-heading-error](https://ftcprogrammingatlas.com/node/999478#atlas-section-imu-heading-error) | 14. Normalized heading error | 14. Heading error normalizat |
+| [atlas-section-imu-angles](https://ftcprogrammingatlas.com/node/999478#atlas-section-imu-angles) | Heading error and accumulated rotation answer different questions | O eroare de heading și o rotație acumulată răspund la întrebări diferite |
+| [atlas-section-imu-telemetry](https://ftcprogrammingatlas.com/node/999478#atlas-section-imu-telemetry) | 15. Complete orientation telemetry | 15. Orientation telemetry completă |
+| [atlas-section-imu-handoff](https://ftcprogrammingatlas.com/node/999478#atlas-section-imu-handoff) | 16. The yaw reference may persist between OpModes | 16. Referința yaw poate continua între OpModes |
+| [atlas-section-imu-initialize](https://ftcprogrammingatlas.com/node/999478#atlas-section-imu-initialize) | 17. initialize() does not mean resetYaw() | 17. initialize() nu înseamnă resetYaw() |
+| [atlas-section-imu-default](https://ftcprogrammingatlas.com/node/999478#atlas-section-imu-default) | 18. Default orientation | 18. Default orientation |
+| [atlas-section-imu-device](https://ftcprogrammingatlas.com/node/999478#atlas-section-imu-device) | 19. Internal IMU vs external IMU | 19. IMU intern vs IMU extern |
+| [atlas-section-imu-quaternion](https://ftcprogrammingatlas.com/node/999478#atlas-section-imu-quaternion) | 20. Gimbal lock and quaternions | 20. Gimbal lock și quaternion |
+| [atlas-section-imu-position-limits](https://ftcprogrammingatlas.com/node/999478#atlas-section-imu-position-limits) | 21. The IMU does not provide X/Y position | 21. IMU nu îți dă poziția X/Y |
+| [atlas-section-imu-drivetrain](https://ftcprogrammingatlas.com/node/999478#atlas-section-imu-drivetrain) | 22. IMU and drivetrain | 22. IMU și drivetrain |
+| [atlas-section-imu-errors](https://ftcprogrammingatlas.com/node/999478#atlas-section-imu-errors) | 23. Common mistakes | 23. Greșeli clasice |
+| [atlas-section-imu-references](https://ftcprogrammingatlas.com/node/999478#atlas-section-imu-references) | 25. Useful official sources | 25. Surse oficiale utile |
+| [atlas-section-imu-summary](https://ftcprogrammingatlas.com/node/999478#atlas-section-imu-summary) | Key points | De reținut |
+| [atlas-section-imu-mount-verification](https://ftcprogrammingatlas.com/node/999478#atlas-section-imu-mount-verification) | Mounting verification: axes, initialization and wrap-around | Verificare pe montaj: axe, inițializare și wrap-around |
+
+## Authored section index · Global node 999479
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-mecanum-introduction](https://ftcprogrammingatlas.com/node/999479#atlas-section-mecanum-introduction) | Mecanum drive in FTC | Mecanum drive în FTC |
+| [atlas-section-mecanum-convention](https://ftcprogrammingatlas.com/node/999479#atlas-section-mecanum-convention) | 1. Convention used in this lesson | 1. Convenția folosită în nod |
+| [atlas-section-mecanum-robot-linear](https://ftcprogrammingatlas.com/node/999479#atlas-section-mecanum-robot-linear) | 2. Robot-centric mecanum — LinearOpMode | 2. Robot-centric mecanum — LinearOpMode |
+| [atlas-section-mecanum-robot-iterative](https://ftcprogrammingatlas.com/node/999479#atlas-section-mecanum-robot-iterative) | 3. Robot-centric mecanum — iterative OpMode | 3. Robot-centric mecanum — iterative OpMode |
+| [atlas-section-mecanum-mixing](https://ftcprogrammingatlas.com/node/999479#atlas-section-mecanum-mixing) | 4. Mecanum formula | 4. Formula mecanum |
+| [atlas-section-mecanum-normalization](https://ftcprogrammingatlas.com/node/999479#atlas-section-mecanum-normalization) | 5. Why do we need normalization? | 5. De ce trebuie normalizare? |
+| [atlas-section-mecanum-independent-clamp](https://ftcprogrammingatlas.com/node/999479#atlas-section-mecanum-independent-clamp) | 6. Why not clamp each wheel separately? | 6. De ce nu clamp separat fiecare roată? |
+| [atlas-section-mecanum-directions](https://ftcprogrammingatlas.com/node/999479#atlas-section-mecanum-directions) | 7. Direction of the four motors | 7. Direction la cele patru motoare |
+| [atlas-section-mecanum-axis-validation](https://ftcprogrammingatlas.com/node/999479#atlas-section-mecanum-axis-validation) | 8. Test movements one at a time | 8. Testează mișcările una câte una |
+| [atlas-section-mecanum-field-centric](https://ftcprogrammingatlas.com/node/999479#atlas-section-mecanum-field-centric) | 9. Field-centric drive | 9. Field-centric drive |
+| [atlas-section-mecanum-field-linear](https://ftcprogrammingatlas.com/node/999479#atlas-section-mecanum-field-linear) | 10. Field-centric — LinearOpMode | 10. Field-centric — LinearOpMode |
+| [atlas-section-mecanum-inverse-heading](https://ftcprogrammingatlas.com/node/999479#atlas-section-mecanum-inverse-heading) | 11. Why -heading? | 11. De ce -heading? |
+| [atlas-section-mecanum-rotation-matrix](https://ftcprogrammingatlas.com/node/999479#atlas-section-mecanum-rotation-matrix) | 12. The 2D rotation matrix | 12. Matricea de rotație 2D |
+| [atlas-section-mecanum-field-example](https://ftcprogrammingatlas.com/node/999479#atlas-section-mecanum-field-example) | Why can a forward field command become strafe right? | De ce comanda înainte pe teren poate deveni strafe dreapta? |
+| [atlas-section-mecanum-field-iterative](https://ftcprogrammingatlas.com/node/999479#atlas-section-mecanum-field-iterative) | 13. Field-centric — iterative OpMode | 13. Field-centric — iterative OpMode |
+| [atlas-section-mecanum-yaw-reset](https://ftcprogrammingatlas.com/node/999479#atlas-section-mecanum-yaw-reset) | 14. Reset heading | 14. Reset heading |
+| [atlas-section-mecanum-imu-dependence](https://ftcprogrammingatlas.com/node/999479#atlas-section-mecanum-imu-dependence) | 15. Field-centric drive depends on a correct IMU | 15. Field-centric depinde de IMU corect |
+| [atlas-section-mecanum-slow-mode](https://ftcprogrammingatlas.com/node/999479#atlas-section-mecanum-slow-mode) | 16. Slow mode | 16. Slow mode |
+| [atlas-section-mecanum-shaping](https://ftcprogrammingatlas.com/node/999479#atlas-section-mecanum-shaping) | 17. Input shaping | 17. Input shaping |
+| [atlas-section-mecanum-physical-limits](https://ftcprogrammingatlas.com/node/999479#atlas-section-mecanum-physical-limits) | 18. Mecanum strafe is not perfect | 18. Strafe-ul mecanum nu este perfect |
+| [atlas-section-mecanum-comparison](https://ftcprogrammingatlas.com/node/999479#atlas-section-mecanum-comparison) | 19. Robot-centric vs field-centric | 19. Robot-centric vs field-centric |
+| [atlas-section-mecanum-robot-benefits](https://ftcprogrammingatlas.com/node/999479#atlas-section-mecanum-robot-benefits) | Robot-centric advantages | Robot-centric avantaje |
+| [atlas-section-mecanum-field-benefits](https://ftcprogrammingatlas.com/node/999479#atlas-section-mecanum-field-benefits) | Field-centric advantages | Field-centric avantaje |
+| [atlas-section-mecanum-field-limitations](https://ftcprogrammingatlas.com/node/999479#atlas-section-mecanum-field-limitations) | Field-centric disadvantages | Field-centric dezavantaje |
+| [atlas-section-mecanum-driver-choice](https://ftcprogrammingatlas.com/node/999479#atlas-section-mecanum-driver-choice) | 20. Do not assume field-centric is automatically “better” | 20. Nu presupune că field-centric este automat „mai bun” |
+| [atlas-section-mecanum-telemetry](https://ftcprogrammingatlas.com/node/999479#atlas-section-mecanum-telemetry) | 21. Debug telemetry for mecanum | 21. Debug telemetry pentru mecanum |
+| [atlas-section-mecanum-errors](https://ftcprogrammingatlas.com/node/999479#atlas-section-mecanum-errors) | 23. Common mistakes | 23. Greșeli clasice |
+| [atlas-section-mecanum-references](https://ftcprogrammingatlas.com/node/999479#atlas-section-mecanum-references) | 24. Useful official sources | 24. Surse oficiale utile |
+| [atlas-section-mecanum-summary](https://ftcprogrammingatlas.com/node/999479#atlas-section-mecanum-summary) | Key takeaways | De reținut |
+
+## Authored section index · Global node 999489
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-odometry-introduction](https://ftcprogrammingatlas.com/node/999489#atlas-section-odometry-introduction) | Odometry in FTC — dead wheels, pose and coordinate frames | Odometrie în FTC — dead wheels, pose și coordinate frames |
+| [atlas-section-odometry-pose](https://ftcprogrammingatlas.com/node/999489#atlas-section-odometry-pose) | Pose: three numbers and a contract | Pose: trei numere și un contract |
+| [atlas-section-odometry-wheel-measurement](https://ftcprogrammingatlas.com/node/999489#atlas-section-odometry-wheel-measurement) | What an odometry wheel measures | Ce măsoară o roată de odometrie |
+| [atlas-section-odometry-offsets](https://ftcprogrammingatlas.com/node/999489#atlas-section-odometry-offsets) | Why the offset produces ticks during rotation in place | De ce offset-ul produce ticks la o rotire pe loc |
+| [atlas-section-odometry-wheel-observation](https://ftcprogrammingatlas.com/node/999489#atlas-section-odometry-wheel-observation) | General wheel observation equation | Ecuația generală de observație a unei roți |
+| [atlas-section-odometry-wheel-layouts](https://ftcprogrammingatlas.com/node/999489#atlas-section-odometry-wheel-layouts) | Three wheels and two wheels: assumptions behind the formulas | Trei roți și două roți: ipotezele formulelor |
+| [atlas-section-odometry-three-wheel-code](https://ftcprogrammingatlas.com/node/999489#atlas-section-odometry-three-wheel-code) | 3-wheel odometry update conceptual | 3-wheel odometry update conceptual |
+| [atlas-section-odometry-two-wheel-code](https://ftcprogrammingatlas.com/node/999489#atlas-section-odometry-two-wheel-code) | 2-wheel odometry + external heading | 2-wheel odometry + heading extern |
+| [atlas-section-odometry-integration](https://ftcprogrammingatlas.com/node/999489#atlas-section-odometry-integration) | Translation and rotation in the same interval | Deplasare și rotație în același interval |
+| [atlas-section-odometry-frame-transform-code](https://ftcprogrammingatlas.com/node/999489#atlas-section-odometry-frame-transform-code) | Robot-frame → field-frame | Robot-frame → field-frame |
+| [atlas-section-odometry-rotate-code](https://ftcprogrammingatlas.com/node/999489#atlas-section-odometry-rotate-code) | Rotate robot delta into field frame | Rotate robot delta into field frame |
+| [atlas-section-odometry-timing](https://ftcprogrammingatlas.com/node/999489#atlas-section-odometry-timing) | Observation time and measurement baseline reset | Timpul observației și resetarea bazei de măsură |
+| [atlas-section-odometry-drift](https://ftcprogrammingatlas.com/node/999489#atlas-section-odometry-drift) | Drift and diagnostics | Drift și diagnostic |
+| [atlas-section-odometry-dashboard](https://ftcprogrammingatlas.com/node/999489#atlas-section-odometry-dashboard) | Pose in FTC Dashboard | Pose în FTC Dashboard |
+| [atlas-section-odometry-telemetry](https://ftcprogrammingatlas.com/node/999489#atlas-section-odometry-telemetry) | Pose snapshot telemetry | Pose snapshot telemetry |
+| [atlas-section-odometry-tracked-point](https://ftcprogrammingatlas.com/node/999489#atlas-section-odometry-tracked-point) | Check whether odometry and the camera track the same point | Verifică dacă odometria și camera urmăresc același punct |
+| [atlas-section-odometry-references](https://ftcprogrammingatlas.com/node/999489#atlas-section-odometry-references) | Sources and further reading | Surse și continuare |
+
+## Authored section index · Global node 999496
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-pinpoint-intro](https://ftcprogrammingatlas.com/node/999496#atlas-section-pinpoint-intro) | goBILDA Pinpoint V2 — setup, Pose2D and diagnostics | goBILDA Pinpoint V2 — setup, Pose2D și diagnostics |
+| [atlas-section-pinpoint-version](https://ftcprogrammingatlas.com/node/999496#atlas-section-pinpoint-version) | V2, driver and sources: distinguish versions | V2, driver și surse: separă versiunile |
+| [atlas-section-pinpoint-offsets](https://ftcprogrammingatlas.com/node/999496#atlas-section-pinpoint-offsets) | The X pod offset is a lateral distance | Offset-ul X pod este o distanță laterală |
+| [atlas-section-pinpoint-scale-identification](https://ftcprogrammingatlas.com/node/999496#atlas-section-pinpoint-scale-identification) | Scale calibration: units and identification | Calibrarea scalei: unități și identificare |
+| [atlas-section-pinpoint-configuration-code](https://ftcprogrammingatlas.com/node/999496#atlas-section-pinpoint-configuration-code) | Pinpoint — full configuration | Pinpoint — full configuration |
+| [atlas-section-pinpoint-reset-contract](https://ftcprogrammingatlas.com/node/999496#atlas-section-pinpoint-reset-contract) | Reset, recalibration and setPosition have different purposes | Reset, recalibrare și setPosition au scopuri diferite |
+| [atlas-section-pinpoint-relocalization-code](https://ftcprogrammingatlas.com/node/999496#atlas-section-pinpoint-relocalization-code) | Pinpoint field pose / relocalization | Pinpoint field pose / relocalization |
+| [atlas-section-pinpoint-relocalization-fragment](https://ftcprogrammingatlas.com/node/999496#atlas-section-pinpoint-relocalization-fragment) | Pinpoint relocalization concept | Pinpoint relocalization concept |
+| [atlas-section-pinpoint-update-status](https://ftcprogrammingatlas.com/node/999496#atlas-section-pinpoint-update-status) | update, status and stale readings | update, status și citiri vechi |
+| [atlas-section-pinpoint-observation-contract](https://ftcprogrammingatlas.com/node/999496#atlas-section-pinpoint-observation-contract) | Three clocks and three distinct limits | Trei ceasuri și trei limite diferite |
+| [atlas-section-pinpoint-readout-code](https://ftcprogrammingatlas.com/node/999496#atlas-section-pinpoint-readout-code) | Pinpoint Pose2D readout | Pinpoint Pose2D readout |
+| [atlas-section-pinpoint-telemetry-code](https://ftcprogrammingatlas.com/node/999496#atlas-section-pinpoint-telemetry-code) | Pinpoint pose telemetry | Pinpoint pose telemetry |
+| [atlas-section-pinpoint-diagnostics](https://ftcprogrammingatlas.com/node/999496#atlas-section-pinpoint-diagnostics) | Component-level diagnostics | Diagnostic pe componente |
+| [atlas-section-pinpoint-rotation-observation](https://ftcprogrammingatlas.com/node/999496#atlas-section-pinpoint-rotation-observation) | Why does the encoder count when you rotate the robot in place? | De ce numără encoderul dacă rotești robotul pe loc? |
+| [atlas-section-pinpoint-full-turn](https://ftcprogrammingatlas.com/node/999496#atlas-section-pinpoint-full-turn) | A complete turn can hide an incorrect offset | Un tur complet poate ascunde un offset greșit |
+| [atlas-section-pinpoint-references](https://ftcprogrammingatlas.com/node/999496#atlas-section-pinpoint-references) | Sources and further reading | Surse și continuare |
+| [atlas-section-pinpoint-mounting](https://ftcprogrammingatlas.com/node/999496#atlas-section-pinpoint-mounting) | Pinpoint V2 — mounting and identifying X/Y pods | Pinpoint V2 — montaj și identificarea podurilor X/Y |
+
+## Authored section index · Global node 999498
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-pose-handoff-intro](https://ftcprogrammingatlas.com/node/999498#atlas-section-pose-handoff-intro) | Autonomous → TeleOp Pose Handoff | Autonomous → TeleOp Pose Handoff |
+| [atlas-section-pose-handoff-continuity-choice](https://ftcprogrammingatlas.com/node/999498#atlas-section-pose-handoff-continuity-choice) | First determine what kind of continuity you have | Mai întâi alege ce fel de continuitate ai |
+| [atlas-section-pose-handoff-payload](https://ftcprogrammingatlas.com/node/999498#atlas-section-pose-handoff-payload) | What a good handoff contains | Ce conține un handoff bun |
+| [atlas-section-pose-handoff-provenance](https://ftcprogrammingatlas.com/node/999498#atlas-section-pose-handoff-provenance) | Estimate provenance and session identity | Proveniența unei estimări și identitatea sesiunii |
+| [atlas-section-pose-handoff-storage-code](https://ftcprogrammingatlas.com/node/999498#atlas-section-pose-handoff-storage-code) | PoseStorage | PoseStorage |
+| [atlas-section-pose-handoff-holder-fragment](https://ftcprogrammingatlas.com/node/999498#atlas-section-pose-handoff-holder-fragment) | Pose handoff holder | Pose handoff holder |
+| [atlas-section-pose-handoff-timestamp](https://ftcprogrammingatlas.com/node/999498#atlas-section-pose-handoff-timestamp) | The timestamp belongs to the measurement | Timestampul aparține măsurării |
+| [atlas-section-pose-handoff-auto-code](https://ftcprogrammingatlas.com/node/999498#atlas-section-pose-handoff-auto-code) | Save pose from Autonomous | Save pose from Autonomous |
+| [atlas-section-pose-handoff-restore-policy](https://ftcprogrammingatlas.com/node/999498#atlas-section-pose-handoff-restore-policy) | Explicit restore and a fallback that actually works | Restore explicit și fallback care chiar funcționează |
+| [atlas-section-pose-handoff-acceptance](https://ftcprogrammingatlas.com/node/999498#atlas-section-pose-handoff-acceptance) | Acceptance conditions and error budgets | Condiții de acceptare și bugete de eroare |
+| [atlas-section-pose-handoff-teleop-code](https://ftcprogrammingatlas.com/node/999498#atlas-section-pose-handoff-teleop-code) | Restore pose in TeleOp | Restore pose in TeleOp |
+| [atlas-section-pose-handoff-fallback-fragment](https://ftcprogrammingatlas.com/node/999498#atlas-section-pose-handoff-fallback-fragment) | TeleOp fallback | TeleOp fallback |
+| [atlas-section-pose-handoff-yaw-reset](https://ftcprogrammingatlas.com/node/999498#atlas-section-pose-handoff-yaw-reset) | A yaw reset is not a complete pose change | Yaw reset nu este schimbare de pose completă |
+| [atlas-section-pose-handoff-position-vs-heading](https://ftcprogrammingatlas.com/node/999498#atlas-section-pose-handoff-position-vs-heading) | After Autonomous, test position and orientation independently | După Auto, testează separat poziția și orientarea |
+| [atlas-section-pose-handoff-yaw-offset](https://ftcprogrammingatlas.com/node/999498#atlas-section-pose-handoff-yaw-offset) | Recalculate the offset on reset without changing field heading | Recalculează offsetul la reset fără să schimbi heading-ul de teren |
+| [atlas-section-pose-handoff-verification](https://ftcprogrammingatlas.com/node/999498#atlas-section-pose-handoff-verification) | Verify the position transfer | Verifică transferul de poziție |
+| [atlas-section-pose-handoff-references](https://ftcprogrammingatlas.com/node/999498#atlas-section-pose-handoff-references) | Sources and further reading | Surse și continuare |
+
+## Authored section index · Global node 999519
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-motion-profile-introduction](https://ftcprogrammingatlas.com/node/999519#atlas-section-motion-profile-introduction) | Motion Profiles — trapezoid, constraints and reference tracking | Motion Profiles — trapezoid, constraints și reference tracking |
+| [atlas-section-motion-profile-learning](https://ftcprogrammingatlas.com/node/999519#atlas-section-motion-profile-learning) | What you will know at the end | Ce vei ști la final |
+| [atlas-section-motion-profile-prerequisites](https://ftcprogrammingatlas.com/node/999519#atlas-section-motion-profile-prerequisites) | Prerequisites | Prerechizite |
+| [atlas-section-motion-profile-goal](https://ftcprogrammingatlas.com/node/999519#atlas-section-motion-profile-goal) | 1. Goal vs reference | 1. Goal vs reference |
+| [atlas-section-motion-profile-trapezoid](https://ftcprogrammingatlas.com/node/999519#atlas-section-motion-profile-trapezoid) | 2. Trapezoid | 2. Trapezoid |
+| [atlas-section-motion-profile-stopping](https://ftcprogrammingatlas.com/node/999519#atlas-section-motion-profile-stopping) | 3. Stopping distance | 3. Stopping distance |
+| [atlas-section-motion-profile-reference-tracking](https://ftcprogrammingatlas.com/node/999519#atlas-section-motion-profile-reference-tracking) | 4. Tracking | 4. Tracking |
+| [atlas-section-motion-profile-real-constraints](https://ftcprogrammingatlas.com/node/999519#atlas-section-motion-profile-real-constraints) | 5. Real constraints | 5. Constraints reale |
+| [atlas-section-motion-profile-terms](https://ftcprogrammingatlas.com/node/999519#atlas-section-motion-profile-terms) | Terms and units | Termeni și unități |
+| [atlas-section-motion-profile-worked-example](https://ftcprogrammingatlas.com/node/999519#atlas-section-motion-profile-worked-example) | Worked example — HYPOTHETICAL EXAMPLE | Exemplu calculat — EXEMPLU IPOTETIC |
+| [atlas-section-motion-profile-practical](https://ftcprogrammingatlas.com/node/999519#atlas-section-motion-profile-practical) | Practical example | Exemplu practic |
+| [atlas-section-motion-profile-diagnostics](https://ftcprogrammingatlas.com/node/999519#atlas-section-motion-profile-diagnostics) | Diagnostics: symptom → cause → check → remedy | Diagnostic: simptom → cauză → verificare → remediere |
+| [atlas-section-motion-profile-limits](https://ftcprogrammingatlas.com/node/999519#atlas-section-motion-profile-limits) | When NOT to use it / when not to draw that conclusion | Când NU folosești / când nu tragi concluzia asta |
+| [atlas-section-motion-profile-takeaways](https://ftcprogrammingatlas.com/node/999519#atlas-section-motion-profile-takeaways) | What to note | Ce să îți notezi |
+| [atlas-section-motion-profile-sources](https://ftcprogrammingatlas.com/node/999519#atlas-section-motion-profile-sources) | Original sources and further reading | Surse originale și lectură suplimentară |
+| [atlas-section-motion-profile-rest-to-rest](https://ftcprogrammingatlas.com/node/999519#atlas-section-motion-profile-rest-to-rest) | Manually calculated profile: position, velocity, acceleration | Profil calculat manual: poziție, viteză, accelerație |
+| [atlas-section-motion-profile-terminal](https://ftcprogrammingatlas.com/node/999519#atlas-section-motion-profile-terminal) | Phase boundaries and reference after completion | Frontierele fazelor și referința după terminare |
+| [atlas-section-motion-profile-verified-contracts](https://ftcprogrammingatlas.com/node/999519#atlas-section-motion-profile-verified-contracts) | References for the verified contracts | Referințe pentru contractele verificate |
+| [atlas-section-motion-profile-code](https://ftcprogrammingatlas.com/node/999519#atlas-section-motion-profile-code) | TrapezoidProfile1D | TrapezoidProfile1D |
+| [atlas-section-motion-profile-feedback-code](https://ftcprogrammingatlas.com/node/999519#atlas-section-motion-profile-feedback-code) | Profiled feedback + feedforward | Profiled feedback + feedforward |
+| [atlas-section-motion-profile-telemetry](https://ftcprogrammingatlas.com/node/999519#atlas-section-motion-profile-telemetry) | Motion-profile telemetry | Motion-profile telemetry |
+| [atlas-section-motion-profile-variable-ff](https://ftcprogrammingatlas.com/node/999519#atlas-section-motion-profile-variable-ff) | Practical connection: variable feedforward | Legătură practică: feedforward variabil |
+| [atlas-section-motion-profile-media-example](https://ftcprogrammingatlas.com/node/999519#atlas-section-motion-profile-media-example) | Example: trapezoidal and triangular profiles | Exemplu: profil trapezoidal și profil triunghiular |
+| [atlas-section-motion-profile-trapezoid-example](https://ftcprogrammingatlas.com/node/999519#atlas-section-motion-profile-trapezoid-example) | Distance of 1 m: trapezoid | Distanță de 1 m: trapez |
+| [atlas-section-motion-profile-triangle-example](https://ftcprogrammingatlas.com/node/999519#atlas-section-motion-profile-triangle-example) | Distance of 0.2 m: triangle | Distanță de 0,2 m: triunghi |
+| [atlas-section-motion-profile-asymmetric](https://ftcprogrammingatlas.com/node/999519#atlas-section-motion-profile-asymmetric) | Calculate the profile when braking has a different limit from acceleration | Calculează profilul când frânarea are altă limită decât accelerarea |
+| [atlas-section-motion-profile-replanning](https://ftcprogrammingatlas.com/node/999519#atlas-section-motion-profile-replanning) | Check whether a new target still allows stopping | Verifică dacă o țintă nouă mai permite oprirea |
+| [atlas-section-motion-profile-controller](https://ftcprogrammingatlas.com/node/999519#atlas-section-motion-profile-controller) | What does the controller receive? | Ce primește controllerul? |
+
+## Authored section index · Global node 999566
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-kinematics-introduction](https://ftcprogrammingatlas.com/node/999566#atlas-section-kinematics-introduction) | Kinematics & Coordinate Transforms — forward, inverse, robot-centric and field-centric | Kinematics & Coordinate Transforms — forward, inverse, robot-centric și field-centric |
+| [atlas-section-kinematics-frames](https://ftcprogrammingatlas.com/node/999566#atlas-section-kinematics-frames) | A vector is not a point | Un vector nu este un punct |
+| [atlas-section-kinematics-transform-code](https://ftcprogrammingatlas.com/node/999566#atlas-section-kinematics-transform-code) | Field to robot transform | Field to robot transform |
+| [atlas-section-kinematics-cardinal-examples](https://ftcprogrammingatlas.com/node/999566#atlas-section-kinematics-cardinal-examples) | Examples you can verify without a robot | Exemple pe care le poți verifica fără robot |
+| [atlas-section-kinematics-pose-composition](https://ftcprogrammingatlas.com/node/999566#atlas-section-kinematics-pose-composition) | Composing the position and orientation of a frame | Compunerea poziției și orientării unui reper |
+| [atlas-section-kinematics-se2](https://ftcprogrammingatlas.com/node/999566#atlas-section-kinematics-se2) | SO(2) and SE(2): the structure of planar transforms | SO(2) și SE(2): structura transformărilor plane |
+| [atlas-section-kinematics-mecanum-inverse](https://ftcprogrammingatlas.com/node/999566#atlas-section-kinematics-mecanum-inverse) | Inverse kinematics: body motion → four wheels | Inverse kinematics: mișcare de corp → patru roți |
+| [atlas-section-kinematics-mecanum-matrix](https://ftcprogrammingatlas.com/node/999566#atlas-section-kinematics-mecanum-matrix) | Kinematic matrix and redundant information | Matricea cinematică și informația redundantă |
+| [atlas-section-kinematics-mecanum-forward](https://ftcprogrammingatlas.com/node/999566#atlas-section-kinematics-mecanum-forward) | Forward kinematics and command normalization | Forward kinematics și normalizarea comenzilor |
+| [atlas-section-kinematics-mecanum-code](https://ftcprogrammingatlas.com/node/999566#atlas-section-kinematics-mecanum-code) | Mecanum normalize | Mecanum normalize |
+| [atlas-section-kinematics-boundary](https://ftcprogrammingatlas.com/node/999566#atlas-section-kinematics-boundary) | SDK, Pedro and Dashboard: define conversion at the boundary | SDK, Pedro și Dashboard: conversia se definește la graniță |
+| [atlas-section-kinematics-heading-error](https://ftcprogrammingatlas.com/node/999566#atlas-section-kinematics-heading-error) | Why a heading error rotates the field-centric command by exactly that error | De ce o eroare de heading rotește exact comanda field-centric |
+| [atlas-section-kinematics-origin-error](https://ftcprogrammingatlas.com/node/999566#atlas-section-kinematics-origin-error) | Why translating the origin matters for a fixed target | De ce deplasarea originii se vede la o țintă fixă |
+| [atlas-section-kinematics-axis-verification](https://ftcprogrammingatlas.com/node/999566#atlas-section-kinematics-axis-verification) | Check axis signs on the robot | Verifică semnul axelor pe robot |
+| [atlas-section-kinematics-references](https://ftcprogrammingatlas.com/node/999566#atlas-section-kinematics-references) | Sources and further reading | Surse și continuare |
+
+## Authored section index · Global node 999620
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-bezier-lerp](https://ftcprogrammingatlas.com/node/999620#atlas-section-bezier-lerp) | A Bézier curve built from segments | Bézier, construită din segmente |
+| [atlas-section-bezier-de-casteljau](https://ftcprogrammingatlas.com/node/999620#atlas-section-bezier-de-casteljau) | The interpolation triangle for any degree | Triunghiul de interpolări pentru orice grad |
+| [atlas-section-bezier-bernstein](https://ftcprogrammingatlas.com/node/999620#atlas-section-bezier-bernstein) | Where do 1, 2, 1 come from? | De unde apar 1, 2, 1? |
+| [atlas-section-bezier-convex-hull](https://ftcprogrammingatlas.com/node/999620#atlas-section-bezier-convex-hull) | Bernstein weights and geometric consequences | Ponderile Bernstein și consecințele geometrice |
+| [atlas-section-bezier-control-point-example](https://ftcprogrammingatlas.com/node/999620#atlas-section-bezier-control-point-example) | A control point the robot does not visit | Un punct de control pe care robotul nu îl vizitează |
+| [atlas-section-bezier-subdivision](https://ftcprogrammingatlas.com/node/999620#atlas-section-bezier-subdivision) | Split a curve without changing its shape | Împarte curba fără să îi schimbi forma |
+| [atlas-section-bezier-general-subdivision](https://ftcprogrammingatlas.com/node/999620#atlas-section-bezier-general-subdivision) | General subdivision and field distance | Subdivizarea generală și distanța pe teren |
+
+## Authored section index · Global node 999621
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-curve-continuity-c0-g0](https://ftcprogrammingatlas.com/node/999621#atlas-section-curve-continuity-c0-g0) | What happens at the join between two curves? | Ce se întâmplă la îmbinarea dintre două curbe? |
+| [atlas-section-curve-continuity-c1-g1](https://ftcprogrammingatlas.com/node/999621#atlas-section-curve-continuity-c1-g1) | C¹ and G¹: magnitude versus direction | C¹ și G¹: magnitudine versus direcție |
+| [atlas-section-curve-continuity-c2-g2](https://ftcprogrammingatlas.com/node/999621#atlas-section-curve-continuity-c2-g2) | C² and G²: what does a change of parameter preserve? | C² și G²: ce păstrează o schimbare de parametru? |
+| [atlas-section-curve-continuity-reparameterization](https://ftcprogrammingatlas.com/node/999621#atlas-section-curve-continuity-reparameterization) | Same curve, two local parameters | Aceeași curbă, doi parametri locali |
+| [atlas-section-curve-continuity-curve-parameter-time](https://ftcprogrammingatlas.com/node/999621#atlas-section-curve-continuity-curve-parameter-time) | Physical time and join conditions | Timpul fizic și condițiile de îmbinare |
+| [atlas-section-curve-continuity-curvature](https://ftcprogrammingatlas.com/node/999621#atlas-section-curve-continuity-curvature) | A common tangent can conceal a curvature jump | O tangentă comună poate ascunde un salt de curbură |
+| [atlas-section-curve-continuity-bezier-join](https://ftcprogrammingatlas.com/node/999621#atlas-section-curve-continuity-bezier-join) | Join test directly from Bézier controls | Testul îmbinării direct din controalele Bézier |
+
+## Authored section index · Global node 999622
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-hermite-cubic-introduction](https://ftcprogrammingatlas.com/node/999622#atlas-section-hermite-cubic-introduction) | What is a spline, and what do you give Road Runner? | Ce este un spline și ce îi dai lui Road Runner? |
+| [atlas-section-hermite-cubic-endpoint-conditions](https://ftcprogrammingatlas.com/node/999622#atlas-section-hermite-cubic-endpoint-conditions) | Construct the cubic from four conditions | Construiește cubica din patru condiții |
+| [atlas-section-hermite-cubic-basis](https://ftcprogrammingatlas.com/node/999622#atlas-section-hermite-cubic-basis) | The four Hermite basis functions | Cele patru funcții de bază Hermite |
+| [atlas-section-hermite-cubic-bezier-conversion](https://ftcprogrammingatlas.com/node/999622#atlas-section-hermite-cubic-bezier-conversion) | Hermite and Bézier can describe the same curve | Hermite și Bézier pot descrie aceeași curbă |
+| [atlas-section-hermite-cubic-parameter-scaling](https://ftcprogrammingatlas.com/node/999622#atlas-section-hermite-cubic-parameter-scaling) | Local parameter, knots and tangent scaling | Parametru local, noduri și scalarea tangentelor |
+| [atlas-section-hermite-cubic-lane-change](https://ftcprogrammingatlas.com/node/999622#atlas-section-hermite-cubic-lane-change) | Construct a lane change with two horizontal tangents | Construiește o schimbare de bandă cu două tangente orizontale |
+| [atlas-section-hermite-cubic-curvature-jump](https://ftcprogrammingatlas.com/node/999622#atlas-section-hermite-cubic-curvature-jump) | Can you leave a straight line without a jump in curvature? | Poți pleca de pe o dreaptă fără salt de curbură? |
+| [atlas-section-hermite-cubic-design-limits](https://ftcprogrammingatlas.com/node/999622#atlas-section-hermite-cubic-design-limits) | What endpoint interpolation does not guarantee | Ce nu garantează interpolarea la capete |
+
+## Authored section index · Global node 999623
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-curvature-definition](https://ftcprogrammingatlas.com/node/999623#atlas-section-curvature-definition) | How quickly does the tangent rotate? | Cât de repede se rotește tangenta? |
+| [atlas-section-curvature-acceleration-components](https://ftcprogrammingatlas.com/node/999623#atlas-section-curvature-acceleration-components) | Braking and turning require two acceleration components | Frânarea și virajul cer două componente de accelerație |
+| [atlas-section-curvature-speed-limit](https://ftcprogrammingatlas.com/node/999623#atlas-section-curvature-speed-limit) | From path curvature to a speed limit | Din curbura traseului la o limită de viteză |
+| [atlas-section-curvature-resources](https://ftcprogrammingatlas.com/node/999623#atlas-section-curvature-resources) | Calculate curvature along the path | Calculează curbura pe traseu |
+
+## Authored section index · Global node 999624
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-markers-introduction](https://ftcprogrammingatlas.com/node/999624#atlas-section-markers-introduction) | After 12 inches or after one second? | După 12 inci sau după o secundă? |
+| [atlas-section-markers-scheduled-vs-measured](https://ftcprogrammingatlas.com/node/999624#atlas-section-markers-scheduled-vs-measured) | A scheduled marker tells you when to request an action | Un marker programat spune când să ceri o acțiune |
+| [atlas-section-markers-road-runner-contract](https://ftcprogrammingatlas.com/node/999624#atlas-section-markers-road-runner-contract) | What does Road Runner 1.0.1 calculate? | Ce calculează Road Runner 1.0.1? |
+| [atlas-section-markers-parameter-vs-distance](https://ftcprogrammingatlas.com/node/999624#atlas-section-markers-parameter-vs-distance) | Why can 50% of the Bézier parameter be before halfway? | De ce 50% din parametrul Bézier poate fi înainte de jumătate? |
+| [atlas-section-markers-checkpoint-gate](https://ftcprogrammingatlas.com/node/999624#atlas-section-markers-checkpoint-gate) | Planned event, physical gate and expiration | Eveniment planificat, gardă fizică și expirare |
+
+## Authored section index · Global node 999625
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-trajectory-path-heading](https://ftcprogrammingatlas.com/node/999625#atlas-section-trajectory-path-heading) | From a drawing on the field to an autonomous routine | De la un desen pe teren la o autonomie |
+| [atlas-section-trajectory-directions](https://ftcprogrammingatlas.com/node/999625#atlas-section-trajectory-directions) | First trial with two directions | Prima probă cu două direcții |
+| [atlas-section-trajectory-heading-speed-limit](https://ftcprogrammingatlas.com/node/999625#atlas-section-trajectory-heading-speed-limit) | Same arc, different traversal time | Același arc, alt timp de parcurgere |
+| [atlas-section-trajectory-angular-acceleration](https://ftcprogrammingatlas.com/node/999625#atlas-section-trajectory-angular-acceleration) | From angular velocity to angular acceleration | De la viteză unghiulară la accelerație unghiulară |
+| [atlas-section-trajectory-speed-profile](https://ftcprogrammingatlas.com/node/999625#atlas-section-trajectory-speed-profile) | Turn the cap into a profile that can brake | Transformă plafonul într-un profil care poate frâna |
+| [atlas-section-trajectory-speed-profile-discrete](https://ftcprogrammingatlas.com/node/999625#atlas-section-trajectory-speed-profile-discrete) | Numerical example: propagate braking toward previous points | Exemplu numeric: propagă frânarea către punctele precedente |
+
+## Authored section index · Global node 999628
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-hermite-quintic-boundary](https://ftcprogrammingatlas.com/node/999628#atlas-section-hermite-quintic-boundary) | Six conditions for a curve | Șase condiții pentru o curbă |
+| [atlas-section-hermite-quintic-road-runner-contract](https://ftcprogrammingatlas.com/node/999628#atlas-section-hermite-quintic-road-runner-contract) | What does the builder actually do? | Ce face efectiv builderul? |
+| [atlas-section-hermite-quintic-residual-system](https://ftcprogrammingatlas.com/node/999628#atlas-section-hermite-quintic-residual-system) | Reconstruct the quintic for arbitrary endpoint data | Reconstruiește quintica pentru orice set de date la capete |
+| [atlas-section-hermite-quintic-basis](https://ftcprogrammingatlas.com/node/999628#atlas-section-hermite-quintic-basis) | Six basis functions for six conditions | Șase funcții de bază pentru șase condiții |
+| [atlas-section-hermite-quintic-parameter-scaling](https://ftcprogrammingatlas.com/node/999628#atlas-section-hermite-quintic-parameter-scaling) | Parameterization, continuity and time | Parametrizare, continuitate și timp |
+| [atlas-section-hermite-quintic-curvature-comparison](https://ftcprogrammingatlas.com/node/999628#atlas-section-hermite-quintic-curvature-comparison) | What changes in the turn? | Ce se schimbă în viraj? |
+
+## Authored section index · Global node 999630
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-bezier-tangent-introduction](https://ftcprogrammingatlas.com/node/999630#atlas-section-bezier-tangent-introduction) | How do I read tangents from the drawing? | Cum citesc tangentele din desen? |
+| [atlas-section-bezier-tangent-endpoints](https://ftcprogrammingatlas.com/node/999630#atlas-section-bezier-tangent-endpoints) | Endpoint vectors and representation degree | Vectorii la capete și ordinul reprezentării |
+| [atlas-section-bezier-tangent-quadratic-derivative](https://ftcprogrammingatlas.com/node/999630#atlas-section-bezier-tangent-quadratic-derivative) | Construct the derivative from the two sides of the polygon | Construiește derivata din cele două laturi ale poligonului |
+| [atlas-section-bezier-tangent-derivative](https://ftcprogrammingatlas.com/node/999630#atlas-section-bezier-tangent-derivative) | General Bézier derivative: first and second differences | Derivata Bézier generală: diferențe de ordinul unu și doi |
+| [atlas-section-bezier-tangent-unit-tangent](https://ftcprogrammingatlas.com/node/999630#atlas-section-bezier-tangent-unit-tangent) | Unit tangent, angle and physical time | Tangenta unitară, unghiul și timpul fizic |
+| [atlas-section-bezier-tangent-singular](https://ftcprogrammingatlas.com/node/999630#atlas-section-bezier-tangent-singular) | What can happen when the derivative becomes zero? | Ce se poate întâmpla când derivata devine zero? |
+| [atlas-section-bezier-tangent-regularity](https://ftcprogrammingatlas.com/node/999630#atlas-section-bezier-tangent-regularity) | Regularity and numerical limits | Regularitate și limite numerice |
+| [atlas-section-bezier-tangent-join](https://ftcprogrammingatlas.com/node/999630#atlas-section-bezier-tangent-join) | Read the handle at the join | Citește mânerul de la îmbinare |
+
+203 newly authored keys across this macro-lot; cumulative 1317, verified in the live B14 publication and database readback.
