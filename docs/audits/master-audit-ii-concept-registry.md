@@ -1,6 +1,6 @@
 # Master Audit II · Canonical concept registry
 
-Status as of 1 January 2027, through B15. This registry complements the A0 candidate ownership map; it is not learner-facing content. Only verified authored section links are listed as active. Do not invent anchors for unreviewed content. A canonical concept owns its full explanation; secondary lessons should give a short reminder and local symbol definitions with an exact-section link, not duplicate the derivation.
+Status as of 1 January 2027, through B16. This registry complements the A0 candidate ownership map; it is not learner-facing content. Only verified authored section links are listed as active. Do not invent anchors for unreviewed content. A canonical concept owns its full explanation; secondary lessons should give a short reminder and local symbol definitions with an exact-section link, not duplicate the derivation.
 
 ## Canonical and introductory concepts — A2
 
@@ -2261,3 +2261,387 @@ Next: B10 999560 identification and least squares foundations under A0. Audit Pe
 | [atlas-section-pan-prediction-replay](https://ftcprogrammingatlas.com/node/999694#atlas-section-pan-prediction-replay) | Compare the methods on the same replay | Compară metodele pe același replay |
 
 197 newly authored keys across this macro-lot; cumulative 1514, verified in the live B15 publication and database readback.
+
+## Canonical SDK tooling, library contracts, command architecture and autonomous — B16
+
+| Owner | Scope and section index |
+| --- | --- |
+| [999484](https://ftcprogrammingatlas.com/node/999484#atlas-section-dashboard-intro) | Dashboard v0.6.0 config reflection, requested vs applied configuration, concurrent snapshot, telemetry queue timing, tracked-point field representation. |
+| [999497](https://ftcprogrammingatlas.com/node/999497#atlas-section-pedro-intro) | Pedro v3.0.2 introduction, components, update and stop contract, tuning order. |
+| [999535](https://ftcprogrammingatlas.com/node/999535#atlas-section-library-map-intro) | Library layers, dependency vs actuator ownership graph, update site and version manifest. |
+| [999536](https://ftcprogrammingatlas.com/node/999536#atlas-section-command-architecture-intro) | Command architecture, scheduler lifecycle, resource requirements, composition, ownership and failure. |
+| [999537](https://ftcprogrammingatlas.com/node/999537#atlas-section-ivy-intro) | Ivy 1.1.1 ownership identity, conflict/suspension policies, cancellation limitations, Pedro adapter. |
+| [999538](https://ftcprogrammingatlas.com/node/999538#atlas-section-nextftc-intro) | NextFTC 0.3.0 modules and dependencies, mechanisms, caching and lifecycle. |
+| [999539](https://ftcprogrammingatlas.com/node/999539#atlas-section-ftclib-intro) | FTCLib 2.1.1 scheduler order, group requirements, default resumption, stop and cancelAll limitation. |
+| [999540](https://ftcprogrammingatlas.com/node/999540#atlas-section-architecture-choice-intro) | Architecture trade-offs, mandatory admissibility gates, normalized weighted score and sensitivity, migration. |
+| [999541](https://ftcprogrammingatlas.com/node/999541#atlas-section-pedro-deep-intro) | Pedro geometry/heading, Foresight and lifecycle, progress semantics and terminal transitions. |
+| [999542](https://ftcprogrammingatlas.com/node/999542#atlas-section-pedro-constraints-intro) | Pedro scoped modifiers, coast/brake model, endpoint transition, fresh-window READY and hold. |
+| [999543](https://ftcprogrammingatlas.com/node/999543#atlas-section-pedro-tune-intro) | Pedro tuning, diagnostic hypotheses, dynamic replanning and clearance. |
+| [999544](https://ftcprogrammingatlas.com/node/999544#atlas-section-rr-architecture-intro) | Road Runner 1.0.1 modules, path/trajectory, builder contracts and reference time. |
+| [999545](https://ftcprogrammingatlas.com/node/999545#atlas-section-rr-actions-intro) | Actions continuation vs result, composition, tick budget, ownership, race and cancellation. |
+| [999546](https://ftcprogrammingatlas.com/node/999546#atlas-section-rr-tuning-intro) | Road Runner tuning, signed-zero feedforward, constraints, pose mapping, cancellation and physical stopping. |
+| [999591](https://ftcprogrammingatlas.com/node/999591#atlas-section-first-auto-intro) | First autonomous route frames, preview, checkpoint contract, physical and offline evidence. |
+
+## Authored section index · Global node 999484
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-dashboard-intro](https://ftcprogrammingatlas.com/node/999484#atlas-section-dashboard-intro) | FTC Dashboard | FTC Dashboard |
+| [atlas-section-dashboard-interface](https://ftcprogrammingatlas.com/node/999484#atlas-section-dashboard-interface) | The FTC Dashboard interface | Interfața FTC Dashboard |
+| [atlas-section-dashboard-features](https://ftcprogrammingatlas.com/node/999484#atlas-section-dashboard-features) | 1. What does FTC Dashboard offer? | 1. Ce oferă FTC Dashboard? |
+| [atlas-section-dashboard-install](https://ftcprogrammingatlas.com/node/999484#atlas-section-dashboard-install) | 2. Installation | 2. Instalare |
+| [atlas-section-dashboard-open](https://ftcprogrammingatlas.com/node/999484#atlas-section-dashboard-open) | 3. How do I open the Dashboard? | 3. Cum deschid dashboard-ul? |
+| [atlas-section-dashboard-driver-station](https://ftcprogrammingatlas.com/node/999484#atlas-section-dashboard-driver-station) | 4. Dashboard does not replace Driver Station | 4. Dashboard nu înlocuiește Driver Station |
+| [atlas-section-dashboard-config-contract](https://ftcprogrammingatlas.com/node/999484#atlas-section-dashboard-config-contract) | 5. The first important idea: @Config | 5. Prima idee importantă: @Config |
+| [atlas-section-dashboard-public](https://ftcprogrammingatlas.com/node/999484#atlas-section-dashboard-public) | 6. Why public? | 6. De ce public? |
+| [atlas-section-dashboard-static](https://ftcprogrammingatlas.com/node/999484#atlas-section-dashboard-static) | 7. Why static? | 7. De ce static? |
+| [atlas-section-dashboard-non-final](https://ftcprogrammingatlas.com/node/999484#atlas-section-dashboard-non-final) | 8. Why NOT final? | 8. De ce NU final? |
+| [atlas-section-dashboard-naming](https://ftcprogrammingatlas.com/node/999484#atlas-section-dashboard-naming) | 9. The CONSTANT_CASE convention does not mean final | 9. Convenția CONSTANT_CASE nu înseamnă final |
+| [atlas-section-dashboard-live-changes](https://ftcprogrammingatlas.com/node/999484#atlas-section-dashboard-live-changes) | 10. Changes are live | 10. Modificările sunt live |
+| [atlas-section-dashboard-copy-trap](https://ftcprogrammingatlas.com/node/999484#atlas-section-dashboard-copy-trap) | 11. A trap that catches many people: a value copied only once | 11. Capcana care îi prinde pe mulți: valoarea copiată o singură dată |
+| [atlas-section-dashboard-live-pattern](https://ftcprogrammingatlas.com/node/999484#atlas-section-dashboard-live-pattern) | 12. The correct live pattern | 12. Pattern-ul live corect |
+| [atlas-section-dashboard-config-classes](https://ftcprogrammingatlas.com/node/999484#atlas-section-dashboard-config-classes) | 13. Separate Config classes or @Config directly on the OpMode? | 13. Config classes separate sau @Config direct pe OpMode? |
+| [atlas-section-dashboard-volatile](https://ftcprogrammingatlas.com/node/999484#atlas-section-dashboard-volatile) | 14. volatile — when does it appear? | 14. volatile — când apare? |
+| [atlas-section-dashboard-applied-config](https://ftcprogrammingatlas.com/node/999484#atlas-section-dashboard-applied-config) | Requested versus applied configuration | Configurație solicitată versus configurație aplicată |
+| [atlas-section-dashboard-telemetry](https://ftcprogrammingatlas.com/node/999484#atlas-section-dashboard-telemetry) | 15. Dashboard telemetry | 15. Dashboard telemetry |
+| [atlas-section-dashboard-multiple-telemetry](https://ftcprogrammingatlas.com/node/999484#atlas-section-dashboard-multiple-telemetry) | 16. MultipleTelemetry | 16. MultipleTelemetry |
+| [atlas-section-dashboard-multiple-benefit](https://ftcprogrammingatlas.com/node/999484#atlas-section-dashboard-multiple-benefit) | 17. Why is MultipleTelemetry so useful? | 17. De ce MultipleTelemetry este atât de util? |
+| [atlas-section-dashboard-telemetry-packet](https://ftcprogrammingatlas.com/node/999484#atlas-section-dashboard-telemetry-packet) | 18. TelemetryPacket | 18. TelemetryPacket |
+| [atlas-section-dashboard-stable-keys](https://ftcprogrammingatlas.com/node/999484#atlas-section-dashboard-stable-keys) | 19. Stable keys make graphs useful | 19. Cheile stabile fac graphs utile |
+| [atlas-section-dashboard-graphs](https://ftcprogrammingatlas.com/node/999484#atlas-section-dashboard-graphs) | 20. What do you see in a graph? | 20. Ce vezi într-un graph? |
+| [atlas-section-dashboard-servo-tuning](https://ftcprogrammingatlas.com/node/999484#atlas-section-dashboard-servo-tuning) | 21. Simple servo tuning | 21. Tuning simplu de servo |
+| [atlas-section-dashboard-pre-pid](https://ftcprogrammingatlas.com/node/999484#atlas-section-dashboard-pre-pid) | 22. Dashboard is ideal before PID | 22. Dashboard este perfect înainte de PID |
+| [atlas-section-dashboard-tunables](https://ftcprogrammingatlas.com/node/999484#atlas-section-dashboard-tunables) | 23. What is worth making tunable? | 23. Ce merită făcut tunable? |
+| [atlas-section-dashboard-config-risk](https://ftcprogrammingatlas.com/node/999484#atlas-section-dashboard-config-risk) | 24. What should NOT be changed without thinking? | 24. Ce NU ar trebui modificat fără gândire? |
+| [atlas-section-dashboard-one-change](https://ftcprogrammingatlas.com/node/999484#atlas-section-dashboard-one-change) | 25. Change one thing | 25. Schimbă un singur lucru |
+| [atlas-section-dashboard-persist](https://ftcprogrammingatlas.com/node/999484#atlas-section-dashboard-persist) | 26. Do not confuse a Dashboard value with the permanent value in Git | 26. Nu confunda valoarea din Dashboard cu valoarea permanentă din Git |
+| [atlas-section-dashboard-transmission](https://ftcprogrammingatlas.com/node/999484#atlas-section-dashboard-transmission) | 27. Transmission interval and spam | 27. Transmission interval și spam |
+| [atlas-section-dashboard-window-max](https://ftcprogrammingatlas.com/node/999484#atlas-section-dashboard-window-max) | A flat graph can miss a peak measured by the control loop | Un grafic plat poate rata un vârf măsurat de bucla de control |
+| [atlas-section-dashboard-packet-timing](https://ftcprogrammingatlas.com/node/999484#atlas-section-dashboard-packet-timing) | Acquisition, timestamp, queue and display | Achiziție, timestamp, coadă și afișare |
+| [atlas-section-dashboard-packet-vs-multiple](https://ftcprogrammingatlas.com/node/999484#atlas-section-dashboard-packet-vs-multiple) | 28. TelemetryPacket vs. MultipleTelemetry | 28. TelemetryPacket vs MultipleTelemetry |
+| [atlas-section-dashboard-field-view](https://ftcprogrammingatlas.com/node/999484#atlas-section-dashboard-field-view) | 29. Field View | 29. Field View |
+| [atlas-section-dashboard-workflow](https://ftcprogrammingatlas.com/node/999484#atlas-section-dashboard-workflow) | 30. Recommended workflow for mechanisms | 30. Workflow recomandat pentru mecanisme |
+| [atlas-section-dashboard-errors](https://ftcprogrammingatlas.com/node/999484#atlas-section-dashboard-errors) | 31. Common mistakes | 31. Greșeli clasice |
+| [atlas-section-dashboard-references](https://ftcprogrammingatlas.com/node/999484#atlas-section-dashboard-references) | 32. Official / useful upstream sources | 32. Surse oficiale / upstream utile |
+| [atlas-section-dashboard-takeaways](https://ftcprogrammingatlas.com/node/999484#atlas-section-dashboard-takeaways) | Key takeaways | De reținut |
+| [atlas-section-dashboard-field-introduction](https://ftcprogrammingatlas.com/node/999484#atlas-section-dashboard-field-introduction) | Field View: drawing the robot and choosing the season's field | Field View: desenarea robotului și alegerea terenului de sezon |
+| [atlas-section-dashboard-field-first-scene](https://ftcprogrammingatlas.com/node/999484#atlas-section-dashboard-field-first-scene) | 1. The first scene: a point and forward direction | 1. Prima scenă: un punct și direcția înainte |
+| [atlas-section-dashboard-field-frames](https://ftcprogrammingatlas.com/node/999484#atlas-section-dashboard-field-frames) | 2. Two coordinate frames to distinguish | 2. Două cadre de coordonate care trebuie deosebite |
+| [atlas-section-dashboard-field-background](https://ftcprogrammingatlas.com/node/999484#atlas-section-dashboard-field-background) | 3. How to replace DECODE with BIOBUZZ or another field | 3. Cum înlocuiești DECODE cu BIOBUZZ sau cu alt teren |
+| [atlas-section-dashboard-field-drawer](https://ftcprogrammingatlas.com/node/999484#atlas-section-dashboard-field-drawer) | 4. A reusable drawer for the robot outline | 4. Un drawer reutilizabil pentru conturul robotului |
+| [atlas-section-dashboard-field-tracked-point](https://ftcprogrammingatlas.com/node/999484#atlas-section-dashboard-field-tracked-point) | Tracked reference and outline center | Reperul urmărit și centrul conturului |
+| [atlas-section-dashboard-field-example](https://ftcprogrammingatlas.com/node/999484#atlas-section-dashboard-field-example) | 5. Complete example: field selector and synthetic pose | 5. Exemplu complet: selector de teren și pose sintetic |
+| [atlas-section-dashboard-field-images](https://ftcprogrammingatlas.com/node/999484#atlas-section-dashboard-field-images) | 6. Field images to download: PNG / JPG | 6. Imagini de teren de descărcat: PNG / JPG |
+| [atlas-section-dashboard-field-diagnostics](https://ftcprogrammingatlas.com/node/999484#atlas-section-dashboard-field-diagnostics) | 8. Evidence-based troubleshooting | 8. Depanare după dovezi |
+| [atlas-section-dashboard-field-references](https://ftcprogrammingatlas.com/node/999484#atlas-section-dashboard-field-references) | Sources and validation limits | Surse și limitele validării |
+
+## Authored section index · Global node 999497
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-pedro-intro](https://ftcprogrammingatlas.com/node/999497#atlas-section-pedro-intro) | Pedro Pathing — Follower, Foresight and tuning | Pedro Pathing — Follower, Foresight și tuning |
+| [atlas-section-pedro-version](https://ftcprogrammingatlas.com/node/999497#atlas-section-pedro-version) | Version used in this lesson | Versiunea acestui nod |
+| [atlas-section-pedro-components](https://ftcprogrammingatlas.com/node/999497#atlas-section-pedro-components) | The three components, explained using a car | Cele trei componente, explicate printr-o mașină |
+| [atlas-section-pedro-pinpoint-code](https://ftcprogrammingatlas.com/node/999497#atlas-section-pedro-pinpoint-code) | Pedro PinpointConfig | Pedro PinpointConfig |
+| [atlas-section-pedro-factory-code](https://ftcprogrammingatlas.com/node/999497#atlas-section-pedro-factory-code) | Follower composition | Follower composition |
+| [atlas-section-pedro-lifecycle](https://ftcprogrammingatlas.com/node/999497#atlas-section-pedro-lifecycle) | Lifecycle: update does not automatically mean motion | Lifecycle: update nu înseamnă automat mișcare |
+| [atlas-section-pedro-sample-timing](https://ftcprogrammingatlas.com/node/999497#atlas-section-pedro-sample-timing) | Who owns the clock and command? | Cine deține ceasul și comanda? |
+| [atlas-section-pedro-monitor-code](https://ftcprogrammingatlas.com/node/999497#atlas-section-pedro-monitor-code) | Minimal autonomous follower | Minimal autonomous follower |
+| [atlas-section-pedro-stop-contract](https://ftcprogrammingatlas.com/node/999497#atlas-section-pedro-stop-contract) | Logical stop, command and physical outcome | Oprire logică, comandă și rezultat fizic |
+| [atlas-section-pedro-tuning-order](https://ftcprogrammingatlas.com/node/999497#atlas-section-pedro-tuning-order) | The tuning order and why it matters | Ordinea tuning-ului și de ce contează |
+| [atlas-section-pedro-constraints](https://ftcprogrammingatlas.com/node/999497#atlas-section-pedro-constraints) | Motion limits versus completion conditions | Limite de mișcare versus condiții de finalizare |
+| [atlas-section-pedro-config-code](https://ftcprogrammingatlas.com/node/999497#atlas-section-pedro-config-code) | Pedro constraint sketch | Pedro constraint sketch |
+| [atlas-section-pedro-debugging](https://ftcprogrammingatlas.com/node/999497#atlas-section-pedro-debugging) | Debugging useful to you and to reviewers | Debug util pentru tine și pentru review |
+| [atlas-section-pedro-debug-code](https://ftcprogrammingatlas.com/node/999497#atlas-section-pedro-debug-code) | Pedro follower debug maps | Pedro follower debug maps |
+| [atlas-section-pedro-scale-example](https://ftcprogrammingatlas.com/node/999497#atlas-section-pedro-scale-example) | When the log says “we arrived” but the tape measure says otherwise | Când logul spune „am ajuns”, iar ruleta spune altceva |
+| [atlas-section-pedro-independent-measurement](https://ftcprogrammingatlas.com/node/999497#atlas-section-pedro-independent-measurement) | Change one cause at a time and retain an independent measurement | Schimbă câte o cauză și păstrează o măsurătoare independentă |
+| [atlas-section-pedro-video](https://ftcprogrammingatlas.com/node/999497#atlas-section-pedro-video) | Existing video, with version limitation | Video existent, cu limită de versiune |
+| [atlas-section-pedro-references](https://ftcprogrammingatlas.com/node/999497#atlas-section-pedro-references) | Sources and further reading | Surse și continuare |
+
+## Authored section index · Global node 999535
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-library-map-intro](https://ftcprogrammingatlas.com/node/999535#atlas-section-library-map-intro) | FTC Library Map — SDK, Pedro, Road Runner, Ivy, NextFTC, FTCLib | FTC Library Map — SDK, Pedro, Road Runner, Ivy, NextFTC, FTCLib |
+| [atlas-section-library-map-layers](https://ftcprogrammingatlas.com/node/999535#atlas-section-library-map-layers) | Layers, data flow and contracts | Straturi, flux de date și contracte |
+| [atlas-section-library-map-learning](https://ftcprogrammingatlas.com/node/999535#atlas-section-library-map-learning) | What you will know by the end | Ce vei ști la final |
+| [atlas-section-library-map-prerequisites](https://ftcprogrammingatlas.com/node/999535#atlas-section-library-map-prerequisites) | Prerequisites | Prerechizite |
+| [atlas-section-library-map-sdk](https://ftcprogrammingatlas.com/node/999535#atlas-section-library-map-sdk) | 1. FTC SDK | 1. FTC SDK |
+| [atlas-section-library-map-pedro](https://ftcprogrammingatlas.com/node/999535#atlas-section-library-map-pedro) | 2. Pedro 3 | 2. Pedro 3 |
+| [atlas-section-library-map-rr](https://ftcprogrammingatlas.com/node/999535#atlas-section-library-map-rr) | 3. Road Runner 1.0.x | 3. Road Runner 1.0.x |
+| [atlas-section-library-map-commands](https://ftcprogrammingatlas.com/node/999535#atlas-section-library-map-commands) | 4. Ivy / NextFTC / FTCLib | 4. Ivy / NextFTC / FTCLib |
+| [atlas-section-library-map-tooling](https://ftcprogrammingatlas.com/node/999535#atlas-section-library-map-tooling) | 5. Dashboard/Sloth | 5. Dashboard/Sloth |
+| [atlas-section-library-map-ownership](https://ftcprogrammingatlas.com/node/999535#atlas-section-library-map-ownership) | 6. Ownership rule | 6. Ownership rule |
+| [atlas-section-library-map-dependency-contract](https://ftcprogrammingatlas.com/node/999535#atlas-section-library-map-dependency-contract) | Two distinct graphs: dependencies and ownership | Două grafuri diferite: dependențe și ownership |
+| [atlas-section-library-map-terms](https://ftcprogrammingatlas.com/node/999535#atlas-section-library-map-terms) | Terms and units | Termeni și unități |
+| [atlas-section-library-map-example](https://ftcprogrammingatlas.com/node/999535#atlas-section-library-map-example) | Worked example — HYPOTHETICAL EXAMPLE | Exemplu calculat — EXEMPLU IPOTETIC |
+| [atlas-section-library-map-diagnostics](https://ftcprogrammingatlas.com/node/999535#atlas-section-library-map-diagnostics) | Diagnostics: symptom → cause → check → remedy | Diagnostic: simptom → cauză → verificare → remediere |
+| [atlas-section-library-map-limits](https://ftcprogrammingatlas.com/node/999535#atlas-section-library-map-limits) | When NOT to use this / when not to draw this conclusion | Când NU folosești / când nu tragi concluzia asta |
+| [atlas-section-library-map-takeaways](https://ftcprogrammingatlas.com/node/999535#atlas-section-library-map-takeaways) | What to note | Ce să îți notezi |
+| [atlas-section-library-map-references](https://ftcprogrammingatlas.com/node/999535#atlas-section-library-map-references) | Original sources and further reading | Surse originale și lectură suplimentară |
+| [atlas-section-library-map-responsibility-map](https://ftcprogrammingatlas.com/node/999535#atlas-section-library-map-responsibility-map) | Responsibility map filled in for your robot | Harta responsabilităților, completată pe robotul vostru |
+| [atlas-section-library-map-update-site](https://ftcprogrammingatlas.com/node/999535#atlas-section-library-map-update-site) | Include the update call site in the map | Trece în hartă și locul din care se face update |
+| [atlas-section-library-map-version-manifest](https://ftcprogrammingatlas.com/node/999535#atlas-section-library-map-version-manifest) | Version manifest and boundary evidence | Manifest de versiuni și dovezi la granița modulelor |
+| [atlas-section-library-map-stack-rule](https://ftcprogrammingatlas.com/node/999535#atlas-section-library-map-stack-rule) | Rule for choosing the stack | Regula de alegere a stack-ului |
+
+## Authored section index · Global node 999536
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-command-architecture-intro](https://ftcprogrammingatlas.com/node/999536#atlas-section-command-architecture-intro) | Command Architecture — scheduler, subsystem, requirement and lifecycle | Command Architecture — scheduler, subsystem, requirement și lifecycle |
+| [atlas-section-command-architecture-objectives](https://ftcprogrammingatlas.com/node/999536#atlas-section-command-architecture-objectives) | What you will know by the end | Ce vei ști la final |
+| [atlas-section-command-architecture-prerequisites](https://ftcprogrammingatlas.com/node/999536#atlas-section-command-architecture-prerequisites) | Prerequisites | Prerechizite |
+| [atlas-section-command-architecture-lifecycle](https://ftcprogrammingatlas.com/node/999536#atlas-section-command-architecture-lifecycle) | 1. Command | 1. Command |
+| [atlas-section-command-architecture-requirements](https://ftcprogrammingatlas.com/node/999536#atlas-section-command-architecture-requirements) | 2. Subsystem | 2. Subsystem |
+| [atlas-section-command-architecture-scheduler-tick](https://ftcprogrammingatlas.com/node/999536#atlas-section-command-architecture-scheduler-tick) | 3. Scheduler | 3. Scheduler |
+| [atlas-section-command-architecture-composition](https://ftcprogrammingatlas.com/node/999536#atlas-section-command-architecture-composition) | 4. Composition | 4. Composition |
+| [atlas-section-command-architecture-cooperative](https://ftcprogrammingatlas.com/node/999536#atlas-section-command-architecture-cooperative) | 5. No threads required | 5. No threads required |
+| [atlas-section-command-architecture-terms](https://ftcprogrammingatlas.com/node/999536#atlas-section-command-architecture-terms) | Terms and units | Termeni și unități |
+| [atlas-section-command-architecture-worked](https://ftcprogrammingatlas.com/node/999536#atlas-section-command-architecture-worked) | Worked example — HYPOTHETICAL EXAMPLE | Exemplu calculat — EXEMPLU IPOTETIC |
+| [atlas-section-command-architecture-mental-model](https://ftcprogrammingatlas.com/node/999536#atlas-section-command-architecture-mental-model) | Mental model | Mental model |
+| [atlas-section-command-architecture-diagnostics](https://ftcprogrammingatlas.com/node/999536#atlas-section-command-architecture-diagnostics) | Diagnostics: symptom → cause → check → remedy | Diagnostic: simptom → cauză → verificare → remediere |
+| [atlas-section-command-architecture-limits](https://ftcprogrammingatlas.com/node/999536#atlas-section-command-architecture-limits) | When NOT to use this / when not to draw this conclusion | Când NU folosești / când nu tragi concluzia asta |
+| [atlas-section-command-architecture-takeaways](https://ftcprogrammingatlas.com/node/999536#atlas-section-command-architecture-takeaways) | What to note | Ce să îți notezi |
+| [atlas-section-command-architecture-failure-contract](https://ftcprogrammingatlas.com/node/999536#atlas-section-command-architecture-failure-contract) | Stopping and handing over ownership are two contracts | Oprirea și predarea proprietății sunt două contracte |
+| [atlas-section-command-architecture-references](https://ftcprogrammingatlas.com/node/999536#atlas-section-command-architecture-references) | Original sources and further reading | Surse originale și lectură suplimentară |
+| [atlas-section-command-architecture-ownership-contract](https://ftcprogrammingatlas.com/node/999536#atlas-section-command-architecture-ownership-contract) | Who owns the drivetrain after alignment finishes? | Cine deține șasiul după ce alinierea s-a terminat? |
+
+## Authored section index · Global node 999537
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-ivy-intro](https://ftcprogrammingatlas.com/node/999537#atlas-section-ivy-intro) | Ivy — commands, priorities, requirements and Pedro integration | Ivy — commands, priorities, requirements și Pedro integration |
+| [atlas-section-ivy-objectives](https://ftcprogrammingatlas.com/node/999537#atlas-section-ivy-objectives) | What you will know by the end | Ce vei ști la final |
+| [atlas-section-ivy-prerequisites](https://ftcprogrammingatlas.com/node/999537#atlas-section-ivy-prerequisites) | Prerequisites | Prerechizite |
+| [atlas-section-ivy-installation](https://ftcprogrammingatlas.com/node/999537#atlas-section-ivy-installation) | 1. Installation | 1. Installation |
+| [atlas-section-ivy-requirements](https://ftcprogrammingatlas.com/node/999537#atlas-section-ivy-requirements) | 2. Requirements | 2. Requirements |
+| [atlas-section-ivy-priorities](https://ftcprogrammingatlas.com/node/999537#atlas-section-ivy-priorities) | 3. Priorities | 3. Priorities |
+| [atlas-section-ivy-interrupted](https://ftcprogrammingatlas.com/node/999537#atlas-section-ivy-interrupted) | 4. Interrupted behavior | 4. Interrupted behavior |
+| [atlas-section-ivy-blocked-equal](https://ftcprogrammingatlas.com/node/999537#atlas-section-ivy-blocked-equal) | 5. Blocked/equal | 5. Blocked/equal |
+| [atlas-section-ivy-conflict-policy](https://ftcprogrammingatlas.com/node/999537#atlas-section-ivy-conflict-policy) | A decision tree for multiple resources | Un arbore de decizie pentru mai multe resurse |
+| [atlas-section-ivy-suspension-contract](https://ftcprogrammingatlas.com/node/999537#atlas-section-ivy-suspension-contract) | Suspension, resumption and cancellation limits in 1.1.1 | Suspendarea, reluarea și limitele anulării în 1.1.1 |
+| [atlas-section-ivy-pedro-adapter](https://ftcprogrammingatlas.com/node/999537#atlas-section-ivy-pedro-adapter) | 6. Pedro integration | 6. Pedro integration |
+| [atlas-section-ivy-terms](https://ftcprogrammingatlas.com/node/999537#atlas-section-ivy-terms) | Terms and units | Termeni și unități |
+| [atlas-section-ivy-worked](https://ftcprogrammingatlas.com/node/999537#atlas-section-ivy-worked) | Worked example — HYPOTHETICAL EXAMPLE | Exemplu calculat — EXEMPLU IPOTETIC |
+| [atlas-section-ivy-install-code](https://ftcprogrammingatlas.com/node/999537#atlas-section-ivy-install-code) | Install | Install |
+| [atlas-section-ivy-example-code](https://ftcprogrammingatlas.com/node/999537#atlas-section-ivy-example-code) | Practical example | Exemplu practic |
+| [atlas-section-ivy-diagnostics](https://ftcprogrammingatlas.com/node/999537#atlas-section-ivy-diagnostics) | Diagnostics: symptom → cause → check → remedy | Diagnostic: simptom → cauză → verificare → remediere |
+| [atlas-section-ivy-limits](https://ftcprogrammingatlas.com/node/999537#atlas-section-ivy-limits) | When NOT to use this / when not to draw this conclusion | Când NU folosești / când nu tragi concluzia asta |
+| [atlas-section-ivy-takeaways](https://ftcprogrammingatlas.com/node/999537#atlas-section-ivy-takeaways) | What to note | Ce să îți notezi |
+| [atlas-section-ivy-references](https://ftcprogrammingatlas.com/node/999537#atlas-section-ivy-references) | Original sources and further reading | Surse originale și lectură suplimentară |
+| [atlas-section-ivy-version-contract](https://ftcprogrammingatlas.com/node/999537#atlas-section-ivy-version-contract) | Version contract verified in code | Contractul versiunii, verificat în cod |
+| [atlas-section-ivy-requirement-identity](https://ftcprogrammingatlas.com/node/999537#atlas-section-ivy-requirement-identity) | The scheduler sees declared keys, not the motor port | Schedulerul vede cheile declarate, nu portul motorului |
+| [atlas-section-ivy-source-links](https://ftcprogrammingatlas.com/node/999537#atlas-section-ivy-source-links) | Sources for practical verification | Surse pentru verificările practice |
+| [atlas-section-ivy-lifecycle-code](https://ftcprogrammingatlas.com/node/999537#atlas-section-ivy-lifecycle-code) | Ivy + Pedro follow | Ivy + Pedro follow |
+
+## Authored section index · Global node 999538
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-nextftc-intro](https://ftcprogrammingatlas.com/node/999538#atlas-section-nextftc-intro) | NextFTC v2 — Mechanism, Commands, Hardware and Control | NextFTC v2 — Mechanism, Commands, Hardware și Control |
+| [atlas-section-nextftc-objectives](https://ftcprogrammingatlas.com/node/999538#atlas-section-nextftc-objectives) | What you will know by the end | Ce vei ști la final |
+| [atlas-section-nextftc-prerequisites](https://ftcprogrammingatlas.com/node/999538#atlas-section-nextftc-prerequisites) | Prerequisites | Prerechizite |
+| [atlas-section-nextftc-modules](https://ftcprogrammingatlas.com/node/999538#atlas-section-nextftc-modules) | 1. Modules | 1. Modules |
+| [atlas-section-nextftc-ivy](https://ftcprogrammingatlas.com/node/999538#atlas-section-nextftc-ivy) | 2. Ivy underneath | 2. Ivy underneath |
+| [atlas-section-nextftc-wrappers](https://ftcprogrammingatlas.com/node/999538#atlas-section-nextftc-wrappers) | 3. Hardware wrappers | 3. Hardware wrappers |
+| [atlas-section-nextftc-hardware-cache](https://ftcprogrammingatlas.com/node/999538#atlas-section-nextftc-hardware-cache) | Command-cache tolerance is not feedback | Toleranța cache-ului de comandă nu este feedback |
+| [atlas-section-nextftc-control](https://ftcprogrammingatlas.com/node/999538#atlas-section-nextftc-control) | 4. Control | 4. Control |
+| [atlas-section-nextftc-compatibility](https://ftcprogrammingatlas.com/node/999538#atlas-section-nextftc-compatibility) | 5. v1 vs v2 | 5. v1 vs v2 |
+| [atlas-section-nextftc-terms](https://ftcprogrammingatlas.com/node/999538#atlas-section-nextftc-terms) | Terms and units | Termeni și unități |
+| [atlas-section-nextftc-worked](https://ftcprogrammingatlas.com/node/999538#atlas-section-nextftc-worked) | Worked example — HYPOTHETICAL EXAMPLE | Exemplu calculat — EXEMPLU IPOTETIC |
+| [atlas-section-nextftc-install-code](https://ftcprogrammingatlas.com/node/999538#atlas-section-nextftc-install-code) | Modular installation | Install modular |
+| [atlas-section-nextftc-diagnostics](https://ftcprogrammingatlas.com/node/999538#atlas-section-nextftc-diagnostics) | Diagnostics: symptom → cause → check → remedy | Diagnostic: simptom → cauză → verificare → remediere |
+| [atlas-section-nextftc-limits](https://ftcprogrammingatlas.com/node/999538#atlas-section-nextftc-limits) | When NOT to use this / when not to draw this conclusion | Când NU folosești / când nu tragi concluzia asta |
+| [atlas-section-nextftc-takeaways](https://ftcprogrammingatlas.com/node/999538#atlas-section-nextftc-takeaways) | What to note | Ce să îți notezi |
+| [atlas-section-nextftc-references](https://ftcprogrammingatlas.com/node/999538#atlas-section-nextftc-references) | Original sources and further reading | Surse originale și lectură suplimentară |
+| [atlas-section-nextftc-dependency-graph](https://ftcprogrammingatlas.com/node/999538#atlas-section-nextftc-dependency-graph) | Choose the minimum module and verify dependencies | Alege modulul minim și verifică dependențele |
+| [atlas-section-nextftc-mechanism-owner](https://ftcprogrammingatlas.com/node/999538#atlas-section-nextftc-mechanism-owner) | One Mechanism for the same intake | Un singur Mechanism pentru același intake |
+| [atlas-section-nextftc-lifecycle-stop](https://ftcprogrammingatlas.com/node/999538#atlas-section-nextftc-lifecycle-stop) | What finally does and what remains the robot’s responsibility | Ce face finally și ce rămâne în responsabilitatea robotului |
+| [atlas-section-nextftc-source-links](https://ftcprogrammingatlas.com/node/999538#atlas-section-nextftc-source-links) | Sources for practical verification | Surse pentru verificările practice |
+| [atlas-section-nextftc-version-contract](https://ftcprogrammingatlas.com/node/999538#atlas-section-nextftc-version-contract) | NextFTC v2 dependency skeleton | NextFTC v2 dependency skeleton |
+
+## Authored section index · Global node 999539
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-ftclib-intro](https://ftcprogrammingatlas.com/node/999539#atlas-section-ftclib-intro) | FTCLib Command-Based — CommandScheduler, groups and CommandOpMode | FTCLib Command-Based — CommandScheduler, groups și CommandOpMode |
+| [atlas-section-ftclib-objectives](https://ftcprogrammingatlas.com/node/999539#atlas-section-ftclib-objectives) | What you will know by the end | Ce vei ști la final |
+| [atlas-section-ftclib-prerequisites](https://ftcprogrammingatlas.com/node/999539#atlas-section-ftclib-prerequisites) | Prerequisites | Prerechizite |
+| [atlas-section-ftclib-scheduler-order](https://ftcprogrammingatlas.com/node/999539#atlas-section-ftclib-scheduler-order) | 1. Scheduler iteration | 1. Scheduler iteration |
+| [atlas-section-ftclib-group-contract](https://ftcprogrammingatlas.com/node/999539#atlas-section-ftclib-group-contract) | 2. Command groups | 2. Command groups |
+| [atlas-section-ftclib-requirements](https://ftcprogrammingatlas.com/node/999539#atlas-section-ftclib-requirements) | 3. Requirements | 3. Requirements |
+| [atlas-section-ftclib-instance-lifecycle](https://ftcprogrammingatlas.com/node/999539#atlas-section-ftclib-instance-lifecycle) | 4. Command instances | 4. Command instances |
+| [atlas-section-ftclib-command-opmode](https://ftcprogrammingatlas.com/node/999539#atlas-section-ftclib-command-opmode) | 5. CommandOpMode | 5. CommandOpMode |
+| [atlas-section-ftclib-terms](https://ftcprogrammingatlas.com/node/999539#atlas-section-ftclib-terms) | Terms and units | Termeni și unități |
+| [atlas-section-ftclib-worked](https://ftcprogrammingatlas.com/node/999539#atlas-section-ftclib-worked) | Worked example — HYPOTHETICAL EXAMPLE | Exemplu calculat — EXEMPLU IPOTETIC |
+| [atlas-section-ftclib-group-code](https://ftcprogrammingatlas.com/node/999539#atlas-section-ftclib-group-code) | Practical example | Exemplu practic |
+| [atlas-section-ftclib-reset-code](https://ftcprogrammingatlas.com/node/999539#atlas-section-ftclib-reset-code) | Snippet 2 — LIFECYCLE | Snippet 2 — LIFECYCLE |
+| [atlas-section-ftclib-diagnostics](https://ftcprogrammingatlas.com/node/999539#atlas-section-ftclib-diagnostics) | Diagnostics: symptom → cause → check → remedy | Diagnostic: simptom → cauză → verificare → remediere |
+| [atlas-section-ftclib-limits](https://ftcprogrammingatlas.com/node/999539#atlas-section-ftclib-limits) | When NOT to use this / when not to draw this conclusion | Când NU folosești / când nu tragi concluzia asta |
+| [atlas-section-ftclib-takeaways](https://ftcprogrammingatlas.com/node/999539#atlas-section-ftclib-takeaways) | What to note | Ce să îți notezi |
+| [atlas-section-ftclib-references](https://ftcprogrammingatlas.com/node/999539#atlas-section-ftclib-references) | Original sources and further reading | Surse originale și lectură suplimentară |
+| [atlas-section-ftclib-opmode-stop](https://ftcprogrammingatlas.com/node/999539#atlas-section-ftclib-opmode-stop) | Group completion and stopping the OpMode | Finalizarea grupurilor și oprirea OpMode-ului |
+| [atlas-section-ftclib-default-resumption](https://ftcprogrammingatlas.com/node/999539#atlas-section-ftclib-default-resumption) | Why does the default command return only after the last child? | De ce comanda implicită revine abia după ultimul copil? |
+| [atlas-section-ftclib-source-links](https://ftcprogrammingatlas.com/node/999539#atlas-section-ftclib-source-links) | Sources for practical verification | Surse pentru verificările practice |
+| [atlas-section-ftclib-heartbeat-code](https://ftcprogrammingatlas.com/node/999539#atlas-section-ftclib-heartbeat-code) | FTCLib scheduler heartbeat | FTCLib scheduler heartbeat |
+
+## Authored section index · Global node 999540
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-architecture-choice-intro](https://ftcprogrammingatlas.com/node/999540#atlas-section-architecture-choice-intro) | FSM vs Ivy vs NextFTC vs FTCLib — how to choose the architecture | FSM vs Ivy vs NextFTC vs FTCLib — cum alegi arhitectura |
+| [atlas-section-architecture-choice-learning](https://ftcprogrammingatlas.com/node/999540#atlas-section-architecture-choice-learning) | What you will know at the end | Ce vei ști la final |
+| [atlas-section-architecture-choice-prerequisites](https://ftcprogrammingatlas.com/node/999540#atlas-section-architecture-choice-prerequisites) | Prerequisites | Prerechizite |
+| [atlas-section-architecture-choice-fsm](https://ftcprogrammingatlas.com/node/999540#atlas-section-architecture-choice-fsm) | 1. Manual FSM | 1. FSM manual |
+| [atlas-section-architecture-choice-ivy](https://ftcprogrammingatlas.com/node/999540#atlas-section-architecture-choice-ivy) | 2. Ivy | 2. Ivy |
+| [atlas-section-architecture-choice-nextftc](https://ftcprogrammingatlas.com/node/999540#atlas-section-architecture-choice-nextftc) | 3. NextFTC | 3. NextFTC |
+| [atlas-section-architecture-choice-ftclib](https://ftcprogrammingatlas.com/node/999540#atlas-section-architecture-choice-ftclib) | 4. FTCLib | 4. FTCLib |
+| [atlas-section-architecture-choice-dimensions](https://ftcprogrammingatlas.com/node/999540#atlas-section-architecture-choice-dimensions) | 5. Decision dimensions | 5. Decision dimensions |
+| [atlas-section-architecture-choice-admissibility](https://ftcprogrammingatlas.com/node/999540#atlas-section-architecture-choice-admissibility) | Mandatory gates before optimization | Filtre obligatorii înainte de optimizare |
+| [atlas-section-architecture-choice-terms](https://ftcprogrammingatlas.com/node/999540#atlas-section-architecture-choice-terms) | Terms and units | Termeni și unități |
+| [atlas-section-architecture-choice-example](https://ftcprogrammingatlas.com/node/999540#atlas-section-architecture-choice-example) | Worked example — HYPOTHETICAL EXAMPLE | Exemplu calculat — EXEMPLU IPOTETIC |
+| [atlas-section-architecture-choice-comparative-score](https://ftcprogrammingatlas.com/node/999540#atlas-section-architecture-choice-comparative-score) | Weighted score and sensitivity | Scor ponderat și sensibilitate |
+| [atlas-section-architecture-choice-decision-tool](https://ftcprogrammingatlas.com/node/999540#atlas-section-architecture-choice-decision-tool) | Decision tool | Decision tool |
+| [atlas-section-architecture-choice-diagnostics](https://ftcprogrammingatlas.com/node/999540#atlas-section-architecture-choice-diagnostics) | Diagnosis: symptom → cause → check → remedy | Diagnostic: simptom → cauză → verificare → remediere |
+| [atlas-section-architecture-choice-limits](https://ftcprogrammingatlas.com/node/999540#atlas-section-architecture-choice-limits) | When NOT to use it / when not to draw this conclusion | Când NU folosești / când nu tragi concluzia asta |
+| [atlas-section-architecture-choice-takeaways](https://ftcprogrammingatlas.com/node/999540#atlas-section-architecture-choice-takeaways) | What to write down | Ce să îți notezi |
+| [atlas-section-architecture-choice-references](https://ftcprogrammingatlas.com/node/999540#atlas-section-architecture-choice-references) | Original sources and further reading | Surse originale și lectură suplimentară |
+| [atlas-section-architecture-choice-comparable-test](https://ftcprogrammingatlas.com/node/999540#atlas-section-architecture-choice-comparable-test) | Decision based on the same test | Decizie bazată pe aceeași probă |
+| [atlas-section-architecture-choice-timing](https://ftcprogrammingatlas.com/node/999540#atlas-section-architecture-choice-timing) | Compare the architectures using the same time window | Compară arhitecturile pe aceeași fereastră de timp |
+| [atlas-section-architecture-choice-migration](https://ftcprogrammingatlas.com/node/999540#atlas-section-architecture-choice-migration) | Incremental migration and comparability | Migrare incrementală și comparabilitate |
+| [atlas-section-architecture-choice-matrix](https://ftcprogrammingatlas.com/node/999540#atlas-section-architecture-choice-matrix) | Decision matrix | Decision matrix |
+
+## Authored section index · Global node 999541
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-pedro-deep-intro](https://ftcprogrammingatlas.com/node/999541#atlas-section-pedro-deep-intro) | Pedro 3 Deep Dive — Follower, Foresight and architecture | Pedro 3 Deep Dive — Follower, Foresight și architecture |
+| [atlas-section-pedro-deep-architecture](https://ftcprogrammingatlas.com/node/999541#atlas-section-pedro-deep-architecture) | 1. Who does what? | 1. Cine face ce? |
+| [atlas-section-pedro-deep-foresight-projection](https://ftcprogrammingatlas.com/node/999541#atlas-section-pedro-deep-foresight-projection) | Braking projection and allocating the command | Proiecția de frânare și distribuirea comenzii |
+| [atlas-section-pedro-deep-pose-heading](https://ftcprogrammingatlas.com/node/999541#atlas-section-pedro-deep-pose-heading) | 2. Pose, units and two different directions | 2. Pose, unități și două direcții diferite |
+| [atlas-section-pedro-deep-geometry](https://ftcprogrammingatlas.com/node/999541#atlas-section-pedro-deep-geometry) | 3. How to build the path | 3. Cum construiești traseul |
+| [atlas-section-pedro-deep-related](https://ftcprogrammingatlas.com/node/999541#atlas-section-pedro-deep-related) | Related lessons | Lecții legate |
+| [atlas-section-pedro-deep-paths-code](https://ftcprogrammingatlas.com/node/999541#atlas-section-pedro-deep-paths-code) | Pedro 3 — lines, curves and mirroring | Pedro 3 — linii, curbe și oglindire |
+| [atlas-section-pedro-deep-lifecycle](https://ftcprogrammingatlas.com/node/999541#atlas-section-pedro-deep-lifecycle) | 4. The Follower lifecycle | 4. Ciclul de viață al Follower-ului |
+| [atlas-section-pedro-deep-session-code](https://ftcprogrammingatlas.com/node/999541#atlas-section-pedro-deep-session-code) | Pedro 3 — execution and explicit stopping | Pedro 3 — execuție și oprire explicită |
+| [atlas-section-pedro-deep-telemetry-code](https://ftcprogrammingatlas.com/node/999541#atlas-section-pedro-deep-telemetry-code) | Pedro 3 debug telemetry | Pedro 3 debug telemetry |
+| [atlas-section-pedro-deep-log-code](https://ftcprogrammingatlas.com/node/999541#atlas-section-pedro-deep-log-code) | Pedro debug bundle | Pedro debug bundle |
+| [atlas-section-pedro-deep-version-note](https://ftcprogrammingatlas.com/node/999541#atlas-section-pedro-deep-version-note) | Version guard note | Version guard note |
+| [atlas-section-pedro-deep-progress](https://ftcprogrammingatlas.com/node/999541#atlas-section-pedro-deep-progress) | 5. What does progress in telemetry mean? | 5. Ce înseamnă progresul din telemetry? |
+| [atlas-section-pedro-deep-projection-example](https://ftcprogrammingatlas.com/node/999541#atlas-section-pedro-deep-projection-example) | How much of a path have you covered if the robot is beside it? | Cât din traseu ai parcurs dacă robotul se află lângă traseu? |
+| [atlas-section-pedro-deep-parametric-transition](https://ftcprogrammingatlas.com/node/999541#atlas-section-pedro-deep-parametric-transition) | What Foresight changes at the parametric threshold | Ce schimbă Foresight la pragul parametric |
+| [atlas-section-pedro-deep-video](https://ftcprogrammingatlas.com/node/999541#atlas-section-pedro-deep-video) | Existing video: use it for orientation | Video existent: folosește-l pentru orientare |
+| [atlas-section-pedro-deep-references](https://ftcprogrammingatlas.com/node/999541#atlas-section-pedro-deep-references) | Documentation and further reading | Documentație și continuare |
+
+## Authored section index · Global node 999542
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-pedro-constraints-intro](https://ftcprogrammingatlas.com/node/999542#atlas-section-pedro-constraints-intro) | Pedro 3 Constraints — velocity, acceleration, braking and endpoints | Pedro 3 Constraints — velocity, acceleration, braking și endpoints |
+| [atlas-section-pedro-constraints-kinematics](https://ftcprogrammingatlas.com/node/999542#atlas-section-pedro-constraints-kinematics) | 1. Velocity and acceleration, explained through an example | 1. Viteză și accelerație, explicate printr-un exemplu |
+| [atlas-section-pedro-constraints-related](https://ftcprogrammingatlas.com/node/999542#atlas-section-pedro-constraints-related) | Related lessons | Lecții legate |
+| [atlas-section-pedro-constraints-model](https://ftcprogrammingatlas.com/node/999542#atlas-section-pedro-constraints-model) | 2. What each Foresight setting controls | 2. Ce controlează fiecare setare Foresight |
+| [atlas-section-pedro-constraints-coast-brake-model](https://ftcprogrammingatlas.com/node/999542#atlas-section-pedro-constraints-coast-brake-model) | Coast cap versus braking prediction | Plafonul coast versus predicția de frânare |
+| [atlas-section-pedro-constraints-scoped-modifiers](https://ftcprogrammingatlas.com/node/999542#atlas-section-pedro-constraints-scoped-modifiers) | 3. Global versus for this path only | 3. Global versus doar pe traseul acesta |
+| [atlas-section-pedro-constraints-config-code](https://ftcprogrammingatlas.com/node/999542#atlas-section-pedro-constraints-config-code) | Foresight constraint sketch | Foresight constraint sketch |
+| [atlas-section-pedro-constraints-endpoint-transition](https://ftcprogrammingatlas.com/node/999542#atlas-section-pedro-constraints-endpoint-transition) | 4. How a path actually ends | 4. Cum se termină, de fapt, un path |
+| [atlas-section-pedro-constraints-readiness](https://ftcprogrammingatlas.com/node/999542#atlas-section-pedro-constraints-readiness) | 5. Readiness to shoot is a strategy condition | 5. Condiția pentru lansare este a strategiei |
+| [atlas-section-pedro-constraints-endpoint-code](https://ftcprogrammingatlas.com/node/999542#atlas-section-pedro-constraints-endpoint-code) | Endpoint — position, velocity and stability | Endpoint — poziție, viteză și stabilitate |
+| [atlas-section-pedro-constraints-hold-vs-ready](https://ftcprogrammingatlas.com/node/999542#atlas-section-pedro-constraints-hold-vs-ready) | Separate the end of tracking from the mechanism's readiness window | Separă sfârșitul urmăririi de fereastra pentru mecanism |
+| [atlas-section-pedro-constraints-fresh-window](https://ftcprogrammingatlas.com/node/999542#atlas-section-pedro-constraints-fresh-window) | Calculate confirmation from distinct frames | Calculează confirmarea din cadre distincte |
+| [atlas-section-pedro-constraints-references](https://ftcprogrammingatlas.com/node/999542#atlas-section-pedro-constraints-references) | Documentation and further reading | Documentație și continuare |
+
+## Authored section index · Global node 999543
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-pedro-tune-intro](https://ftcprogrammingatlas.com/node/999543#atlas-section-pedro-tune-intro) | Pedro 3 AutoTune, Debugging and Dynamic Pathing | Pedro 3 AutoTune, Debugging și Dynamic Pathing |
+| [atlas-section-pedro-tune-baseline](https://ftcprogrammingatlas.com/node/999543#atlas-section-pedro-tune-baseline) | 1. Start with a test you can verify | 1. Începe cu o probă pe care o poți verifica |
+| [atlas-section-pedro-tune-autotune](https://ftcprogrammingatlas.com/node/999543#atlas-section-pedro-tune-autotune) | 2. AutoTune step by step | 2. AutoTune pas cu pas |
+| [atlas-section-pedro-tune-provenance](https://ftcprogrammingatlas.com/node/999543#atlas-section-pedro-tune-provenance) | Separate identification, adjustment and validation | Separă identificarea, ajustarea și validarea |
+| [atlas-section-pedro-tune-run-record](https://ftcprogrammingatlas.com/node/999543#atlas-section-pedro-tune-run-record) | AutoTune run record | AutoTune run record |
+| [atlas-section-pedro-tune-related](https://ftcprogrammingatlas.com/node/999543#atlas-section-pedro-tune-related) | Related lessons | Lecții legate |
+| [atlas-section-pedro-tune-diagnostic-hypotheses](https://ftcprogrammingatlas.com/node/999543#atlas-section-pedro-tune-diagnostic-hypotheses) | 3. Connect the symptom to a hypothesis | 3. Cum legi simptomul de o ipoteză |
+| [atlas-section-pedro-tune-dynamic-pathing](https://ftcprogrammingatlas.com/node/999543#atlas-section-pedro-tune-dynamic-pathing) | 4. Dynamic pathing: what changes and what does not | 4. Dynamic pathing: ce se schimbă și ce nu |
+| [atlas-section-pedro-tune-dynamic-code](https://ftcprogrammingatlas.com/node/999543#atlas-section-pedro-tune-dynamic-code) | Pedro — replanning from the current position | Pedro — replanificare din poziția actuală |
+| [atlas-section-pedro-tune-clearance-example](https://ftcprogrammingatlas.com/node/999543#atlas-section-pedro-tune-clearance-example) | A correct start can change the corridor | Un start corect poate schimba coridorul |
+| [atlas-section-pedro-tune-clearance](https://ftcprogrammingatlas.com/node/999543#atlas-section-pedro-tune-clearance) | Calculate the closest approach using a projection | Calculează apropierea maximă cu o proiecție |
+| [atlas-section-pedro-tune-references](https://ftcprogrammingatlas.com/node/999543#atlas-section-pedro-tune-references) | Documentation and further reading | Documentație și continuare |
+| [atlas-section-pedro-tune-video](https://ftcprogrammingatlas.com/node/999543#atlas-section-pedro-tune-video) | Official Pedro 3 tutorial | Tutorial oficial Pedro 3 |
+
+## Authored section index · Global node 999544
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-rr-architecture-intro](https://ftcprogrammingatlas.com/node/999544#atlas-section-rr-architecture-intro) | Road Runner 1.0.x — core, actions, ftc and architecture | Road Runner 1.0.x — core, actions, ftc și architecture |
+| [atlas-section-rr-architecture-modules](https://ftcprogrammingatlas.com/node/999544#atlas-section-rr-architecture-modules) | 1. Library, quickstart and robot code | 1. Bibliotecă, quickstart și codul robotului |
+| [atlas-section-rr-architecture-module-map](https://ftcprogrammingatlas.com/node/999544#atlas-section-rr-architecture-module-map) | Road Runner modules mental map | Road Runner modules mental map |
+| [atlas-section-rr-architecture-dependencies](https://ftcprogrammingatlas.com/node/999544#atlas-section-rr-architecture-dependencies) | Road Runner dependency map | Road Runner dependency map |
+| [atlas-section-rr-architecture-install-code](https://ftcprogrammingatlas.com/node/999544#atlas-section-rr-architecture-install-code) | RR existing-project install snapshot | RR existing-project install snapshot |
+| [atlas-section-rr-architecture-path-trajectory](https://ftcprogrammingatlas.com/node/999544#atlas-section-rr-architecture-path-trajectory) | 2. Path versus trajectory | 2. Path versus trajectory |
+| [atlas-section-rr-architecture-pose-heading](https://ftcprogrammingatlas.com/node/999544#atlas-section-rr-architecture-pose-heading) | 3. Pose2d, heading and tangent | 3. Pose2d, heading și tangentă |
+| [atlas-section-rr-architecture-related](https://ftcprogrammingatlas.com/node/999544#atlas-section-rr-architecture-related) | Related lessons | Lecții legate |
+| [atlas-section-rr-architecture-builder-contract](https://ftcprogrammingatlas.com/node/999544#atlas-section-rr-architecture-builder-contract) | RR 1.0 — route via TrajectoryActionBuilder | RR 1.0 — traseu prin TrajectoryActionBuilder |
+| [atlas-section-rr-architecture-opmode](https://ftcprogrammingatlas.com/node/999544#atlas-section-rr-architecture-opmode) | 4. How to connect it to a real OpMode | 4. Cum îl legi de un OpMode real |
+| [atlas-section-rr-architecture-reference-time](https://ftcprogrammingatlas.com/node/999544#atlas-section-rr-architecture-reference-time) | What reference does the controller see at the first instant? | Ce referință vede regulatorul în prima clipă? |
+| [atlas-section-rr-architecture-time-derivative](https://ftcprogrammingatlas.com/node/999544#atlas-section-rr-architecture-time-derivative) | From segment and time to velocity | Din segment și timp până la viteză |
+| [atlas-section-rr-architecture-video](https://ftcprogrammingatlas.com/node/999544#atlas-section-rr-architecture-video) | Existing video | Video existent |
+| [atlas-section-rr-architecture-references](https://ftcprogrammingatlas.com/node/999544#atlas-section-rr-architecture-references) | Documentation and further reading | Documentație și continuare |
+
+## Authored section index · Global node 999545
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-rr-actions-intro](https://ftcprogrammingatlas.com/node/999545#atlas-section-rr-actions-intro) | Road Runner Actions — sequential, parallel and cooperative execution | Road Runner Actions — sequential, parallel și cooperative execution |
+| [atlas-section-rr-actions-contract](https://ftcprogrammingatlas.com/node/999545#atlas-section-rr-actions-contract) | 1. The essential contract: true continues, false finishes | 1. Contractul esențial: true continuă, false termină |
+| [atlas-section-rr-actions-composition](https://ftcprogrammingatlas.com/node/999545#atlas-section-rr-actions-composition) | 2. Sequential and Parallel | 2. Sequential și Parallel |
+| [atlas-section-rr-actions-composition-code](https://ftcprogrammingatlas.com/node/999545#atlas-section-rr-actions-composition-code) | Road Runner action composition | Road Runner action composition |
+| [atlas-section-rr-actions-cooperative](https://ftcprogrammingatlas.com/node/999545#atlas-section-rr-actions-cooperative) | 3. A custom non-blocking action | 3. O acțiune proprie fără blocare |
+| [atlas-section-rr-actions-step-budget](https://ftcprogrammingatlas.com/node/999545#atlas-section-rr-actions-step-budget) | Tick budget and FTC executor contract | Bugetul unui tick și contractul executorului FTC |
+| [atlas-section-rr-actions-timed-code](https://ftcprogrammingatlas.com/node/999545#atlas-section-rr-actions-timed-code) | Non-blocking mechanism Action rule | Non-blocking mechanism Action rule |
+| [atlas-section-rr-actions-ownership](https://ftcprogrammingatlas.com/node/999545#atlas-section-rr-actions-ownership) | 4. Actions in TeleOp | 4. Actions în TeleOp |
+| [atlas-section-rr-actions-slot-code](https://ftcprogrammingatlas.com/node/999545#atlas-section-rr-actions-slot-code) | RR action composition | RR action composition |
+| [atlas-section-rr-actions-markers](https://ftcprogrammingatlas.com/node/999545#atlas-section-rr-actions-markers) | 5. Markers and synchronization | 5. Markers și sincronizare |
+| [atlas-section-rr-actions-related](https://ftcprogrammingatlas.com/node/999545#atlas-section-rr-actions-related) | Related lessons | Lecții legate |
+| [atlas-section-rr-actions-results](https://ftcprogrammingatlas.com/node/999545#atlas-section-rr-actions-results) | Observe what happens in the call in which an action finishes | Urmărește ce se întâmplă în apelul în care se termină o acțiune |
+| [atlas-section-rr-actions-race](https://ftcprogrammingatlas.com/node/999545#atlas-section-rr-actions-race) | What happens in a race between two actions? | Ce se întâmplă într-o cursă între două acțiuni? |
+| [atlas-section-rr-actions-video](https://ftcprogrammingatlas.com/node/999545#atlas-section-rr-actions-video) | Existing video | Video existent |
+| [atlas-section-rr-actions-references](https://ftcprogrammingatlas.com/node/999545#atlas-section-rr-actions-references) | Documentation and further reading | Documentație și continuare |
+
+## Authored section index · Global node 999546
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-rr-tuning-intro](https://ftcprogrammingatlas.com/node/999546#atlas-section-rr-tuning-intro) | Road Runner 1.0 — tuning, constraints, pose mapping and cancellation | Road Runner 1.0 — tuning, constraints, pose mapping și cancellation |
+| [atlas-section-rr-tuning-order](https://ftcprogrammingatlas.com/node/999546#atlas-section-rr-tuning-order) | 1. Tuning order | 1. Ordinea tuning-ului |
+| [atlas-section-rr-tuning-invariant-code](https://ftcprogrammingatlas.com/node/999546#atlas-section-rr-tuning-invariant-code) | RR tuning invariant | RR tuning invariant |
+| [atlas-section-rr-tuning-record-code](https://ftcprogrammingatlas.com/node/999546#atlas-section-rr-tuning-record-code) | RR tuning record | RR tuning record |
+| [atlas-section-rr-feedforward](https://ftcprogrammingatlas.com/node/999546#atlas-section-rr-feedforward) | 2. Feedforward and feedback made understandable | 2. Feedforward și feedback pe înțeles |
+| [atlas-section-rr-tuning-related](https://ftcprogrammingatlas.com/node/999546#atlas-section-rr-tuning-related) | Related lessons | Lecții legate |
+| [atlas-section-rr-constraints](https://ftcprogrammingatlas.com/node/999546#atlas-section-rr-constraints) | 3. Segment constraints | 3. Constraints pe segmente |
+| [atlas-section-rr-constraints-code](https://ftcprogrammingatlas.com/node/999546#atlas-section-rr-constraints-code) | RR — combined limits on a segment | RR — limite combinate pe un segment |
+| [atlas-section-rr-continuity](https://ftcprogrammingatlas.com/node/999546#atlas-section-rr-continuity) | 4. Continuity and stops | 4. Continuitate și opriri |
+| [atlas-section-rr-pose-mapping](https://ftcprogrammingatlas.com/node/999546#atlas-section-rr-pose-mapping) | 5. Mirroring and transforming the entire motion | 5. Oglindire și transformarea întregii mișcări |
+| [atlas-section-rr-mapped-constraint-contract](https://ftcprogrammingatlas.com/node/999546#atlas-section-rr-mapped-constraint-contract) | Which coordinates reach the constraint? Version verification | Ce coordonate primește constraint-ul? Verificare de versiune |
+| [atlas-section-rr-mapping-code](https://ftcprogrammingatlas.com/node/999546#atlas-section-rr-mapping-code) | RR — mirroring with derivatives preserved | RR — oglindire cu derivatele păstrate |
+| [atlas-section-rr-cancellation](https://ftcprogrammingatlas.com/node/999546#atlas-section-rr-cancellation) | 6. Completion, extra correction and cancellation | 6. Finalizare, extra correction și anulare |
+| [atlas-section-rr-cancellation-code](https://ftcprogrammingatlas.com/node/999546#atlas-section-rr-cancellation-code) | RR — cancellation at the root of the routine | RR — anulare la rădăcina rutinei |
+| [atlas-section-rr-cancellation-timing](https://ftcprogrammingatlas.com/node/999546#atlas-section-rr-cancellation-timing) | Software cancellation and physical stopping have different timings | Anularea software și oprirea fizică au timpi diferiți |
+| [atlas-section-rr-physical-stopping](https://ftcprogrammingatlas.com/node/999546#atlas-section-rr-physical-stopping) | How much space does a stop require? | Cât spațiu cere o oprire? |
+| [atlas-section-rr-cancellation-test](https://ftcprogrammingatlas.com/node/999546#atlas-section-rr-cancellation-test) | Test cancellation twice, with different reasons | Probează anularea de două ori, cu motive diferite |
+| [atlas-section-rr-tuning-references](https://ftcprogrammingatlas.com/node/999546#atlas-section-rr-tuning-references) | Documentation and further reading | Documentație și continuare |
+
+## Authored section index · Global node 999591
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-first-auto-intro](https://ftcprogrammingatlas.com/node/999591#atlas-section-first-auto-intro) | The first autonomous routine you can verify | Prima autonomie pe care o poți verifica |
+| [atlas-section-first-auto-related](https://ftcprogrammingatlas.com/node/999591#atlas-section-first-auto-related) | Related lessons | Lecții legate |
+| [atlas-section-first-auto-route-frame](https://ftcprogrammingatlas.com/node/999591#atlas-section-first-auto-route-frame) | 1. Draw the route and note the origin | 1. Desenează ruta și notează originea |
+| [atlas-section-first-auto-pedro-preview](https://ftcprogrammingatlas.com/node/999591#atlas-section-first-auto-pedro-preview) | 2. Preview in Pedro Pathing Visualizer | 2. Preview în Pedro Pathing Visualizer |
+| [atlas-section-first-auto-rr-preview](https://ftcprogrammingatlas.com/node/999591#atlas-section-first-auto-rr-preview) | 3. Preview in MeepMeep for Road Runner 1.0.x | 3. Preview în MeepMeep pentru Road Runner 1.0.x |
+| [atlas-section-first-auto-checkpoint-contract](https://ftcprogrammingatlas.com/node/999591#atlas-section-first-auto-checkpoint-contract) | 4. Confirm arrival and decide whether to continue | 4. Confirmă sosirea și decide dacă pleci mai departe |
+| [atlas-section-first-auto-physical-test](https://ftcprogrammingatlas.com/node/999591#atlas-section-first-auto-physical-test) | 5. Tests on the robot | 5. Probe pe robot |
+| [atlas-section-first-auto-offline-evidence](https://ftcprogrammingatlas.com/node/999591#atlas-section-first-auto-offline-evidence) | 6. Replay the checkpoint decision offline | 6. Repetă offline decizia de la checkpoint |
+
+287 newly authored keys across this macro-lot; cumulative 1801, verified in the live B16 publication and database readback.
