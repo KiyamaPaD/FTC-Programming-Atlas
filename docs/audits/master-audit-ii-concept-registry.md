@@ -1,6 +1,6 @@
 # Master Audit II · Canonical concept registry
 
-Status as of 1 January 2027, through B14. This registry complements the A0 candidate ownership map; it is not learner-facing content. Only verified authored section links are listed as active. Do not invent anchors for unreviewed content. A canonical concept owns its full explanation; secondary lessons should give a short reminder and local symbol definitions with an exact-section link, not duplicate the derivation.
+Status as of 1 January 2027, through B15. This registry complements the A0 candidate ownership map; it is not learner-facing content. Only verified authored section links are listed as active. Do not invent anchors for unreviewed content. A canonical concept owns its full explanation; secondary lessons should give a short reminder and local symbol definitions with an exact-section link, not duplicate the derivation.
 
 ## Canonical and introductory concepts — A2
 
@@ -1973,3 +1973,291 @@ Next: B10 999560 identification and least squares foundations under A0. Audit Pe
 | [atlas-section-bezier-tangent-join](https://ftcprogrammingatlas.com/node/999630#atlas-section-bezier-tangent-join) | Read the handle at the join | Citește mânerul de la îmbinare |
 
 203 newly authored keys across this macro-lot; cumulative 1317, verified in the live B14 publication and database readback.
+
+## Canonical color, vision geometry, camera systems, fusion and prediction — B15
+
+| Owner | Scope and section index |
+| --- | --- |
+| [999499](https://ftcprogrammingatlas.com/node/999499#atlas-section-husky-introduction) | HuskyLens data flow, algorithm/training and block geometry, observable contract and evaluation metrics. |
+| [999500](https://ftcprogrammingatlas.com/node/999500#atlas-section-husky-robust-introduction) | Robust HuskyLens detection, ROI, confirmation, sample identity, deadline/fallback and asset caveats. |
+| [999501](https://ftcprogrammingatlas.com/node/999501#atlas-section-limelight-setup) | Limelight setup, polling source contract, pipeline transitions, coordinate frames and orientation. |
+| [999502](https://ftcprogrammingatlas.com/node/999502#atlas-section-limelight-validity-introduction) | Limelight LLResult clock domains, construction timestamp, distinct observations, partial latency and pose gating. |
+| [999503](https://ftcprogrammingatlas.com/node/999503#atlas-section-tag-geometry-introduction) | Camera pinhole projection, intrinsics/extrinsics, distortion, homography, PnP, classical AprilTag/Hamming vs CNN, field transforms and uncertainty. |
+| [999504](https://ftcprogrammingatlas.com/node/999504#atlas-section-vision-color-introduction) | Discrete images and color processing, VisionPortal lifecycle, pixel/ROI, filters, masks, morphology and HSV. |
+| [999505](https://ftcprogrammingatlas.com/node/999505#atlas-section-vision-odom-intro) | Geometric vision–odometry correction and replay alignment, bounded heuristics, deduplication and relocalization. |
+| [999527](https://ftcprogrammingatlas.com/node/999527#atlas-section-sdk-navigation-introduction) | FTC Navigation Types, Pose2D/Pose3D, quaternion orientation and unit vs frame/time semantics. |
+| [999556](https://ftcprogrammingatlas.com/node/999556#atlas-section-vision-gating-intro) | Mahalanobis innovation and cross covariance, Cholesky whitening, chi-square threshold and chronological replay. |
+| [999567](https://ftcprogrammingatlas.com/node/999567#atlas-section-tag-cluster-introduction) | AprilTag cluster target identity, class/geometry guards, target frame and distinct observations. |
+| [999568](https://ftcprogrammingatlas.com/node/999568#atlas-section-vision-performance-introduction) | Vision performance and lifecycle, bandwidth, motion blur, queue/age and empirical measurement. |
+| [999594](https://ftcprogrammingatlas.com/node/999594#atlas-section-color-math-introduction) | Color mathematics: RGB/HSV, normalization, distance/unknown classification and illumination. |
+| [999693](https://ftcprogrammingatlas.com/node/999693#atlas-section-pan-angle-measurement) | Limelight pan tracking angle, principal pixel/crosshair, controller units, encoder angle, stopping margin and state transitions. |
+| [999694](https://ftcprogrammingatlas.com/node/999694#atlas-section-pan-prediction-introduction) | Limelight delayed prediction, clock map, encoder interpolation, bearing ambiguity and bounded uncertainty. |
+
+## Authored section index · Global node 999499
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-husky-introduction](https://ftcprogrammingatlas.com/node/999499#atlas-section-husky-introduction) | HuskyLens in FTC — I²C, algorithms and Color Recognition | HuskyLens în FTC — I²C, algorithms și Color Recognition |
+| [atlas-section-husky-data-flow](https://ftcprogrammingatlas.com/node/999499#atlas-section-husky-data-flow) | 1. From camera to code | 1. De la cameră la cod |
+| [atlas-section-husky-observable-contract](https://ftcprogrammingatlas.com/node/999499#atlas-section-husky-observable-contract) | What the program observes and what it cannot observe | Ce observă programul și ce nu poate observa |
+| [atlas-section-husky-algorithm-training](https://ftcprogrammingatlas.com/node/999499#atlas-section-husky-algorithm-training) | 2. Algorithm and training | 2. Algoritmul și training-ul |
+| [atlas-section-husky-training-contract](https://ftcprogrammingatlas.com/node/999499#atlas-section-husky-training-contract) | Training, IDs and the distribution of real conditions | Training, ID-uri și distribuția condițiilor reale |
+| [atlas-section-husky-inspect-code](https://ftcprogrammingatlas.com/node/999499#atlas-section-husky-inspect-code) | HuskyLens Color setup | HuskyLens Color setup |
+| [atlas-section-husky-setup-code](https://ftcprogrammingatlas.com/node/999499#atlas-section-husky-setup-code) | HuskyLens Color Recognition | HuskyLens Color Recognition |
+| [atlas-section-husky-block-geometry](https://ftcprogrammingatlas.com/node/999499#atlas-section-husky-block-geometry) | 3. What a Block means | 3. Ce înseamnă un Block |
+| [atlas-section-husky-pixel-coordinate-contract](https://ftcprogrammingatlas.com/node/999499#atlas-section-husky-pixel-coordinate-contract) | Block coordinates and image conventions | Coordonate ale blocului și convenții de imagine |
+| [atlas-section-husky-geometry-code](https://ftcprogrammingatlas.com/node/999499#atlas-section-husky-geometry-code) | HuskyLens Block geometry | HuskyLens Block geometry |
+| [atlas-section-husky-mapping-code](https://ftcprogrammingatlas.com/node/999499#atlas-section-husky-mapping-code) | Centralized color-ID mapping | Centralized color-ID mapping |
+| [atlas-section-husky-mapping-example-code](https://ftcprogrammingatlas.com/node/999499#atlas-section-husky-mapping-example-code) | Centralized color-ID mapping | Centralized color-ID mapping |
+| [atlas-section-husky-inspection](https://ftcprogrammingatlas.com/node/999499#atlas-section-husky-inspection) | 4. Minimum test before Auto | 4. Testul minim înainte de Auto |
+| [atlas-section-husky-validation](https://ftcprogrammingatlas.com/node/999499#atlas-section-husky-validation) | Measure what the camera learned using samples it has not seen | Măsoară ce a învățat camera, cu probe pe care nu le-a mai văzut |
+| [atlas-section-husky-evaluation-metrics](https://ftcprogrammingatlas.com/node/999499#atlas-section-husky-evaluation-metrics) | Confusion matrix: performance and sample limitations | Matricea de confuzie: performanță și limitele unui eșantion |
+| [atlas-section-husky-references](https://ftcprogrammingatlas.com/node/999499#atlas-section-husky-references) | Documentation and further reading | Documentație și continuare |
+| [atlas-section-husky-physical-connections](https://ftcprogrammingatlas.com/node/999499#atlas-section-husky-physical-connections) | HuskyLens and Control Hub — physical connections | HuskyLens și Control Hub — conexiunile fizice |
+
+## Authored section index · Global node 999500
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-husky-robust-introduction](https://ftcprogrammingatlas.com/node/999500#atlas-section-husky-robust-introduction) | Robust HuskyLens Detection — filtering, confirmation and fallback | Robust HuskyLens Detection — filtering, confirmation și fallback |
+| [atlas-section-husky-robust-stages](https://ftcprogrammingatlas.com/node/999500#atlas-section-husky-robust-stages) | 1. Separate the stages | 1. Separă etapele |
+| [atlas-section-husky-robust-decision-state](https://ftcprogrammingatlas.com/node/999500#atlas-section-husky-robust-decision-state) | Observation, candidate, classification and command | Observație, candidat, clasificare și comandă |
+| [atlas-section-husky-robust-spatial-filter](https://ftcprogrammingatlas.com/node/999500#atlas-section-husky-robust-spatial-filter) | 2. Spatial filters and selection | 2. Filtre spațiale și selecție |
+| [atlas-section-husky-robust-roi-overlap](https://ftcprogrammingatlas.com/node/999500#atlas-section-husky-robust-roi-overlap) | Filter geometry: center, box and overlap | Geometria filtrului: centru, box și suprapunere |
+| [atlas-section-husky-robust-size-filter-code](https://ftcprogrammingatlas.com/node/999500#atlas-section-husky-robust-size-filter-code) | HuskyLens size filter | HuskyLens size filter |
+| [atlas-section-husky-robust-largest-code](https://ftcprogrammingatlas.com/node/999500#atlas-section-husky-robust-largest-code) | Choose largest valid block | Choose largest valid block |
+| [atlas-section-husky-robust-roi-code](https://ftcprogrammingatlas.com/node/999500#atlas-section-husky-robust-roi-code) | Husky candidate filter | Husky candidate filter |
+| [atlas-section-husky-robust-sample-independence](https://ftcprogrammingatlas.com/node/999500#atlas-section-husky-robust-sample-independence) | 3. Why three loops do not mean three images | 3. De ce „trei loop-uri” nu înseamnă trei imagini |
+| [atlas-section-husky-robust-confirmation](https://ftcprogrammingatlas.com/node/999500#atlas-section-husky-robust-confirmation) | Temporal model of confirmation and abstention | Modelul temporal al confirmării și al abținerii |
+| [atlas-section-husky-robust-confidence-limits](https://ftcprogrammingatlas.com/node/999500#atlas-section-husky-robust-confidence-limits) | Why repetition does not automatically turn detection into probability | De ce repetarea nu transformă automat detecția în probabilitate |
+| [atlas-section-husky-robust-confirmation-code](https://ftcprogrammingatlas.com/node/999500#atlas-section-husky-robust-confirmation-code) | Consecutive ID confirmation | Consecutive ID confirmation |
+| [atlas-section-husky-robust-polling-code](https://ftcprogrammingatlas.com/node/999500#atlas-section-husky-robust-polling-code) | Consecutive confirmation | Consecutive confirmation |
+| [atlas-section-husky-robust-deadline-fallback](https://ftcprogrammingatlas.com/node/999500#atlas-section-husky-robust-deadline-fallback) | 4. Time and fallback | 4. Timpul și fallback-ul |
+| [atlas-section-husky-robust-deadline-semantics](https://ftcprogrammingatlas.com/node/999500#atlas-section-husky-robust-deadline-semantics) | Monotonic clock, transaction latency and deadline | Ceas monoton, latența tranzacției și deadline |
+| [atlas-section-husky-robust-deadline-example](https://ftcprogrammingatlas.com/node/999500#atlas-section-husky-robust-deadline-example) | Calculate when the first decision can appear | Calculează când poate apărea prima decizie |
+| [atlas-section-husky-robust-references](https://ftcprogrammingatlas.com/node/999500#atlas-section-husky-robust-references) | Documentation and further reading | Documentație și continuare |
+
+## Authored section index · Global node 999501
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-limelight-setup](https://ftcprogrammingatlas.com/node/999501#atlas-section-limelight-setup) | Limelight 3A in FTC — setup, pipelines and status | Limelight 3A în FTC — setup, pipelines și status |
+| [atlas-section-limelight-preparation](https://ftcprogrammingatlas.com/node/999501#atlas-section-limelight-preparation) | 1. What to prepare before Java | 1. Ce pregătești înainte de Java |
+| [atlas-section-limelight-polling](https://ftcprogrammingatlas.com/node/999501#atlas-section-limelight-polling) | 2. Start, polling and stop | 2. Start, polling și stop |
+| [atlas-section-limelight-polling-contract](https://ftcprogrammingatlas.com/node/999501#atlas-section-limelight-polling-contract) | Polling rate versus FPS and loop rate | Rata de polling versus FPS și rata buclei |
+| [atlas-section-limelight-status-code](https://ftcprogrammingatlas.com/node/999501#atlas-section-limelight-status-code) | Limelight setup/status | Limelight setup/status |
+| [atlas-section-limelight-session-code](https://ftcprogrammingatlas.com/node/999501#atlas-section-limelight-session-code) | Limelight FTC skeleton | Limelight FTC skeleton |
+| [atlas-section-limelight-pipeline-transition](https://ftcprogrammingatlas.com/node/999501#atlas-section-limelight-pipeline-transition) | 3. Switching pipelines is a transition | 3. Schimbarea pipeline-ului este o tranziție |
+| [atlas-section-limelight-switch-code](https://ftcprogrammingatlas.com/node/999501#atlas-section-limelight-switch-code) | Pipeline switch guard | Pipeline switch guard |
+| [atlas-section-limelight-deadline-code](https://ftcprogrammingatlas.com/node/999501#atlas-section-limelight-deadline-code) | Vision fallback state | Vision fallback state |
+| [atlas-section-limelight-result-types](https://ftcprogrammingatlas.com/node/999501#atlas-section-limelight-result-types) | 4. What data to use for which purpose | 4. Ce date folosești pentru ce scop |
+| [atlas-section-limelight-video](https://ftcprogrammingatlas.com/node/999501#atlas-section-limelight-video) | Existing video | Video existent |
+| [atlas-section-limelight-frames-orientation](https://ftcprogrammingatlas.com/node/999501#atlas-section-limelight-frames-orientation) | Verify orientation on the map with two physical positions | Verifică orientarea pe hartă cu două poziții fizice |
+| [atlas-section-limelight-megatag-validation](https://ftcprogrammingatlas.com/node/999501#atlas-section-limelight-megatag-validation) | Compare outputs without moving the robot | Compară ieșirile fără să miști robotul |
+| [atlas-section-limelight-references](https://ftcprogrammingatlas.com/node/999501#atlas-section-limelight-references) | Documentation and further reading | Documentație și continuare |
+| [atlas-section-limelight-next](https://ftcprogrammingatlas.com/node/999501#atlas-section-limelight-next) | Apply camera readings | Aplică citirea camerei |
+
+## Authored section index · Global node 999502
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-limelight-validity-introduction](https://ftcprogrammingatlas.com/node/999502#atlas-section-limelight-validity-introduction) | Limelight Result Validity — staleness, latency and botpose gating | Limelight Result Validity — staleness, latency și botpose gating |
+| [atlas-section-limelight-clock-domains](https://ftcprogrammingatlas.com/node/999502#atlas-section-limelight-clock-domains) | 1. Three clocks that must not be mixed | 1. Trei ceasuri care nu trebuie amestecate |
+| [atlas-section-limelight-observation-identity](https://ftcprogrammingatlas.com/node/999502#atlas-section-limelight-observation-identity) | 2. A recently received result may contain the same frame | 2. Un rezultat recent primit poate conține același cadru |
+| [atlas-section-limelight-result-gate-code](https://ftcprogrammingatlas.com/node/999502#atlas-section-limelight-result-gate-code) | Limelight fresh-result gate | Limelight fresh-result gate |
+| [atlas-section-limelight-age-code](https://ftcprogrammingatlas.com/node/999502#atlas-section-limelight-age-code) | Vision age guard | Vision age guard |
+| [atlas-section-limelight-latency-budget](https://ftcprogrammingatlas.com/node/999502#atlas-section-limelight-latency-budget) | 3. Latency: how old is the information? | 3. Latență: cât de veche este informația? |
+| [atlas-section-limelight-latency-code](https://ftcprogrammingatlas.com/node/999502#atlas-section-limelight-latency-code) | Limelight latency telemetry | Limelight latency telemetry |
+| [atlas-section-limelight-pose-innovation-gate](https://ftcprogrammingatlas.com/node/999502#atlas-section-limelight-pose-innovation-gate) | 4. Geometry and innovation gate | 4. Geometrie și innovation gate |
+| [atlas-section-limelight-pose-code](https://ftcprogrammingatlas.com/node/999502#atlas-section-limelight-pose-code) | Botpose plausibility gate | Botpose plausibility gate |
+| [atlas-section-limelight-innovation-code](https://ftcprogrammingatlas.com/node/999502#atlas-section-limelight-innovation-code) | Pose innovation gate | Pose innovation gate |
+| [atlas-section-limelight-validity-video](https://ftcprogrammingatlas.com/node/999502#atlas-section-limelight-validity-video) | Existing video | Video existent |
+| [atlas-section-limelight-rejection-log](https://ftcprogrammingatlas.com/node/999502#atlas-section-limelight-rejection-log) | Retain in the log the reason correction stopped | Păstrează în log motivul care a oprit corecția |
+| [atlas-section-limelight-validity-references](https://ftcprogrammingatlas.com/node/999502#atlas-section-limelight-validity-references) | Documentation and further reading | Documentație și continuare |
+| [atlas-section-limelight-validity-next](https://ftcprogrammingatlas.com/node/999502#atlas-section-limelight-validity-next) | From validity to tracking | De la validitate la urmărire |
+
+## Authored section index · Global node 999503
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-tag-geometry-introduction](https://ftcprogrammingatlas.com/node/999503#atlas-section-tag-geometry-introduction) | AprilTag Geometry — camera pose, ftcPose and robotPose | AprilTag Geometry — camera pose, ftcPose și robotPose |
+| [atlas-section-tag-geometry-projection](https://ftcprogrammingatlas.com/node/999503#atlas-section-tag-geometry-projection) | 1. From four corners to position | 1. De la patru colțuri la poziție |
+| [atlas-section-tag-geometry-calibration](https://ftcprogrammingatlas.com/node/999503#atlas-section-tag-geometry-calibration) | Intrinsic calibration and lens distortion | Calibrarea intrinsecă și distorsiunea lentilei |
+| [atlas-section-tag-geometry-detection](https://ftcprogrammingatlas.com/node/999503#atlas-section-tag-geometry-detection) | From pixels to identity: classical detection, not a required neural network | De la pixeli la identitate: detecție clasică, nu rețea neurală obligatorie |
+| [atlas-section-tag-geometry-pnp](https://ftcprogrammingatlas.com/node/999503#atlas-section-tag-geometry-pnp) | Planar homography and Perspective-n-Point estimation | Homografie plană și estimarea Perspective-n-Point |
+| [atlas-section-tag-geometry-poses](https://ftcprogrammingatlas.com/node/999503#atlas-section-tag-geometry-poses) | 2. Three poses and multiple frames | 2. Trei poses și mai multe frame-uri |
+| [atlas-section-tag-geometry-readout](https://ftcprogrammingatlas.com/node/999503#atlas-section-tag-geometry-readout) | AprilTag geometry readout | AprilTag geometry readout |
+| [atlas-section-tag-geometry-robotpose-code](https://ftcprogrammingatlas.com/node/999503#atlas-section-tag-geometry-robotpose-code) | AprilTag robotPose telemetry | AprilTag robotPose telemetry |
+| [atlas-section-tag-geometry-extrinsics](https://ftcprogrammingatlas.com/node/999503#atlas-section-tag-geometry-extrinsics) | 3. Camera pose: where is the camera on the robot? | 3. Camera pose: unde este camera pe robot? |
+| [atlas-section-tag-geometry-extrinsics-code](https://ftcprogrammingatlas.com/node/999503#atlas-section-tag-geometry-extrinsics-code) | Camera pose / extrinsics | Camera pose / extrinsics |
+| [atlas-section-tag-geometry-composition](https://ftcprogrammingatlas.com/node/999503#atlas-section-tag-geometry-composition) | 4. Composing transformations, without magic | 4. Compunerea transformărilor, fără magie |
+| [atlas-section-tag-geometry-planar-code](https://ftcprogrammingatlas.com/node/999503#atlas-section-tag-geometry-planar-code) | Camera offset 2D concept | Camera offset 2D concept |
+| [atlas-section-tag-geometry-field-conversion](https://ftcprogrammingatlas.com/node/999503#atlas-section-tag-geometry-field-conversion) | 5. Conversion to the localizer | 5. Conversia către localizer |
+| [atlas-section-tag-geometry-worked-example](https://ftcprogrammingatlas.com/node/999503#atlas-section-tag-geometry-worked-example) | Reconstruct robot position from a known tag | Reconstruiește poziția robotului dintr-un tag cunoscut |
+| [atlas-section-tag-geometry-uncertainty](https://ftcprogrammingatlas.com/node/999503#atlas-section-tag-geometry-uncertainty) | Geometric precision, bias and timed data | Precizia geometrică, bias și date temporizate |
+| [atlas-section-tag-geometry-references](https://ftcprogrammingatlas.com/node/999503#atlas-section-tag-geometry-references) | Documentation and further reading | Documentație și continuare |
+| [atlas-section-tag-geometry-mount-image](https://ftcprogrammingatlas.com/node/999503#atlas-section-tag-geometry-mount-image) | Camera pose — position, orientation and units | Camera pose — poziție, orientare și unități |
+
+## Authored section index · Global node 999504
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-vision-color-introduction](https://ftcprogrammingatlas.com/node/999504#atlas-section-vision-color-introduction) | VisionPortal & OpenCV Color Processing | VisionPortal & OpenCV Color Processing |
+| [atlas-section-vision-color-discrete-images](https://ftcprogrammingatlas.com/node/999504#atlas-section-vision-color-discrete-images) | The discrete image as function, matrix and tensor | Imaginea discretă ca funcție, matrice și tensor |
+| [atlas-section-vision-color-portal-processor](https://ftcprogrammingatlas.com/node/999504#atlas-section-vision-color-portal-processor) | 1. Portal, processor and result | 1. Portal, procesor și rezultat |
+| [atlas-section-vision-color-blob-camera-code](https://ftcprogrammingatlas.com/node/999504#atlas-section-vision-color-blob-camera-code) | ColorBlobLocator + VisionPortal | ColorBlobLocator + VisionPortal |
+| [atlas-section-vision-color-roi-and-filters](https://ftcprogrammingatlas.com/node/999504#atlas-section-vision-color-roi-and-filters) | 2. ROI, color and filters | 2. ROI, culoare și filtre |
+| [atlas-section-vision-color-roi-coordinates](https://ftcprogrammingatlas.com/node/999504#atlas-section-vision-color-roi-coordinates) | ROI, coordinate transformation and resolution | ROI, transformarea coordonatelor și rezoluția |
+| [atlas-section-vision-color-blob-selection-code](https://ftcprogrammingatlas.com/node/999504#atlas-section-vision-color-blob-selection-code) | Blob filtering and sorting | Blob filtering and sorting |
+| [atlas-section-vision-color-mask-and-morphology](https://ftcprogrammingatlas.com/node/999504#atlas-section-vision-color-mask-and-morphology) | Binary mask, neighborhood and morphology | Masca binară, vecinătatea și morfologia |
+| [atlas-section-vision-color-blob-geometry](https://ftcprogrammingatlas.com/node/999504#atlas-section-vision-color-blob-geometry) | Pixels, connected components, contours and blob geometry | Pixeli, componente conexe, contur și geometria blob-ului |
+| [atlas-section-vision-color-opencv-processor](https://ftcprogrammingatlas.com/node/999504#atlas-section-vision-color-opencv-processor) | 3. An OpenCV processor explained | 3. Un procesor OpenCV explicat |
+| [atlas-section-vision-color-mask-moments](https://ftcprogrammingatlas.com/node/999504#atlas-section-vision-color-mask-moments) | Mask moments and centroid: from sum to geometry | Momentele măștii și centroidul: de la sumă la geometrie |
+| [atlas-section-vision-color-fresh-processor-code](https://ftcprogrammingatlas.com/node/999504#atlas-section-vision-color-fresh-processor-code) | VisionPortal builder sketch | VisionPortal builder sketch |
+| [atlas-section-vision-color-lifecycle](https://ftcprogrammingatlas.com/node/999504#atlas-section-vision-color-lifecycle) | 4. Memory and lifecycle | 4. Memorie și ciclul de viață |
+| [atlas-section-vision-color-processor-switch-code](https://ftcprogrammingatlas.com/node/999504#atlas-section-vision-color-processor-switch-code) | Processor lifecycle idea | Processor lifecycle idea |
+| [atlas-section-vision-color-stream-controls-code](https://ftcprogrammingatlas.com/node/999504#atlas-section-vision-color-stream-controls-code) | VisionPortal runtime controls | VisionPortal runtime controls |
+| [atlas-section-vision-color-session-provenance](https://ftcprogrammingatlas.com/node/999504#atlas-section-vision-color-session-provenance) | Snapshot, capture and validity after session changes | Snapshot, captură și validitate după schimbări de sesiune |
+| [atlas-section-vision-color-hue-wrap](https://ftcprogrammingatlas.com/node/999504#atlas-section-vision-color-hue-wrap) | Build the red mask across the 179-to-0 boundary | Construiește masca roșie la trecerea dintre 179 și 0 |
+| [atlas-section-vision-color-references](https://ftcprogrammingatlas.com/node/999504#atlas-section-vision-color-references) | Documentation and further reading | Documentație și continuare |
+| [atlas-section-vision-color-roi-visual](https://ftcprogrammingatlas.com/node/999504#atlas-section-vision-color-roi-visual) | ROI and two blobs in a real scene | ROI și două blob-uri într-o scenă reală |
+
+## Authored section index · Global node 999505
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-vision-odom-intro](https://ftcprogrammingatlas.com/node/999505#atlas-section-vision-odom-intro) | Vision + Odometry Fusion — gating, latency and relocalization | Vision + Odometry Fusion — gating, latency și relocalization |
+| [atlas-section-vision-odom-source-roles](https://ftcprogrammingatlas.com/node/999505#atlas-section-vision-odom-source-roles) | 1. What do we keep from each source? | 1. Ce păstrăm din fiecare sursă? |
+| [atlas-section-vision-odom-time-alignment](https://ftcprogrammingatlas.com/node/999505#atlas-section-vision-odom-time-alignment) | 2. Measurement time changes the comparison | 2. Timpul măsurării schimbă comparația |
+| [atlas-section-vision-odom-relative-transform](https://ftcprogrammingatlas.com/node/999505#atlas-section-vision-odom-relative-transform) | Why correct a pose and propagate an increment? | De ce corectăm un pose și propagăm un increment? |
+| [atlas-section-vision-odom-innovation](https://ftcprogrammingatlas.com/node/999505#atlas-section-vision-odom-innovation) | 3. Innovation and gate | 3. Innovation și gate |
+| [atlas-section-vision-odom-gate-code](https://ftcprogrammingatlas.com/node/999505#atlas-section-vision-odom-gate-code) | Vision pose gate | Vision pose gate |
+| [atlas-section-vision-odom-correction-contract](https://ftcprogrammingatlas.com/node/999505#atlas-section-vision-odom-correction-contract) | 4. A small and controlled correction | 4. O corecție mică și controlată |
+| [atlas-section-vision-odom-weighted-code](https://ftcprogrammingatlas.com/node/999505#atlas-section-vision-odom-weighted-code) | Weighted pose correction | Weighted pose correction |
+| [atlas-section-vision-odom-bounded-code](https://ftcprogrammingatlas.com/node/999505#atlas-section-vision-odom-bounded-code) | Bounded pose correction 1D | Bounded pose correction 1D |
+| [atlas-section-vision-odom-deduplication](https://ftcprogrammingatlas.com/node/999505#atlas-section-vision-odom-deduplication) | 5. Why deduplication is mandatory | 5. De ce deduplicarea este obligatorie |
+| [atlas-section-vision-odom-application-code](https://ftcprogrammingatlas.com/node/999505#atlas-section-vision-odom-application-code) | Gated correction application | Gated correction application |
+| [atlas-section-vision-odom-correlated-sources](https://ftcprogrammingatlas.com/node/999505#atlas-section-vision-odom-correlated-sources) | When two sources agree because they share the same error | Când două surse se pun de acord fiindcă au aceeași eroare |
+| [atlas-section-vision-odom-relocalization-policy](https://ftcprogrammingatlas.com/node/999505#atlas-section-vision-odom-relocalization-policy) | Explicit relocalization versus continuous correction | Relocalizare explicită versus corecție continuă |
+| [atlas-section-vision-odom-references](https://ftcprogrammingatlas.com/node/999505#atlas-section-vision-odom-references) | Documentation and further reading | Documentație și continuare |
+
+## Authored section index · Global node 999527
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-sdk-navigation-introduction](https://ftcprogrammingatlas.com/node/999527#atlas-section-sdk-navigation-introduction) | FTC SDK Navigation Types — Pose2D, Pose3D, Quaternion and Units | FTC SDK Navigation Types — Pose2D, Pose3D, Quaternion și Units |
+| [atlas-section-sdk-navigation-objectives](https://ftcprogrammingatlas.com/node/999527#atlas-section-sdk-navigation-objectives) | What you will know by the end | Ce vei ști la final |
+| [atlas-section-sdk-navigation-prerequisites](https://ftcprogrammingatlas.com/node/999527#atlas-section-sdk-navigation-prerequisites) | Prerequisites | Prerechizite |
+| [atlas-section-sdk-navigation-pose2d](https://ftcprogrammingatlas.com/node/999527#atlas-section-sdk-navigation-pose2d) | 1. Pose2D | 1. Pose2D |
+| [atlas-section-sdk-navigation-pose3d](https://ftcprogrammingatlas.com/node/999527#atlas-section-sdk-navigation-pose3d) | 2. Pose3D | 2. Pose3D |
+| [atlas-section-sdk-navigation-quaternion](https://ftcprogrammingatlas.com/node/999527#atlas-section-sdk-navigation-quaternion) | 3. Euler vs Quaternion | 3. Euler vs Quaternion |
+| [atlas-section-sdk-navigation-units](https://ftcprogrammingatlas.com/node/999527#atlas-section-sdk-navigation-units) | 4. Units | 4. Units |
+| [atlas-section-sdk-navigation-interop](https://ftcprogrammingatlas.com/node/999527#atlas-section-sdk-navigation-interop) | 5. Interop | 5. Interop |
+| [atlas-section-sdk-navigation-terms](https://ftcprogrammingatlas.com/node/999527#atlas-section-sdk-navigation-terms) | Terms and units | Termeni și unități |
+| [atlas-section-sdk-navigation-worked-example](https://ftcprogrammingatlas.com/node/999527#atlas-section-sdk-navigation-worked-example) | Worked example — HYPOTHETICAL EXAMPLE | Exemplu calculat — EXEMPLU IPOTETIC |
+| [atlas-section-sdk-navigation-code](https://ftcprogrammingatlas.com/node/999527#atlas-section-sdk-navigation-code) | Practical example | Exemplu practic |
+| [atlas-section-sdk-navigation-architecture-code](https://ftcprogrammingatlas.com/node/999527#atlas-section-sdk-navigation-architecture-code) | Snippet 2 — ARCHITECTURE | Snippet 2 — ARCHITECTURE |
+| [atlas-section-sdk-navigation-diagnostics](https://ftcprogrammingatlas.com/node/999527#atlas-section-sdk-navigation-diagnostics) | Diagnostics: symptom → cause → check → remedy | Diagnostic: simptom → cauză → verificare → remediere |
+| [atlas-section-sdk-navigation-limitations](https://ftcprogrammingatlas.com/node/999527#atlas-section-sdk-navigation-limitations) | When NOT to use this / when not to draw this conclusion | Când NU folosești / când nu tragi concluzia asta |
+| [atlas-section-sdk-navigation-summary](https://ftcprogrammingatlas.com/node/999527#atlas-section-sdk-navigation-summary) | What to note | Ce să îți notezi |
+| [atlas-section-sdk-navigation-sources](https://ftcprogrammingatlas.com/node/999527#atlas-section-sdk-navigation-sources) | Original sources and further reading | Surse originale și lectură suplimentară |
+| [atlas-section-sdk-navigation-frame-contract](https://ftcprogrammingatlas.com/node/999527#atlas-section-sdk-navigation-frame-contract) | Unit, coordinate frame and orientation are three distinct contracts | Unitate, cadru de coordonate și orientare sunt trei contracte diferite |
+| [atlas-section-sdk-navigation-point-vector](https://ftcprogrammingatlas.com/node/999527#atlas-section-sdk-navigation-point-vector) | The same calculation for a point and a vector starts from different places | Același calcul pentru un punct și un vector începe din locuri diferite |
+| [atlas-section-sdk-navigation-references](https://ftcprogrammingatlas.com/node/999527#atlas-section-sdk-navigation-references) | References for verified contracts | Referințe pentru contractele verificate |
+| [atlas-section-sdk-navigation-pose2d-code](https://ftcprogrammingatlas.com/node/999527#atlas-section-sdk-navigation-pose2d-code) | Pose2D with explicit units | Pose2D cu unități explicite |
+
+## Authored section index · Global node 999556
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-vision-gating-intro](https://ftcprogrammingatlas.com/node/999556#atlas-section-vision-gating-intro) | Vision Fusion — latency, gating and Mahalanobis distance | Vision Fusion — latency, gating și Mahalanobis distance |
+| [atlas-section-vision-gating-innovation](https://ftcprogrammingatlas.com/node/999556#atlas-section-vision-gating-innovation) | 1. Innovation and normalization | 1. Innovation și normalizare |
+| [atlas-section-vision-gating-correlation](https://ftcprogrammingatlas.com/node/999556#atlas-section-vision-gating-correlation) | 2. Why correlation matters | 2. De ce contează corelația |
+| [atlas-section-vision-gating-whitening](https://ftcprogrammingatlas.com/node/999556#atlas-section-vision-gating-whitening) | Cholesky, whitening and score units | Cholesky, albirea și unitățile scorului |
+| [atlas-section-vision-gating-cholesky](https://ftcprogrammingatlas.com/node/999556#atlas-section-vision-gating-cholesky) | 2D Mahalanobis distance through Cholesky | Mahalanobis 2D prin Cholesky |
+| [atlas-section-vision-gating-threshold](https://ftcprogrammingatlas.com/node/999556#atlas-section-vision-gating-threshold) | 3. How do you choose the threshold? | 3. Cum alegi pragul? |
+| [atlas-section-vision-gating-history](https://ftcprogrammingatlas.com/node/999556#atlas-section-vision-gating-history) | 4. Latency, history and unique frames | 4. Latență, history și cadre unice |
+| [atlas-section-vision-gating-replay-contract](https://ftcprogrammingatlas.com/node/999556#atlas-section-vision-gating-replay-contract) | Chronological replay and update consistency | Replay cronologic și consistența unei actualizări |
+| [atlas-section-vision-gating-delayed-example](https://ftcprogrammingatlas.com/node/999556#atlas-section-vision-gating-delayed-example) | Example. A tag delayed by 120 ms | Exemplu. Un tag întârziat cu 120 ms |
+| [atlas-section-vision-gating-ellipse](https://ftcprogrammingatlas.com/node/999556#atlas-section-vision-gating-ellipse) | Read Mahalanobis distance directly on an ellipse | Citește distanța Mahalanobis direct pe o elipsă |
+| [atlas-section-vision-gating-references](https://ftcprogrammingatlas.com/node/999556#atlas-section-vision-gating-references) | Documentation and further reading | Documentație și continuare |
+
+## Authored section index · Global node 999567
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-tag-cluster-introduction](https://ftcprogrammingatlas.com/node/999567#atlas-section-tag-cluster-introduction) | AprilTag Clusters & SDK 12.0 — Single vs Cluster detections | AprilTag Clusters & SDK 12.0 — Single vs Cluster detections |
+| [atlas-section-tag-cluster-identity](https://ftcprogrammingatlas.com/node/999567#atlas-section-tag-cluster-identity) | 1. What is a cluster? | 1. Ce este un cluster? |
+| [atlas-section-tag-cluster-api](https://ftcprogrammingatlas.com/node/999567#atlas-section-tag-cluster-api) | 2. API: common and specific fields | 2. API: câmpuri comune și câmpuri specifice |
+| [atlas-section-tag-cluster-type-guard](https://ftcprogrammingatlas.com/node/999567#atlas-section-tag-cluster-type-guard) | SDK 12 detection type guard | SDK 12 detection type guard |
+| [atlas-section-tag-cluster-map](https://ftcprogrammingatlas.com/node/999567#atlas-section-tag-cluster-map) | 3. Map, identity and moving targets | 3. Harta, identitatea și ținte mobile |
+| [atlas-section-tag-cluster-freshness](https://ftcprogrammingatlas.com/node/999567#atlas-section-tag-cluster-freshness) | 4. New frame versus reading the same list again | 4. Cadru nou versus aceeași listă citită din nou |
+| [atlas-section-tag-cluster-fresh-code](https://ftcprogrammingatlas.com/node/999567#atlas-section-tag-cluster-fresh-code) | AprilTag — consume each frame only once | AprilTag — consumă fiecare cadru o singură dată |
+| [atlas-section-tag-cluster-target-frame](https://ftcprogrammingatlas.com/node/999567#atlas-section-tag-cluster-target-frame) | From the sticker to the point you want to track | De la sticker la punctul pe care vrei să-l urmărești |
+| [atlas-section-tag-cluster-geometry](https://ftcprogrammingatlas.com/node/999567#atlas-section-tag-cluster-geometry) | Calculate how far you deviate if you choose the sticker | Calculează cât deviezi dacă alegi stickerul |
+| [atlas-section-tag-cluster-validity](https://ftcprogrammingatlas.com/node/999567#atlas-section-tag-cluster-validity) | Identity, geometry and freshness | Identitate, geometrie și prospețime |
+| [atlas-section-tag-cluster-references](https://ftcprogrammingatlas.com/node/999567#atlas-section-tag-cluster-references) | Documentation and further reading | Documentație și continuare |
+| [atlas-section-tag-cluster-image](https://ftcprogrammingatlas.com/node/999567#atlas-section-tag-cluster-image) | Cluster — the logical target reference | Cluster — reperul logic al țintei |
+
+## Authored section index · Global node 999568
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-vision-performance-introduction](https://ftcprogrammingatlas.com/node/999568#atlas-section-vision-performance-introduction) | Vision Performance & Camera Lifecycle — FPS, resolution, decimation and CPU | Vision Performance & Camera Lifecycle — FPS, resolution, decimation și CPU |
+| [atlas-section-vision-performance-resource-levels](https://ftcprogrammingatlas.com/node/999568#atlas-section-vision-performance-resource-levels) | 1. Four levels of resource saving | 1. Patru niveluri de economisire a resurselor |
+| [atlas-section-vision-performance-disable-code](https://ftcprogrammingatlas.com/node/999568#atlas-section-vision-performance-disable-code) | Disable processor after detection | Disable processor after detection |
+| [atlas-section-vision-performance-close-code](https://ftcprogrammingatlas.com/node/999568#atlas-section-vision-performance-close-code) | Close vision when done | Close vision when done |
+| [atlas-section-vision-performance-image-settings](https://ftcprogrammingatlas.com/node/999568#atlas-section-vision-performance-image-settings) | 2. Resolution, FPS, exposure and decimation | 2. Rezoluție, FPS, expunere și decimation |
+| [atlas-section-vision-performance-metrics](https://ftcprogrammingatlas.com/node/999568#atlas-section-vision-performance-metrics) | 3. Measurements that matter | 3. Măsurători care contează |
+| [atlas-section-vision-performance-lifecycle](https://ftcprogrammingatlas.com/node/999568#atlas-section-vision-performance-lifecycle) | 4. Transitions and ownership | 4. Tranziții și ownership |
+| [atlas-section-vision-performance-frame-age](https://ftcprogrammingatlas.com/node/999568#atlas-section-vision-performance-frame-age) | Same output FPS, observations of different ages | Același FPS la ieșire, observații de vârste diferite |
+| [atlas-section-vision-performance-latency-error](https://ftcprogrammingatlas.com/node/999568#atlas-section-vision-performance-latency-error) | How much motion fits into a delay? | Câtă mișcare încape într-o întârziere? |
+| [atlas-section-vision-performance-validation](https://ftcprogrammingatlas.com/node/999568#atlas-section-vision-performance-validation) | What to measure when changing a single camera setting | Ce măsori când schimbi o singură setare de cameră |
+| [atlas-section-vision-performance-references](https://ftcprogrammingatlas.com/node/999568#atlas-section-vision-performance-references) | Documentation and further reading | Documentație și continuare |
+
+## Authored section index · Global node 999594
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-color-math-introduction](https://ftcprogrammingatlas.com/node/999594#atlas-section-color-math-introduction) | Color sensor mathematics: from three numbers to a decision | Matematica senzorului de culoare: din trei numere într-o decizie |
+| [atlas-section-color-math-color-spaces](https://ftcprogrammingatlas.com/node/999594#atlas-section-color-math-color-spaces) | RGB and HSV: two representations of the same three channels | RGB și HSV: două reprezentări ale acelorași trei canale |
+| [atlas-section-color-math-ycrcb](https://ftcprogrammingatlas.com/node/999594#atlas-section-color-math-ycrcb) | YCrCb: coded luma and color differences | YCrCb: luminozitate codificată și diferențe de culoare |
+| [atlas-section-color-math-rgb-normalization](https://ftcprogrammingatlas.com/node/999594#atlas-section-color-math-rgb-normalization) | 1. RGB normalization: divide each channel by their sum | 1. Normalizarea RGB: împarți fiecare canal la suma lor |
+| [atlas-section-color-math-simplex](https://ftcprogrammingatlas.com/node/999594#atlas-section-color-math-simplex) | Normalized proportions and measurement errors | Proporții normalizate și erori de măsurare |
+| [atlas-section-color-math-distance-metrics](https://ftcprogrammingatlas.com/node/999594#atlas-section-color-math-distance-metrics) | 2. Euclidean and Manhattan: two ways to measure deviation | 2. Euclid și Manhattan: două moduri de a măsura abaterea |
+| [atlas-section-color-math-decision-geometry](https://ftcprogrammingatlas.com/node/999594#atlas-section-color-math-decision-geometry) | Distances, prototypes and decision regions | Distanțe, prototipuri și regiuni de decizie |
+| [atlas-section-color-math-saturation](https://ftcprogrammingatlas.com/node/999594#atlas-section-color-math-saturation) | 3. Low saturation: color approaches gray | 3. Saturație mică: culoarea se apropie de gri |
+| [atlas-section-color-math-unknown](https://ftcprogrammingatlas.com/node/999594#atlas-section-color-math-unknown) | 4. When to answer “unknown” | 4. Când răspunzi „necunoscut” |
+| [atlas-section-color-math-circular-hue](https://ftcprogrammingatlas.com/node/999594#atlas-section-color-math-circular-hue) | Measure hue difference on a circle | Măsoară diferența de hue pe un cerc |
+| [atlas-section-color-math-illumination](https://ftcprogrammingatlas.com/node/999594#atlas-section-color-math-illumination) | Why a close hue may be weak evidence | De ce un hue apropiat poate fi o dovadă slabă |
+
+## Authored section index · Global node 999693
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-pan-angle-measurement](https://ftcprogrammingatlas.com/node/999693#atlas-section-pan-angle-measurement) | A tag on the left of the image is an angle measurement | Un tag în stânga imaginii este o măsurătoare de unghi |
+| [atlas-section-pan-api](https://ftcprogrammingatlas.com/node/999693#atlas-section-pan-api) | What do you read from the API? | Ce citești din API? |
+| [atlas-section-pan-control-units](https://ftcprogrammingatlas.com/node/999693#atlas-section-pan-control-units) | Start with a P controller that reduces error | Întâi un P care micșorează eroarea |
+| [atlas-section-pan-missing-frame](https://ftcprogrammingatlas.com/node/999693#atlas-section-pan-missing-frame) | What does the loop do when the frame is no longer valid? | Ce face bucla când cadrul nu mai este valid? |
+| [atlas-section-pan-frames](https://ftcprogrammingatlas.com/node/999693#atlas-section-pan-frames) | Start with a diagram of the reference frames | Începe cu o schemă a reperelor |
+| [atlas-section-pan-sign-calibration](https://ftcprogrammingatlas.com/node/999693#atlas-section-pan-sign-calibration) | Set up a sign test before closing the automatic loop | Pune la punct o probă de semn înainte de bucla automată |
+| [atlas-section-pan-disturbances](https://ftcprogrammingatlas.com/node/999693#atlas-section-pan-disturbances) | Separate noise, backlash and delay | Separă zgomotul, jocul și întârzierea |
+| [atlas-section-pan-state-transitions](https://ftcprogrammingatlas.com/node/999693#atlas-section-pan-state-transitions) | Make state transitions explicit | Fă explicit ce se întâmplă la schimbarea stării |
+| [atlas-section-pan-stop-margin](https://ftcprogrammingatlas.com/node/999693#atlas-section-pan-stop-margin) | A mechanical limit also requires stopping distance | Limita mecanică cere și distanță de oprire |
+| [atlas-section-pan-timeline](https://ftcprogrammingatlas.com/node/999693#atlas-section-pan-timeline) | Put the camera angle and encoder on the same timeline | Pune unghiul camerei și encoderul pe aceeași axă de timp |
+
+## Authored section index · Global node 999694
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-pan-prediction-introduction](https://ftcprogrammingatlas.com/node/999694#atlas-section-pan-prediction-introduction) | The camera shows where the marker was a few tens of milliseconds ago | Camera îți arată unde era markerul acum câteva zeci de milisecunde |
+| [atlas-section-pan-prediction-time](https://ftcprogrammingatlas.com/node/999694#atlas-section-pan-prediction-time) | Record the time and reference frame of each value | Notează momentul și reperul fiecărei valori |
+| [atlas-section-pan-prediction-model](https://ftcprogrammingatlas.com/node/999694#atlas-section-pan-prediction-model) | Start with a simple step, then a model-based filter | Treapta simplă, apoi filtrul cu model |
+| [atlas-section-pan-frame-timeline](https://ftcprogrammingatlas.com/node/999694#atlas-section-pan-frame-timeline) | Four moments in the life of a frame | Patru momente din viața unui cadru |
+| [atlas-section-pan-encoder-interpolation](https://ftcprogrammingatlas.com/node/999694#atlas-section-pan-encoder-interpolation) | Interpolate the mount angle at capture time | Interpolează unghiul suportului la timpul capturii |
+| [atlas-section-pan-relative-motion](https://ftcprogrammingatlas.com/node/999694#atlas-section-pan-relative-motion) | Choose when you can use a single subtraction | Alege când poți folosi o singură scădere |
+| [atlas-section-pan-delayed-correction](https://ftcprogrammingatlas.com/node/999694#atlas-section-pan-delayed-correction) | A delayed frame can be useful exactly once | Un cadru întârziat poate fi util o singură dată |
+| [atlas-section-pan-prediction-uncertainty](https://ftcprogrammingatlas.com/node/999694#atlas-section-pan-prediction-uncertainty) | How long is extrapolation useful? | Cât timp este utilă o extrapolare? |
+| [atlas-section-pan-prediction-replay](https://ftcprogrammingatlas.com/node/999694#atlas-section-pan-prediction-replay) | Compare the methods on the same replay | Compară metodele pe același replay |
+
+197 newly authored keys across this macro-lot; cumulative 1514, verified in the live B15 publication and database readback.
