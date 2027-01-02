@@ -1,6 +1,6 @@
 # Master Audit II · Canonical concept registry
 
-Status as of 1 January 2027, through B16. This registry complements the A0 candidate ownership map; it is not learner-facing content. Only verified authored section links are listed as active. Do not invent anchors for unreviewed content. A canonical concept owns its full explanation; secondary lessons should give a short reminder and local symbol definitions with an exact-section link, not duplicate the derivation.
+Status as of 1 January 2027, through B17. This registry complements the A0 candidate ownership map; it is not learner-facing content. Only verified authored section links are listed as active. Do not invent anchors for unreviewed content. A canonical concept owns its full explanation; secondary lessons should give a short reminder and local symbol definitions with an exact-section link, not duplicate the derivation.
 
 ## Canonical and introductory concepts — A2
 
@@ -2645,3 +2645,448 @@ Next: B10 999560 identification and least squares foundations under A0. Audit Pe
 | [atlas-section-first-auto-offline-evidence](https://ftcprogrammingatlas.com/node/999591#atlas-section-first-auto-offline-evidence) | 6. Replay the checkpoint decision offline | 6. Repetă offline decizia de la checkpoint |
 
 287 newly authored keys across this macro-lot; cumulative 1801, verified in the live B16 publication and database readback.
+
+## Canonical experimentation, research, mapping, sensor/servo hardware and journals — B17
+
+| Owner | Scope and section index |
+| --- | --- |
+| [999474](https://ftcprogrammingatlas.com/node/999474#atlas-section-servo-intro) | Servo normalized command clipping, affine scale and reversal, internal PWM versus physical position, timing and power bounds. |
+| [999477](https://ftcprogrammingatlas.com/node/999477#atlas-section-sensors-intro) | Sensor observation model, conditioned measurement, hysteresis vs unknown state, distinct sample/event capture. |
+| [999494](https://ftcprogrammingatlas.com/node/999494#atlas-section-experiment-intro) | Experiment design, hypotheses, nuisance variables, A/B/A vs randomization, uncertainty, logs and measurement cadence. |
+| [999495](https://ftcprogrammingatlas.com/node/999495#atlas-section-step-response-intro) | Step response signed progress and threshold conventions, sampled metrics, finite settling and disturbance response. |
+| [999511](https://ftcprogrammingatlas.com/node/999511#atlas-section-axon-intro) | Axon feedback calibration and ambiguity, uncertainty-aware readiness, MAX MK2 and Programmer compatibility. |
+| [999515](https://ftcprogrammingatlas.com/node/999515#atlas-section-research-intro) | Research claim types, provenance, scope, reproducibility versus repeatability/transfer, engineering innovation. |
+| [999528](https://ftcprogrammingatlas.com/node/999528#atlas-section-raw-io-intro) | Raw I/O, analog/digital, quantization, I2C address and timestamp contracts, PWM and limit-switch polarity. |
+| [999529](https://ftcprogrammingatlas.com/node/999529#atlas-section-lynx-intro) | Lynx module communication, version-specific cache transitions, fake responses, temporal skew and comparative latency. |
+| [999562](https://ftcprogrammingatlas.com/node/999562#atlas-section-slam-intro) | Localization vs mapping vs SLAM, state/observation frames, gauge freedom and joint estimation. |
+| [999563](https://ftcprogrammingatlas.com/node/999563#atlas-section-association-intro) | Landmark association, range-bearing Jacobian, covariance and one-to-one assignment, ambiguity and evidence. |
+| [999564](https://ftcprogrammingatlas.com/node/999564#atlas-section-pose-graph-intro) | Pose graph factors, gauge, least squares and Gauss–Newton, robust loss and loop closure. |
+| [999565](https://ftcprogrammingatlas.com/node/999565#atlas-section-slam-ftc-intro) | FTC SLAM requirements, evaluation, timing and fallback, map versus local odometry continuity. |
+| [999569](https://ftcprogrammingatlas.com/node/999569#atlas-section-offline-testing-intro) | Pure offline testing, deterministic replay, event order, EOCV-Sim/VisionBench and evidence boundaries. |
+| [999774](https://ftcprogrammingatlas.com/node/999774#atlas-section-journal-programming-intro) | Programming journal provenance, measurement and decision evidence, controlled handoff. |
+| [999775](https://ftcprogrammingatlas.com/node/999775#atlas-section-journal-cad-intro) | CAD journal revision/evidence chain, tolerance and integration. |
+| [999776](https://ftcprogrammingatlas.com/node/999776#atlas-section-journal-pr-intro) | PR journal metric definitions, event evidence, consent, correction and publication. |
+| [999777](https://ftcprogrammingatlas.com/node/999777#atlas-section-journal-fr-intro) | FR journal conversation vs verified commitments, decision/handoff/privacy. |
+
+## Authored section index · Global node 999474
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-servo-intro](https://ftcprogrammingatlas.com/node/999474#atlas-section-servo-intro) | Servos in FTC | Servos în FTC |
+| [atlas-section-servo-connector](https://ftcprogrammingatlas.com/node/999474#atlas-section-servo-connector) | Identify the connector before running code | Recunoaște conectorul înainte să rulezi cod |
+| [atlas-section-servo-linear](https://ftcprogrammingatlas.com/node/999474#atlas-section-servo-linear) | 1. Positional servo — LinearOpMode | 1. Servo pozițional — LinearOpMode |
+| [atlas-section-servo-iterative](https://ftcprogrammingatlas.com/node/999474#atlas-section-servo-iterative) | 2. Positional servo — iterative OpMode | 2. Servo pozițional — iterative OpMode |
+| [atlas-section-servo-set-position](https://ftcprogrammingatlas.com/node/999474#atlas-section-servo-set-position) | 3. setPosition() | 3. setPosition() |
+| [atlas-section-servo-get-position](https://ftcprogrammingatlas.com/node/999474#atlas-section-servo-get-position) | 4. getPosition() is not an encoder | 4. getPosition() nu este encoder |
+| [atlas-section-servo-direction](https://ftcprogrammingatlas.com/node/999474#atlas-section-servo-direction) | 5. Servo.Direction | 5. Servo.Direction |
+| [atlas-section-servo-mirrored](https://ftcprogrammingatlas.com/node/999474#atlas-section-servo-mirrored) | 6. Two servos mounted in a mirrored arrangement | 6. Două servos montate în oglindă |
+| [atlas-section-servo-scale-range](https://ftcprogrammingatlas.com/node/999474#atlas-section-servo-scale-range) | 7. scaleRange() | 7. scaleRange() |
+| [atlas-section-servo-command-mapping](https://ftcprogrammingatlas.com/node/999474#atlas-section-servo-command-mapping) | Composition of command transforms | Compunerea transformărilor comenzii |
+| [atlas-section-servo-mechanical-limits](https://ftcprogrammingatlas.com/node/999474#atlas-section-servo-mechanical-limits) | 8. Do not guess mechanical positions | 8. Nu ghici pozițiile mecanice |
+| [atlas-section-servo-constants](https://ftcprogrammingatlas.com/node/999474#atlas-section-servo-constants) | 9. Do not scatter magic values throughout the code | 9. Nu împrăștia valori magice prin cod |
+| [atlas-section-servo-no-power](https://ftcprogrammingatlas.com/node/999474#atlas-section-servo-no-power) | 10. Servo does not have setPower() | 10. Servo nu are setPower() |
+| [atlas-section-servo-cr-intro](https://ftcprogrammingatlas.com/node/999474#atlas-section-servo-cr-intro) | 11. CRServo — continuous rotation servo | 11. CRServo — continuous rotation servo |
+| [atlas-section-servo-cr-linear](https://ftcprogrammingatlas.com/node/999474#atlas-section-servo-cr-linear) | 12. CRServo — LinearOpMode | 12. CRServo — LinearOpMode |
+| [atlas-section-servo-cr-iterative](https://ftcprogrammingatlas.com/node/999474#atlas-section-servo-cr-iterative) | 13. CRServo — iterative OpMode | 13. CRServo — iterative OpMode |
+| [atlas-section-servo-cr-direction](https://ftcprogrammingatlas.com/node/999474#atlas-section-servo-cr-direction) | 14. Direction for CRServo | 14. Direction la CRServo |
+| [atlas-section-servo-cr-no-target](https://ftcprogrammingatlas.com/node/999474#atlas-section-servo-cr-no-target) | 15. CRServo does not have a target position | 15. CRServo nu are target position |
+| [atlas-section-servo-selection](https://ftcprogrammingatlas.com/node/999474#atlas-section-servo-selection) | 16. Servo vs CRServo — quick selection | 16. Servo vs CRServo — alegerea rapidă |
+| [atlas-section-servo-choose-positional](https://ftcprogrammingatlas.com/node/999474#atlas-section-servo-choose-positional) | Choose Servo when: | Alege Servo când: |
+| [atlas-section-servo-choose-cr](https://ftcprogrammingatlas.com/node/999474#atlas-section-servo-choose-cr) | Choose CRServo when: | Alege CRServo când: |
+| [atlas-section-servo-initial](https://ftcprogrammingatlas.com/node/999474#atlas-section-servo-initial) | 17. The initial position matters | 17. Poziția inițială contează |
+| [atlas-section-servo-arrival](https://ftcprogrammingatlas.com/node/999474#atlas-section-servo-arrival) | 18. Servo movement is not instantaneous | 18. Mișcarea servo-ului nu este instantanee |
+| [atlas-section-servo-arrival-evidence](https://ftcprogrammingatlas.com/node/999474#atlas-section-servo-arrival-evidence) | When can the sequence continue after the servo command? | Când poate continua secvența după comanda servo-ului? |
+| [atlas-section-servo-hard-stops](https://ftcprogrammingatlas.com/node/999474#atlas-section-servo-hard-stops) | 19. Avoid hard stops | 19. Evită hard stops |
+| [atlas-section-servo-ex](https://ftcprogrammingatlas.com/node/999474#atlas-section-servo-ex) | 20. ServoImplEx / CRServoImplEx | 20. ServoImplEx / CRServoImplEx |
+| [atlas-section-servo-errors](https://ftcprogrammingatlas.com/node/999474#atlas-section-servo-errors) | 21. Common mistakes | 21. Greșeli clasice |
+| [atlas-section-servo-sources](https://ftcprogrammingatlas.com/node/999474#atlas-section-servo-sources) | 22. Useful official sources | 22. Surse oficiale utile |
+| [atlas-section-servo-takeaways](https://ftcprogrammingatlas.com/node/999474#atlas-section-servo-takeaways) | Key takeaways | De reținut |
+| [atlas-section-servo-source-media](https://ftcprogrammingatlas.com/node/999474#atlas-section-servo-source-media) | Sources for verification and media | Surse pentru verificare și media |
+| [atlas-section-servo-firmware](https://ftcprogrammingatlas.com/node/999474#atlas-section-servo-firmware) | CSE-27 — Servo firmware and internal control | CSE-27 — Firmware servo și controlul intern |
+| [atlas-section-servo-command-chain](https://ftcprogrammingatlas.com/node/999474#atlas-section-servo-command-chain) | 1. The command chain | 1. Lanțul de comandă |
+| [atlas-section-servo-pulse](https://ftcprogrammingatlas.com/node/999474#atlas-section-servo-pulse) | 2. Pulse width, period and duty cycle | 2. Pulse width, perioadă și duty cycle |
+| [atlas-section-servo-positional-mode](https://ftcprogrammingatlas.com/node/999474#atlas-section-servo-positional-mode) | 3. Positional mode | 3. Modul pozițional |
+| [atlas-section-servo-cr-mode](https://ftcprogrammingatlas.com/node/999474#atlas-section-servo-cr-mode) | 4. Continuous rotation | 4. Continuous rotation |
+| [atlas-section-servo-deadband](https://ftcprogrammingatlas.com/node/999474#atlas-section-servo-deadband) | 5. Deadband and sensitivity | 5. Deadband și sensibilitate |
+| [atlas-section-servo-soft-start](https://ftcprogrammingatlas.com/node/999474#atlas-section-servo-soft-start) | 6. Soft start and damping | 6. Soft start și damping |
+| [atlas-section-servo-limits](https://ftcprogrammingatlas.com/node/999474#atlas-section-servo-limits) | 7. Limits, neutral and reversal | 7. Limite, neutral și inversare |
+| [atlas-section-servo-protections](https://ftcprogrammingatlas.com/node/999474#atlas-section-servo-protections) | 8. Power, protections and loss of signal | 8. Putere, protecții și semnal pierdut |
+| [atlas-section-servo-feedback](https://ftcprogrammingatlas.com/node/999474#atlas-section-servo-feedback) | 9. Internal feedback versus external output | 9. Feedback intern versus ieșire externă |
+| [atlas-section-servo-hub](https://ftcprogrammingatlas.com/node/999474#atlas-section-servo-hub) | CSE-28 — REV Servo Hub and servo integration | CSE-28 — REV Servo Hub și integrarea servourilor |
+| [atlas-section-servo-transport](https://ftcprogrammingatlas.com/node/999474#atlas-section-servo-transport) | 1. Device role and transport | 1. Rolul dispozitivului și transportul |
+| [atlas-section-servo-hub-features](https://ftcprogrammingatlas.com/node/999474#atlas-section-servo-hub-features) | 2. Available functions versus future functions | 2. Funcții disponibile versus funcții viitoare |
+| [atlas-section-servo-hub-wiring](https://ftcprogrammingatlas.com/node/999474#atlas-section-servo-hub-wiring) | 3. Check wiring against the markings | 3. Cablarea se verifică prin marcaje |
+| [atlas-section-servo-hub-id](https://ftcprogrammingatlas.com/node/999474#atlas-section-servo-hub-id) | 4. ID and FTC configuration | 4. ID și configurație FTC |
+| [atlas-section-servo-hub-budget](https://ftcprogrammingatlas.com/node/999474#atlas-section-servo-hub-budget) | 5. Current budget | 5. Bugetul de curent |
+| [atlas-section-servo-disable](https://ftcprogrammingatlas.com/node/999474#atlas-section-servo-disable) | 6. Disable does not mean the same thing for every servo | 6. Disable nu înseamnă același lucru pentru toate servourile |
+| [atlas-section-servo-hub-led](https://ftcprogrammingatlas.com/node/999474#atlas-section-servo-hub-led) | 7. PWM and channel LEDs | 7. PWM și LED de canal |
+
+## Authored section index · Global node 999477
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-sensors-intro](https://ftcprogrammingatlas.com/node/999477#atlas-section-sensors-intro) | Sensors in FTC | Senzori în FTC |
+| [atlas-section-sensors-measurement](https://ftcprogrammingatlas.com/node/999477#atlas-section-sensors-measurement) | 1. A sensor does not give you "the truth" directly | 1. Senzorul nu îți dă direct „adevărul” |
+| [atlas-section-sensors-observation-model](https://ftcprogrammingatlas.com/node/999477#atlas-section-sensors-observation-model) | Physical quantity, observation and interpretation | Mărime fizică, observație și interpretare |
+| [atlas-section-sensors-distance](https://ftcprogrammingatlas.com/node/999477#atlas-section-sensors-distance) | 2. DistanceSensor — LinearOpMode | 2. DistanceSensor — LinearOpMode |
+| [atlas-section-sensors-units](https://ftcprogrammingatlas.com/node/999477#atlas-section-sensors-units) | 3. Do not rely on remembering units | 3. Nu hardcoda unități în cap |
+| [atlas-section-sensors-touch](https://ftcprogrammingatlas.com/node/999477#atlas-section-sensors-touch) | 4. TouchSensor — iterative OpMode | 4. TouchSensor — iterative OpMode |
+| [atlas-section-sensors-digital](https://ftcprogrammingatlas.com/node/999477#atlas-section-sensors-digital) | 5. DigitalChannel — generic digital signal | 5. DigitalChannel — semnal digital generic |
+| [atlas-section-sensors-digital-vs-touch](https://ftcprogrammingatlas.com/node/999477#atlas-section-sensors-digital-vs-touch) | 6. Digital input vs TouchSensor | 6. Digital input vs TouchSensor |
+| [atlas-section-sensors-analog](https://ftcprogrammingatlas.com/node/999477#atlas-section-sensors-analog) | 7. AnalogInput | 7. AnalogInput |
+| [atlas-section-sensors-analog-calibration](https://ftcprogrammingatlas.com/node/999477#atlas-section-sensors-analog-calibration) | 8. Calibrating an analog sensor | 8. Calibrarea unui senzor analogic |
+| [atlas-section-sensors-analog-midpoint](https://ftcprogrammingatlas.com/node/999477#atlas-section-sensors-analog-midpoint) | The angle at the midpoint of travel | Unghiul la mijlocul cursei |
+| [atlas-section-sensors-color](https://ftcprogrammingatlas.com/node/999477#atlas-section-sensors-color) | 9. Color sensing | 9. Color sensing |
+| [atlas-section-sensors-normalized](https://ftcprogrammingatlas.com/node/999477#atlas-section-sensors-normalized) | 10. ColorSensor raw vs normalized | 10. ColorSensor raw vs normalized |
+| [atlas-section-sensors-voltage](https://ftcprogrammingatlas.com/node/999477#atlas-section-sensors-voltage) | 11. VoltageSensor | 11. VoltageSensor |
+| [atlas-section-sensors-raw-actuator](https://ftcprogrammingatlas.com/node/999477#atlas-section-sensors-raw-actuator) | 12. Raw measurements should not be directly tied to actuators | 12. Raw measurement nu trebuie legată direct de actuator |
+| [atlas-section-sensors-noise](https://ftcprogrammingatlas.com/node/999477#atlas-section-sensors-noise) | 13. Noise | 13. Noise |
+| [atlas-section-sensors-hysteresis](https://ftcprogrammingatlas.com/node/999477#atlas-section-sensors-hysteresis) | 14. Hysteresis | 14. Hysteresis |
+| [atlas-section-sensors-filtering](https://ftcprogrammingatlas.com/node/999477#atlas-section-sensors-filtering) | 15. Filtering | 15. Filtering |
+| [atlas-section-sensors-validity](https://ftcprogrammingatlas.com/node/999477#atlas-section-sensors-validity) | 16. Invalid readings | 16. Invalid readings |
+| [atlas-section-sensors-polling](https://ftcprogrammingatlas.com/node/999477#atlas-section-sensors-polling) | 17. Sensor polling | 17. Sensor polling |
+| [atlas-section-sensors-sampling](https://ftcprogrammingatlas.com/node/999477#atlas-section-sensors-sampling) | From physical event to available sample | De la eveniment fizic la probă disponibilă |
+| [atlas-section-sensors-sleep](https://ftcprogrammingatlas.com/node/999477#atlas-section-sensors-sleep) | 18. Do not use sleep to "wait for the sensor" | 18. Nu folosi sleep ca să „aștepți senzorul” |
+| [atlas-section-sensors-safety](https://ftcprogrammingatlas.com/node/999477#atlas-section-sensors-safety) | 19. Sensors and safety | 19. Senzorii și safety |
+| [atlas-section-sensors-scope](https://ftcprogrammingatlas.com/node/999477#atlas-section-sensors-scope) | 20. What is not covered here yet? | 20. Ce nu intră încă aici? |
+| [atlas-section-sensors-errors](https://ftcprogrammingatlas.com/node/999477#atlas-section-sensors-errors) | 21. Common mistakes | 21. Greșeli clasice |
+| [atlas-section-sensors-sources](https://ftcprogrammingatlas.com/node/999477#atlas-section-sensors-sources) | 22. Useful official sources | 22. Surse oficiale utile |
+| [atlas-section-sensors-takeaways](https://ftcprogrammingatlas.com/node/999477#atlas-section-sensors-takeaways) | Key takeaways | De reținut |
+| [atlas-section-sensors-three-state](https://ftcprogrammingatlas.com/node/999477#atlas-section-sensors-three-state) | Example: PRESENT, ABSENT and UNKNOWN | Exemplu: PRESENT, ABSENT și UNKNOWN |
+| [atlas-section-sensors-catalog](https://ftcprogrammingatlas.com/node/999477#atlas-section-sensors-catalog) | REV catalog of sensors and indicators | Catalog REV pentru senzori și indicatoare |
+| [atlas-section-sensors-further-reading](https://ftcprogrammingatlas.com/node/999477#atlas-section-sensors-further-reading) | Documentation and related lessons | Documentație și lecții înrudite |
+
+## Authored section index · Global node 999494
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-experiment-intro](https://ftcprogrammingatlas.com/node/999494#atlas-section-experiment-intro) | Experimentation & Reproducibility — CSV, A/B/A and Utility OpModes | Experimentation & Reproducibility — CSV, A/B/A și Utility OpModes |
+| [atlas-section-experiment-objectives](https://ftcprogrammingatlas.com/node/999494#atlas-section-experiment-objectives) | Learning outcomes | Ce vei ști la final |
+| [atlas-section-experiment-prerequisites](https://ftcprogrammingatlas.com/node/999494#atlas-section-experiment-prerequisites) | Prerequisites | Prerechizite |
+| [atlas-section-experiment-design-contract](https://ftcprogrammingatlas.com/node/999494#atlas-section-experiment-design-contract) | 1. Hypothesis | 1. Ipoteză |
+| [atlas-section-experiment-controlled-variables](https://ftcprogrammingatlas.com/node/999494#atlas-section-experiment-controlled-variables) | 2. Control variables | 2. Control variables |
+| [atlas-section-experiment-aba-comparison](https://ftcprogrammingatlas.com/node/999494#atlas-section-experiment-aba-comparison) | 3. A/B/A | 3. A/B/A |
+| [atlas-section-experiment-utility-opmodes](https://ftcprogrammingatlas.com/node/999494#atlas-section-experiment-utility-opmodes) | 4. Utility OpModes | 4. Utility OpModes |
+| [atlas-section-experiment-loop-cadence](https://ftcprogrammingatlas.com/node/999494#atlas-section-experiment-loop-cadence) | Compare loop cadence in A/B/A against the threshold chosen before testing | Compară cadența buclei în A/B/A cu pragul ales înainte de test |
+| [atlas-section-experiment-uncertainty](https://ftcprogrammingatlas.com/node/999494#atlas-section-experiment-uncertainty) | Between-run variability and measurement uncertainty | Variabilitate între probe și incertitudinea măsurării |
+| [atlas-section-experiment-csv-timestamps](https://ftcprogrammingatlas.com/node/999494#atlas-section-experiment-csv-timestamps) | 5. CSV and timestamps | 5. CSV și timestamps |
+| [atlas-section-experiment-terms](https://ftcprogrammingatlas.com/node/999494#atlas-section-experiment-terms) | Terms and units | Termeni și unități |
+| [atlas-section-experiment-worked](https://ftcprogrammingatlas.com/node/999494#atlas-section-experiment-worked) | Worked example — HYPOTHETICAL EXAMPLE | Exemplu calculat — EXEMPLU IPOTETIC |
+| [atlas-section-experiment-sample-code](https://ftcprogrammingatlas.com/node/999494#atlas-section-experiment-sample-code) | Practical example | Exemplu practic |
+| [atlas-section-experiment-note-code](https://ftcprogrammingatlas.com/node/999494#atlas-section-experiment-note-code) | Snippet 2 — PRACTICAL | Snippet 2 — PRACTIC |
+| [atlas-section-experiment-diagnostics](https://ftcprogrammingatlas.com/node/999494#atlas-section-experiment-diagnostics) | Diagnostics: symptom → cause → check → remedy | Diagnostic: simptom → cauză → verificare → remediere |
+| [atlas-section-experiment-limits](https://ftcprogrammingatlas.com/node/999494#atlas-section-experiment-limits) | When NOT to use this / when not to draw this conclusion | Când NU folosești / când nu tragi concluzia asta |
+| [atlas-section-experiment-takeaways](https://ftcprogrammingatlas.com/node/999494#atlas-section-experiment-takeaways) | Key takeaways | Ce să îți notezi |
+| [atlas-section-experiment-references](https://ftcprogrammingatlas.com/node/999494#atlas-section-experiment-references) | Original sources and further reading | Surse originale și lectură suplimentară |
+| [atlas-section-experiment-practice-sources](https://ftcprogrammingatlas.com/node/999494#atlas-section-experiment-practice-sources) | Sources for practical checks | Surse pentru verificările practice |
+| [atlas-section-experiment-sample-record](https://ftcprogrammingatlas.com/node/999494#atlas-section-experiment-sample-record) | Experiment sample record | Experiment sample record |
+| [atlas-section-experiment-aba-sequencer](https://ftcprogrammingatlas.com/node/999494#atlas-section-experiment-aba-sequencer) | A/B/A trial sequencer | A/B/A trial sequencer |
+| [atlas-section-experiment-utility-code](https://ftcprogrammingatlas.com/node/999494#atlas-section-experiment-utility-code) | Utility OpMode — isolated hardware test | Utility OpMode — isolated hardware test |
+
+## Authored section index · Global node 999495
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-step-response-intro](https://ftcprogrammingatlas.com/node/999495#atlas-section-step-response-intro) | Step Response & Tuning Lab — rise time, overshoot and settling | Step Response & Tuning Lab — rise time, overshoot și settling |
+| [atlas-section-step-response-objectives](https://ftcprogrammingatlas.com/node/999495#atlas-section-step-response-objectives) | What you will know at the end | Ce vei ști la final |
+| [atlas-section-step-response-prerequisites](https://ftcprogrammingatlas.com/node/999495#atlas-section-step-response-prerequisites) | Prerequisites | Prerechizite |
+| [atlas-section-step-response-step-input](https://ftcprogrammingatlas.com/node/999495#atlas-section-step-response-step-input) | 1. What is a step? | 1. Ce este o treaptă |
+| [atlas-section-step-response-rise-time](https://ftcprogrammingatlas.com/node/999495#atlas-section-step-response-rise-time) | 2. Rise time | 2. Rise time |
+| [atlas-section-step-response-overshoot](https://ftcprogrammingatlas.com/node/999495#atlas-section-step-response-overshoot) | 3. Overshoot | 3. Overshoot |
+| [atlas-section-step-response-settling-time](https://ftcprogrammingatlas.com/node/999495#atlas-section-step-response-settling-time) | 4. Settling time | 4. Settling time |
+| [atlas-section-step-response-steady-state-error](https://ftcprogrammingatlas.com/node/999495#atlas-section-step-response-steady-state-error) | 5. Steady-state error | 5. Steady-state error |
+| [atlas-section-step-response-repetition](https://ftcprogrammingatlas.com/node/999495#atlas-section-step-response-repetition) | 6. Why repeat? | 6. De ce repetăm |
+| [atlas-section-step-response-terms](https://ftcprogrammingatlas.com/node/999495#atlas-section-step-response-terms) | Terms and units | Termeni și unități |
+| [atlas-section-step-response-worked](https://ftcprogrammingatlas.com/node/999495#atlas-section-step-response-worked) | Worked example — HYPOTHETICAL EXAMPLE | Exemplu calculat — EXEMPLU IPOTETIC |
+| [atlas-section-step-response-csv-code](https://ftcprogrammingatlas.com/node/999495#atlas-section-step-response-csv-code) | Practical example | Exemplu practic |
+| [atlas-section-step-response-settling-detector](https://ftcprogrammingatlas.com/node/999495#atlas-section-step-response-settling-detector) | Snippet 2 — PRACTICAL | Snippet 2 — PRACTIC |
+| [atlas-section-step-response-diagnostics](https://ftcprogrammingatlas.com/node/999495#atlas-section-step-response-diagnostics) | Diagnostics: symptom → cause → check → remedy | Diagnostic: simptom → cauză → verificare → remediere |
+| [atlas-section-step-response-limits](https://ftcprogrammingatlas.com/node/999495#atlas-section-step-response-limits) | When NOT to use it / when not to draw that conclusion | Când NU folosești / când nu tragi concluzia asta |
+| [atlas-section-step-response-takeaways](https://ftcprogrammingatlas.com/node/999495#atlas-section-step-response-takeaways) | What to note | Ce să îți notezi |
+| [atlas-section-step-response-model-boundary](https://ftcprogrammingatlas.com/node/999495#atlas-section-step-response-model-boundary) | The limits of model and test | Limita modelului și a testului |
+| [atlas-section-step-response-references](https://ftcprogrammingatlas.com/node/999495#atlas-section-step-response-references) | Original sources and further reading | Surse originale și lectură suplimentară |
+| [atlas-section-step-response-metric-contract](https://ftcprogrammingatlas.com/node/999495#atlas-section-step-response-metric-contract) | Unambiguous metrics: upward steps, downward steps and missing data | Metrici fără ambiguități: treaptă în sus, în jos și date lipsă |
+| [atlas-section-step-response-sampled-metrics](https://ftcprogrammingatlas.com/node/999495#atlas-section-step-response-sampled-metrics) | Metrics calculated from six samples | Indicatori calculați din șase probe |
+| [atlas-section-step-response-step-target](https://ftcprogrammingatlas.com/node/999495#atlas-section-step-response-step-target) | Repeatable step target | Repeatable step target |
+| [atlas-section-step-response-dashboard-packet](https://ftcprogrammingatlas.com/node/999495#atlas-section-step-response-dashboard-packet) | Dashboard step-response packet | Dashboard step-response packet |
+| [atlas-section-step-response-metrics-tracker](https://ftcprogrammingatlas.com/node/999495#atlas-section-step-response-metrics-tracker) | Step-response metrics tracker | Step-response metrics tracker |
+| [atlas-section-step-response-damping-illustration](https://ftcprogrammingatlas.com/node/999495#atlas-section-step-response-damping-illustration) | Step response — three damping types | Step response — trei tipuri de amortizare |
+| [atlas-section-step-response-poles](https://ftcprogrammingatlas.com/node/999495#atlas-section-step-response-poles) | Pole locations and system response | Poziția polilor și răspunsul sistemului |
+
+## Authored section index · Global node 999511
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-axon-intro](https://ftcprogrammingatlas.com/node/999511#atlas-section-axon-intro) | Axon MAX MK2 & Programmer MK2 — limits, inversion, and analog feedback | Axon MAX MK2 & Programmer MK2 — limits, inversion și analog feedback |
+| [atlas-section-axon-learning](https://ftcprogrammingatlas.com/node/999511#atlas-section-axon-learning) | Learning outcomes | Ce vei ști la final |
+| [atlas-section-axon-prerequisites](https://ftcprogrammingatlas.com/node/999511#atlas-section-axon-prerequisites) | Prerequisites | Prerechizite |
+| [atlas-section-axon-pwm](https://ftcprogrammingatlas.com/node/999511#atlas-section-axon-pwm) | 1. PWM + power | 1. PWM + power |
+| [atlas-section-axon-programmer](https://ftcprogrammingatlas.com/node/999511#atlas-section-axon-programmer) | 2. Programmer | 2. Programmer |
+| [atlas-section-axon-limits](https://ftcprogrammingatlas.com/node/999511#atlas-section-axon-limits) | 3. Limits and dead zones | 3. Limits/deadzone |
+| [atlas-section-axon-analog-feedback](https://ftcprogrammingatlas.com/node/999511#atlas-section-axon-analog-feedback) | 4. Analog feedback | 4. Analog feedback |
+| [atlas-section-axon-feedback-model](https://ftcprogrammingatlas.com/node/999511#atlas-section-axon-feedback-model) | Angle estimation and identifiability limits | Estimarea unghiului și limitele identificabilității |
+| [atlas-section-axon-safety](https://ftcprogrammingatlas.com/node/999511#atlas-section-axon-safety) | 5. Safety | 5. Safety |
+| [atlas-section-axon-terms](https://ftcprogrammingatlas.com/node/999511#atlas-section-axon-terms) | Terms and units | Termeni și unități |
+| [atlas-section-axon-example](https://ftcprogrammingatlas.com/node/999511#atlas-section-axon-example) | Worked example — HYPOTHETICAL EXAMPLE | Exemplu calculat — EXEMPLU IPOTETIC |
+| [atlas-section-axon-logging](https://ftcprogrammingatlas.com/node/999511#atlas-section-axon-logging) | Practical example | Exemplu practic |
+| [atlas-section-axon-safety-code](https://ftcprogrammingatlas.com/node/999511#atlas-section-axon-safety-code) | Snippet 2 — SAFETY | Snippet 2 — SAFETY |
+| [atlas-section-axon-diagnostics](https://ftcprogrammingatlas.com/node/999511#atlas-section-axon-diagnostics) | Diagnostics: symptom → cause → check → remedy | Diagnostic: simptom → cauză → verificare → remediere |
+| [atlas-section-axon-limitations](https://ftcprogrammingatlas.com/node/999511#atlas-section-axon-limitations) | When NOT to use this approach or draw this conclusion | Când NU folosești / când nu tragi concluzia asta |
+| [atlas-section-axon-takeaways](https://ftcprogrammingatlas.com/node/999511#atlas-section-axon-takeaways) | Key takeaways | Ce să îți notezi |
+| [atlas-section-axon-sources](https://ftcprogrammingatlas.com/node/999511#atlas-section-axon-sources) | Original sources and further reading | Surse originale și lectură suplimentară |
+| [atlas-section-axon-verification](https://ftcprogrammingatlas.com/node/999511#atlas-section-axon-verification) | MK2 verification, feedback and positions that must not be guessed | Verificare MK2, feedback și poziții care nu se ghicesc |
+| [atlas-section-axon-confirmation](https://ftcprogrammingatlas.com/node/999511#atlas-section-axon-confirmation) | Confirming position from fresh feedback samples | Confirmarea poziției din probe de feedback proaspete |
+| [atlas-section-axon-verified-references](https://ftcprogrammingatlas.com/node/999511#atlas-section-axon-verified-references) | References for verified contracts | Referințe pentru contractele verificate |
+| [atlas-section-axon-range-test](https://ftcprogrammingatlas.com/node/999511#atlas-section-axon-range-test) | Axon MK2 range test | Axon MK2 range test |
+| [atlas-section-axon-analog-wrapper](https://ftcprogrammingatlas.com/node/999511#atlas-section-axon-analog-wrapper) | Axon analog feedback wrapper | Axon analog feedback wrapper |
+| [atlas-section-axon-command-feedback](https://ftcprogrammingatlas.com/node/999511#atlas-section-axon-command-feedback) | Command vs analog feedback | Command vs analog feedback |
+| [atlas-section-axon-programmer-generation](https://ftcprogrammingatlas.com/node/999511#atlas-section-axon-programmer-generation) | CSE-25 — Axon Programmer: legacy and MK2 generations | CSE-25 — Axon Programmer: generația veche și MK2 |
+| [atlas-section-axon-programmer-matrix](https://ftcprogrammingatlas.com/node/999511#atlas-section-axon-programmer-matrix) | 1. Manufacturer compatibility matrix | 1. Matricea producătorului |
+| [atlas-section-axon-roles](https://ftcprogrammingatlas.com/node/999511#atlas-section-axon-roles) | 2. Role of each component | 2. Ce rol are fiecare piesă |
+| [atlas-section-axon-supply](https://ftcprogrammingatlas.com/node/999511#atlas-section-axon-supply) | 3. Check power for each component | 3. Alimentarea se verifică pe fiecare componentă |
+| [atlas-section-axon-wiring](https://ftcprogrammingatlas.com/node/999511#atlas-section-axon-wiring) | 4. Signal, power and connector | 4. Semnal, putere și conector |
+| [atlas-section-axon-bench](https://ftcprogrammingatlas.com/node/999511#atlas-section-axon-bench) | 5. Bench setup before first motion | 5. Bancul înainte de prima mișcare |
+| [atlas-section-axon-standalone](https://ftcprogrammingatlas.com/node/999511#atlas-section-axon-standalone) | 6. Standalone testing and PWM measurement | 6. Testarea standalone și măsurarea PWM |
+| [atlas-section-axon-isolate](https://ftcprogrammingatlas.com/node/999511#atlas-section-axon-isolate) | 7. Isolate the failing stage | 7. Izolează etapa defectă |
+| [atlas-section-axon-software](https://ftcprogrammingatlas.com/node/999511#atlas-section-axon-software) | CSE-26 — Axon Software MK2: read, edit, write and verify | CSE-26 — Axon Software MK2: citire, editare, scriere și verificare |
+| [atlas-section-axon-inventory](https://ftcprogrammingatlas.com/node/999511#atlas-section-axon-inventory) | 1. Installation inventory | 1. Inventarul instalării |
+| [atlas-section-axon-operations](https://ftcprogrammingatlas.com/node/999511#atlas-section-axon-operations) | 2. Map of documented operations | 2. Harta operațiilor documentate |
+| [atlas-section-axon-initial-config](https://ftcprogrammingatlas.com/node/999511#atlas-section-axon-initial-config) | 3. Read the initial configuration | 3. Citirea configurației inițiale |
+| [atlas-section-axon-parameters](https://ftcprogrammingatlas.com/node/999511#atlas-section-axon-parameters) | 4. Parameters grouped by function | 4. Parametrii ca grupuri de funcții |
+| [atlas-section-axon-change](https://ftcprogrammingatlas.com/node/999511#atlas-section-axon-change) | 5. A change that can be evaluated | 5. O schimbare care poate fi evaluată |
+| [atlas-section-axon-files](https://ftcprogrammingatlas.com/node/999511#atlas-section-axon-files) | 6. Files are not the servo | 6. Fișierele nu sunt servo-ul |
+| [atlas-section-axon-firmware](https://ftcprogrammingatlas.com/node/999511#atlas-section-axon-firmware) | 7. Changing mode is a firmware intervention | 7. Schimbarea modului este intervenție de firmware |
+| [atlas-section-axon-disabled](https://ftcprogrammingatlas.com/node/999511#atlas-section-axon-disabled) | 8. Disabled output or missing detection? | 8. Ieșire dezactivată sau detectare absentă? |
+
+## Authored section index · Global node 999515
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-research-intro](https://ftcprogrammingatlas.com/node/999515#atlas-section-research-intro) | FTC Research Methodology — provenance, evidence and reproducible claims | FTC Research Methodology — provenance, evidence și reproducible claims |
+| [atlas-section-research-objectives](https://ftcprogrammingatlas.com/node/999515#atlas-section-research-objectives) | Learning outcomes | Ce vei ști la final |
+| [atlas-section-research-prerequisites](https://ftcprogrammingatlas.com/node/999515#atlas-section-research-prerequisites) | Prerequisites | Prerechizite |
+| [atlas-section-research-evidence-hierarchy](https://ftcprogrammingatlas.com/node/999515#atlas-section-research-evidence-hierarchy) | 1. Source hierarchy | 1. Source hierarchy |
+| [atlas-section-research-version-contract](https://ftcprogrammingatlas.com/node/999515#atlas-section-research-version-contract) | 2. Version | 2. Version |
+| [atlas-section-research-claim-types](https://ftcprogrammingatlas.com/node/999515#atlas-section-research-claim-types) | 3. Claim types | 3. Claim types |
+| [atlas-section-research-portability](https://ftcprogrammingatlas.com/node/999515#atlas-section-research-portability) | 4. Portability | 4. Portability |
+| [atlas-section-research-terms](https://ftcprogrammingatlas.com/node/999515#atlas-section-research-terms) | Terms and units | Termeni și unități |
+| [atlas-section-research-worked](https://ftcprogrammingatlas.com/node/999515#atlas-section-research-worked) | Worked example — HYPOTHETICAL EXAMPLE | Exemplu calculat — EXEMPLU IPOTETIC |
+| [atlas-section-research-reproducible-claim](https://ftcprogrammingatlas.com/node/999515#atlas-section-research-reproducible-claim) | From a claim to an evidence chain | De la afirmație la un lanț de dovezi |
+| [atlas-section-research-documentation](https://ftcprogrammingatlas.com/node/999515#atlas-section-research-documentation) | Documentation | Documentare |
+| [atlas-section-research-diagnostics](https://ftcprogrammingatlas.com/node/999515#atlas-section-research-diagnostics) | Diagnostics: symptom → cause → check → remedy | Diagnostic: simptom → cauză → verificare → remediere |
+| [atlas-section-research-limits](https://ftcprogrammingatlas.com/node/999515#atlas-section-research-limits) | When NOT to use this / when not to draw this conclusion | Când NU folosești / când nu tragi concluzia asta |
+| [atlas-section-research-takeaways](https://ftcprogrammingatlas.com/node/999515#atlas-section-research-takeaways) | Key takeaways | Ce să îți notezi |
+| [atlas-section-research-research-innovation](https://ftcprogrammingatlas.com/node/999515#atlas-section-research-research-innovation) | Research, innovation and original contribution | Cercetare, inovare și contribuție originală |
+| [atlas-section-research-references](https://ftcprogrammingatlas.com/node/999515#atlas-section-research-references) | Original sources and further reading | Surse originale și lectură suplimentară |
+| [atlas-section-research-version-example](https://ftcprogrammingatlas.com/node/999515#atlas-section-research-version-example) | Example: the difference between documentation and the installed version | Exemplu: diferența dintre documentație și versiunea instalată |
+| [atlas-section-research-sampled-peak-claim](https://ftcprogrammingatlas.com/node/999515#atlas-section-research-sampled-peak-claim) | What can you claim about a peak from a sparse graph? | Ce poți afirma despre vârf dintr-un grafic rar? |
+| [atlas-section-research-practice-sources](https://ftcprogrammingatlas.com/node/999515#atlas-section-research-practice-sources) | Sources for practical checks | Surse pentru verificările practice |
+| [atlas-section-research-claim-record](https://ftcprogrammingatlas.com/node/999515#atlas-section-research-claim-record) | Technical claim record | Technical claim record |
+| [atlas-section-research-source-matrix](https://ftcprogrammingatlas.com/node/999515#atlas-section-research-source-matrix) | Source hierarchy matrix | Source hierarchy matrix |
+| [atlas-section-research-experiment-record](https://ftcprogrammingatlas.com/node/999515#atlas-section-research-experiment-record) | Reproducible experiment record | Reproducible experiment record |
+
+## Authored section index · Global node 999528
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-raw-io-intro](https://ftcprogrammingatlas.com/node/999528#atlas-section-raw-io-intro) | FTC SDK Raw I/O — Analog, Digital, I²C and PWM | FTC SDK Raw I/O — Analog, Digital, I²C și PWM |
+| [atlas-section-raw-io-objectives](https://ftcprogrammingatlas.com/node/999528#atlas-section-raw-io-objectives) | What you will know at the end | Ce vei ști la final |
+| [atlas-section-raw-io-prerequisites](https://ftcprogrammingatlas.com/node/999528#atlas-section-raw-io-prerequisites) | Prerequisites | Prerechizite |
+| [atlas-section-raw-io-analog](https://ftcprogrammingatlas.com/node/999528#atlas-section-raw-io-analog) | 1. Analog | 1. Analog |
+| [atlas-section-raw-io-digital](https://ftcprogrammingatlas.com/node/999528#atlas-section-raw-io-digital) | 2. Digital | 2. Digital |
+| [atlas-section-raw-io-i2c](https://ftcprogrammingatlas.com/node/999528#atlas-section-raw-io-i2c) | 3. I²C | 3. I²C |
+| [atlas-section-raw-io-pwm](https://ftcprogrammingatlas.com/node/999528#atlas-section-raw-io-pwm) | 4. PWM | 4. PWM |
+| [atlas-section-raw-io-safety](https://ftcprogrammingatlas.com/node/999528#atlas-section-raw-io-safety) | 5. Safety | 5. Safety |
+| [atlas-section-raw-io-terms](https://ftcprogrammingatlas.com/node/999528#atlas-section-raw-io-terms) | Terms and units | Termeni și unități |
+| [atlas-section-raw-io-calibration-example](https://ftcprogrammingatlas.com/node/999528#atlas-section-raw-io-calibration-example) | Worked example — HYPOTHETICAL EXAMPLE | Exemplu calculat — EXEMPLU IPOTETIC |
+| [atlas-section-raw-io-analog-code](https://ftcprogrammingatlas.com/node/999528#atlas-section-raw-io-analog-code) | Practical example | Exemplu practic |
+| [atlas-section-raw-io-digital-code](https://ftcprogrammingatlas.com/node/999528#atlas-section-raw-io-digital-code) | Snippet 2 — DIGITAL | Snippet 2 — DIGITAL |
+| [atlas-section-raw-io-diagnostics](https://ftcprogrammingatlas.com/node/999528#atlas-section-raw-io-diagnostics) | Diagnostics: symptom → cause → check → remedy | Diagnostic: simptom → cauză → verificare → remediere |
+| [atlas-section-raw-io-limits](https://ftcprogrammingatlas.com/node/999528#atlas-section-raw-io-limits) | When NOT to use it / when not to draw that conclusion | Când NU folosești / când nu tragi concluzia asta |
+| [atlas-section-raw-io-takeaways](https://ftcprogrammingatlas.com/node/999528#atlas-section-raw-io-takeaways) | What to note | Ce să îți notezi |
+| [atlas-section-raw-io-references](https://ftcprogrammingatlas.com/node/999528#atlas-section-raw-io-references) | Original sources and further reading | Surse originale și lectură suplimentară |
+| [atlas-section-raw-io-address-contract](https://ftcprogrammingatlas.com/node/999528#atlas-section-raw-io-address-contract) | Additional details — digital channel, I²C address and reading validity | Completare — canal digital, adresă I²C și validitatea citirii |
+| [atlas-section-raw-io-sample-age](https://ftcprogrammingatlas.com/node/999528#atlas-section-raw-io-sample-age) | When and where was the value measured? | Când a fost măsurată valoarea și de unde vine? |
+| [atlas-section-raw-io-official-references](https://ftcprogrammingatlas.com/node/999528#atlas-section-raw-io-official-references) | Official sources | Surse oficiale |
+| [atlas-section-raw-io-analog-calibration](https://ftcprogrammingatlas.com/node/999528#atlas-section-raw-io-analog-calibration) | Voltage, calibration and what “normalized analog” means | Tensiune, calibrare și ce înseamnă „analog normalizat” |
+| [atlas-section-raw-io-adc](https://ftcprogrammingatlas.com/node/999528#atlas-section-raw-io-adc) | How much angular error can come from the ADC? | Cât din eroarea de unghi poate veni de la ADC? |
+| [atlas-section-raw-io-verified-references](https://ftcprogrammingatlas.com/node/999528#atlas-section-raw-io-verified-references) | References for verified contracts | Referințe pentru contractele verificate |
+| [atlas-section-raw-io-limit-switch](https://ftcprogrammingatlas.com/node/999528#atlas-section-raw-io-limit-switch) | Defensive limit switch | Limit switch defensiv |
+
+## Authored section index · Global node 999529
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-lynx-intro](https://ftcprogrammingatlas.com/node/999529#atlas-section-lynx-intro) | LynxModule Deep Dive — hubs, RS-485 and bulk I/O | LynxModule Deep Dive — hubs, RS-485 și bulk I/O |
+| [atlas-section-lynx-learning](https://ftcprogrammingatlas.com/node/999529#atlas-section-lynx-learning) | What you will know at the end | Ce vei ști la final |
+| [atlas-section-lynx-prerequisites](https://ftcprogrammingatlas.com/node/999529#atlas-section-lynx-prerequisites) | Prerequisites | Prerechizite |
+| [atlas-section-lynx-modules](https://ftcprogrammingatlas.com/node/999529#atlas-section-lynx-modules) | 1. Lynx modules | 1. Lynx modules |
+| [atlas-section-lynx-rs485](https://ftcprogrammingatlas.com/node/999529#atlas-section-lynx-rs485) | 2. RS-485 chain | 2. RS-485 chain |
+| [atlas-section-lynx-transaction-model](https://ftcprogrammingatlas.com/node/999529#atlas-section-lynx-transaction-model) | Call time, transport time and sample freshness | Timp de apel, timp de transport și prospețimea probei |
+| [atlas-section-lynx-bulk](https://ftcprogrammingatlas.com/node/999529#atlas-section-lynx-bulk) | 3. Bulk transactions | 3. Bulk transactions |
+| [atlas-section-lynx-firmware](https://ftcprogrammingatlas.com/node/999529#atlas-section-lynx-firmware) | 4. Firmware | 4. Firmware |
+| [atlas-section-lynx-concurrency](https://ftcprogrammingatlas.com/node/999529#atlas-section-lynx-concurrency) | 5. Concurrency caveat | 5. Concurrency caveat |
+| [atlas-section-lynx-terms](https://ftcprogrammingatlas.com/node/999529#atlas-section-lynx-terms) | Terms and units | Termeni și unități |
+| [atlas-section-lynx-example](https://ftcprogrammingatlas.com/node/999529#atlas-section-lynx-example) | Worked example — HYPOTHETICAL EXAMPLE | Exemplu calculat — EXEMPLU IPOTETIC |
+| [atlas-section-lynx-practical](https://ftcprogrammingatlas.com/node/999529#atlas-section-lynx-practical) | Practical example | Exemplu practic |
+| [atlas-section-lynx-diagnostics](https://ftcprogrammingatlas.com/node/999529#atlas-section-lynx-diagnostics) | Diagnostics: symptom → cause → check → remedy | Diagnostic: simptom → cauză → verificare → remediere |
+| [atlas-section-lynx-limitations](https://ftcprogrammingatlas.com/node/999529#atlas-section-lynx-limitations) | When NOT to use this / when not to draw this conclusion | Când NU folosești / când nu tragi concluzia asta |
+| [atlas-section-lynx-takeaways](https://ftcprogrammingatlas.com/node/999529#atlas-section-lynx-takeaways) | What to remember | Ce să îți notezi |
+| [atlas-section-lynx-references](https://ftcprogrammingatlas.com/node/999529#atlas-section-lynx-references) | Original sources and further reading | Surse originale și lectură suplimentară |
+| [atlas-section-lynx-wifi-rs485](https://ftcprogrammingatlas.com/node/999529#atlas-section-lynx-wifi-rs485) | Supplement — Wi-Fi, RS-485 and unresponsive modules | Completare — Wi-Fi, RS-485 și module fără răspuns |
+| [atlas-section-lynx-official-sources](https://ftcprogrammingatlas.com/node/999529#atlas-section-lynx-official-sources) | Official sources | Surse oficiale |
+| [atlas-section-lynx-cache-cycle](https://ftcprogrammingatlas.com/node/999529#atlas-section-lynx-cache-cycle) | Complete bulk caching cycle | Ciclu complet de bulk caching |
+| [atlas-section-lynx-cache-state](https://ftcprogrammingatlas.com/node/999529#atlas-section-lynx-cache-state) | Actual SDK 12.0.0 cache transitions | Ce se întâmplă efectiv în SDK 12.0.0 |
+| [atlas-section-lynx-manual-code](https://ftcprogrammingatlas.com/node/999529#atlas-section-lynx-manual-code) | Controlled manual bulk cache | Bulk cache manual controlat |
+| [atlas-section-lynx-sample-skew](https://ftcprogrammingatlas.com/node/999529#atlas-section-lynx-sample-skew) | Two readings from the same iteration may have different times | Două citiri din aceeași iterație pot avea timpi diferiți |
+| [atlas-section-lynx-skew-error](https://ftcprogrammingatlas.com/node/999529#atlas-section-lynx-skew-error) | How sample skew becomes state error | Cum se transformă decalajul de timp în eroare de stare |
+| [atlas-section-lynx-verified-references](https://ftcprogrammingatlas.com/node/999529#atlas-section-lynx-verified-references) | References for the verified examples | Referințe pentru exemplele verificate |
+| [atlas-section-lynx-expansion](https://ftcprogrammingatlas.com/node/999529#atlas-section-lynx-expansion) | CSE-03 — Expansion Hub and RS485, from connection to diagnostics | CSE-03 — Expansion Hub și RS485, de la conectare la diagnostic |
+| [atlas-section-lynx-transport](https://ftcprogrammingatlas.com/node/999529#atlas-section-lynx-transport) | Two external links, two responsibilities | Două legături externe, două responsabilități |
+| [atlas-section-lynx-address](https://ftcprogrammingatlas.com/node/999529#atlas-section-lynx-address) | The module address is not the motor port | Adresa modulului nu este portul motorului |
+| [atlas-section-lynx-address-investigation](https://ftcprogrammingatlas.com/node/999529#atlas-section-lynx-address-investigation) | When to investigate the address and when not to change it | Când investighezi adresa și când nu o schimbi |
+| [atlas-section-lynx-detection](https://ftcprogrammingatlas.com/node/999529#atlas-section-lynx-detection) | Expected configuration versus observed detection | Configurație așteptată versus detectare observată |
+| [atlas-section-lynx-startup-runtime](https://ftcprogrammingatlas.com/node/999529#atlas-section-lynx-startup-runtime) | A module absent at startup versus one lost during operation | Un modul absent la pornire și unul pierdut în mers |
+| [atlas-section-lynx-isolation](https://ftcprogrammingatlas.com/node/999529#atlas-section-lynx-isolation) | Isolation protocol without simultaneous changes | Protocol de izolare fără schimbări simultane |
+
+## Authored section index · Global node 999562
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-slam-intro](https://ftcprogrammingatlas.com/node/999562#atlas-section-slam-intro) | Localization vs Mapping vs SLAM — which problem are you solving? | Localization vs Mapping vs SLAM — ce problemă rezolvi |
+| [atlas-section-slam-problems](https://ftcprogrammingatlas.com/node/999562#atlas-section-slam-problems) | 1. Three different problems | 1. Trei probleme diferite |
+| [atlas-section-slam-filtering-smoothing](https://ftcprogrammingatlas.com/node/999562#atlas-section-slam-filtering-smoothing) | Current state and trajectory as unknowns | Starea curentă și traiectoria ca necunoscute |
+| [atlas-section-slam-frame-transform](https://ftcprogrammingatlas.com/node/999562#atlas-section-slam-frame-transform) | 2. How does a point from the robot camera reach the map? | 2. Cum ajunge un punct din camera robotului pe hartă? |
+| [atlas-section-slam-geometry-code](https://ftcprogrammingatlas.com/node/999562#atlas-section-slam-geometry-code) | Planar geometry — landmark and observation | Geometrie planar — reper și observație |
+| [atlas-section-slam-joint-state](https://ftcprogrammingatlas.com/node/999562#atlas-section-slam-joint-state) | 3. Why not estimate the map and robot independently? | 3. De ce nu estimezi independent harta și robotul? |
+| [atlas-section-slam-gauge-observability](https://ftcprogrammingatlas.com/node/999562#atlas-section-slam-gauge-observability) | What is identifiable from observation? | Ce este determinabil din observație? |
+| [atlas-section-slam-map-types](https://ftcprogrammingatlas.com/node/999562#atlas-section-slam-map-types) | 4. What kind of map do you want? | 4. Ce fel de hartă vrei? |
+| [atlas-section-slam-two-questions](https://ftcprogrammingatlas.com/node/999562#atlas-section-slam-two-questions) | Example. Same observation, two questions | Exemplu. Aceeași observație, două întrebări |
+| [atlas-section-slam-measurements](https://ftcprogrammingatlas.com/node/999562#atlas-section-slam-measurements) | Two frames and three measurements that do not agree perfectly | Două cadre și trei măsurători care nu se potrivesc perfect |
+| [atlas-section-slam-joint-least-squares](https://ftcprogrammingatlas.com/node/999562#atlas-section-slam-joint-least-squares) | What does minimization compare? | Ce compară minimizarea? |
+| [atlas-section-slam-references](https://ftcprogrammingatlas.com/node/999562#atlas-section-slam-references) | Documentation and further reading | Documentație și continuare |
+
+## Authored section index · Global node 999563
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-association-intro](https://ftcprogrammingatlas.com/node/999563#atlas-section-association-intro) | Landmarks & Data Association — which observation belongs to which landmark? | Landmarks & Data Association — ce observație aparține cui |
+| [atlas-section-association-identity](https://ftcprogrammingatlas.com/node/999563#atlas-section-association-identity) | 1. Identity, geometry and persistence | 1. Identitate, geometrie și persistență |
+| [atlas-section-association-range-bearing](https://ftcprogrammingatlas.com/node/999563#atlas-section-association-range-bearing) | 2. Range–bearing prediction, step by step | 2. Predicția range–bearing, pas cu pas |
+| [atlas-section-association-jacobian](https://ftcprogrammingatlas.com/node/999563#atlas-section-association-jacobian) | Measurement derivative with respect to the joint state | Derivata observației față de întreaga stare |
+| [atlas-section-association-innovation](https://ftcprogrammingatlas.com/node/999563#atlas-section-association-innovation) | 3. A gate that can say “I don't know” | 3. Un gate care poate spune „nu știu” |
+| [atlas-section-association-association-code](https://ftcprogrammingatlas.com/node/999563#atlas-section-association-association-code) | Conservative range–bearing association | Asociere conservatoare range–bearing |
+| [atlas-section-association-joint-assignment](https://ftcprogrammingatlas.com/node/999563#atlas-section-association-joint-assignment) | 4. One observation versus the whole frame | 4. O singură observație versus întregul cadru |
+| [atlas-section-association-landmark-init](https://ftcprogrammingatlas.com/node/999563#atlas-section-association-landmark-init) | 5. When do you create a new landmark? | 5. Când creezi un reper nou? |
+| [atlas-section-association-second-observation](https://ftcprogrammingatlas.com/node/999563#atlas-section-association-second-observation) | Example. The second detection resolves an ambiguity in the first | Exemplu. A doua detecție rezolvă o ambiguitate a primei |
+| [atlas-section-association-hypothesis-geometry](https://ftcprogrammingatlas.com/node/999563#atlas-section-association-hypothesis-geometry) | Associate detections by checking the position they imply | Asociază detecțiile verificând poziția pe care o implică |
+| [atlas-section-association-score](https://ftcprogrammingatlas.com/node/999563#atlas-section-association-score) | A score measures hypothesis compatibility | Un scor măsoară compatibilitatea unei ipoteze |
+| [atlas-section-association-references](https://ftcprogrammingatlas.com/node/999563#atlas-section-association-references) | Documentation and further reading | Documentație și continuare |
+
+## Authored section index · Global node 999564
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-pose-graph-intro](https://ftcprogrammingatlas.com/node/999564#atlas-section-pose-graph-intro) | Pose Graph & Loop Closure — correcting global drift | Pose Graph & Loop Closure — corectarea drift-ului global |
+| [atlas-section-pose-graph-variables](https://ftcprogrammingatlas.com/node/999564#atlas-section-pose-graph-variables) | 1. Variables, factors and the global reference frame | 1. Variabile, factori și reperul global |
+| [atlas-section-pose-graph-gauge](https://ftcprogrammingatlas.com/node/999564#atlas-section-pose-graph-gauge) | Global gauge and problem rank | Libertatea globală și rangul problemei |
+| [atlas-section-pose-graph-relative-factor](https://ftcprogrammingatlas.com/node/999564#atlas-section-pose-graph-relative-factor) | 2. A relative transformation is not just x_j−x_i | 2. Transformarea relativă nu este doar x_j−x_i |
+| [atlas-section-pose-graph-chain-1d](https://ftcprogrammingatlas.com/node/999564#atlas-section-pose-graph-chain-1d) | 3. Complete calculation in 1D | 3. Calcul complet în 1D |
+| [atlas-section-pose-graph-chain-code](https://ftcprogrammingatlas.com/node/999564#atlas-section-pose-graph-chain-code) | 1D example — distributing the correction | Exemplu 1D — distribuirea corecției |
+| [atlas-section-pose-graph-loop-closure](https://ftcprogrammingatlas.com/node/999564#atlas-section-pose-graph-loop-closure) | 4. What does loop closure add? | 4. Ce aduce loop closure? |
+| [atlas-section-pose-graph-optimization](https://ftcprogrammingatlas.com/node/999564#atlas-section-pose-graph-optimization) | 5. Optimization and display | 5. Optimizare și afișare |
+| [atlas-section-pose-graph-linearization](https://ftcprogrammingatlas.com/node/999564#atlas-section-pose-graph-linearization) | From residual to an optimization step | De la reziduu la un pas de optimizare |
+| [atlas-section-pose-graph-endpoint-weight](https://ftcprogrammingatlas.com/node/999564#atlas-section-pose-graph-endpoint-weight) | Example. What if the endpoint landmark is more accurate? | Exemplu. Dacă reperul de la capăt este mai precis? |
+| [atlas-section-pose-graph-robust-loss](https://ftcprogrammingatlas.com/node/999564#atlas-section-pose-graph-robust-loss) | What happens if the optimizer receives an incorrect closure? | Ce se întâmplă dacă optimizerul primește o închidere greșită? |
+| [atlas-section-pose-graph-false-closure-example](https://ftcprogrammingatlas.com/node/999564#atlas-section-pose-graph-false-closure-example) | Repeat the calculation for a relationship at 0.90 m | Refă calculul pentru o relație la 0,90 m |
+| [atlas-section-pose-graph-references](https://ftcprogrammingatlas.com/node/999564#atlas-section-pose-graph-references) | Documentation and further reading | Documentație și continuare |
+| [atlas-section-pose-graph-graph-reading](https://ftcprogrammingatlas.com/node/999564#atlas-section-pose-graph-graph-reading) | Read the graph | Citește graful |
+
+## Authored section index · Global node 999565
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-slam-ftc-intro](https://ftcprogrammingatlas.com/node/999565#atlas-section-slam-ftc-intro) | SLAM in FTC — when it is useful and when it is overkill | SLAM în FTC — când este util și când este overkill |
+| [atlas-section-slam-ftc-requirement](https://ftcprogrammingatlas.com/node/999565#atlas-section-slam-ftc-requirement) | 1. The decision starts with a measurable requirement | 1. Decizia începe cu o cerință măsurabilă |
+| [atlas-section-slam-ftc-sensor-observability](https://ftcprogrammingatlas.com/node/999565#atlas-section-slam-ftc-sensor-observability) | 2. What information do the sensors provide? | 2. Ce informație oferă senzorii? |
+| [atlas-section-slam-ftc-evaluation](https://ftcprogrammingatlas.com/node/999565#atlas-section-slam-ftc-evaluation) | 3. Offline experiment with a verifiable result | 3. Experiment offline cu rezultat verificabil |
+| [atlas-section-slam-ftc-alignment](https://ftcprogrammingatlas.com/node/999565#atlas-section-slam-ftc-alignment) | Absolute error, relative error and evaluation alignment | Eroarea absolută, relativă și alinierea evaluării |
+| [atlas-section-slam-ftc-compute-budget](https://ftcprogrammingatlas.com/node/999565#atlas-section-slam-ftc-compute-budget) | 4. Computational budget and map corrections | 4. Bugetul de calcul și corecțiile de hartă |
+| [atlas-section-slam-ftc-fallback](https://ftcprogrammingatlas.com/node/999565#atlas-section-slam-ftc-fallback) | 5. Gradual integration and fallback | 5. Integrare graduală și fallback |
+| [atlas-section-slam-ftc-missing-frames](https://ftcprogrammingatlas.com/node/999565#atlas-section-slam-ftc-missing-frames) | Example. An evaluation with missing frames | Exemplu. O evaluare cu cadre pierdute |
+| [atlas-section-slam-ftc-map-odom](https://ftcprogrammingatlas.com/node/999565#atlas-section-slam-ftc-map-odom) | Correct the map while the follower tracks a target | Corectezi harta în timp ce followerul urmărește o țintă |
+| [atlas-section-slam-ftc-map-odom-sign](https://ftcprogrammingatlas.com/node/999565#atlas-section-slam-ftc-map-odom-sign) | Check the sign on a single axis | Verifică semnul pe o singură axă |
+| [atlas-section-slam-ftc-replay](https://ftcprogrammingatlas.com/node/999565#atlas-section-slam-ftc-replay) | A replay that shows whether the correction is worthwhile | Un replay care arată dacă merită corecția |
+| [atlas-section-slam-ftc-references](https://ftcprogrammingatlas.com/node/999565#atlas-section-slam-ftc-references) | Documentation and further reading | Documentație și continuare |
+
+## Authored section index · Global node 999569
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-offline-testing-intro](https://ftcprogrammingatlas.com/node/999569#atlas-section-offline-testing-intro) | Simulation & Offline Testing — pure Java, replay and EOCV-Sim | Simulation & Offline Testing — pure Java, replay și EOCV-Sim |
+| [atlas-section-offline-testing-objectives](https://ftcprogrammingatlas.com/node/999569#atlas-section-offline-testing-objectives) | What you will know at the end | Ce vei ști la final |
+| [atlas-section-offline-testing-prerequisites](https://ftcprogrammingatlas.com/node/999569#atlas-section-offline-testing-prerequisites) | Prerequisites | Prerechizite |
+| [atlas-section-offline-testing-pure-functions](https://ftcprogrammingatlas.com/node/999569#atlas-section-offline-testing-pure-functions) | 1. Pure functions | 1. Pure functions |
+| [atlas-section-offline-testing-replay-contract](https://ftcprogrammingatlas.com/node/999569#atlas-section-offline-testing-replay-contract) | 2. Replay | 2. Replay |
+| [atlas-section-offline-testing-eocv-sim](https://ftcprogrammingatlas.com/node/999569#atlas-section-offline-testing-eocv-sim) | 3. EOCV-Sim | 3. EOCV-Sim |
+| [atlas-section-offline-testing-path-visualizers](https://ftcprogrammingatlas.com/node/999569#atlas-section-offline-testing-path-visualizers) | 4. Path visualizers | 4. Path visualizers |
+| [atlas-section-offline-testing-evidence-boundary](https://ftcprogrammingatlas.com/node/999569#atlas-section-offline-testing-evidence-boundary) | 5. Limitations | 5. Limitări |
+| [atlas-section-offline-testing-terms](https://ftcprogrammingatlas.com/node/999569#atlas-section-offline-testing-terms) | Terms and units | Termeni și unități |
+| [atlas-section-offline-testing-worked](https://ftcprogrammingatlas.com/node/999569#atlas-section-offline-testing-worked) | Worked example — HYPOTHETICAL EXAMPLE | Exemplu calculat — EXEMPLU IPOTETIC |
+| [atlas-section-offline-testing-transform-code](https://ftcprogrammingatlas.com/node/999569#atlas-section-offline-testing-transform-code) | Practical example | Exemplu practic |
+| [atlas-section-offline-testing-replay-code](https://ftcprogrammingatlas.com/node/999569#atlas-section-offline-testing-replay-code) | Snippet 2 — REPLAY | Snippet 2 — REPLAY |
+| [atlas-section-offline-testing-diagnostics](https://ftcprogrammingatlas.com/node/999569#atlas-section-offline-testing-diagnostics) | Diagnostics: symptom → cause → check → remedy | Diagnostic: simptom → cauză → verificare → remediere |
+| [atlas-section-offline-testing-limits](https://ftcprogrammingatlas.com/node/999569#atlas-section-offline-testing-limits) | When NOT to use it / when not to draw that conclusion | Când NU folosești / când nu tragi concluzia asta |
+| [atlas-section-offline-testing-takeaways](https://ftcprogrammingatlas.com/node/999569#atlas-section-offline-testing-takeaways) | What to note | Ce să îți notezi |
+| [atlas-section-offline-testing-references](https://ftcprogrammingatlas.com/node/999569#atlas-section-offline-testing-references) | Original sources and further reading | Surse originale și lectură suplimentară |
+| [atlas-section-offline-testing-desktop-programs](https://ftcprogrammingatlas.com/node/999569#atlas-section-offline-testing-desktop-programs) | Two desktop programs with known results | Două programe desktop, cu rezultat cunoscut |
+| [atlas-section-offline-testing-event-order](https://ftcprogrammingatlas.com/node/999569#atlas-section-offline-testing-event-order) | A replay must also compare transitions, not only final state | Un replay trebuie să compare și tranzițiile, nu doar starea finală |
+| [atlas-section-offline-testing-practice-sources](https://ftcprogrammingatlas.com/node/999569#atlas-section-offline-testing-practice-sources) | Sources for the practical checks | Surse pentru verificările practice |
+| [atlas-section-offline-testing-historical-interface](https://ftcprogrammingatlas.com/node/999569#atlas-section-offline-testing-historical-interface) | Desktop vision — EOCV-Sim 3.8.3 example | Desktop vision — exemplu EOCV-Sim 3.8.3 |
+
+## Authored section index · Global node 999774
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-journal-programming-intro](https://ftcprogrammingatlas.com/node/999774#atlas-section-journal-programming-intro) | Programming journal — revisions, tests, and decisions | Jurnal de programare — revizii, teste și decizii |
+| [atlas-section-journal-programming-provenance](https://ftcprogrammingatlas.com/node/999774#atlas-section-journal-programming-provenance) | What belongs in a record | Ce intră într-o înregistrare |
+| [atlas-section-journal-programming-measurement](https://ftcprogrammingatlas.com/node/999774#atlas-section-journal-programming-measurement) | Example record with illustrative values | Exemplu de înregistrare, cu valori ilustrative |
+| [atlas-section-journal-programming-decision](https://ftcprogrammingatlas.com/node/999774#atlas-section-journal-programming-decision) | Outcome, uncertainty and engineering decision | Rezultatul, incertitudinea și decizia de inginerie |
+| [atlas-section-journal-programming-handoff](https://ftcprogrammingatlas.com/node/999774#atlas-section-journal-programming-handoff) | Handing information over to PR and the next generation | Transferul informațiilor către PR și generația următoare |
+| [atlas-section-journal-programming-publication](https://ftcprogrammingatlas.com/node/999774#atlas-section-journal-programming-publication) | Technical archive and public claim | Arhivă tehnică și afirmație publică |
+
+## Authored section index · Global node 999775
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-journal-cad-intro](https://ftcprogrammingatlas.com/node/999775#atlas-section-journal-cad-intro) | CAD and mechanical journal — prototypes, dimensions, and manufacturing | Jurnal CAD și mecanică — prototipuri, cote și fabricație |
+| [atlas-section-journal-cad-revision](https://ftcprogrammingatlas.com/node/999775#atlas-section-journal-cad-revision) | Recording a revision | Înregistrarea unei revizii |
+| [atlas-section-journal-cad-evidence-chain](https://ftcprogrammingatlas.com/node/999775#atlas-section-journal-cad-evidence-chain) | Evidence chain from drawing to trial | Lanțul dovezilor de la desen la probă |
+| [atlas-section-journal-cad-tolerance](https://ftcprogrammingatlas.com/node/999775#atlas-section-journal-cad-tolerance) | Nominal dimensions, measurements and bounds | Cote nominale, măsurători și limite |
+| [atlas-section-journal-cad-integration](https://ftcprogrammingatlas.com/node/999775#atlas-section-journal-cad-integration) | Example of the link to programming | Exemplu de legătură cu programarea |
+| [atlas-section-journal-cad-publication](https://ftcprogrammingatlas.com/node/999775#atlas-section-journal-cad-publication) | From journal to portfolio | Din jurnal în portofoliu |
+
+## Authored section index · Global node 999776
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-journal-pr-intro](https://ftcprogrammingatlas.com/node/999776#atlas-section-journal-pr-intro) | PR journal — materials, events, and evidence of impact | Jurnal PR — materiale, evenimente și dovezi de impact |
+| [atlas-section-journal-pr-metrics](https://ftcprogrammingatlas.com/node/999776#atlas-section-journal-pr-metrics) | Media asset record | Fișa unui material media |
+| [atlas-section-journal-pr-event-evidence](https://ftcprogrammingatlas.com/node/999776#atlas-section-journal-pr-event-evidence) | Event record | Fișa unui eveniment |
+| [atlas-section-journal-pr-corrections](https://ftcprogrammingatlas.com/node/999776#atlas-section-journal-pr-corrections) | Corrections and permissions | Corecturi și acorduri |
+| [atlas-section-journal-pr-consent](https://ftcprogrammingatlas.com/node/999776#atlas-section-journal-pr-consent) | Permissions, minimization and participant protection | Permisiuni, minimizare și protejarea participanților |
+| [atlas-section-journal-pr-publication](https://ftcprogrammingatlas.com/node/999776#atlas-section-journal-pr-publication) | Editorial chain and public corrections | Lanțul editorial și corecțiile publice |
+| [atlas-section-journal-pr-references](https://ftcprogrammingatlas.com/node/999776#atlas-section-journal-pr-references) | Documentation and resources | Documentație și resurse |
+
+## Authored section index · Global node 999777
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-journal-fr-intro](https://ftcprogrammingatlas.com/node/999777#atlas-section-journal-fr-intro) | FR journal — discussions, decisions, and relationship handover | Jurnal FR — discuții, decizii și predarea relațiilor |
+| [atlas-section-journal-fr-conversation](https://ftcprogrammingatlas.com/node/999777#atlas-section-journal-fr-conversation) | Recording a conversation | Înregistrarea unei discuții |
+| [atlas-section-journal-fr-commitments](https://ftcprogrammingatlas.com/node/999777#atlas-section-journal-fr-commitments) | Request, commitment, receipt and obligation | Cerere, angajament, primire și obligație |
+| [atlas-section-journal-fr-decision](https://ftcprogrammingatlas.com/node/999777#atlas-section-journal-fr-decision) | Analyzing a rejection and a successful collaboration | Analiza unui refuz și a unei reușite |
+| [atlas-section-journal-fr-handoff](https://ftcprogrammingatlas.com/node/999777#atlas-section-journal-fr-handoff) | Handover to another teammate | Predarea către alt coleg |
+| [atlas-section-journal-fr-privacy](https://ftcprogrammingatlas.com/node/999777#atlas-section-journal-fr-privacy) | Relationship continuity without disclosure | Continuitatea relației fără divulgare |
+
+336 newly authored keys across this macro-lot; cumulative 2137, verified in the live B17 publication and database readback.
