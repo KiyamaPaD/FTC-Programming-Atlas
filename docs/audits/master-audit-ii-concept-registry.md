@@ -3090,3 +3090,631 @@ Next: B10 999560 identification and least squares foundations under A0. Audit Pe
 | [atlas-section-journal-fr-privacy](https://ftcprogrammingatlas.com/node/999777#atlas-section-journal-fr-privacy) | Relationship continuity without disclosure | Continuitatea relației fără divulgare |
 
 336 newly authored keys across this macro-lot; cumulative 2137, verified in the live B17 publication and database readback.
+
+## Canonical Java/SDK foundations, development tooling, concurrency and diagnostics — B18
+
+| Owner | Scope and section index |
+| --- | --- |
+| [999469](https://ftcprogrammingatlas.com/node/999469#atlas-section-android-studio-intro) | Android Studio build and deploy identity, ADB target state and staged diagnosis |
+| [999470](https://ftcprogrammingatlas.com/node/999470#atlas-section-java-basics-intro) | Java primitive/reference semantics, scopes, numerical conversions and collections |
+| [999471](https://ftcprogrammingatlas.com/node/999471#atlas-section-opmode-intro) | OpMode lifecycle and stop/cancellation boundaries |
+| [999472](https://ftcprogrammingatlas.com/node/999472#atlas-section-hardwaremap-intro) | HardwareMap logical, Java and physical identity, matching, initialization and error contracts |
+| [999475](https://ftcprogrammingatlas.com/node/999475#atlas-section-gamepad-intro) | Gamepad state, sampling, latched events, deadzone, shaping and rearming |
+| [999476](https://ftcprogrammingatlas.com/node/999476#atlas-section-telemetry-intro) | Telemetry composition, clear and transmission contracts; loop period, frequency and timestamp |
+| [999480](https://ftcprogrammingatlas.com/node/999480#atlas-section-robot-architecture-intro) | Subsystem ownership, injection, intents and update/shutdown |
+| [999481](https://ftcprogrammingatlas.com/node/999481#atlas-section-state-machine-intro) | Finite state machine entry, guards, state age, deadlines and transition policies |
+| [999513](https://ftcprogrammingatlas.com/node/999513#atlas-section-github-pr-intro) | Git review head, merge and revert provenance |
+| [999530](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-intro) | RobotLog event ordering, evidence capture, BindException and root cause analysis |
+| [999531](https://ftcprogrammingatlas.com/node/999531#atlas-section-gradle-intro) | Gradle coordinates, resolution, classpath and provenance |
+| [999532](https://ftcprogrammingatlas.com/node/999532#atlas-section-dependency-conflict-intro) | Dependency conflicts, providers and resolved paths |
+| [999533](https://ftcprogrammingatlas.com/node/999533#atlas-section-sloth-intro) | Sloth pinned reload/activation/full install contract |
+| [999534](https://ftcprogrammingatlas.com/node/999534#atlas-section-slothboard-intro) | Slothboard, Dashboard, Panels version-specific roles |
+| [999547](https://ftcprogrammingatlas.com/node/999547#atlas-section-threads-intro) | Java threads, scheduling, cooperative cancellation and hardware owner |
+| [999548](https://ftcprogrammingatlas.com/node/999548#atlas-section-shared-state-intro) | Shared state, happens-before, volatile, snapshot and generation identity |
+| [999549](https://ftcprogrammingatlas.com/node/999549#atlas-section-locks-intro) | Lock and semaphore permits, release, wait graphs and deadlock |
+| [999550](https://ftcprogrammingatlas.com/node/999550#atlas-section-workers-intro) | Producer–consumer backlog, queue policy, ExecutorService lifecycle and result age |
+
+## Authored section index · Global node 999469
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-android-studio-intro](https://ftcprogrammingatlas.com/node/999469#atlas-section-android-studio-intro) | Android Studio for FTC — Interface and Workflow | Android Studio în FTC — interfață și workflow |
+| [atlas-section-android-studio-welcome](https://ftcprogrammingatlas.com/node/999469#atlas-section-android-studio-welcome) | 1. Welcome Screen — where it all starts | 1. Welcome Screen — de aici începe tot |
+| [atlas-section-android-studio-open-project](https://ftcprogrammingatlas.com/node/999469#atlas-section-android-studio-open-project) | How to open the FTC project | Cum deschizi proiectul FTC |
+| [atlas-section-android-studio-interface](https://ftcprogrammingatlas.com/node/999469#atlas-section-android-studio-interface) | 2. How to read the Android Studio interface | 2. Cum citești interfața Android Studio |
+| [atlas-section-android-studio-project-view](https://ftcprogrammingatlas.com/node/999469#atlas-section-android-studio-project-view) | 3. Project view — why you sometimes "cannot find" files | 3. Project view — de ce uneori „nu găsești” fișierele |
+| [atlas-section-android-studio-teamcode](https://ftcprogrammingatlas.com/node/999469#atlas-section-android-studio-teamcode) | 4. Where is the team's code? | 4. Unde este codul echipei? |
+| [atlas-section-android-studio-package](https://ftcprogrammingatlas.com/node/999469#atlas-section-android-studio-package) | 5. Package or folder? | 5. Package sau folder? |
+| [atlas-section-android-studio-new-class](https://ftcprogrammingatlas.com/node/999469#atlas-section-android-studio-new-class) | 6. How to create a Java file / class | 6. Cum creezi un fișier / o clasă Java |
+| [atlas-section-android-studio-refactor](https://ftcprogrammingatlas.com/node/999469#atlas-section-android-studio-refactor) | 7. Rename, move and delete — let the IDE help | 7. Rename, move și delete — lasă IDE-ul să te ajute |
+| [atlas-section-android-studio-switch-project](https://ftcprogrammingatlas.com/node/999469#atlas-section-android-studio-switch-project) | 8. How to switch the open project | 8. Cum schimbi proiectul deschis |
+| [atlas-section-android-studio-sync](https://ftcprogrammingatlas.com/node/999469#atlas-section-android-studio-sync) | 9. Gradle Sync and Indexing — do not rush to fix something that is still loading | 9. Gradle Sync și Indexing — nu te grăbi să repari ceva care încă se încarcă |
+| [atlas-section-android-studio-build-deploy](https://ftcprogrammingatlas.com/node/999469#atlas-section-android-studio-build-deploy) | 10. Build vs Run vs Deploy | 10. Build vs Run vs Deploy |
+| [atlas-section-android-studio-build](https://ftcprogrammingatlas.com/node/999469#atlas-section-android-studio-build) | Build | Build |
+| [atlas-section-android-studio-run](https://ftcprogrammingatlas.com/node/999469#atlas-section-android-studio-run) | Run | Run |
+| [atlas-section-android-studio-deploy](https://ftcprogrammingatlas.com/node/999469#atlas-section-android-studio-deploy) | Deploy | Deploy |
+| [atlas-section-android-studio-init-chain](https://ftcprogrammingatlas.com/node/999469#atlas-section-android-studio-init-chain) | Where did the path between Build and INIT stop? | Unde s-a oprit traseul dintre Build și INIT? |
+| [atlas-section-android-studio-selector](https://ftcprogrammingatlas.com/node/999469#atlas-section-android-studio-selector) | 11. Device selector — where you select the Control Hub | 11. Device selector — unde alegi Control Hub-ul |
+| [atlas-section-android-studio-adb-state](https://ftcprogrammingatlas.com/node/999469#atlas-section-android-studio-adb-state) | How to read the ADB command result | Cum citești rezultatul comenzii ADB? |
+| [atlas-section-android-studio-usb](https://ftcprogrammingatlas.com/node/999469#atlas-section-android-studio-usb) | 12. Deploy over USB | 12. Deploy prin USB |
+| [atlas-section-android-studio-wireless-adb](https://ftcprogrammingatlas.com/node/999469#atlas-section-android-studio-wireless-adb) | 13. Wireless ADB on REV Control Hub | 13. Wireless ADB pe REV Control Hub |
+| [atlas-section-android-studio-wireless-video](https://ftcprogrammingatlas.com/node/999469#atlas-section-android-studio-wireless-video) | Reference video: Wireless ADB | Videoclip de referință: Wireless ADB |
+| [atlas-section-android-studio-pair-wifi](https://ftcprogrammingatlas.com/node/999469#atlas-section-android-studio-pair-wifi) | 14. "Pair Devices Using Wi-Fi" in Android Studio is not the same flow | 14. „Pair Devices Using Wi-Fi” din Android Studio nu este același flow |
+| [atlas-section-android-studio-adb-plugin](https://ftcprogrammingatlas.com/node/999469#atlas-section-android-studio-adb-plugin) | 15. The ADB Wi-Fi plugin — optional but convenient | 15. Plugin-ul ADB Wi-Fi — opțional, dar comod |
+| [atlas-section-android-studio-terminal](https://ftcprogrammingatlas.com/node/999469#atlas-section-android-studio-terminal) | 16. The Android Studio Terminal | 16. Terminal-ul Android Studio |
+| [atlas-section-android-studio-build-window](https://ftcprogrammingatlas.com/node/999469#atlas-section-android-studio-build-window) | 17. Build tool window — the first place to look when compilation fails | 17. Build tool window — primul loc unde te uiți când nu compilează |
+| [atlas-section-android-studio-autocomplete](https://ftcprogrammingatlas.com/node/999469#atlas-section-android-studio-autocomplete) | 18. Autocomplete and Quick Fix — use the IDE | 18. Autocomplete și Quick Fix — folosește IDE-ul |
+| [atlas-section-android-studio-workflow](https://ftcprogrammingatlas.com/node/999469#atlas-section-android-studio-workflow) | 19. A healthy FTC workflow during a typical session | 19. Workflow FTC sănătos într-o sesiune normală |
+| [atlas-section-android-studio-mistakes](https://ftcprogrammingatlas.com/node/999469#atlas-section-android-studio-mistakes) | 20. Classic beginner mistakes | 20. Greșeli clasice de început |
+| [atlas-section-android-studio-sources](https://ftcprogrammingatlas.com/node/999469#atlas-section-android-studio-sources) | 21. Useful sources | 21. Surse utile |
+| [atlas-section-android-studio-illustrated](https://ftcprogrammingatlas.com/node/999469#atlas-section-android-studio-illustrated) | Illustrated manual | Manual ilustrat |
+| [atlas-section-android-studio-summary](https://ftcprogrammingatlas.com/node/999469#atlas-section-android-studio-summary) | Key takeaways | De reținut |
+| [atlas-section-android-studio-file-move](https://ftcprogrammingatlas.com/node/999469#atlas-section-android-studio-file-move) | After moving or copying TeamCode files from File Explorer | După ce muți sau copiezi fișiere TeamCode din File Explorer |
+| [atlas-section-android-studio-cse08](https://ftcprogrammingatlas.com/node/999469#atlas-section-android-studio-cse08) | CSE-08 — Developer Options, USB debugging and ADB authorization | CSE-08 — Developer Options, USB debugging și autorizarea ADB |
+| [atlas-section-android-studio-components](https://ftcprogrammingatlas.com/node/999469#atlas-section-android-studio-components) | 1. What each component does | 1. Ce face fiecare componentă |
+| [atlas-section-android-studio-platform-tools](https://ftcprogrammingatlas.com/node/999469#atlas-section-android-studio-platform-tools) | 2. Platform-Tools: start with the executable | 2. Platform-Tools: începe cu executabilul |
+| [atlas-section-android-studio-usb-preparation](https://ftcprogrammingatlas.com/node/999469#atlas-section-android-studio-usb-preparation) | 3. Preparing the USB connection | 3. Pregătirea conexiunii USB |
+| [atlas-section-android-studio-debugging](https://ftcprogrammingatlas.com/node/999469#atlas-section-android-studio-debugging) | 4. Build Number and USB debugging: conditional procedure | 4. Build Number și USB debugging: procedură condiționată |
+| [atlas-section-android-studio-authorize](https://ftcprogrammingatlas.com/node/999469#atlas-section-android-studio-authorize) | 5. Computer authorization | 5. Autorizarea calculatorului |
+| [atlas-section-android-studio-adb-read](https://ftcprogrammingatlas.com/node/999469#atlas-section-android-studio-adb-read) | 6. Read the state before the next command | 6. Citește starea înainte de următoarea comandă |
+| [atlas-section-android-studio-ftc-wireless](https://ftcprogrammingatlas.com/node/999469#atlas-section-android-studio-ftc-wireless) | 7. FTC-specific wireless ADB | 7. Wireless ADB specific FTC |
+| [atlas-section-android-studio-logcat](https://ftcprogrammingatlas.com/node/999469#atlas-section-android-studio-logcat) | 8. Collecting evidence: Logcat and bug report | 8. Colectarea dovezilor: Logcat și bug report |
+| [atlas-section-android-studio-experiment](https://ftcprogrammingatlas.com/node/999469#atlas-section-android-studio-experiment) | 9. Options that change the experiment | 9. Opțiuni care schimbă experimentul |
+| [atlas-section-android-studio-cse21](https://ftcprogrammingatlas.com/node/999469#atlas-section-android-studio-cse21) | CSE-21 — Android Debug Bridge: service workstation and USB connection | CSE-21 — Android Debug Bridge: stația de service și conexiunea USB |
+| [atlas-section-android-studio-adb-architecture](https://ftcprogrammingatlas.com/node/999469#atlas-section-android-studio-adb-architecture) | 1. The three components and two conceptual computers | 1. Cele trei componente și două calculatoare conceptuale |
+| [atlas-section-android-studio-tool-source](https://ftcprogrammingatlas.com/node/999469#atlas-section-android-studio-tool-source) | 2. Installation and package origin | 2. Instalarea și proveniența pachetului |
+| [atlas-section-android-studio-explicit-path](https://ftcprogrammingatlas.com/node/999469#atlas-section-android-studio-explicit-path) | 3. Explicit path first, then short name | 3. Mai întâi cale explicită, apoi nume scurt |
+| [atlas-section-android-studio-shells](https://ftcprogrammingatlas.com/node/999469#atlas-section-android-studio-shells) | 4. Current directory and differences between shells | 4. Directorul curent și diferențele dintre shell-uri |
+| [atlas-section-android-studio-path](https://ftcprogrammingatlas.com/node/999469#atlas-section-android-studio-path) | 5. PATH: name resolution, without reinstalling | 5. PATH: rezolvarea numelui, fără reinstalare |
+| [atlas-section-android-studio-multiple-adb](https://ftcprogrammingatlas.com/node/999469#atlas-section-android-studio-multiple-adb) | 6. Multiple ADB copies and Android Studio | 6. Mai multe copii ADB și Android Studio |
+| [atlas-section-android-studio-usb-authorize](https://ftcprogrammingatlas.com/node/999469#atlas-section-android-studio-usb-authorize) | 7. USB connection and authorization | 7. Conexiunea USB și autorizarea |
+| [atlas-section-android-studio-command-catalog](https://ftcprogrammingatlas.com/node/999469#atlas-section-android-studio-command-catalog) | 8. Minimum catalog: command, result, limit | 8. Catalogul minim: comandă, rezultat, limită |
+| [atlas-section-android-studio-server-recovery](https://ftcprogrammingatlas.com/node/999469#atlas-section-android-studio-server-recovery) | 9. Local server recovery | 9. Recuperarea serverului local |
+
+## Authored section index · Global node 999470
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-java-basics-intro](https://ftcprogrammingatlas.com/node/999470#atlas-section-java-basics-intro) | Java fundamentals for FTC | Bazele Java pentru FTC |
+| [atlas-section-java-basics-statements](https://ftcprogrammingatlas.com/node/999470#atlas-section-java-basics-statements) | 1. Statements, braces, and comments | 1. Instrucțiuni, acolade și comentarii |
+| [atlas-section-java-basics-types](https://ftcprogrammingatlas.com/node/999470#atlas-section-java-basics-types) | 2. Variables — values you give a name | 2. Variabile — valori cărora le dai un nume |
+| [atlas-section-java-basics-primitive-reference](https://ftcprogrammingatlas.com/node/999470#atlas-section-java-basics-primitive-reference) | Primitive vs reference types | Primitive vs reference types |
+| [atlas-section-java-basics-declaration](https://ftcprogrammingatlas.com/node/999470#atlas-section-java-basics-declaration) | 3. Declaration, initialization, and reassignment | 3. Declarație, inițializare și reasignare |
+| [atlas-section-java-basics-operators](https://ftcprogrammingatlas.com/node/999470#atlas-section-java-basics-operators) | 4. Operators | 4. Operatori |
+| [atlas-section-java-basics-numeric-semantics](https://ftcprogrammingatlas.com/node/999470#atlas-section-java-basics-numeric-semantics) | Numeric semantics: type, order and approximation | Semantica numerică: tip, ordine și aproximație |
+| [atlas-section-java-basics-casting](https://ftcprogrammingatlas.com/node/999470#atlas-section-java-basics-casting) | 5. Conversions and casting | 5. Conversii și casting |
+| [atlas-section-java-basics-condition](https://ftcprogrammingatlas.com/node/999470#atlas-section-java-basics-condition) | 6. if / else — the robot makes a decision | 6. if / else — robotul ia o decizie |
+| [atlas-section-java-basics-condition-order](https://ftcprogrammingatlas.com/node/999470#atlas-section-java-basics-condition-order) | Branch order matters | Ordinea ramurilor contează |
+| [atlas-section-java-basics-switch](https://ftcprogrammingatlas.com/node/999470#atlas-section-java-basics-switch) | 7. switch — multiple branches for the same value | 7. switch — mai multe ramuri pentru aceeași valoare |
+| [atlas-section-java-basics-fallthrough](https://ftcprogrammingatlas.com/node/999470#atlas-section-java-basics-fallthrough) | Why does break matter? | De ce break este important? |
+| [atlas-section-java-basics-loops](https://ftcprogrammingatlas.com/node/999470#atlas-section-java-basics-loops) | 8. Loops — repeating code | 8. Loop-uri — repetăm cod |
+| [atlas-section-java-basics-for](https://ftcprogrammingatlas.com/node/999470#atlas-section-java-basics-for) | for | for |
+| [atlas-section-java-basics-while](https://ftcprogrammingatlas.com/node/999470#atlas-section-java-basics-while) | while | while |
+| [atlas-section-java-basics-break-continue](https://ftcprogrammingatlas.com/node/999470#atlas-section-java-basics-break-continue) | break and continue | break și continue |
+| [atlas-section-java-basics-methods](https://ftcprogrammingatlas.com/node/999470#atlas-section-java-basics-methods) | 9. Methods — give a piece of logic a name | 9. Metode — dă un nume unei bucăți de logică |
+| [atlas-section-java-basics-scope](https://ftcprogrammingatlas.com/node/999470#atlas-section-java-basics-scope) | 10. Scope — where does a variable exist? | 10. Scope — unde există o variabilă? |
+| [atlas-section-java-basics-arrays](https://ftcprogrammingatlas.com/node/999470#atlas-section-java-basics-arrays) | 11. Arrays — multiple values of the same type | 11. Arrays — mai multe valori de același tip |
+| [atlas-section-java-basics-collections](https://ftcprogrammingatlas.com/node/999470#atlas-section-java-basics-collections) | 12. ArrayList — a list that can grow | 12. ArrayList — listă care poate crește |
+| [atlas-section-java-basics-boxing](https://ftcprogrammingatlas.com/node/999470#atlas-section-java-basics-boxing) | Why Integer and not int? | De ce Integer și nu int? |
+| [atlas-section-java-basics-classes](https://ftcprogrammingatlas.com/node/999470#atlas-section-java-basics-classes) | 13. Classes and objects | 13. Clase și obiecte |
+| [atlas-section-java-basics-access](https://ftcprogrammingatlas.com/node/999470#atlas-section-java-basics-access) | 14. public and private | 14. public și private |
+| [atlas-section-java-basics-static-final](https://ftcprogrammingatlas.com/node/999470#atlas-section-java-basics-static-final) | 15. static and final | 15. static și final |
+| [atlas-section-java-basics-final](https://ftcprogrammingatlas.com/node/999470#atlas-section-java-basics-final) | final | final |
+| [atlas-section-java-basics-static](https://ftcprogrammingatlas.com/node/999470#atlas-section-java-basics-static) | static | static |
+| [atlas-section-java-basics-enum](https://ftcprogrammingatlas.com/node/999470#atlas-section-java-basics-enum) | 16. enum — named states, not fragile strings | 16. enum — stări cu nume, nu String-uri fragile |
+| [atlas-section-java-basics-null](https://ftcprogrammingatlas.com/node/999470#atlas-section-java-basics-null) | 17. null | 17. null |
+| [atlas-section-java-basics-equality](https://ftcprogrammingatlas.com/node/999470#atlas-section-java-basics-equality) | 18. == and .equals() — once again, because it matters | 18. == și .equals() — încă o dată, fiindcă merită |
+| [atlas-section-java-basics-default-values](https://ftcprogrammingatlas.com/node/999470#atlas-section-java-basics-default-values) | Default values and an initialization pitfall | Valorile implicite și o capcană de inițializare |
+| [atlas-section-java-basics-reference-identity](https://ftcprogrammingatlas.com/node/999470#atlas-section-java-basics-reference-identity) | Two names can refer to the same object | Două nume pot indica același obiect |
+| [atlas-section-java-basics-servo-channel](https://ftcprogrammingatlas.com/node/999470#atlas-section-java-basics-servo-channel) | From a Java reference to a servo channel | De la o referință Java la canalul unui servo |
+| [atlas-section-java-basics-mistakes](https://ftcprogrammingatlas.com/node/999470#atlas-section-java-basics-mistakes) | 19. Common Java mistakes in FTC | 19. Greșeli Java care apar des în FTC |
+| [atlas-section-java-basics-structure](https://ftcprogrammingatlas.com/node/999470#atlas-section-java-basics-structure) | 20. How do you choose the appropriate structure? | 20. Cum alegi structura potrivită? |
+| [atlas-section-java-basics-desktop-example](https://ftcprogrammingatlas.com/node/999470#atlas-section-java-basics-desktop-example) | Complete example, without a robot | Exemplu complet, fără robot |
+| [atlas-section-java-basics-sources](https://ftcprogrammingatlas.com/node/999470#atlas-section-java-basics-sources) | Language sources | Surse pentru limbaj |
+| [atlas-section-java-basics-takeaways](https://ftcprogrammingatlas.com/node/999470#atlas-section-java-basics-takeaways) | Key takeaways | De reținut |
+
+## Authored section index · Global node 999471
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-opmode-intro](https://ftcprogrammingatlas.com/node/999471#atlas-section-opmode-intro) | OpModes in FTC | OpModes în FTC |
+| [atlas-section-opmode-lifecycle](https://ftcprogrammingatlas.com/node/999471#atlas-section-opmode-lifecycle) | 1. What is an OpMode? | 1. Ce este un OpMode? |
+| [atlas-section-opmode-annotations](https://ftcprogrammingatlas.com/node/999471#atlas-section-opmode-annotations) | 2. @TeleOp and @Autonomous | 2. @TeleOp și @Autonomous |
+| [atlas-section-opmode-annotation-example](https://ftcprogrammingatlas.com/node/999471#atlas-section-opmode-annotation-example) | What happens here? | Ce se întâmplă aici? |
+| [atlas-section-opmode-linear-mode](https://ftcprogrammingatlas.com/node/999471#atlas-section-opmode-linear-mode) | 3. LinearOpMode — the most intuitive model | 3. LinearOpMode — modelul cel mai intuitiv |
+| [atlas-section-opmode-autonomous-linear](https://ftcprogrammingatlas.com/node/999471#atlas-section-opmode-autonomous-linear) | 4. Autonomous does not require a different base class | 4. Autonomous nu înseamnă altă clasă de bază |
+| [atlas-section-opmode-linear-lifecycle](https://ftcprogrammingatlas.com/node/999471#atlas-section-opmode-linear-lifecycle) | 5. The lifecycle of a linear OpMode | 5. Lifecycle-ul unui linear OpMode |
+| [atlas-section-opmode-lifecycle-table](https://ftcprogrammingatlas.com/node/999471#atlas-section-opmode-lifecycle-table) | Which button do you press, and what code runs? | Ce buton apeși și ce cod rulează? |
+| [atlas-section-opmode-wait-start](https://ftcprogrammingatlas.com/node/999471#atlas-section-opmode-wait-start) | 6. waitForStart() | 6. waitForStart() |
+| [atlas-section-opmode-active](https://ftcprogrammingatlas.com/node/999471#atlas-section-opmode-active) | 7. opModeIsActive() | 7. opModeIsActive() |
+| [atlas-section-opmode-init-phase](https://ftcprogrammingatlas.com/node/999471#atlas-section-opmode-init-phase) | 8. What can you do during INIT? | 8. Ce faci în timpul INIT? |
+| [atlas-section-opmode-idle-sleep](https://ftcprogrammingatlas.com/node/999471#atlas-section-opmode-idle-sleep) | 9. idle() and sleep() | 9. idle() și sleep() |
+| [atlas-section-opmode-iterative-mode](https://ftcprogrammingatlas.com/node/999471#atlas-section-opmode-iterative-mode) | 10. Iterative OpMode | 10. Iterative OpMode |
+| [atlas-section-opmode-iterative-lifecycle](https://ftcprogrammingatlas.com/node/999471#atlas-section-opmode-iterative-lifecycle) | 11. The lifecycle of an iterative OpMode | 11. Lifecycle-ul unui iterative OpMode |
+| [atlas-section-opmode-deadline-observation](https://ftcprogrammingatlas.com/node/999471#atlas-section-opmode-deadline-observation) | A timer can expire between two iterations | Un cronometru poate expira între două iterații |
+| [atlas-section-opmode-comparison](https://ftcprogrammingatlas.com/node/999471#atlas-section-opmode-comparison) | 12. Linear vs iterative | 12. Linear vs iterative |
+| [atlas-section-opmode-linear-fit](https://ftcprogrammingatlas.com/node/999471#atlas-section-opmode-linear-fit) | LinearOpMode is very good when: | LinearOpMode este foarte bun când: |
+| [atlas-section-opmode-iterative-fit](https://ftcprogrammingatlas.com/node/999471#atlas-section-opmode-iterative-fit) | Iterative OpMode is very good when: | Iterative OpMode este foarte bun când: |
+| [atlas-section-opmode-disabled](https://ftcprogrammingatlas.com/node/999471#atlas-section-opmode-disabled) | 13. @Disabled — keep the test, hide it from the Driver Station | 13. @Disabled — păstrează testul, ascunde-l din Driver Station |
+| [atlas-section-opmode-annotation-metadata](https://ftcprogrammingatlas.com/node/999471#atlas-section-opmode-annotation-metadata) | 14. name and group | 14. name și group |
+| [atlas-section-opmode-preselect](https://ftcprogrammingatlas.com/node/999471#atlas-section-opmode-preselect) | 15. Preselect TeleOp | 15. Preselect TeleOp |
+| [atlas-section-opmode-override](https://ftcprogrammingatlas.com/node/999471#atlas-section-opmode-override) | 16. What does @Override mean? | 16. Ce înseamnă @Override? |
+| [atlas-section-opmode-extends](https://ftcprogrammingatlas.com/node/999471#atlas-section-opmode-extends) | 17. extends | 17. extends |
+| [atlas-section-opmode-stop-contract](https://ftcprogrammingatlas.com/node/999471#atlas-section-opmode-stop-contract) | 18. How do you stop an OpMode from code? | 18. Cum oprești un OpMode din cod? |
+| [atlas-section-opmode-teleop-auto](https://ftcprogrammingatlas.com/node/999471#atlas-section-opmode-teleop-auto) | 19. TeleOp and Autonomous are not "two languages" | 19. TeleOp și Autonomous nu sunt „două limbaje” |
+| [atlas-section-opmode-mistakes](https://ftcprogrammingatlas.com/node/999471#atlas-section-opmode-mistakes) | 20. Common mistakes in your first OpModes | 20. Greșeli clasice la primele OpModes |
+| [atlas-section-opmode-mental-model](https://ftcprogrammingatlas.com/node/999471#atlas-section-opmode-mental-model) | 21. The final mental model | 21. Modelul mental final |
+| [atlas-section-opmode-fragment-placement](https://ftcprogrammingatlas.com/node/999471#atlas-section-opmode-fragment-placement) | Where does a code fragment go? | Unde se pune un fragment? |
+| [atlas-section-opmode-takeaways](https://ftcprogrammingatlas.com/node/999471#atlas-section-opmode-takeaways) | Key takeaways | De reținut |
+| [atlas-section-opmode-early-stop](https://ftcprogrammingatlas.com/node/999471#atlas-section-opmode-early-stop) | Supplement — STOP before START and exiting loops | Completare — STOP înainte de START și ieșirea din bucle |
+| [atlas-section-opmode-sources](https://ftcprogrammingatlas.com/node/999471#atlas-section-opmode-sources) | Official sources | Surse oficiale |
+
+## Authored section index · Global node 999472
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-hardwaremap-intro](https://ftcprogrammingatlas.com/node/999472#atlas-section-hardwaremap-intro) | HardwareMap and hardware configuration | HardwareMap și configurarea hardware |
+| [atlas-section-hardwaremap-levels](https://ftcprogrammingatlas.com/node/999472#atlas-section-hardwaremap-levels) | 1. The three levels you must distinguish | 1. Cele trei niveluri pe care trebuie să le separi |
+| [atlas-section-hardwaremap-configuration](https://ftcprogrammingatlas.com/node/999472#atlas-section-hardwaremap-configuration) | 2. What is Robot Configuration? | 2. Ce este Robot Configuration? |
+| [atlas-section-hardwaremap-configuration-media](https://ftcprogrammingatlas.com/node/999472#atlas-section-hardwaremap-configuration-media) | What the mapping looks like in the configuration | Cum arată legătura în configurație |
+| [atlas-section-hardwaremap-mapping](https://ftcprogrammingatlas.com/node/999472#atlas-section-hardwaremap-mapping) | 3. hardwareMap | 3. hardwareMap |
+| [atlas-section-hardwaremap-names](https://ftcprogrammingatlas.com/node/999472#atlas-section-hardwaremap-names) | 4. The name in code must match exactly | 4. Numele din cod trebuie să fie exact |
+| [atlas-section-hardwaremap-name-conventions](https://ftcprogrammingatlas.com/node/999472#atlas-section-hardwaremap-name-conventions) | Device naming conventions | Convenții pentru numele dispozitivelor |
+| [atlas-section-hardwaremap-type](https://ftcprogrammingatlas.com/node/999472#atlas-section-hardwaremap-type) | 5. Why specify a type as well as a name? | 5. De ce există și tipul, nu doar numele? |
+| [atlas-section-hardwaremap-fields](https://ftcprogrammingatlas.com/node/999472#atlas-section-hardwaremap-fields) | 6. Declare hardware references as fields and map them in INIT | 6. Declară hardware-ul ca fields și mapează-l în INIT |
+| [atlas-section-hardwaremap-linear](https://ftcprogrammingatlas.com/node/999472#atlas-section-hardwaremap-linear) | Option A — LinearOpMode | Varianta A — LinearOpMode |
+| [atlas-section-hardwaremap-iterative](https://ftcprogrammingatlas.com/node/999472#atlas-section-hardwaremap-iterative) | Option B — iterative OpMode | Varianta B — iterative OpMode |
+| [atlas-section-hardwaremap-init](https://ftcprogrammingatlas.com/node/999472#atlas-section-hardwaremap-init) | 7. Map hardware during INIT, not in the loop | 7. Mapează hardware-ul în faza de INIT, nu în loop |
+| [atlas-section-hardwaremap-first-motor](https://ftcprogrammingatlas.com/node/999472#atlas-section-hardwaremap-first-motor) | 8. Your first motor — complete example | 8. Primul motor — exemplu complet |
+| [atlas-section-hardwaremap-first-servo](https://ftcprogrammingatlas.com/node/999472#atlas-section-hardwaremap-first-servo) | 9. Your first servo — complete example | 9. Primul servo — exemplu complet |
+| [atlas-section-hardwaremap-multiple-devices](https://ftcprogrammingatlas.com/node/999472#atlas-section-hardwaremap-multiple-devices) | 10. A real robot has many devices | 10. Un robot real are multe device-uri |
+| [atlas-section-hardwaremap-active-config](https://ftcprogrammingatlas.com/node/999472#atlas-section-hardwaremap-active-config) | 11. The active configuration matters | 11. Configurația activă contează |
+| [atlas-section-hardwaremap-physical-vs-logical](https://ftcprogrammingatlas.com/node/999472#atlas-section-hardwaremap-physical-vs-logical) | 12. Physical port vs logical name | 12. Port fizic vs nume logic |
+| [atlas-section-hardwaremap-identity-contract](https://ftcprogrammingatlas.com/node/999472#atlas-section-hardwaremap-identity-contract) | Three distinct device identities | Trei identități diferite ale unui dispozitiv |
+| [atlas-section-hardwaremap-wrong-wheel](https://ftcprogrammingatlas.com/node/999472#atlas-section-hardwaremap-wrong-wheel) | INIT succeeds, but a different wheel moves | INIT reușește, dar se mișcă altă roată |
+| [atlas-section-hardwaremap-rename](https://ftcprogrammingatlas.com/node/999472#atlas-section-hardwaremap-rename) | 13. What happens if you change the name? | 13. Ce se întâmplă dacă schimbi numele? |
+| [atlas-section-hardwaremap-get-tryget](https://ftcprogrammingatlas.com/node/999472#atlas-section-hardwaremap-get-tryget) | 14. get(...) vs tryGet(...) | 14. get(...) vs tryGet(...) |
+| [atlas-section-hardwaremap-init-telemetry](https://ftcprogrammingatlas.com/node/999472#atlas-section-hardwaremap-init-telemetry) | 15. Telemetry is your friend during INIT | 15. telemetry este prietenul tău în INIT |
+| [atlas-section-hardwaremap-missing](https://ftcprogrammingatlas.com/node/999472#atlas-section-hardwaremap-missing) | 16. Typical errors: "device not found" | 16. Erori tipice: „device not found” |
+| [atlas-section-hardwaremap-wrong-config](https://ftcprogrammingatlas.com/node/999472#atlas-section-hardwaremap-wrong-config) | 17. Incorrect configuration, correct code | 17. Configurație greșită, cod corect |
+| [atlas-section-hardwaremap-hardware-class](https://ftcprogrammingatlas.com/node/999472#atlas-section-hardwaremap-hardware-class) | 18. HardwareMap is not the same as a hardware class | 18. HardwareMap nu este același lucru cu Hardware class |
+| [atlas-section-hardwaremap-reuse](https://ftcprogrammingatlas.com/node/999472#atlas-section-hardwaremap-reuse) | 19. Do not keep mapping the same robot in every file | 19. Nu mapa același robot în fiecare fișier la infinit |
+| [atlas-section-hardwaremap-sources](https://ftcprogrammingatlas.com/node/999472#atlas-section-hardwaremap-sources) | 21. Useful official sources | 21. Surse oficiale utile |
+| [atlas-section-hardwaremap-takeaways](https://ftcprogrammingatlas.com/node/999472#atlas-section-hardwaremap-takeaways) | Key takeaways | De reținut |
+| [atlas-section-hardwaremap-media-sources](https://ftcprogrammingatlas.com/node/999472#atlas-section-hardwaremap-media-sources) | Sources for verification and media | Surse pentru verificare și media |
+
+## Authored section index · Global node 999475
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-gamepad-intro](https://ftcprogrammingatlas.com/node/999475#atlas-section-gamepad-intro) | Gamepad in FTC | Gamepad în FTC |
+| [atlas-section-gamepad-linear](https://ftcprogrammingatlas.com/node/999475#atlas-section-gamepad-linear) | 1. First control — LinearOpMode | 1. Primul control — LinearOpMode |
+| [atlas-section-gamepad-iterative](https://ftcprogrammingatlas.com/node/999475#atlas-section-gamepad-iterative) | 2. The same control — iterative OpMode | 2. Același control — iterative OpMode |
+| [atlas-section-gamepad-analog](https://ftcprogrammingatlas.com/node/999475#atlas-section-gamepad-analog) | 3. Analog sticks | 3. Sticks analogice |
+| [atlas-section-gamepad-y-axis](https://ftcprogrammingatlas.com/node/999475#atlas-section-gamepad-y-axis) | Why is there a minus sign on Y? | De ce apare minus la Y? |
+| [atlas-section-gamepad-normalization](https://ftcprogrammingatlas.com/node/999475#atlas-section-gamepad-normalization) | 4. Power normalization | 4. Normalizarea puterilor |
+| [atlas-section-gamepad-buttons](https://ftcprogrammingatlas.com/node/999475#atlas-section-gamepad-buttons) | 5. Digital buttons | 5. Butoane digitale |
+| [atlas-section-gamepad-held-vs-once](https://ftcprogrammingatlas.com/node/999475#atlas-section-gamepad-held-vs-once) | 6. Held vs pressed once | 6. Held vs pressed once |
+| [atlas-section-gamepad-held](https://ftcprogrammingatlas.com/node/999475#atlas-section-gamepad-held) | Held behavior | Held behavior |
+| [atlas-section-gamepad-once](https://ftcprogrammingatlas.com/node/999475#atlas-section-gamepad-once) | Pressed-once behavior | Pressed-once behavior |
+| [atlas-section-gamepad-rising-edge](https://ftcprogrammingatlas.com/node/999475#atlas-section-gamepad-rising-edge) | 7. Rising edge | 7. Rising edge |
+| [atlas-section-gamepad-short-press](https://ftcprogrammingatlas.com/node/999475#atlas-section-gamepad-short-press) | A short press can fall between two readings | O apăsare scurtă poate cădea între două citiri |
+| [atlas-section-gamepad-event-contract](https://ftcprogrammingatlas.com/node/999475#atlas-section-gamepad-event-contract) | SDK-latched events and consumption | Evenimentele memorate de SDK și consumarea lor |
+| [atlas-section-gamepad-toggle](https://ftcprogrammingatlas.com/node/999475#atlas-section-gamepad-toggle) | 8. Toggle logic | 8. Toggle logic |
+| [atlas-section-gamepad-triggers](https://ftcprogrammingatlas.com/node/999475#atlas-section-gamepad-triggers) | 9. Triggers are analog | 9. Triggers sunt analogice |
+| [atlas-section-gamepad-gamepads](https://ftcprogrammingatlas.com/node/999475#atlas-section-gamepad-gamepads) | 10. gamepad1 and gamepad2 | 10. gamepad1 și gamepad2 |
+| [atlas-section-gamepad-assignment](https://ftcprogrammingatlas.com/node/999475#atlas-section-gamepad-assignment) | 11. Gamepad assignment | 11. Gamepad assignment |
+| [atlas-section-gamepad-deadzone](https://ftcprogrammingatlas.com/node/999475#atlas-section-gamepad-deadzone) | 12. Deadzone | 12. Deadzone |
+| [atlas-section-gamepad-shaping](https://ftcprogrammingatlas.com/node/999475#atlas-section-gamepad-shaping) | 13. Input shaping | 13. Input shaping |
+| [atlas-section-gamepad-slow-mode](https://ftcprogrammingatlas.com/node/999475#atlas-section-gamepad-slow-mode) | 14. Slow mode | 14. Slow mode |
+| [atlas-section-gamepad-aliases](https://ftcprogrammingatlas.com/node/999475#atlas-section-gamepad-aliases) | 15. Xbox vs PlayStation naming | 15. Xbox vs PlayStation naming |
+| [atlas-section-gamepad-rumble](https://ftcprogrammingatlas.com/node/999475#atlas-section-gamepad-rumble) | 16. Rumble / haptic feedback | 16. Rumble / haptic feedback |
+| [atlas-section-gamepad-decoupling](https://ftcprogrammingatlas.com/node/999475#atlas-section-gamepad-decoupling) | 17. Do not connect everything directly to buttons | 17. Nu lega totul direct de butoane |
+| [atlas-section-gamepad-friendly-controls](https://ftcprogrammingatlas.com/node/999475#atlas-section-gamepad-friendly-controls) | 18. Driver-friendly controls | 18. Driver-friendly controls |
+| [atlas-section-gamepad-errors](https://ftcprogrammingatlas.com/node/999475#atlas-section-gamepad-errors) | 19. Common mistakes | 19. Greșeli clasice |
+| [atlas-section-gamepad-sources](https://ftcprogrammingatlas.com/node/999475#atlas-section-gamepad-sources) | 20. Useful official sources | 20. Surse oficiale utile |
+| [atlas-section-gamepad-takeaways](https://ftcprogrammingatlas.com/node/999475#atlas-section-gamepad-takeaways) | Key takeaways | De reținut |
+| [atlas-section-gamepad-reconnect](https://ftcprogrammingatlas.com/node/999475#atlas-section-gamepad-reconnect) | Supplement — pressing edge, reconnection and rearming | Completare — front de apăsare, reconectare și rearmare |
+| [atlas-section-gamepad-reconnect-sources](https://ftcprogrammingatlas.com/node/999475#atlas-section-gamepad-reconnect-sources) | Official sources | Surse oficiale |
+| [atlas-section-gamepad-verified-sources](https://ftcprogrammingatlas.com/node/999475#atlas-section-gamepad-verified-sources) | References for the verified examples | Referințe pentru exemplele verificate |
+
+## Authored section index · Global node 999476
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-telemetry-intro](https://ftcprogrammingatlas.com/node/999476#atlas-section-telemetry-intro) | Telemetry and debugging in FTC | Telemetry și debugging în FTC |
+| [atlas-section-telemetry-linear](https://ftcprogrammingatlas.com/node/999476#atlas-section-telemetry-linear) | 1. Telemetry in a LinearOpMode | 1. Telemetry într-un LinearOpMode |
+| [atlas-section-telemetry-iterative](https://ftcprogrammingatlas.com/node/999476#atlas-section-telemetry-iterative) | 2. Telemetry in an iterative OpMode | 2. Telemetry într-un iterative OpMode |
+| [atlas-section-telemetry-add-data](https://ftcprogrammingatlas.com/node/999476#atlas-section-telemetry-add-data) | 3. addData() | 3. addData() |
+| [atlas-section-telemetry-formatting](https://ftcprogrammingatlas.com/node/999476#atlas-section-telemetry-formatting) | 4. Formatting values | 4. Formatarea valorilor |
+| [atlas-section-telemetry-add-line](https://ftcprogrammingatlas.com/node/999476#atlas-section-telemetry-add-line) | 5. addLine() and grouping information | 5. addLine() și gruparea informației |
+| [atlas-section-telemetry-auto-clear](https://ftcprogrammingatlas.com/node/999476#atlas-section-telemetry-auto-clear) | 6. Auto-clear | 6. Auto-clear |
+| [atlas-section-telemetry-transmission](https://ftcprogrammingatlas.com/node/999476#atlas-section-telemetry-transmission) | 7. Telemetry is not transmitted on every iteration | 7. Telemetry nu este transmisă la fiecare iterație |
+| [atlas-section-telemetry-update-contract](https://ftcprogrammingatlas.com/node/999476#atlas-section-telemetry-update-contract) | What update() does and does not guarantee | Ce garantează și ce nu garantează update() |
+| [atlas-section-telemetry-short-events](https://ftcprogrammingatlas.com/node/999476#atlas-section-telemetry-short-events) | How can you tell whether a short event occurred? | Cum afli dacă un eveniment scurt s-a produs? |
+| [atlas-section-telemetry-signal-selection](https://ftcprogrammingatlas.com/node/999476#atlas-section-telemetry-signal-selection) | 8. What is worth putting in telemetry? | 8. Ce merită pus în telemetry? |
+| [atlas-section-telemetry-loop-time](https://ftcprogrammingatlas.com/node/999476#atlas-section-telemetry-loop-time) | 9. Measuring loop time | 9. Măsurarea loop time |
+| [atlas-section-telemetry-frequency](https://ftcprogrammingatlas.com/node/999476#atlas-section-telemetry-frequency) | 10. Loop frequency is not a guaranteed constant | 10. Loop frequency nu este o constantă garantată |
+| [atlas-section-telemetry-telemetry-log](https://ftcprogrammingatlas.com/node/999476#atlas-section-telemetry-telemetry-log) | 11. Telemetry log | 11. Telemetry log |
+| [atlas-section-telemetry-robotlog](https://ftcprogrammingatlas.com/node/999476#atlas-section-telemetry-robotlog) | 12. RobotLog | 12. RobotLog |
+| [atlas-section-telemetry-log-levels](https://ftcprogrammingatlas.com/node/999476#atlas-section-telemetry-log-levels) | 13. Log levels | 13. Niveluri de log |
+| [atlas-section-telemetry-logcat](https://ftcprogrammingatlas.com/node/999476#atlas-section-telemetry-logcat) | 14. Android Studio Logcat | 14. Android Studio Logcat |
+| [atlas-section-telemetry-rate](https://ftcprogrammingatlas.com/node/999476#atlas-section-telemetry-rate) | 15. Do not flood the logs in every loop | 15. Nu spama logurile în fiecare loop |
+| [atlas-section-telemetry-files](https://ftcprogrammingatlas.com/node/999476#atlas-section-telemetry-files) | 16. FTC Robot Controller log files | 16. FTC Robot Controller log files |
+| [atlas-section-telemetry-timestamps](https://ftcprogrammingatlas.com/node/999476#atlas-section-telemetry-timestamps) | 17. Timestamps matter | 17. Timestamp-urile contează |
+| [atlas-section-telemetry-adb](https://ftcprogrammingatlas.com/node/999476#atlas-section-telemetry-adb) | 18. ADB for logs | 18. ADB pentru loguri |
+| [atlas-section-telemetry-breakpoints](https://ftcprogrammingatlas.com/node/999476#atlas-section-telemetry-breakpoints) | 19. Breakpoints and the debugger | 19. Breakpoints și debugger |
+| [atlas-section-telemetry-hypotheses](https://ftcprogrammingatlas.com/node/999476#atlas-section-telemetry-hypotheses) | 20. Debugging through hypotheses, not chaos | 20. Debugging prin ipoteze, nu prin haos |
+| [atlas-section-telemetry-motor](https://ftcprogrammingatlas.com/node/999476#atlas-section-telemetry-motor) | 21. What do I check when the motor does not move? | 21. Ce verific când motorul nu se mișcă? |
+| [atlas-section-telemetry-autonomous](https://ftcprogrammingatlas.com/node/999476#atlas-section-telemetry-autonomous) | 22. What do I check when Autonomous "gets stuck"? | 22. Ce verific când Autonomous-ul „se blochează”? |
+| [atlas-section-telemetry-errors](https://ftcprogrammingatlas.com/node/999476#atlas-section-telemetry-errors) | 23. Common mistakes | 23. Greșeli clasice |
+| [atlas-section-telemetry-sources](https://ftcprogrammingatlas.com/node/999476#atlas-section-telemetry-sources) | 24. Useful official sources | 24. Surse oficiale utile |
+| [atlas-section-telemetry-takeaways](https://ftcprogrammingatlas.com/node/999476#atlas-section-telemetry-takeaways) | Key takeaways | De reținut |
+| [atlas-section-telemetry-verified-sources](https://ftcprogrammingatlas.com/node/999476#atlas-section-telemetry-verified-sources) | References for the verified examples | Referințe pentru exemplele verificate |
+
+## Authored section index · Global node 999480
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-robot-architecture-intro](https://ftcprogrammingatlas.com/node/999480#atlas-section-robot-architecture-intro) | FTC code architecture — hardware classes and subsystems | Arhitectura codului FTC — hardware classes și subsystems |
+| [atlas-section-robot-architecture-problem](https://ftcprogrammingatlas.com/node/999480#atlas-section-robot-architecture-problem) | 1. What problem are we solving? | 1. Ce problemă rezolvăm? |
+| [atlas-section-robot-architecture-hardware](https://ftcprogrammingatlas.com/node/999480#atlas-section-robot-architecture-hardware) | 2. The first level — a hardware class | 2. Primul nivel — hardware class |
+| [atlas-section-robot-architecture-constructor](https://ftcprogrammingatlas.com/node/999480#atlas-section-robot-architecture-constructor) | 3. Constructor + HardwareMap | 3. Constructor + HardwareMap |
+| [atlas-section-robot-architecture-linear-mapping](https://ftcprogrammingatlas.com/node/999480#atlas-section-robot-architecture-linear-mapping) | 4. A hardware class in a LinearOpMode | 4. Hardware class într-un LinearOpMode |
+| [atlas-section-robot-architecture-iterative-mapping](https://ftcprogrammingatlas.com/node/999480#atlas-section-robot-architecture-iterative-mapping) | 5. A hardware class in an iterative OpMode | 5. Hardware class într-un iterative OpMode |
+| [atlas-section-robot-architecture-hardware-vs-subsystem](https://ftcprogrammingatlas.com/node/999480#atlas-section-robot-architecture-hardware-vs-subsystem) | 6. A hardware class is not yet a subsystem | 6. Hardware class nu este încă subsystem |
+| [atlas-section-robot-architecture-subsystem](https://ftcprogrammingatlas.com/node/999480#atlas-section-robot-architecture-subsystem) | 7. What is a subsystem? | 7. Ce este un subsystem? |
+| [atlas-section-robot-architecture-drive](https://ftcprogrammingatlas.com/node/999480#atlas-section-robot-architecture-drive) | 8. DriveSubsystem | 8. DriveSubsystem |
+| [atlas-section-robot-architecture-encapsulation](https://ftcprogrammingatlas.com/node/999480#atlas-section-robot-architecture-encapsulation) | 9. Encapsulation | 9. Encapsulation |
+| [atlas-section-robot-architecture-intake](https://ftcprogrammingatlas.com/node/999480#atlas-section-robot-architecture-intake) | 10. IntakeSubsystem | 10. IntakeSubsystem |
+| [atlas-section-robot-architecture-lift](https://ftcprogrammingatlas.com/node/999480#atlas-section-robot-architecture-lift) | 11. LiftSubsystem | 11. LiftSubsystem |
+| [atlas-section-robot-architecture-constants](https://ftcprogrammingatlas.com/node/999480#atlas-section-robot-architecture-constants) | 12. Constants belong where they make sense | 12. Constantele aparțin unde au sens |
+| [atlas-section-robot-architecture-teleop](https://ftcprogrammingatlas.com/node/999480#atlas-section-robot-architecture-teleop) | 13. A TeleOp composed of subsystems | 13. Un TeleOp compus din subsystems |
+| [atlas-section-robot-architecture-gamepad](https://ftcprogrammingatlas.com/node/999480#atlas-section-robot-architecture-gamepad) | 14. Should the gamepad be inside the subsystem? | 14. Gamepad-ul trebuie să stea în subsystem? |
+| [atlas-section-robot-architecture-autonomy](https://ftcprogrammingatlas.com/node/999480#atlas-section-robot-architecture-autonomy) | 15. Why does separation help Autonomous? | 15. De ce separarea ajută Autonomous? |
+| [atlas-section-robot-architecture-clients](https://ftcprogrammingatlas.com/node/999480#atlas-section-robot-architecture-clients) | 16. TeleOp and Autonomous become clients of the subsystem | 16. TeleOp și Autonomous devin clienți ai subsystem-ului |
+| [atlas-section-robot-architecture-simplicity](https://ftcprogrammingatlas.com/node/999480#atlas-section-robot-architecture-simplicity) | 17. Do not create a class for every line | 17. Nu face o clasă pentru orice linie |
+| [atlas-section-robot-architecture-responsibility](https://ftcprogrammingatlas.com/node/999480#atlas-section-robot-architecture-responsibility) | 18. Single Responsibility Principle | 18. Single Responsibility Principle |
+| [atlas-section-robot-architecture-architecture-options](https://ftcprogrammingatlas.com/node/999480#atlas-section-robot-architecture-architecture-options) | 19. Hardware class vs subsystem architecture | 19. Hardware class vs subsystem architecture |
+| [atlas-section-robot-architecture-central-hardware](https://ftcprogrammingatlas.com/node/999480#atlas-section-robot-architecture-central-hardware) | Central hardware class | Hardware class centrală |
+| [atlas-section-robot-architecture-subsystems](https://ftcprogrammingatlas.com/node/999480#atlas-section-robot-architecture-subsystems) | Subsystems | Subsystems |
+| [atlas-section-robot-architecture-hybrid](https://ftcprogrammingatlas.com/node/999480#atlas-section-robot-architecture-hybrid) | 20. Hybrid model | 20. Model hibrid |
+| [atlas-section-robot-architecture-static-hardware](https://ftcprogrammingatlas.com/node/999480#atlas-section-robot-architecture-static-hardware) | 21. Do not make hardware static merely to make it easy to access | 21. Nu folosi static pentru hardware doar ca să fie ușor accesibil |
+| [atlas-section-robot-architecture-injection](https://ftcprogrammingatlas.com/node/999480#atlas-section-robot-architecture-injection) | 22. Constructor injection | 22. Constructor injection |
+| [atlas-section-robot-architecture-recreate](https://ftcprogrammingatlas.com/node/999480#atlas-section-robot-architecture-recreate) | 23. Do not recreate the subsystem in the loop | 23. Nu recrea subsystem-ul în loop |
+| [atlas-section-robot-architecture-state](https://ftcprogrammingatlas.com/node/999480#atlas-section-robot-architecture-state) | 24. Subsystem state | 24. State-ul subsystem-ului |
+| [atlas-section-robot-architecture-update-contract](https://ftcprogrammingatlas.com/node/999480#atlas-section-robot-architecture-update-contract) | 25. update() | 25. update() |
+| [atlas-section-robot-architecture-ownership](https://ftcprogrammingatlas.com/node/999480#atlas-section-robot-architecture-ownership) | Two servos tuned from Dashboard with a single write path | Două servo-uri reglate din Dashboard, cu o singură cale de scriere |
+| [atlas-section-robot-architecture-intent](https://ftcprogrammingatlas.com/node/999480#atlas-section-robot-architecture-intent) | 26. Methods should express intent | 26. Methods trebuie să exprime intenție |
+| [atlas-section-robot-architecture-opmode-responsibilities](https://ftcprogrammingatlas.com/node/999480#atlas-section-robot-architecture-opmode-responsibilities) | 27. What belongs in the OpMode? | 27. Ce punem în OpMode? |
+| [atlas-section-robot-architecture-subsystem-responsibilities](https://ftcprogrammingatlas.com/node/999480#atlas-section-robot-architecture-subsystem-responsibilities) | 28. What belongs in the subsystem? | 28. Ce punem în subsystem? |
+| [atlas-section-robot-architecture-ftclib](https://ftcprogrammingatlas.com/node/999480#atlas-section-robot-architecture-ftclib) | 29. Do not confuse a generic subsystem with an FTCLib Subsystem | 29. Nu confunda subsystem-ul generic cu FTCLib Subsystem |
+| [atlas-section-robot-architecture-packages](https://ftcprogrammingatlas.com/node/999480#atlas-section-robot-architecture-packages) | 30. Package structure | 30. Package structure |
+| [atlas-section-robot-architecture-mistakes](https://ftcprogrammingatlas.com/node/999480#atlas-section-robot-architecture-mistakes) | 31. Common mistakes | 31. Greșeli clasice |
+| [atlas-section-robot-architecture-quality](https://ftcprogrammingatlas.com/node/999480#atlas-section-robot-architecture-quality) | 32. How do you know the architecture is becoming good? | 32. Cum știi că arhitectura începe să fie bună? |
+| [atlas-section-robot-architecture-takeaways](https://ftcprogrammingatlas.com/node/999480#atlas-section-robot-architecture-takeaways) | Key takeaways | De reținut |
+| [atlas-section-robot-architecture-shutdown](https://ftcprogrammingatlas.com/node/999480#atlas-section-robot-architecture-shutdown) | Before moving: one owner, one reference, one timeout | Înainte de mișcare: un owner, o referință, un timeout |
+| [atlas-section-robot-architecture-sources](https://ftcprogrammingatlas.com/node/999480#atlas-section-robot-architecture-sources) | Sources for the practical checks | Surse pentru verificările practice |
+
+## Authored section index · Global node 999481
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-state-machine-intro](https://ftcprogrammingatlas.com/node/999481#atlas-section-state-machine-intro) | State machines in FTC | State machines în FTC |
+| [atlas-section-state-machine-components](https://ftcprogrammingatlas.com/node/999481#atlas-section-state-machine-components) | 1. The three basic components | 1. Cele trei componente de bază |
+| [atlas-section-state-machine-iterative-example](https://ftcprogrammingatlas.com/node/999481#atlas-section-state-machine-iterative-example) | 2. Your first state machine — iterative OpMode | 2. Prima state machine — iterative OpMode |
+| [atlas-section-state-machine-linear-example](https://ftcprogrammingatlas.com/node/999481#atlas-section-state-machine-linear-example) | 3. State machine — LinearOpMode | 3. State machine — LinearOpMode |
+| [atlas-section-state-machine-enum](https://ftcprogrammingatlas.com/node/999481#atlas-section-state-machine-enum) | 4. Why use an enum rather than an int? | 4. De ce enum și nu int? |
+| [atlas-section-state-machine-sleep](https://ftcprogrammingatlas.com/node/999481#atlas-section-state-machine-sleep) | 5. The problem with sleep() | 5. Problema sleep() |
+| [atlas-section-state-machine-timed-sequence](https://ftcprogrammingatlas.com/node/999481#atlas-section-state-machine-timed-sequence) | 6. Non-blocking timed sequence | 6. Timed sequence non-blocking |
+| [atlas-section-state-machine-state-entry-time](https://ftcprogrammingatlas.com/node/999481#atlas-section-state-machine-state-entry-time) | 7. State entry time | 7. State entry time |
+| [atlas-section-state-machine-time-references](https://ftcprogrammingatlas.com/node/999481#atlas-section-state-machine-time-references) | A minimum duration and a fixed window have different time references | Durata minimă și fereastra fixă au repere diferite |
+| [atlas-section-state-machine-entry-actions](https://ftcprogrammingatlas.com/node/999481#atlas-section-state-machine-entry-actions) | 8. Entry actions | 8. Entry actions |
+| [atlas-section-state-machine-gamepad-edge](https://ftcprogrammingatlas.com/node/999481#atlas-section-state-machine-gamepad-edge) | 9. Gamepad edge → state request | 9. Gamepad edge → state request |
+| [atlas-section-state-machine-mechanism](https://ftcprogrammingatlas.com/node/999481#atlas-section-state-machine-mechanism) | 10. State machine for a real mechanism | 10. State machine pentru un mecanism real |
+| [atlas-section-state-machine-presets](https://ftcprogrammingatlas.com/node/999481#atlas-section-state-machine-presets) | 11. State machine vs preset | 11. State machine vs preset |
+| [atlas-section-state-machine-subsystem](https://ftcprogrammingatlas.com/node/999481#atlas-section-state-machine-subsystem) | 12. State machine inside a subsystem | 12. State machine în subsystem |
+| [atlas-section-state-machine-request-update](https://ftcprogrammingatlas.com/node/999481#atlas-section-state-machine-request-update) | 13. request() vs update() | 13. request() vs update() |
+| [atlas-section-state-machine-autonomous](https://ftcprogrammingatlas.com/node/999481#atlas-section-state-machine-autonomous) | 14. Autonomous with a state machine | 14. Autonomous cu state machine |
+| [atlas-section-state-machine-transition-conditions](https://ftcprogrammingatlas.com/node/999481#atlas-section-state-machine-transition-conditions) | 15. Transition conditions | 15. Transition conditions |
+| [atlas-section-state-machine-timeouts](https://ftcprogrammingatlas.com/node/999481#atlas-section-state-machine-timeouts) | 16. Timeouts | 16. Timeouts |
+| [atlas-section-state-machine-fault](https://ftcprogrammingatlas.com/node/999481#atlas-section-state-machine-fault) | 17. FAULT state | 17. FAULT state |
+| [atlas-section-state-machine-terminal](https://ftcprogrammingatlas.com/node/999481#atlas-section-state-machine-terminal) | 18. Terminal states | 18. Terminal states |
+| [atlas-section-state-machine-transition-chain](https://ftcprogrammingatlas.com/node/999481#atlas-section-state-machine-transition-chain) | 19. Do not unintentionally chain transitions in the same iteration | 19. Nu face transition chain în aceeași iterație fără intenție |
+| [atlas-section-state-machine-switch](https://ftcprogrammingatlas.com/node/999481#atlas-section-state-machine-switch) | 20. switch(state) should be easy to read | 20. switch(state) trebuie să fie ușor de citit |
+| [atlas-section-state-machine-booleans](https://ftcprogrammingatlas.com/node/999481#atlas-section-state-machine-booleans) | 21. State machine vs many booleans | 21. State machine vs multe booleans |
+| [atlas-section-state-machine-application](https://ftcprogrammingatlas.com/node/999481#atlas-section-state-machine-application) | 22. A state machine does not necessarily mean Autonomous | 22. State machine nu înseamnă neapărat Autonomous |
+| [atlas-section-state-machine-override](https://ftcprogrammingatlas.com/node/999481#atlas-section-state-machine-override) | 23. State machine and driver override | 23. State machine și driver override |
+| [atlas-section-state-machine-telemetry](https://ftcprogrammingatlas.com/node/999481#atlas-section-state-machine-telemetry) | 24. State machine and telemetry | 24. State machine și telemetry |
+| [atlas-section-state-machine-diagrams](https://ftcprogrammingatlas.com/node/999481#atlas-section-state-machine-diagrams) | 25. State diagrams | 25. State diagrams |
+| [atlas-section-state-machine-subsystems](https://ftcprogrammingatlas.com/node/999481#atlas-section-state-machine-subsystems) | 26. State machine and subsystems | 26. State machine și subsystems |
+| [atlas-section-state-machine-mistakes](https://ftcprogrammingatlas.com/node/999481#atlas-section-state-machine-mistakes) | 27. Common mistakes | 27. Greșeli clasice |
+| [atlas-section-state-machine-simple-case](https://ftcprogrammingatlas.com/node/999481#atlas-section-state-machine-simple-case) | 28. When do you NOT need a state machine? | 28. Când NU ai nevoie de state machine? |
+| [atlas-section-state-machine-takeaways](https://ftcprogrammingatlas.com/node/999481#atlas-section-state-machine-takeaways) | Key takeaways | De reținut |
+| [atlas-section-state-machine-confirmation](https://ftcprogrammingatlas.com/node/999481#atlas-section-state-machine-confirmation) | Request, motion and confirmation are different states | Cerere, mișcare și confirmare sunt stări diferite |
+| [atlas-section-state-machine-sources](https://ftcprogrammingatlas.com/node/999481#atlas-section-state-machine-sources) | Sources for the practical checks | Surse pentru verificările practice |
+
+## Authored section index · Global node 999513
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-github-pr-intro](https://ftcprogrammingatlas.com/node/999513#atlas-section-github-pr-intro) | GitHub PR Workflow — branches, review, merge and rollback | GitHub PR Workflow — branches, review, merge și rollback |
+| [atlas-section-github-pr-objectives](https://ftcprogrammingatlas.com/node/999513#atlas-section-github-pr-objectives) | What you will know at the end | Ce vei ști la final |
+| [atlas-section-github-pr-prerequisites](https://ftcprogrammingatlas.com/node/999513#atlas-section-github-pr-prerequisites) | Prerequisites | Prerechizite |
+| [atlas-section-github-pr-branch](https://ftcprogrammingatlas.com/node/999513#atlas-section-github-pr-branch) | 1. Branch scope | 1. Branch scope |
+| [atlas-section-github-pr-anatomy](https://ftcprogrammingatlas.com/node/999513#atlas-section-github-pr-anatomy) | 2. PR anatomy | 2. PR anatomy |
+| [atlas-section-github-pr-head-review](https://ftcprogrammingatlas.com/node/999513#atlas-section-github-pr-head-review) | Exact revision of evidence and review | Revizia exactă a dovezilor și a review-ului |
+| [atlas-section-github-pr-integration](https://ftcprogrammingatlas.com/node/999513#atlas-section-github-pr-integration) | 3. Compile ≠ integration | 3. Compile ≠ integration |
+| [atlas-section-github-pr-rollback](https://ftcprogrammingatlas.com/node/999513#atlas-section-github-pr-rollback) | 4. Rollback | 4. Rollback |
+| [atlas-section-github-pr-terms](https://ftcprogrammingatlas.com/node/999513#atlas-section-github-pr-terms) | Terms and units | Termeni și unități |
+| [atlas-section-github-pr-example](https://ftcprogrammingatlas.com/node/999513#atlas-section-github-pr-example) | Worked example — HYPOTHETICAL EXAMPLE | Exemplu calculat — EXEMPLU IPOTETIC |
+| [atlas-section-github-pr-snippet](https://ftcprogrammingatlas.com/node/999513#atlas-section-github-pr-snippet) | Snippet — DOCUMENTATION | Snippet — DOCUMENTARE |
+| [atlas-section-github-pr-symptoms](https://ftcprogrammingatlas.com/node/999513#atlas-section-github-pr-symptoms) | Diagnostics: symptom → cause → check → remedy | Diagnostic: simptom → cauză → verificare → remediere |
+| [atlas-section-github-pr-limitations](https://ftcprogrammingatlas.com/node/999513#atlas-section-github-pr-limitations) | When NOT to use this / when not to draw this conclusion | Când NU folosești / când nu tragi concluzia asta |
+| [atlas-section-github-pr-summary](https://ftcprogrammingatlas.com/node/999513#atlas-section-github-pr-summary) | What to remember | Ce să îți notezi |
+| [atlas-section-github-pr-sources](https://ftcprogrammingatlas.com/node/999513#atlas-section-github-pr-sources) | Original sources and further reading | Surse originale și lectură suplimentară |
+| [atlas-section-github-pr-verifiable](https://ftcprogrammingatlas.com/node/999513#atlas-section-github-pr-verifiable) | A PR that a teammate can verify | Un PR care poate fi verificat de un coleg |
+| [atlas-section-github-pr-replay](https://ftcprogrammingatlas.com/node/999513#atlas-section-github-pr-replay) | Compare the baseline, PR and revert on the same replay | Compară versiunea de bază, PR-ul și revert-ul pe același replay |
+| [atlas-section-github-pr-practical-sources](https://ftcprogrammingatlas.com/node/999513#atlas-section-github-pr-practical-sources) | Sources for the practical checks | Surse pentru verificările practice |
+| [atlas-section-github-pr-feature-branch](https://ftcprogrammingatlas.com/node/999513#atlas-section-github-pr-feature-branch) | Feature branch workflow | Feature branch workflow |
+| [atlas-section-github-pr-template](https://ftcprogrammingatlas.com/node/999513#atlas-section-github-pr-template) | FTC pull request template | FTC pull request template |
+| [atlas-section-github-pr-revert](https://ftcprogrammingatlas.com/node/999513#atlas-section-github-pr-revert) | Explicit rollback with git revert | Explicit rollback with git revert |
+| [atlas-section-github-pr-revert-ui](https://ftcprogrammingatlas.com/node/999513#atlas-section-github-pr-revert-ui) | GitHub — where to find Revert in a PR | GitHub — unde găsești Revert într-un PR |
+| [atlas-section-github-pr-android-studio](https://ftcprogrammingatlas.com/node/999513#atlas-section-github-pr-android-studio) | GitHub workflow in Android Studio | Flux GitHub în Android Studio |
+| [atlas-section-github-pr-clone](https://ftcprogrammingatlas.com/node/999513#atlas-section-github-pr-clone) | 1. Your first clone and the correct folder | 1. Prima clonă și folderul corect |
+| [atlas-section-github-pr-small-branch](https://ftcprogrammingatlas.com/node/999513#atlas-section-github-pr-small-branch) | 2. A small change on a branch | 2. O modificare mică pe un branch |
+| [atlas-section-github-pr-compile](https://ftcprogrammingatlas.com/node/999513#atlas-section-github-pr-compile) | 3. Compile and open the pull request | 3. Compilează și deschide pull request-ul |
+| [atlas-section-github-pr-problem](https://ftcprogrammingatlas.com/node/999513#atlas-section-github-pr-problem) | 4. When a problem occurs | 4. Când apare o problemă |
+| [atlas-section-github-pr-handover](https://ftcprogrammingatlas.com/node/999513#atlas-section-github-pr-handover) | 5. Merge, tag and team handover | 5. Merge, tag și predare în echipă |
+
+## Authored section index · Global node 999530
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-robotlog-intro](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-intro) | RobotLog & Match Diagnostics — logs that can actually save a match | RobotLog & Match Diagnostics — logs care chiar salvează un meci |
+| [atlas-section-robotlog-learning](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-learning) | What you will know at the end | Ce vei ști la final |
+| [atlas-section-robotlog-prerequisites](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-prerequisites) | Prerequisites | Prerechizite |
+| [atlas-section-robotlog-robotlog](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-robotlog) | 1. RobotLog | 1. RobotLog |
+| [atlas-section-robotlog-ds-rc](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-ds-rc) | 2. DS/RC logs | 2. DS/RC logs |
+| [atlas-section-robotlog-match-context](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-match-context) | 3. Match context | 3. Match context |
+| [atlas-section-robotlog-rate](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-rate) | 4. Rate | 4. Rate |
+| [atlas-section-robotlog-workflow](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-workflow) | 5. Incident workflow | 5. Incident workflow |
+| [atlas-section-robotlog-terms](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-terms) | Terms and units | Termeni și unități |
+| [atlas-section-robotlog-example](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-example) | Worked calculation — HYPOTHETICAL EXAMPLE | Exemplu calculat — EXEMPLU IPOTETIC |
+| [atlas-section-robotlog-practical](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-practical) | Practical example | Exemplu practic |
+| [atlas-section-robotlog-incident](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-incident) | Snippet 2 — INCIDENT | Snippet 2 — INCIDENT |
+| [atlas-section-robotlog-diagnostics](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-diagnostics) | Diagnostics: symptom → cause → check → remedy | Diagnostic: simptom → cauză → verificare → remediere |
+| [atlas-section-robotlog-limits](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-limits) | When NOT to use this / when not to draw this conclusion | Când NU folosești / când nu tragi concluzia asta |
+| [atlas-section-robotlog-takeaways](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-takeaways) | What to remember | Ce să îți notezi |
+| [atlas-section-robotlog-references](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-references) | Original sources and further reading | Surse originale și lectură suplimentară |
+| [atlas-section-robotlog-exception-details](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-exception-details) | Further detail — complete exceptions and first fault | Completare — excepții complete și prima defecțiune |
+| [atlas-section-robotlog-verified-sources](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-verified-sources) | Official sources | Surse oficiale |
+| [atlas-section-robotlog-event-order](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-event-order) | Two events with the same displayed time can have a precise order | Două evenimente cu același timp afișat pot avea o ordine precisă |
+| [atlas-section-robotlog-capture-contract](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-capture-contract) | Complete exception and minimum incident package | Excepție completă și pachetul minim de incident |
+| [atlas-section-robotlog-context](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-context) | RobotLog with context | RobotLog cu context |
+| [atlas-section-robotlog-boot](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-boot) | CSE-10 — Android Boot, Services & Crash Loops | CSE-10 — Android Boot, Services & Crash Loops |
+| [atlas-section-robotlog-startup](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-startup) | 1. Startup explained in layers | 1. Pornirea, explicată pe straturi |
+| [atlas-section-robotlog-process](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-process) | 2. Process, activity, service and thread | 2. Proces, activitate, serviciu și thread |
+| [atlas-section-robotlog-crash](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-crash) | 3. Crash, ANR and simple unavailability | 3. Crash, ANR și simpla indisponibilitate |
+| [atlas-section-robotlog-reappear](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-reappear) | 4. Why the application can reappear on its own | 4. De ce aplicația poate reapărea singură |
+| [atlas-section-robotlog-timeline](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-timeline) | 5. The timeline that distinguishes restarts | 5. Cronologia care separă restarturile |
+| [atlas-section-robotlog-triage](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-triage) | 6. Triage without deleting evidence | 6. Triage fără ștergerea dovezilor |
+| [atlas-section-robotlog-recovery](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-recovery) | 7. Recovery with success criteria | 7. Recovery cu criterii de succes |
+| [atlas-section-robotlog-port-server](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-port-server) | CSE-19 — HTTP servers, ports and bind conflicts | CSE-19 — Servere HTTP, porturi și conflicte de bind |
+| [atlas-section-robotlog-listener](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-listener) | 1. Listener, port and route | 1. Listener, port și rută |
+| [atlas-section-robotlog-bind-cause](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-bind-cause) | 2. What BindException says | 2. Ce spune BindException |
+| [atlas-section-robotlog-nanohttpd](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-nanohttpd) | 3. NanoHTTPD is an implementation clue | 3. NanoHTTPD este un indiciu de implementare |
+| [atlas-section-robotlog-product-inventory](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-product-inventory) | 4. Dashboard and Panels: inventory by product | 4. Dashboard și Panels: inventar pe produs |
+| [atlas-section-robotlog-lifecycle](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-lifecycle) | 5. Server lifecycle and repeated startup | 5. Viața unui server și pornirea repetată |
+| [atlas-section-robotlog-reuse-address](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-reuse-address) | 6. Reuse address and TIME_WAIT | 6. Reuse address și TIME_WAIT |
+| [atlas-section-robotlog-gradle](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-gradle) | 7. Gradle dependencies versus active servers | 7. Dependențe Gradle versus servere active |
+| [atlas-section-robotlog-generic-case](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-generic-case) | 9. Generic diagnostic case file | 9. Dosar generic de diagnostic |
+| [atlas-section-robotlog-logcat](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-logcat) | CSE-22 — Logcat and stack trace analysis | CSE-22 — Logcat și analiza stack trace-urilor |
+| [atlas-section-robotlog-buffers](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-buffers) | 1. Circular buffers, not permanent storage | 1. Buffere circulare, nu arhivă permanentă |
+| [atlas-section-robotlog-export](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-export) | 2. Explicit export from the correct target | 2. Export explicit pe ținta corectă |
+| [atlas-section-robotlog-metadata](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-metadata) | 3. Read metadata before the message | 3. Citește metadatele înainte de mesaj |
+| [atlas-section-robotlog-filter](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-filter) | 4. Priorities and command-line filters | 4. Priorități și filtre în linia de comandă |
+| [atlas-section-robotlog-studio](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-studio) | 5. Android Studio: a different search language | 5. Android Studio: alt limbaj de căutare |
+| [atlas-section-robotlog-trace](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-trace) | 6. A stack trace is a structure | 6. Stack trace-ul este o structură |
+| [atlas-section-robotlog-synthetic-cause](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-synthetic-cause) | 7. Synthetic example of a causal chain | 7. Exemplu sintetic de lanț cauzal |
+| [atlas-section-robotlog-source-match](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-source-match) | 8. From the code line to the installed build | 8. De la linia de cod la buildul instalat |
+| [atlas-section-robotlog-causal-analysis](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-causal-analysis) | 9. Causal analysis without leaps | 9. Analiză cauzală fără salturi |
+| [atlas-section-robotlog-rc-recovery](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-rc-recovery) | CSE-31 — Recovery of the RC application and startup loops | CSE-31 — Recuperarea aplicației RC și a ciclurilor de pornire |
+| [atlas-section-robotlog-layers](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-layers) | 1. Choose the investigation layer | 1. Alege nivelul de investigație |
+| [atlas-section-robotlog-package](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-package) | 2. Minimum package before intervention | 2. Pachetul minim înainte de intervenție |
+| [atlas-section-robotlog-development-mode](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-development-mode) | 3. The development mode changes the plan | 3. Modul de dezvoltare schimbă planul |
+| [atlas-section-robotlog-reinstall](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-reinstall) | 4. Restart, reinstall and restore | 4. Restart, reinstall și restore |
+| [atlas-section-robotlog-rollback](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-rollback) | 5. Controlled rollback | 5. Rollback-ul controlat |
+| [atlas-section-robotlog-firmware](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-firmware) | 6. RC, OS and firmware remain distinct | 6. RC, OS și firmware rămân distincte |
+| [atlas-section-robotlog-recurrence](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-recurrence) | 7. When the problem recurs | 7. Când problema revine |
+| [atlas-section-robotlog-validate-recovery](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-validate-recovery) | 8. Validation after recovery | 8. Validarea după recuperare |
+| [atlas-section-robotlog-public-rca](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-public-rca) | CSE-33 — Public case studies and root cause analysis | CSE-33 — Studii de caz publice și analiza cauzei |
+| [atlas-section-robotlog-stand](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-stand) | 1. Public experiment: metal stand for Driver Station | 1. Experiment public: suport metalic pentru Driver Station |
+| [atlas-section-robotlog-esd](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-esd) | 2. Documented problem: USB peripheral and ESD | 2. Problemă documentată: periferic USB și ESD |
+| [atlas-section-robotlog-servo-hub](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-servo-hub) | 3. Configuration scenario: Servo Hub identity | 3. Scenariu de configurare: identitatea Servo Hub |
+| [atlas-section-robotlog-teamcode](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-teamcode) | 4. Software scenario: the standard application and TeamCode | 4. Scenariu software: aplicația standard și TeamCode |
+| [atlas-section-robotlog-record](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-record) | 5. Common case record | 5. Fișa comună a unui caz |
+| [atlas-section-robotlog-rca](https://ftcprogrammingatlas.com/node/999530#atlas-section-robotlog-rca) | 6. RCA without artificial certainty | 6. RCA fără certitudine artificială |
+
+## Authored section index · Global node 999531
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-gradle-intro](https://ftcprogrammingatlas.com/node/999531#atlas-section-gradle-intro) | Gradle & Maven in FTC — group, artifact, version and transitive dependencies | Gradle & Maven în FTC — group, artifact, version și transitive dependencies |
+| [atlas-section-gradle-objectives](https://ftcprogrammingatlas.com/node/999531#atlas-section-gradle-objectives) | What you will know at the end | Ce vei ști la final |
+| [atlas-section-gradle-prerequisites](https://ftcprogrammingatlas.com/node/999531#atlas-section-gradle-prerequisites) | Prerequisites | Prerechizite |
+| [atlas-section-gradle-coordinates](https://ftcprogrammingatlas.com/node/999531#atlas-section-gradle-coordinates) | 1. Maven coordinates | 1. Maven coordinates |
+| [atlas-section-gradle-repositories](https://ftcprogrammingatlas.com/node/999531#atlas-section-gradle-repositories) | 2. Repositories | 2. Repositories |
+| [atlas-section-gradle-transitive](https://ftcprogrammingatlas.com/node/999531#atlas-section-gradle-transitive) | 3. Transitive dependencies | 3. Transitive dependencies |
+| [atlas-section-gradle-resolution](https://ftcprogrammingatlas.com/node/999531#atlas-section-gradle-resolution) | 4. Resolution | 4. Resolution |
+| [atlas-section-gradle-diagnostics](https://ftcprogrammingatlas.com/node/999531#atlas-section-gradle-diagnostics) | 5. Diagnostic commands | 5. Diagnostic commands |
+| [atlas-section-gradle-terms](https://ftcprogrammingatlas.com/node/999531#atlas-section-gradle-terms) | Terms and units | Termeni și unități |
+| [atlas-section-gradle-example](https://ftcprogrammingatlas.com/node/999531#atlas-section-gradle-example) | Worked example — HYPOTHETICAL EXAMPLE | Exemplu calculat — EXEMPLU IPOTETIC |
+| [atlas-section-gradle-diagnostics-snippet](https://ftcprogrammingatlas.com/node/999531#atlas-section-gradle-diagnostics-snippet) | Gradle diagnostics | Diagnostic Gradle |
+| [atlas-section-gradle-minimal](https://ftcprogrammingatlas.com/node/999531#atlas-section-gradle-minimal) | Minimal snippet | Snippet minim |
+| [atlas-section-gradle-symptoms](https://ftcprogrammingatlas.com/node/999531#atlas-section-gradle-symptoms) | Diagnostics: symptom → cause → check → remedy | Diagnostic: simptom → cauză → verificare → remediere |
+| [atlas-section-gradle-limitations](https://ftcprogrammingatlas.com/node/999531#atlas-section-gradle-limitations) | When NOT to use this / when not to draw this conclusion | Când NU folosești / când nu tragi concluzia asta |
+| [atlas-section-gradle-summary](https://ftcprogrammingatlas.com/node/999531#atlas-section-gradle-summary) | What to remember | Ce să îți notezi |
+| [atlas-section-gradle-references](https://ftcprogrammingatlas.com/node/999531#atlas-section-gradle-references) | Original sources and further reading | Surse originale și lectură suplimentară |
+| [atlas-section-gradle-artifact-trace](https://ftcprogrammingatlas.com/node/999531#atlas-section-gradle-artifact-trace) | Trace a dependency all the way to the class that enters the APK | Citește o dependență până la clasa care ajunge în APK |
+| [atlas-section-gradle-toolchain](https://ftcprogrammingatlas.com/node/999531#atlas-section-gradle-toolchain) | Four version contracts: Gradle, AGP, JDK and SDK | Patru contracte de versiune: Gradle, AGP, JDK și SDK |
+| [atlas-section-gradle-classpath](https://ftcprogrammingatlas.com/node/999531#atlas-section-gradle-classpath) | Compare the compile classpath with the runtime classpath | Compară classpath-ul de compilare cu cel de rulare |
+| [atlas-section-gradle-classpath-references](https://ftcprogrammingatlas.com/node/999531#atlas-section-gradle-classpath-references) | Sources for the practical checks | Surse pentru verificările practice |
+| [atlas-section-gradle-graph-inspection](https://ftcprogrammingatlas.com/node/999531#atlas-section-gradle-graph-inspection) | Inspect the dependency graph | Inspectează dependency graph |
+| [atlas-section-gradle-apk](https://ftcprogrammingatlas.com/node/999531#atlas-section-gradle-apk) | CSE-24 — APK, Gradle, manifest and dependency conflicts | CSE-24 — APK, Gradle, manifest și conflicte de dependențe |
+| [atlas-section-gradle-stages](https://ftcprogrammingatlas.com/node/999531#atlas-section-gradle-stages) | 1. Separate the stages of failure | 1. Separă etapele eșecului |
+| [atlas-section-gradle-selected](https://ftcprogrammingatlas.com/node/999531#atlas-section-gradle-selected) | 2. Requested version and selected version | 2. Versiunea cerută și versiunea aleasă |
+| [atlas-section-gradle-exclusion](https://ftcprogrammingatlas.com/node/999531#atlas-section-gradle-exclusion) | 3. An exclude must have a reason | 3. Un exclude trebuie să aibă motiv |
+| [atlas-section-gradle-manifest](https://ftcprogrammingatlas.com/node/999531#atlas-section-gradle-manifest) | 4. The final manifest is the result of merging | 4. Manifestul final este rezultatul îmbinării |
+| [atlas-section-gradle-inspect-apk](https://ftcprogrammingatlas.com/node/999531#atlas-section-gradle-inspect-apk) | 5. Inspect the APK | 5. Inspectează APK-ul |
+| [atlas-section-gradle-signature](https://ftcprogrammingatlas.com/node/999531#atlas-section-gradle-signature) | 6. Signature and updating | 6. Semnătura și actualizarea |
+| [atlas-section-gradle-upgrade](https://ftcprogrammingatlas.com/node/999531#atlas-section-gradle-upgrade) | 7. Upgrade and rollback plan | 7. Plan de upgrade și rollback |
+| [atlas-section-gradle-provenance](https://ftcprogrammingatlas.com/node/999531#atlas-section-gradle-provenance) | Selection reproducibility and artifact integrity | Reproductibilitatea selecției și integritatea artefactelor |
+| [atlas-section-gradle-cache](https://ftcprogrammingatlas.com/node/999531#atlas-section-gradle-cache) | Gradle cache after changes in TeamCode | Cache-ul Gradle după schimbări în TeamCode |
+
+## Authored section index · Global node 999532
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-dependency-conflict-intro](https://ftcprogrammingatlas.com/node/999532#atlas-section-dependency-conflict-intro) | Dependency Conflicts in FTC — exclusions without black magic | Dependency Conflicts în FTC — exclusions fără magie neagră |
+| [atlas-section-dependency-conflict-objectives](https://ftcprogrammingatlas.com/node/999532#atlas-section-dependency-conflict-objectives) | What you will know by the end | Ce vei ști la final |
+| [atlas-section-dependency-conflict-prerequisites](https://ftcprogrammingatlas.com/node/999532#atlas-section-dependency-conflict-prerequisites) | Prerequisites | Prerechizite |
+| [atlas-section-dependency-conflict-providers](https://ftcprogrammingatlas.com/node/999532#atlas-section-dependency-conflict-providers) | 1. Duplicate providers | 1. Duplicate providers |
+| [atlas-section-dependency-conflict-sdk-exclude](https://ftcprogrammingatlas.com/node/999532#atlas-section-dependency-conflict-sdk-exclude) | 2. Exclude org.firstinspires.ftc | 2. Exclude org.firstinspires.ftc |
+| [atlas-section-dependency-conflict-dashboard-exclude](https://ftcprogrammingatlas.com/node/999532#atlas-section-dependency-conflict-dashboard-exclude) | 3. Exclude com.acmerobotics.dashboard | 3. Exclude com.acmerobotics.dashboard |
+| [atlas-section-dependency-conflict-line-analysis](https://ftcprogrammingatlas.com/node/999532#atlas-section-dependency-conflict-line-analysis) | 4. Line-by-line analysis | 4. Line-by-line your case |
+| [atlas-section-dependency-conflict-verification](https://ftcprogrammingatlas.com/node/999532#atlas-section-dependency-conflict-verification) | 5. Verification | 5. Verification |
+| [atlas-section-dependency-conflict-terms](https://ftcprogrammingatlas.com/node/999532#atlas-section-dependency-conflict-terms) | Terms and units | Termeni și unități |
+| [atlas-section-dependency-conflict-example](https://ftcprogrammingatlas.com/node/999532#atlas-section-dependency-conflict-example) | Worked example — HYPOTHETICAL EXAMPLE | Exemplu calculat — EXEMPLU IPOTETIC |
+| [atlas-section-dependency-conflict-slothboard](https://ftcprogrammingatlas.com/node/999532#atlas-section-dependency-conflict-slothboard) | Example: Slothboard + FTC SDK | Exemplu: Slothboard + FTC SDK |
+| [atlas-section-dependency-conflict-rr](https://ftcprogrammingatlas.com/node/999532#atlas-section-dependency-conflict-rr) | RR + Slothboard conflict | Conflict RR + Slothboard |
+| [atlas-section-dependency-conflict-diagnostics](https://ftcprogrammingatlas.com/node/999532#atlas-section-dependency-conflict-diagnostics) | Diagnostics: symptom → cause → check → remedy | Diagnostic: simptom → cauză → verificare → remediere |
+| [atlas-section-dependency-conflict-limitations](https://ftcprogrammingatlas.com/node/999532#atlas-section-dependency-conflict-limitations) | When NOT to use this / when not to draw this conclusion | Când NU folosești / când nu tragi concluzia asta |
+| [atlas-section-dependency-conflict-summary](https://ftcprogrammingatlas.com/node/999532#atlas-section-dependency-conflict-summary) | What to note | Ce să îți notezi |
+| [atlas-section-dependency-conflict-references](https://ftcprogrammingatlas.com/node/999532#atlas-section-dependency-conflict-references) | Original sources and further reading | Surse originale și lectură suplimentară |
+| [atlas-section-dependency-conflict-package-example](https://ftcprogrammingatlas.com/node/999532#atlas-section-dependency-conflict-package-example) | Example: two implementations with the same package | Exemplu: două implementări cu același package |
+| [atlas-section-dependency-conflict-paths](https://ftcprogrammingatlas.com/node/999532#atlas-section-dependency-conflict-paths) | An exclusion on path A leaves path B open | O excludere pe calea A lasă calea B deschisă |
+| [atlas-section-dependency-conflict-runtime-contract](https://ftcprogrammingatlas.com/node/999532#atlas-section-dependency-conflict-runtime-contract) | A unique provider is not automatically compatible | Un furnizor unic nu este automat compatibil |
+| [atlas-section-dependency-conflict-practical-references](https://ftcprogrammingatlas.com/node/999532#atlas-section-dependency-conflict-practical-references) | Sources for practical verification | Surse pentru verificările practice |
+
+## Authored section index · Global node 999533
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-sloth-intro](https://ftcprogrammingatlas.com/node/999533#atlas-section-sloth-intro) | Sloth — hot reload, @Pinned and full install | Sloth — hot reload, @Pinned și full install |
+| [atlas-section-sloth-objectives](https://ftcprogrammingatlas.com/node/999533#atlas-section-sloth-objectives) | What you will know by the end | Ce vei ști la final |
+| [atlas-section-sloth-prerequisites](https://ftcprogrammingatlas.com/node/999533#atlas-section-sloth-prerequisites) | Prerequisites | Prerechizite |
+| [atlas-section-sloth-reload-contract](https://ftcprogrammingatlas.com/node/999533#atlas-section-sloth-reload-contract) | 1. Workflow | 1. Workflow |
+| [atlas-section-sloth-pinned](https://ftcprogrammingatlas.com/node/999533#atlas-section-sloth-pinned) | 2. @Pinned | 2. @Pinned |
+| [atlas-section-sloth-full-install](https://ftcprogrammingatlas.com/node/999533#atlas-section-sloth-full-install) | 3. Full install triggers | 3. Full install triggers |
+| [atlas-section-sloth-persistence](https://ftcprogrammingatlas.com/node/999533#atlas-section-sloth-persistence) | 4. Persistence/provenance | 4. Persistence/provenance |
+| [atlas-section-sloth-diagnosis](https://ftcprogrammingatlas.com/node/999533#atlas-section-sloth-diagnosis) | 5. Failure diagnosis | 5. Failure diagnosis |
+| [atlas-section-sloth-activation](https://ftcprogrammingatlas.com/node/999533#atlas-section-sloth-activation) | Verify upload, activation and the installed APK separately | Verifică separat upload-ul, activarea și APK-ul instalat |
+| [atlas-section-sloth-terms](https://ftcprogrammingatlas.com/node/999533#atlas-section-sloth-terms) | Terms and units | Termeni și unități |
+| [atlas-section-sloth-example](https://ftcprogrammingatlas.com/node/999533#atlas-section-sloth-example) | Worked example — HYPOTHETICAL EXAMPLE | Exemplu calculat — EXEMPLU IPOTETIC |
+| [atlas-section-sloth-minimal](https://ftcprogrammingatlas.com/node/999533#atlas-section-sloth-minimal) | Minimal setup | Setup minim |
+| [atlas-section-sloth-deployment-rule](https://ftcprogrammingatlas.com/node/999533#atlas-section-sloth-deployment-rule) | Practical deployment rule | Regulă practică de deployment |
+| [atlas-section-sloth-symptoms](https://ftcprogrammingatlas.com/node/999533#atlas-section-sloth-symptoms) | Diagnostics: symptom → cause → check → remedy | Diagnostic: simptom → cauză → verificare → remediere |
+| [atlas-section-sloth-limitations](https://ftcprogrammingatlas.com/node/999533#atlas-section-sloth-limitations) | When NOT to use this / when not to draw this conclusion | Când NU folosești / când nu tragi concluzia asta |
+| [atlas-section-sloth-summary](https://ftcprogrammingatlas.com/node/999533#atlas-section-sloth-summary) | What to note | Ce să îți notezi |
+| [atlas-section-sloth-references](https://ftcprogrammingatlas.com/node/999533#atlas-section-sloth-references) | Original sources and further reading | Surse originale și lectură suplimentară |
+| [atlas-section-sloth-installation](https://ftcprogrammingatlas.com/node/999533#atlas-section-sloth-installation) | Two Run configurations, two purposes | Două configurații de Run, două scopuri |
+| [atlas-section-sloth-skeleton](https://ftcprogrammingatlas.com/node/999533#atlas-section-sloth-skeleton) | Sloth dependency skeleton | Sloth dependency skeleton |
+| [atlas-section-sloth-deploy-task](https://ftcprogrammingatlas.com/node/999533#atlas-section-sloth-deploy-task) | Sloth — configuring the deploySloth task | Sloth — configurarea taskului deploySloth |
+| [atlas-section-sloth-remove-task](https://ftcprogrammingatlas.com/node/999533#atlas-section-sloth-remove-task) | Sloth — removeSlothRemote before installation | Sloth — removeSlothRemote înainte de instalare |
+
+## Authored section index · Global node 999534
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-slothboard-intro](https://ftcprogrammingatlas.com/node/999534#atlas-section-slothboard-intro) | Slothboard, FTC Dashboard & Panels — what replaces what? | Slothboard, FTC Dashboard & Panels — cine îl înlocuiește pe cine |
+| [atlas-section-slothboard-objectives](https://ftcprogrammingatlas.com/node/999534#atlas-section-slothboard-objectives) | What you will know by the end | Ce vei ști la final |
+| [atlas-section-slothboard-prerequisites](https://ftcprogrammingatlas.com/node/999534#atlas-section-slothboard-prerequisites) | Prerequisites | Prerechizite |
+| [atlas-section-slothboard-provider](https://ftcprogrammingatlas.com/node/999534#atlas-section-slothboard-provider) | 1. Drop-in API | 1. Drop-in API |
+| [atlas-section-slothboard-exclusivity](https://ftcprogrammingatlas.com/node/999534#atlas-section-slothboard-exclusivity) | 2. Mutual exclusivity | 2. Mutual exclusivity |
+| [atlas-section-slothboard-config](https://ftcprogrammingatlas.com/node/999534#atlas-section-slothboard-config) | 3. @Config flow | 3. @Config flow |
+| [atlas-section-slothboard-telemetry](https://ftcprogrammingatlas.com/node/999534#atlas-section-slothboard-telemetry) | 4. Telemetry | 4. Telemetry |
+| [atlas-section-slothboard-panels](https://ftcprogrammingatlas.com/node/999534#atlas-section-slothboard-panels) | 5. Panels | 5. Panels |
+| [atlas-section-slothboard-terms](https://ftcprogrammingatlas.com/node/999534#atlas-section-slothboard-terms) | Terms and units | Termeni și unități |
+| [atlas-section-slothboard-example](https://ftcprogrammingatlas.com/node/999534#atlas-section-slothboard-example) | Worked example — HYPOTHETICAL EXAMPLE | Exemplu calculat — EXEMPLU IPOTETIC |
+| [atlas-section-slothboard-install](https://ftcprogrammingatlas.com/node/999534#atlas-section-slothboard-install) | Install | Install |
+| [atlas-section-slothboard-config-snippet](https://ftcprogrammingatlas.com/node/999534#atlas-section-slothboard-config-snippet) | Snippet 2 — @Config | Snippet 2 — @Config |
+| [atlas-section-slothboard-symptoms](https://ftcprogrammingatlas.com/node/999534#atlas-section-slothboard-symptoms) | Diagnostics: symptom → cause → check → remedy | Diagnostic: simptom → cauză → verificare → remediere |
+| [atlas-section-slothboard-limitations](https://ftcprogrammingatlas.com/node/999534#atlas-section-slothboard-limitations) | When NOT to use this / when not to draw this conclusion | Când NU folosești / când nu tragi concluzia asta |
+| [atlas-section-slothboard-summary](https://ftcprogrammingatlas.com/node/999534#atlas-section-slothboard-summary) | What to note | Ce să îți notezi |
+| [atlas-section-slothboard-references](https://ftcprogrammingatlas.com/node/999534#atlas-section-slothboard-references) | Original sources and further reading | Surse originale și lectură suplimentară |
+| [atlas-section-slothboard-provider-contract](https://ftcprogrammingatlas.com/node/999534#atlas-section-slothboard-provider-contract) | Provider, API and interface are different things | Provider, API și interfață sunt lucruri diferite |
+| [atlas-section-slothboard-marker](https://ftcprogrammingatlas.com/node/999534#atlas-section-slothboard-marker) | Track three clues when a setting appears with the old value | Urmărește trei indicii când o setare apare cu valoarea veche |
+| [atlas-section-slothboard-rr](https://ftcprogrammingatlas.com/node/999534#atlas-section-slothboard-rr) | Road Runner without vanilla Dashboard | Road Runner fără vanilla Dashboard |
+
+## Authored section index · Global node 999547
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-threads-intro](https://ftcprogrammingatlas.com/node/999547#atlas-section-threads-intro) | Threads in FTC — concurrency, scheduling and actual cost | Threads în FTC — concurrency, scheduling și costul real |
+| [atlas-section-threads-concurrency](https://ftcprogrammingatlas.com/node/999547#atlas-section-threads-concurrency) | 1. Concurrency, parallelism and cost | 1. Concurență, paralelism și cost |
+| [atlas-section-threads-scheduler](https://ftcprogrammingatlas.com/node/999547#atlas-section-threads-scheduler) | What can we gain, in the best case? | Ce câștigăm, în cel mai bun caz? |
+| [atlas-section-threads-worker-contract](https://ftcprogrammingatlas.com/node/999547#atlas-section-threads-worker-contract) | 2. A worker's contract | 2. Contractul unui worker |
+| [atlas-section-threads-hardware-owner](https://ftcprogrammingatlas.com/node/999547#atlas-section-threads-hardware-owner) | Control thread and hardware access ownership | Firul de control și proprietatea accesului hardware |
+| [atlas-section-threads-single-job-code](https://ftcprogrammingatlas.com/node/999547#atlas-section-threads-single-job-code) | Minimal worker thread | Worker thread minimal |
+| [atlas-section-threads-pure-worker-code](https://ftcprogrammingatlas.com/node/999547#atlas-section-threads-pure-worker-code) | Single worker ExecutorService | Single worker ExecutorService |
+| [atlas-section-threads-cancellation](https://ftcprogrammingatlas.com/node/999547#atlas-section-threads-cancellation) | 3. Stopping is cooperative | 3. Oprirea este cooperativă |
+| [atlas-section-threads-shutdown-code](https://ftcprogrammingatlas.com/node/999547#atlas-section-threads-shutdown-code) | Worker shutdown | Worker shutdown |
+| [atlas-section-threads-backlog-example](https://ftcprogrammingatlas.com/node/999547#atlas-section-threads-backlog-example) | What happens when samples arrive faster than the worker finishes? | Ce se întâmplă când probele vin mai repede decât termină workerul? |
+| [atlas-section-threads-references](https://ftcprogrammingatlas.com/node/999547#atlas-section-threads-references) | Documentation and further reading | Documentație și continuare |
+| [atlas-section-threads-processes](https://ftcprogrammingatlas.com/node/999547#atlas-section-threads-processes) | CSE-23 — Processes, threads, CPU and memory | CSE-23 — Procese, thread-uri, CPU și memorie |
+| [atlas-section-threads-process-thread](https://ftcprogrammingatlas.com/node/999547#atlas-section-threads-process-thread) | 1. A process is not a thread | 1. Procesul nu este thread-ul |
+| [atlas-section-threads-cpu-wait](https://ftcprogrammingatlas.com/node/999547#atlas-section-threads-cpu-wait) | 2. Busy CPU versus a waiting thread | 2. CPU ocupat versus thread care așteaptă |
+| [atlas-section-threads-queue-age](https://ftcprogrammingatlas.com/node/999547#atlas-section-threads-queue-age) | 3. The queue can age information | 3. Coada poate îmbătrâni informația |
+| [atlas-section-threads-memory](https://ftcprogrammingatlas.com/node/999547#atlas-section-threads-memory) | 4. RAM, heap and storage | 4. RAM, heap și stocare |
+| [atlas-section-threads-measurement](https://ftcprogrammingatlas.com/node/999547#atlas-section-threads-measurement) | 5. Measurements with context | 5. Măsurători cu context |
+| [atlas-section-threads-anr](https://ftcprogrammingatlas.com/node/999547#atlas-section-threads-anr) | 6. ANR, crash and control latency | 6. ANR, crash și latență de control |
+| [atlas-section-threads-comparison](https://ftcprogrammingatlas.com/node/999547#atlas-section-threads-comparison) | 7. Comparison plan | 7. Plan de comparație |
+
+## Authored section index · Global node 999548
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-shared-state-intro](https://ftcprogrammingatlas.com/node/999548#atlas-section-shared-state-intro) | Shared State — volatile, synchronized and atomics | Shared State — volatile, synchronized și atomics |
+| [atlas-section-shared-state-happens-before](https://ftcprogrammingatlas.com/node/999548#atlas-section-shared-state-happens-before) | Memory order: happens-before, not a stopwatch | Ordine de memorie: happens-before, nu cronometru |
+| [atlas-section-shared-state-volatile](https://ftcprogrammingatlas.com/node/999548#atlas-section-shared-state-volatile) | 1. What can go wrong? | 1. Ce poate merge greșit? |
+| [atlas-section-shared-state-counter-code](https://ftcprogrammingatlas.com/node/999548#atlas-section-shared-state-counter-code) | volatile is not atomic increment | volatile is not atomic increment |
+| [atlas-section-shared-state-snapshot](https://ftcprogrammingatlas.com/node/999548#atlas-section-shared-state-snapshot) | 2. Publish a complete snapshot of the state | 2. Publică o fotografie întreagă a stării |
+| [atlas-section-shared-state-cas](https://ftcprogrammingatlas.com/node/999548#atlas-section-shared-state-cas) | One reference, comparison and update | O singură referință, comparație și actualizare |
+| [atlas-section-shared-state-snapshot-code](https://ftcprogrammingatlas.com/node/999548#atlas-section-shared-state-snapshot-code) | Atomic snapshot handoff | Atomic snapshot handoff |
+| [atlas-section-shared-state-consumer-code](https://ftcprogrammingatlas.com/node/999548#atlas-section-shared-state-consumer-code) | Atomic immutable snapshot | Atomic immutable snapshot |
+| [atlas-section-shared-state-synchronized](https://ftcprogrammingatlas.com/node/999548#atlas-section-shared-state-synchronized) | 3. When should you use synchronized? | 3. Când folosești synchronized? |
+| [atlas-section-shared-state-generation](https://ftcprogrammingatlas.com/node/999548#atlas-section-shared-state-generation) | A consistent result may belong to a previous target | Un rezultat coerent poate aparține țintei anterioare |
+| [atlas-section-shared-state-references](https://ftcprogrammingatlas.com/node/999548#atlas-section-shared-state-references) | Documentation and further reading | Documentație și continuare |
+
+## Authored section index · Global node 999549
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-locks-intro](https://ftcprogrammingatlas.com/node/999549#atlas-section-locks-intro) | Mutex, Semaphore and Deadlock — semaphores in practice | Mutex, Semaphore și Deadlock — semaforul pe bune |
+| [atlas-section-locks-permits](https://ftcprogrammingatlas.com/node/999549#atlas-section-locks-permits) | 1. Permits and ownership | 1. Permise și ownership |
+| [atlas-section-locks-release](https://ftcprogrammingatlas.com/node/999549#atlas-section-locks-release) | 2. Why try/finally has this order | 2. De ce try/finally are această ordine |
+| [atlas-section-locks-blocking-code](https://ftcprogrammingatlas.com/node/999549#atlas-section-locks-blocking-code) | Semaphore with guaranteed release | Semaphore cu release garantat |
+| [atlas-section-locks-timed-code](https://ftcprogrammingatlas.com/node/999549#atlas-section-locks-timed-code) | Semaphore safely released | Semaphore safely released |
+| [atlas-section-locks-optional-code](https://ftcprogrammingatlas.com/node/999549#atlas-section-locks-optional-code) | Non-blocking tryAcquire | Non-blocking tryAcquire |
+| [atlas-section-locks-deadlock](https://ftcprogrammingatlas.com/node/999549#atlas-section-locks-deadlock) | 3. Fairness, deadlock and starvation | 3. Fairness, deadlock și starvation |
+| [atlas-section-locks-wait-graph](https://ftcprogrammingatlas.com/node/999549#atlas-section-locks-wait-graph) | Wait-for graph and lock ordering | Graful de așteptare și ordonarea lock-urilor |
+| [atlas-section-locks-timing](https://ftcprogrammingatlas.com/node/999549#atlas-section-locks-timing) | A lock can delay the loop even if all threads finish | Un lock poate întârzia bucla chiar dacă toate firele termină |
+| [atlas-section-locks-references](https://ftcprogrammingatlas.com/node/999549#atlas-section-locks-references) | Documentation and further reading | Documentație și continuare |
+
+## Authored section index · Global node 999550
+
+| Stable key | English heading | Romanian heading |
+| --- | --- | --- |
+| [atlas-section-workers-intro](https://ftcprogrammingatlas.com/node/999550#atlas-section-workers-intro) | Producer–Consumer & ExecutorService — workers without chaos | Producer–Consumer & ExecutorService — workers fără haos |
+| [atlas-section-workers-backlog](https://ftcprogrammingatlas.com/node/999550#atlas-section-workers-backlog) | 1. Calculating the backlog | 1. Calculul backlog-ului |
+| [atlas-section-workers-queue-policy](https://ftcprogrammingatlas.com/node/999550#atlas-section-workers-queue-policy) | 2. Recent state versus every event | 2. Stare recentă versus fiecare eveniment |
+| [atlas-section-workers-mailbox-code](https://ftcprogrammingatlas.com/node/999550#atlas-section-workers-mailbox-code) | Latest-only work queue | Latest-only work queue |
+| [atlas-section-workers-worker-code](https://ftcprogrammingatlas.com/node/999550#atlas-section-workers-worker-code) | Latest-only producer consumer | Latest-only producer consumer |
+| [atlas-section-workers-executor](https://ftcprogrammingatlas.com/node/999550#atlas-section-workers-executor) | 3. An executor does not automatically solve workload pressure | 3. Executorul nu rezolvă automat presiunea de lucru |
+| [atlas-section-workers-event-code](https://ftcprogrammingatlas.com/node/999550#atlas-section-workers-event-code) | Executor lifecycle | Executor lifecycle |
+| [atlas-section-workers-lifecycle](https://ftcprogrammingatlas.com/node/999550#atlas-section-workers-lifecycle) | 4. Lifecycle and delayed data | 4. Lifecycle și date întârziate |
+| [atlas-section-workers-result-age](https://ftcprogrammingatlas.com/node/999550#atlas-section-workers-result-age) | A fast read can return an expired result | Citirea rapidă poate furniza un rezultat expirat |
+| [atlas-section-workers-references](https://ftcprogrammingatlas.com/node/999550#atlas-section-workers-references) | Documentation and further reading | Documentație și continuare |
+
+513 newly authored keys across this macro-lot; cumulative 2650, verified in the live B18 publication and database readback.
